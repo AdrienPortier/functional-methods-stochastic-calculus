@@ -71,7 +71,7 @@ Compactness of sublevel sets (goodness of $I$) is critical in both Theorem~\ref{
 
 \section{Freidlin--Wentzell Action and Riemannian Heat-Kernel Geodesics}\label{sec:v2-ch7-fw}
 
-Consider a uniformly elliptic small-noise diffusion on $[0, 1]$ (equivalently an unscaled diffusion at short horizon $T = \varepsilon$ via Brownian scaling $\bW_{\varepsilon s} \stackrel{d}{=} \sqrt{\varepsilon}\,\bW_s$):
+Consider a uniformly elliptic small-noise diffusion on $[0, 1]$ (an unscaled diffusion at short horizon $T = \varepsilon$ takes this form, with $\bb$ replaced by $\varepsilon\bb$, via Brownian scaling $\bW_{\varepsilon s} \stackrel{d}{=} \sqrt{\varepsilon}\,\bW_s$):
 \begin{equation}\label{eq:v2-fw-sde}
   \dd\bX_t^\varepsilon = \bb(\bX_t^\varepsilon)\,\dd t + \sqrt{\varepsilon}\,\bSigma(\bX_t^\varepsilon)\,\dd\bW_t,
   \qquad \bX_0^\varepsilon = \bx_0 \in \R^d,
@@ -90,7 +90,7 @@ The laws of $(\bX^\varepsilon)_{\varepsilon > 0}$ in $C([0, 1]; \R^d)$ satisfy a
 where $H^1_{\bx_0}$ is the Cameron--Martin space of absolutely continuous curves started at $\bx_0$ with $\int_0^1 |\dot{\bvarphi}(t)|^2\,\dd t < \infty$.
 \end{theorem}
 
-Forcing $\sqrt{\varepsilon}\,\bW$ to track $\bvarphi \in H^1_{\bzero}$ requires Girsanov drift $\dot{\bvarphi}/\sqrt{\varepsilon}$ at log-likelihood cost $-\frac{1}{2\varepsilon}\int_0^1 |\dot{\bvarphi}|^2\,\dd t$; weighting by the local metric $\bC(\bvarphi)^{-1}$ produces \eqref{eq:v2-fw-rate}. Applying Corollary~\ref{cor:v2-contraction} to $\bvarphi \mapsto \bvarphi(1)$ identifies the short-time transition density with the squared Riemannian geodesic distance:
+Forcing $\sqrt{\varepsilon}\,\bW$ to track $\bvarphi \in H^1_{\bzero}$ requires Girsanov drift $\dot{\bvarphi}/\sqrt{\varepsilon}$ at log-likelihood cost $-\frac{1}{2\varepsilon}\int_0^1 |\dot{\bvarphi}|^2\,\dd t$; weighting by the local metric $\bC(\bvarphi)^{-1}$ produces \eqref{eq:v2-fw-rate}. Applying Corollary~\ref{cor:v2-contraction} to $\bvarphi \mapsto \bvarphi(1)$ gives the large-deviation rate of the endpoint, half the squared Riemannian geodesic distance. That the transition density itself decays at the same rate is Varadhan's theorem, which needs heat-kernel bounds beyond the contraction principle:
 \begin{equation}\label{eq:v2-varadhan-geo}
   \lim_{T \downarrow 0}\bigl(-2T \ln p_T(\bx_0, \bx)\bigr) = d_{\bC}^2(\bx_0, \bx)
   \defeq \inf_{\bvarphi(0)=\bx_0,\,\bvarphi(1)=\bx} \int_0^1 \dot{\bvarphi}(t)^\top \bC(\bvarphi(t))^{-1}\dot{\bvarphi}(t)\,\dd t.

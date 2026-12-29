@@ -81,7 +81,7 @@ From \eqref{eq:tlexpl} and L\'evy's theorem ($L^0_t \stackrel{d}{=} \sup_{s \le 
   \item \emph{Exact density of $L^0_t$:} folded normal $f_{L^0_t}(z) = \sqrt{\frac{2}{\pi t}}\,e^{-z^2/(2t)}\,\one_{z \ge 0}$.
   \item \emph{Exact variance of $L^0_t$:} $\Var(L^0_t) = \bigl(1 - \frac{2}{\pi}\bigr)t \approx 0.36338\,t$.
 \end{itemize}
-Numerically, summing $\sum_i \ell(W_{t_i} - a, t_{i+1} - t_i)$ computes $L^a_T$ directly from discrete path values, with no bandwidth parameter to tune, at $L^2$ rate $O(|\cS|^{1/4})$. Figure~\ref{fig:lt-stable} verifies the $\alpha$-stable threshold and this sewing estimator against the folded-normal density on $8\,000$ paths (measured slope $0.351$, above the worst-case bound $0.25$).
+Numerically, summing $\sum_i \ell(W_{t_i} - a, t_{i+1} - t_i)$ computes $L^a_T$ directly from discrete path values, with no bandwidth parameter to tune, at $L^2$ rate $O(|\cS|^{1/4})$. The exponent is sharp: for $a = 0$ and $T = 1$, the exact $L^2$ error with $n$ equal steps is $0.339$, $0.245$, $0.175$, and $0.124$ at $n = 16, 64, 256, 1024$. Figure~\ref{fig:lt-stable} shows the $\alpha$-stable threshold, and this estimator against the folded-normal density on $8\,000$ paths.
 \end{example}
 
 \begin{workedexample}{Deriving the Closed-Form Brownian Local-Time Germ $\ell(x, r)$}\label{wex:ch6-lt-germ}
@@ -118,7 +118,7 @@ Multiplying by $|x|/\sqrt{\pi}$ and substituting $v_0 = |x|/\sqrt{2r}$ recovers 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig04_local_time_and_stable.pdf}
-  \caption{(a)~Standard symmetric $\alpha$-stable densities $p_1(x)$ for $\alpha \in \{0.7, 1.1, 1.5, 2.0\}$; local time exists if and only if $\alpha > 1$ ($q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$). (b)~Brownian local time $L^0_1$: $L^2$ error of the window-free sewing sum $\sum \ell(W_{t_i}, \Delta t_i)$ vs.\ step count $n$ (confirming the $n^{-1/4}$ sewing rate) and inset comparing its simulated distribution against the exact folded-normal density $\sqrt{2/\pi}\,e^{-z^2/2}$.}
+  \caption{(a)~Standard symmetric $\alpha$-stable densities $p_1(x)$ for $\alpha \in \{0.7, 1.1, 1.5, 2.0\}$; local time exists if and only if $\alpha > 1$ ($q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$). (b)~Brownian local time $L^0_1$: $L^2$ error of the window-free sewing sum $\sum \ell(W_{t_i}, \Delta t_i)$ vs.\ step count $n$, with the reference slope $n^{-1/4}$ (errors taken against a sewing sum with $4096$ steps, hence too small at large $n$), and inset comparing its simulated distribution against the exact folded-normal density $\sqrt{2/\pi}\,e^{-z^2/2}$.}
   \label{fig:lt-stable}
 \end{figure}
 
@@ -228,7 +228,7 @@ The classical proof of \cite{zvonkin74} solves a parabolic PDE with right-hand s
 \begin{workedexample}{Computing Heat-Kernel Smoothing Explicitly on $f(x) = \mathrm{sgn}(x)|x|^\theta$}\label{wex:ch6-heat-smooth}
 The proof of Theorem~\ref{th:regul} hinges on the estimate $\norm{(\cP_r f)'}_\infty \le C r^{(\theta - 1)/2}$. Let us compute $(\cP_r f)'(0)$ in closed form for the singular power drift $f(x) = \mathrm{sgn}(x)|x|^\theta$ ($\theta \in (0, 1)$, matching Figure~\ref{fig:reg-noise} when $\theta = 1/2$).
 
-\emph{Step 1: Differentiate the convolution kernel.} Since $\cP_r f(x) = \int_\R f(y)\,p_r(y - x)\,\dd y$ with $p_r(z) = (2\pi r)^{-1/2} e^{-z^2/(2r)}$ and $-\partial_x p_r(y - x) = \frac{y-x}{r} p_r(y - x)$, evaluating at $x = 0$ gives
+\emph{Step 1: Differentiate the convolution kernel.} Since $\cP_r f(x) = \int_\R f(y)\,p_r(y - x)\,\dd y$ with $p_r(z) = (2\pi r)^{-1/2} e^{-z^2/(2r)}$ and $\partial_x p_r(y - x) = \frac{y-x}{r} p_r(y - x)$, evaluating at $x = 0$ gives
 \[
   (\cP_r f)'(0) = \int_\R \mathrm{sgn}(y)|y|^\theta\,\frac{y}{r}\,\frac{e^{-y^2/(2r)}}{\sqrt{2\pi r}}\,\dd y
   = \frac{2}{r\sqrt{2\pi r}}\int_0^\infty y^{\theta + 1} e^{-y^2/(2r)}\,\dd y.
@@ -237,10 +237,10 @@ The proof of Theorem~\ref{th:regul} hinges on the estimate $\norm{(\cP_r f)'}_\i
 \emph{Step 2: Reduce to the Gamma function.} Substitute $z = y^2/(2r)$, so $y = (2rz)^{1/2}$ and $y\,\dd y = r\,\dd z$:
 \[
   (\cP_r f)'(0) = \frac{2}{\sqrt{2\pi r}}\int_0^\infty (2rz)^{\theta/2} e^{-z}\,\dd z
-  = \frac{2^{\theta/2}}{\sqrt{\pi}}\,\Gamma\!\left(1 + \frac{\theta}{2}\right) r^{(\theta - 1)/2}.
+  = \frac{2^{(1+\theta)/2}}{\sqrt{\pi}}\,\Gamma\!\left(1 + \frac{\theta}{2}\right) r^{(\theta - 1)/2}.
 \]
 
-\emph{Step 3: Inspect the $\theta = 1/2$ case.} Deterministically, $f'(0) = +\infty$, causing the Peano non-uniqueness funnel in Figure~\ref{fig:reg-noise}(a). After Brownian averaging over horizon $r > 0$, however, $(\cP_r f)'(0) = \frac{2^{1/4}}{\sqrt{\pi}}\Gamma\bigl(\frac{5}{4}\bigr)\,r^{-1/4} \approx 0.6081\,r^{-1/4}$, whose time integral $\int_0^{t-s} r^{-1/4}\,\dd r = \frac{4}{3}(t-s)^{3/4}$ is finite with norm exponent $q = \frac{3}{4} > \frac{1}{2}$---precisely what Theorem~\ref{th:regul} needs to contract two solutions together.
+\emph{Step 3: Inspect the $\theta = 1/2$ case.} Deterministically, $f'(0) = +\infty$, causing the Peano non-uniqueness funnel in Figure~\ref{fig:reg-noise}(a). After Brownian averaging over horizon $r > 0$, however, $(\cP_r f)'(0) = \frac{2^{3/4}}{\sqrt{\pi}}\Gamma\bigl(\frac{5}{4}\bigr)\,r^{-1/4} \approx 0.8600\,r^{-1/4}$, whose time integral $\int_0^{t-s} r^{-1/4}\,\dd r = \frac{4}{3}(t-s)^{3/4}$ is finite with norm exponent $q = \frac{3}{4} > \frac{1}{2}$---precisely what Theorem~\ref{th:regul} needs to contract two solutions together.
 \end{workedexample}
 
 \paragraph{Bridge to Chapter~\ref{ch:volterra}.}

@@ -143,7 +143,7 @@ Consider an oscillator of natural frequency $\omega > 0$ and damping $\gamma_0 >
   \dd x_t = \dot{x}_t\,\dd t, \qquad
   \dd \dot{x}_t = -(\omega^2 x_t + 2\gamma_0\dot{x}_t)\,\dd t + \sigma x_t\,\dd W_t.
 \end{equation}
-The state $\bv_t = (x_t, \dot{x}_t)^\top$ evolves by $\bv_t = \bM_t^\top \bv_0$, where $\bM_t = \prodo_{s \le t}(\bI + \bA^\top\,\dd s + \bB^\top\,\dd W_s)$ with $\bA = \begin{psmallmatrix} 0 & 1 \\ -\omega^2 & -2\gamma_0 \end{psmallmatrix}$ and $\bB = \begin{psmallmatrix} 0 & 0 \\ \sigma & 0 \end{psmallmatrix}$. Although $\bA$ and $\bB$ do not commute, $\bB^2 = \bzero$, so the first moment $\Ex{\bv_t} = e^{t\bA}\bv_0$ is independent of $\sigma$. For $p = 2$, however, Corollary~\ref{cor:tensor} closes the three second moments in an exact $3\times 3$ linear ODE:
+The state $\bv_t = (x_t, \dot{x}_t)^\top$ evolves by $\bv_t = \bM_t^\top \bv_0$, where $\bM_t = \prodo_{s \le t}(\bI + \bA^\top\,\dd s + \bB^\top\,\dd W_s)$ with $\bA = \begin{psmallmatrix} 0 & 1 \\ -\omega^2 & -2\gamma_0 \end{psmallmatrix}$ and $\bB = \begin{psmallmatrix} 0 & 0 \\ \sigma & 0 \end{psmallmatrix}$. Since $\Lambda[w] = 0$, the first moment $\Ex{\bv_t} = e^{t\bA}\bv_0$ is independent of $\sigma$ (and because $\bB^2 = \bzero$, the It\^o and Stratonovich readings of the equation agree). For $p = 2$, however, Corollary~\ref{cor:tensor} closes the three second moments in an exact $3\times 3$ linear ODE:
 \[
   \frac{\dd}{\dd t}\begin{pmatrix} \Ex{x_t^2} \\ \Ex{x_t \dot{x}_t} \\ \Ex{\dot{x}_t^2} \end{pmatrix}
   = \begin{pmatrix} 0 & 2 & 0 \\ -\omega^2 & -2\gamma_0 & 1 \\ \sigma^2 & -2\omega^2 & -4\gamma_0 \end{pmatrix}
@@ -341,7 +341,7 @@ For any L\'evy process $\bX$ with functional $\Lambda$ and constant weighting $(
   \Ex{M_T e^{\bzeta \cdot \bX_T}} = e^{T \kappa_M(\bzeta)}, \qquad
   \kappa_M(\bzeta) \defeq \Lambda\bigl[m(\by)e^{\bzeta \cdot \by} - 1\bigr] - k.
 \end{equation}
-As an application to bivariate ratio functionals, let $(X^1, X^2)$ be a bivariate L\'evy process with $\Lambda[e^{x_1} - 1] = r$, set $Y^j_t = Y^j_0 e^{X^j_t}$ ($j=1,2$), and consider $\Ex{e^{-rT}(Y^1_T - Y^2_T)^+}$. Factoring out $Y^1_T$ yields
+As an application to bivariate ratio functionals, let $(X^1, X^2)$ be a bivariate L\'evy process with $\Lambda[e^{x_1} - 1] = \Lambda[e^{x_2} - 1] = r$, set $Y^j_t = Y^j_0 e^{X^j_t}$ ($j=1,2$), and consider $\Ex{e^{-rT}(Y^1_T - Y^2_T)^+}$. Factoring out $Y^1_T$ yields
 \[
   \Ex{e^{-rT}(Y^1_T - Y^2_T)^+} = Y^1_0\,\Ex{M_T(1 - R_T)^+}, \qquad R_t \defeq \frac{Y^2_t}{Y^1_t},
 \]
@@ -401,7 +401,7 @@ with constant killing rate $r \ge 0$ and Esscher weight $m(y) = e^{\theta y}$ ($
 For an admissible matrix family $\bg$ and driving process $\bX \in \cX$, denote by $\bM_{s,t} \defeq \prodo_{s < r \le t}(\bI + \bg_r(\dX_r))$ the ordered multiplicative integral on $[s, t]$ from Corollary~\ref{cor:prodint} (with $\bM_t = \bM_{0,t}$).
 \begin{enumerate}
   \item By refining partitions that include the intermediate point $u \in [s, t]$ and passing to the $L^2$ limit, prove the multiplicative \emph{cocycle property} $\bM_{s,u}\bM_{u,t} = \bM_{s,t}$ for all $0 \le s \le u \le t$. Illustrate with two non-commuting $2\times 2$ jump matrices why reversing the order fails in general.
-  \item Consider the scalar compensated Poisson exponential $M_t = \prodo_{r \le t}(1 + a(\dd N_r - \lambda\,\dd r)) = (1 + a)^{N_t} e^{-\lambda a t}$ with $N_t \sim \mathrm{Poisson}(\lambda t)$ and $a \in \R$. Show that at the boundary value $a = -1$, $M_t = e^{\lambda t}\one_{\{N_t = 0\}}$ remains a non-negative martingale with $\Ex{M_t} = 1$, yet hits $0$ permanently at the first jump time $\tau_1 = \inf\{t > 0 : N_t = 1\}$; explain why the tilted measure $\dd\QQ = M_T\,\dd\PP$ is singular with respect to $\PP$ (concentrating all mass on the single path $N \equiv 0$ on $[0, T]$).
+  \item Consider the scalar compensated Poisson exponential $M_t = \prodo_{r \le t}(1 + a(\dd N_r - \lambda\,\dd r)) = (1 + a)^{N_t} e^{-\lambda a t}$ with $N_t \sim \mathrm{Poisson}(\lambda t)$ and $a \in \R$. Show that at the boundary value $a = -1$, $M_t = e^{\lambda t}\one_{\{N_t = 0\}}$ remains a non-negative martingale with $\Ex{M_t} = 1$, yet hits $0$ permanently at the first jump time $\tau_1 = \inf\{t > 0 : N_t = 1\}$; explain why the tilted measure $\dd\QQ = M_T\,\dd\PP$ is absolutely continuous with respect to $\PP$ but not equivalent to it (it puts all its mass on $\{N_T = 0\}$, an event of $\PP$-probability $e^{-\lambda T}$).
   \item Show that for $a < -1$, $M_t$ still satisfies $\Ex{M_t} = 1$ and $\Ex{M_t^2} = e^{\lambda a^2 t}$, yet alternates in sign at every jump and cannot define a probability measure, confirming why strict jump positivity $m > 0$ is essential in Definition~\ref{def:weight}.
 \end{enumerate}
 \end{exercise}

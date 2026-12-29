@@ -129,7 +129,7 @@ For each fixed $t \in (0, T]$, define the two-parameter subinterval defect on $0
 \[
   \delta^t A_{s,u,r} \defeq A_{s,r}^t - A_{s,u}^t - A_{u,r}^t.
 \]
-The following theorem adapts the Volterra stochastic sewing lemma of \citet{harang21} (Proposition~2.5) to the $L^p$-filtered setting of Chapter~\ref{ch:sewing}.
+The following theorem is a stochastic version, in the spirit of \citet{le20} and in the $L^p$-filtered setting of Chapter~\ref{ch:sewing}, of the deterministic Volterra sewing lemma of \citet{harang21}.
 
 \begin{theorem}[Volterra stochastic sewing lemma]\label{thm:volterra-sewing}
 Fix $T > 0$, $p \ge 2$, and a filtered probability space $(\Omega, \cF, (\cF_t)_{t \in [0,T]}, \PP)$. For each fixed $t \in (0, T]$, let $(A_{s,r}^t)_{0 \le s \le r \le t}$ be an $L^p$-integrable family such that $A_{s,r}^t$ is $\cF_r$-measurable and $A_{s,s}^t = 0$. Suppose there exist constants $\varepsilon_1, \varepsilon_2 > 0$, $\beta_1, \beta_2 \ge 0$ with $\beta_1 < \frac{1}{2} + \varepsilon_1$, $\beta_2 < 1 + \varepsilon_2$, and $C_1, C_2 \ge 0$ such that for all $0 \le s \le u \le r < t$:
@@ -157,13 +157,13 @@ where $Z_k^n \defeq \delta^t A_{t_k^n, u_k^n, t_{k+1}^n} - \Ex[_{t_k^n}]{\delta^
   &\le c_p \Biggl(\sum_{k=0}^{2^n - 2} \norm{Z_k^n}_{L^p}^2\Biggr)^{1/2}
    \le 2 c_p C_2\,\Delta_n^{1/2 + \varepsilon_1 - \beta_1}\Biggl(\sum_{j=1}^{2^n - 1} j^{-2\beta_1}\Biggr)^{1/2}.
 \end{align*}
-If $2\beta_1 < 1$, the sum behaves as $(2^n)^{1 - 2\beta_1}$, which gives $(2^n)^{1/2 - \beta_1} \Delta_n^{1/2 + \varepsilon_1 - \beta_1} = t^{1/2 + \varepsilon_1 - \beta_1}\,2^{-n\varepsilon_1}$. If $2\beta_1 \ge 1$ (which happens for very rough kernels $H \in (0, 1/2)$ when $\beta_1 = 1/2 - H$ and we only need $\beta_1 < 1/2 + \varepsilon_1$), $\sum_{j=1}^{2^n-1} j^{-2\beta_1} \le C(\log 2^n + 1)$, which gives $t^{1/2 + \varepsilon_1 - \beta_1} 2^{-n(1/2 + \varepsilon_1 - \beta_1)} n^{1/2}$, still summable geometrically in $n$ because $\beta_1 < \frac{1}{2} + \varepsilon_1$. Similarly, the triangle inequality on the conditional-expectation sum yields
+If $2\beta_1 < 1$, the sum behaves as $(2^n)^{1 - 2\beta_1}$, which gives $(2^n)^{1/2 - \beta_1} \Delta_n^{1/2 + \varepsilon_1 - \beta_1} = t^{1/2 + \varepsilon_1 - \beta_1}\,2^{-n\varepsilon_1}$. If $2\beta_1 \ge 1$, then $\sum_{j=1}^{2^n-1} j^{-2\beta_1}$ is at most a constant times $\log 2^n + 1$, and the bound becomes $t^{1/2 + \varepsilon_1 - \beta_1} 2^{-n(1/2 + \varepsilon_1 - \beta_1)} n^{1/2}$, still summable geometrically in $n$ because $\beta_1 < \frac{1}{2} + \varepsilon_1$. Similarly, the triangle inequality on the conditional-expectation sum yields
 \begin{align*}
   \Biggl\lVert \sum_{k=0}^{2^n - 2} \Ex[_{t_k^n}]{\delta^t A_{t_k^n, u_k^n, t_{k+1}^n}} \Biggr\rVert_{L^p}
   &\le C_1\,\Delta_n^{1 + \varepsilon_2 - \beta_2}\sum_{j=1}^{2^n - 1} j^{-\beta_2} \\
   &\le C C_1\,t^{1 + \varepsilon_2 - \beta_2}\,2^{-n\min(\varepsilon_2,\, 1+\varepsilon_2-\beta_2)},
 \end{align*}
-which is also geometrically summable because $\beta_2 < 1 + \varepsilon_2$. Summing over $n \ge 0$ proves that $(S_n)$ is Cauchy in $L^p(\Omega)$ and satisfies \eqref{eq:vsew-bound}; independence of the partition sequence follows exactly as in Theorem~\ref{th:sewing}.
+(up to a factor $n$ when $\beta_2 = 1$), which is also geometrically summable because $\beta_2 < 1 + \varepsilon_2$. Summing over $n \ge 0$ proves that $(S_n)$ is Cauchy in $L^p(\Omega)$ and satisfies \eqref{eq:vsew-bound}; independence of the partition sequence follows exactly as in Theorem~\ref{th:sewing}.
 \end{proof}
 
 \begin{remark}[Regularization by rough noise]
@@ -294,4 +294,4 @@ This exercise derives the Bernstein--Laplace representation \eqref{eq:bernstein-
 
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}
-The Volterra stochastic sewing lemma (Theorem~\ref{thm:volterra-sewing}) is due to \cite{harang21}, extending \cite{le20}. Regularization by fractional Brownian motion with small $H$ was established by \cite{catellier16}. Affine Volterra processes and multifactor Laplace approximations of singular kernels are developed systematically in \cite{abijaber19a} and \cite{abijaber19b}.
+The Volterra stochastic sewing lemma (Theorem~\ref{thm:volterra-sewing}) combines the deterministic Volterra sewing lemma of \cite{harang21} with the stochastic sewing lemma of \cite{le20}. Regularization by fractional Brownian motion with small $H$ was established by \cite{catellier16}. Affine Volterra processes and multifactor Laplace approximations of singular kernels are developed systematically in \cite{abijaber19a} and \cite{abijaber19b}.

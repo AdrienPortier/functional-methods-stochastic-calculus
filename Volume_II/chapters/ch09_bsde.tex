@@ -30,7 +30,7 @@ Let $\bW$ be a $d$-dimensional Brownian motion on $[0, T]$ with its augmented fi
 \end{equation}
 
 \begin{theorem}[Existence and uniqueness \citep{pardoux90}]\label{th:v2-bsde}
-Assume $g(\cdot, 0, \bzero) \in L^2([0, T]\times\Omega)$ is progressively measurable and uniformly Lipschitz in $(y, \bz)$:
+Assume that $g$ is progressively measurable, that $g(\cdot, 0, \bzero) \in L^2([0, T]\times\Omega)$, and that $g$ is uniformly Lipschitz in $(y, \bz)$:
 \[
   |g(s, y_1, \bz_1) - g(s, y_2, \bz_2)| \le L\bigl(|y_1 - y_2| + |\bz_1 - \bz_2|\bigr) \qquad \forall (y_i, \bz_i).
 \]
@@ -93,7 +93,7 @@ A clean mathematical mechanism where linearity fails naturally is valuation unde
 \paragraph{1. Asymmetric borrowing/lending replication.}
 When borrowing cash costs $r_b > r_l$ (lending rate), a self-financing portfolio replicating $\xi = f(S_T)$ on $\dd S_t = r_l S_t\,\dd t + \sigma S_t\,\dd W_t$ holds cash $Y_t - \Delta_t S_t = Y_t - Z_t/\sigma$ and solves \eqref{eq:v2-bsde} with the piecewise-linear Lipschitz driver
 \[
-  g(y, z) = -r_l y - (r_b - r_l)\biggl(\frac{z}{\sigma} - y\biggr)^+.
+  g(y, z) = -r_l y + (r_b - r_l)\biggl(\frac{z}{\sigma} - y\biggr)^+.
 \]
 For a European call ($S_0 = K = 100, T = 1, \sigma = 20\%, r_l = 2\%$), $\Delta_t S_t > Y_t$ everywhere so the replicating portfolio always borrows cash and the exact nonlinear BSDE value equals $\mathrm{BSM}(r_b)$: at $r_b = 6\%$, linear pricing at $r_l = 2\%$ yields $8.9160$, whereas a 400-step discrete BSDE recursion recovers $10.9845$ (exact $10.9895$, a $+23.2\%$ nonlinear shift; Table~\ref{tab:v2-bsde-fund}).
 
@@ -153,7 +153,7 @@ Figure~\ref{fig:v2-bsde-kink} displays the structural kink of \eqref{eq:v2-xva-d
   \node[below left, font=\scriptsize, text=diagrust] at (3.2, -2.15) {slope $-(r + s_f^+)$ ($u > 0$)};
   \node[above right, font=\scriptsize] at (0.12, 0.15) {kink at $u = 0$ when $s_f^+ > s_f^-$};
 \end{tikzpicture}
-\caption{Piecewise-linear kink in the funding driver $g_{\mathrm{fund}}(u) = -ru - s_f^+ u^+ + s_f^- u^-$ (Theorem~\ref{th:v2-xva-bsde}): distinct borrowing and lending spreads $s_f^+ > s_f^-$ make $g_{\mathrm{fund}}$ strictly concave, breaking valuation additivity.}
+\caption{Piecewise-linear kink in the funding driver $g_{\mathrm{fund}}(u) = -ru - s_f^+ u^+ + s_f^- u^-$ (Theorem~\ref{th:v2-xva-bsde}): distinct borrowing and lending spreads $s_f^+ > s_f^-$ make $g_{\mathrm{fund}}$ concave but not linear, breaking valuation additivity.}
 \label{fig:v2-bsde-kink}
 \end{figure}
 

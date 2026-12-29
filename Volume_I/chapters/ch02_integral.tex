@@ -9,7 +9,7 @@ whose integral is written $\int_0^T g_s(\dX_s)$. For any reader trained in class
 \begin{itemize}
   \item \emph{Linear $g_s(\by) = \bm{H}_s \cdot \by$:} $\int_0^T g_s(\dX_s) = \int_0^T \bm{H}_s \cdot \dX_s$ is the classical It\^o stochastic integral.
   \item \emph{Quadratic $g(\by) = \by\by^\top$:} $\int_0^T g(\dX_s) = [\bX, \bX]_T$ is the matrix quadratic covariation.
-  \item \emph{Indicator $g(\by) = \one_B(\by)$ ($\bzero \notin \overline{B}$):} $\int_0^T g(\dX_s) = \int_0^T\!\int_B N(\dd s, \dd\by)$ counts the jumps of $\bX$ landing in $B$.
+  \item \emph{Indicator $g(\by) = \one_B(\by)$ ($\bzero \notin \overline{B}$, $\nu(\partial B) = 0$):} $\int_0^T g(\dX_s) = \int_0^T\!\int_B N(\dd s, \dd\by)$ counts the jumps of $\bX$ landing in $B$.
 \end{itemize}
 This chapter characterizes the driving increment functional $\Lambda$, constructs $\int_0^T g_s(\dX_s)$ via Chapter~\ref{ch:sewing}, computes its drift and variance from $\Lambda$ alone, and proves its canonical decomposition into linear, diffusive, and jump parts.
 
@@ -198,7 +198,7 @@ In each case, $X_0 = 0$ and $\Lambda[g]$ is evaluated on smooth bounded function
     \Lambda[e^{\zeta y} - 1] = \mu\zeta + \frac{1}{2}\sigma^2 \zeta^2 + \lambda\biggl(\frac{p_+\eta_+}{\eta_+ - \zeta} + \frac{(1-p_+)\eta_-}{\eta_- + \zeta} - 1\biggr) \quad (-\eta_- < \Re\zeta < \eta_+),
   \]
   with $\Ex{X_t} = \bigl(\mu + \lambda\bigl(\frac{p_+}{\eta_+} - \frac{1-p_+}{\eta_-}\bigr)\bigr)t$ and $\Var(X_t) = \bigl(\sigma^2 + 2\lambda\Bigl(\frac{p_+}{\eta_+^2} + \frac{1-p_+}{\eta_-^2}\Bigr)\bigr)t$.
-  \item \textbf{Symmetric $\alpha$-stable L\'evy process} ($\alpha \in (0,2)$) with characteristic function $\Ex{e^{\mathrm{i}u X_t}} = e^{-t|u|^\alpha}$: here $\bb = 0$, $\bC = 0$, and $\nu(\dd y) = c_\alpha |y|^{-1-\alpha}\,\dd y$ with
+  \item \textbf{Symmetric $\alpha$-stable L\'evy process} ($\alpha \in (0,2)$) with characteristic function $\Ex{e^{\mathrm{i}u X_t}} = e^{-t|u|^\alpha}$: here $\bb = 0$ (for an odd truncation function), $\bC = 0$, and $\nu(\dd y) = c_\alpha |y|^{-1-\alpha}\,\dd y$ with
 \[
   c_\alpha = \biggl(2\int_0^\infty (1-\cos y)y^{-1-\alpha}\dd y\biggr)^{-1},
 \]
@@ -328,11 +328,11 @@ The same functional determines both the drift $\Lambda[g]$ and the variance $\La
 Let $X$ be the Gaussian-jump compound Poisson diffusion of Example~\ref{ex:four-models}(ii) with $\mu = 0$, $\sigma = 0.2$, $\lambda = 1$, $m_J = -0.1$, $s_J = 0.15$, and let $g(y) = e^y - 1$ (localized away from $\infty$). Direct evaluation of $\Lambda[g]$ and $\Lambda[g^2]$ yields:
 \begin{align*}
   \Lambda[e^y - 1] &= \frac{1}{2}\sigma^2 + \lambda\bigl(e^{m_J + s_J^2/2} - 1\bigr)
-  = 0.02 + (e^{-0.08875} - 1) = -0.06492, \\
+  = 0.02 + (e^{-0.08875} - 1) = -0.06493, \\
   \Lambda[(e^y - 1)^2] &= \sigma^2 + \lambda\bigl(e^{2m_J + 2s_J^2} - 2e^{m_J + s_J^2/2} + 1\bigr)
-  = 0.04 + 0.02793 = 0.06793.
+  = 0.04 + 0.02627 = 0.06627.
 \end{align*}
-Thus on $[0,T]$, the nonlinear integral $I_T = \int_0^T (e^{\dd X_s} - 1)$ has exact expectation $\Ex{I_T} = -0.06492\,T$ and exact variance $\Var(I_T) = 0.06793\,T$ (standard deviation $0.2606\sqrt{T}$), computed directly from two evaluations of $\Lambda$.
+Thus on $[0,T]$, the nonlinear integral $I_T = \int_0^T (e^{\dd X_s} - 1)$ has exact expectation $\Ex{I_T} = -0.06493\,T$ and exact variance $\Var(I_T) = 0.06627\,T$ (standard deviation $0.2574\sqrt{T}$), computed directly from two evaluations of $\Lambda$.
 \end{example}
 
 \begin{workedexample}{Mean and Variance of a State-Dependent Nonlinear Integral}\label{wex:ch2-state-dep}
@@ -354,7 +354,7 @@ while the $L^2$-isometry \eqref{eq:iso} yields the martingale variance
   \Var(M^g_T) = \Ex{(M^g_T)^2} = \int_0^T \Ex{\Lambda[g_s^2]}\,\dd s = \alpha_2 \int_0^T s\,\dd s = \frac{1}{2}\alpha_2 T^2.
 \]
 
-\emph{Step 3: Full variance of $I_T$.} The random drift $B_T = \alpha_1 \int_0^T W_s\,\dd s$ has variance $\Var(B_T) = \frac{1}{3}\alpha_1^2 T^3$ (as computed in Worked Example~\ref{wex:ch1-cubic}). To find the cross-covariance $\Cov(M^g_T, B_T)$, decompose $M^g_T = \sigma \int_0^T W_s\,\dd W_s + (e^a - 1)\int_0^T W_s\,\dd \tilde{N}_s$. The jump martingale is independent of $W$ and centered, so its covariance with $B_T$ is $0$. For the Brownian part, reflecting $W \mapsto -W$ leaves $\int_0^T W_s\,\dd W_s = \frac{1}{2}(W_T^2 - T)$ invariant while reversing the sign of $B_T = \alpha_1 \int_0^T W_s\,\dd s$; by symmetry of Brownian motion,
+\emph{Step 3: Full variance of $I_T$.} The random drift $B_T = \alpha_1 \int_0^T W_s\,\dd s$ has variance $\Var(B_T) = \frac{1}{3}\alpha_1^2 T^3$ (as computed in Worked Example~\ref{wex:ch1-cubic}). To find the cross-covariance $\Cov(M^g_T, B_T)$, decompose $M^g_T = \sigma \int_0^T W_s\,\dd W_s + (e^a - 1)\int_0^T W_s\,\dd \tilde{N}_s$. Conditionally on $W$, the jump martingale is centered, so its covariance with $B_T$ is $0$. For the Brownian part, reflecting $W \mapsto -W$ leaves $\int_0^T W_s\,\dd W_s = \frac{1}{2}(W_T^2 - T)$ invariant while reversing the sign of $B_T = \alpha_1 \int_0^T W_s\,\dd s$; by symmetry of Brownian motion,
 \[
   \Ex<Bigg>{\Biggl(\int_0^T W_s\,\dd W_s\Biggr) B_T} = 0.
 \]

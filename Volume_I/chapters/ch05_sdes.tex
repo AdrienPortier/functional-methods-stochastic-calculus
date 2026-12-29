@@ -98,7 +98,7 @@ By It\^o's isometry (Theorem~\ref{th:iso}), its mean and variance are
   \Ex{Y_t} = \theta + (y_0 - \theta)e^{-\kappa t}, \qquad
   \Var(Y_t) = \sigma^2 \int_0^t e^{-2\kappa(t-s)}\,\dd s = \frac{\sigma^2}{2\kappa}\bigl(1 - e^{-2\kappa t}\bigr).
 \]
-As $t \to \infty$, $Y_t$ converges in distribution to the stationary law $\mathcal{N}\bigl(\theta, \frac{\sigma^2}{2\kappa}\bigr)$. Notice also that the Euler recursion $Y^h_{i+1} = (1 - \kappa h)Y^h_i + \dots$ remains non-oscillatory and stable only when $\kappa h < 2$.
+As $t \to \infty$, $Y_t$ converges in distribution to the stationary law $\mathcal{N}\bigl(\theta, \frac{\sigma^2}{2\kappa}\bigr)$. Notice also that the Euler recursion $Y^h_{i+1} = (1 - \kappa h)Y^h_i + \dots$ is stable only when $\kappa h < 2$, and free of oscillations only when $\kappa h \le 1$.
 \end{workedexample}
 
 \section{Change of Variables as Flow Conjugation}
@@ -167,7 +167,7 @@ Taylor-expanding $\sqrt{z^2 + \epsilon} - z = \frac{\epsilon}{2z} - \frac{\epsil
 \[
   \dd Z_t = \left(\frac{4\alpha\bar{x} - \xi^2}{2\xi^2 Z_t} - \frac{\alpha}{2}Z_t\right)\dd t + \dd W_t.
 \]
-Notice how the Feller boundary $4\alpha\bar{x} > \xi^2$ appears directly as the positivity of the repulsive $1/Z_t$ drift pushing $Z_t$ away from $0$.
+The $1/Z_t$ drift is repulsive as soon as $4\alpha\bar{x} > \xi^2$, but this is not enough to keep $Z_t$ away from $0$: the Feller condition $2\alpha\bar{x} \ge \xi^2$ says exactly that the coefficient of $1/Z_t$ is at least $\frac{1}{2}$, the threshold above which a Bessel-type drift prevents $Z_t$ from reaching $0$.
 \end{workedexample}
 
 \section{Weighted Backward (Feynman--Kac) Equation}
@@ -238,7 +238,7 @@ By Theorem~\ref{th:weights}(i), the first bracket has conditional expectation
 where replacing $v(s,\cdot)$ by $v(r,\cdot)$ costs $o(t-s)$ uniformly in $s$. In the second bracket, continuity of $\partial_s v$ and \eqref{eq:small} give $(t-s)M_s \partial_s v(s,\bX_s) + o_{L^1}(t-s)$. Summing over partitions as in Proposition~\ref{prop:comp} shows that $M_t v(t, \bX_t) - \int_0^t M_s(-\partial_t u_j + \cL^M u_j)(T-s, \bX_s)\,\dd s$ is a martingale up to $\tau_n$. Letting $j \to \infty$ (using uniform absolute convergence of $\cL^M u$) shows that $L_{\cdot \wedge \tau_n}$ is a martingale; uniform integrability \eqref{eq:ui} passes to $n \to \infty$ and $s \to T$.
 \end{proof}
 
-Condition \eqref{eq:ui} cannot be omitted (strict local martingales exist with $\cL^M 1 = 0$ yet $\Ex{M_T} < 1$, as demonstrated by the $3$-dimensional Bessel process in Exercise~\ref{ex:ch5-4}). In practice, \eqref{eq:ui} holds automatically whenever $u$ and $M$ are bounded, or whenever $u$ is bounded, $m$ satisfies \eqref{eq:crit}, and $k - \Lambda[m-1]$ is bounded below by $-C$ (since then $M_t \le e^{CT} M'_t$ for the $L^2$-martingale $M'$ of Proposition~\ref{prop:crit}).
+Condition \eqref{eq:ui} cannot be omitted (strict local martingales exist: for the $3$-dimensional Bessel process $R$ of Exercise~\ref{ex:ch5-4}, $1/R$ is a positive local martingale whose expectation decreases). In practice, \eqref{eq:ui} holds automatically whenever $u$ and $M$ are bounded, or whenever $u$ is bounded, $m$ satisfies \eqref{eq:crit}, and $k - \Lambda[m-1]$ is bounded below by $-C$ (since then $M_t \le e^{CT} M'_t$ for the $L^2$-martingale $M'$ of Proposition~\ref{prop:crit}).
 
 \begin{workedexample}{Ornstein--Uhlenbeck Process with Linear Killing Potential}\label{wex:ch5-fk-ou}
 Let $X_t$ solve the centered Ornstein--Uhlenbeck SDE $\dd X_t = -\kappa X_t\,\dd t + \sigma\,\dd W_t$ ($\kappa, \sigma > 0$, $X_0 = x_0$), and consider the unbounded killing weighting

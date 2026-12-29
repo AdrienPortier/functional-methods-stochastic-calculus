@@ -163,7 +163,7 @@ Because $D_0 \perp D_1$, Lemma~\ref{lem:orth} holds with equality:
 \[
   \norm{\Sigma_1 - \Sigma_2}_2 = \sqrt{\norm{D_0}_2^2 + \norm{D_1}_2^2} = \sqrt{\frac{1}{16} + \frac{1}{16}} = \frac{\sqrt{2}}{4} \approx 0.3536.
 \]
-By contrast, the ordinary triangle inequality gives $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$. Repeating this step across $2^n$ intervals of length $r_n = 2^{-n}$ yields $\norm{\Sigma_n - \Sigma_{n+1}}_2 = \sqrt{2^n (r_n/2)^4} = \frac{1}{2} 2^{-n/2}$, which forms a convergent geometric series---whereas the naive triangle sum $2^n (r_n/2)^2 = \frac{1}{4}$ fails to decay at all.
+By contrast, the ordinary triangle inequality gives $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$. Repeating this step across $2^n$ intervals of length $r_n = 2^{-n}$ yields $\norm{\Sigma_n - \Sigma_{n+1}}_2 = \sqrt{2^n (r_n/2)^2} = \frac{1}{2} 2^{-n/2}$, which forms a convergent geometric series---whereas the naive triangle sum $2^n (r_n/2) = \frac{1}{2}$ fails to decay at all.
 \end{workedexample}
 
 \begin{figure}[tbp]
@@ -547,9 +547,9 @@ Let $N$ be a standard Poisson process of intensity $\lambda > 0$, let $\tilde{N}
 \begin{exercise}[Sharpness of $p > 1$, $q > 1/2$, and graded partitions]\label{ex:ch1-4}
 This exercise verifies the boundary cases $\varepsilon = 0$ in Theorem~\ref{th:sewing} and applies Theorem~\ref{th:rate} to a non-uniform grid.
 \begin{enumerate}
-  \item On $[0, 1/e]$, consider the deterministic germ $A^{(1)}_{s,t} = (t-s)\ln\frac{1}{t-s}$. Compute $\delta A^{(1)}_{s, u, t}$ at the midpoint $u = \frac{s+t}{2}$ and show it equals $(t-s)\ln 2$ (exponent $p = 1$). Evaluate the uniform sum over $n$ equal subintervals of $[0, 1/e]$ and show it diverges as $\frac{1}{e}\ln(en)$.
+  \item On $[0, 1/e]$, consider the deterministic germ $A^{(1)}_{s,t} = (t-s)\ln\frac{1}{t-s}$. Compute $\delta A^{(1)}_{s, u, t}$ at the midpoint $u = \frac{s+t}{2}$ and show it equals $-(t-s)\ln 2$ (exponent $p = 1$). Evaluate the uniform sum over $n$ equal subintervals of $[0, 1/e]$ and show it diverges as $\frac{1}{e}\ln(en)$.
   \item On $[0, 1/e]$, consider the stochastic germ $A^{(2)}_{s,t} = (W_t - W_s)\ln\frac{1}{t-s}$. Verify that $\Ex[_s]{\delta A^{(2)}_{s,u,t}} = 0$ while at $u = \frac{s+t}{2}$, $\norm{\delta A^{(2)}_{s, u, t}}_2 = (\ln 2)(t-s)^{1/2}$ ($q = 1/2$). Show that the $n$-step uniform Riemann sum has $L^2$ norm $e^{-1/2}\ln(en) \to \infty$.
-  \item Now suppose a sewable germ $A$ on $[0,1]$ satisfies \eqref{eq:pq} with $p = 3/2$ and $q = 3/4$ (typical of Brownian local time in Chapter~\ref{ch:singular}), and consider the graded partition $\cS_n = \{t_i = (i/n)^2 : 0 \le i \le n\}$. Compute its mesh $|\cS_n|$ and apply \eqref{eq:pqglob} to derive an explicit convergence rate in $n$.
+  \item Now suppose a sewable germ $A$ on $[0,1]$ satisfies \eqref{eq:pq} with $p = 3/2$ and $q = 3/4$ (the exponent $q$ of Brownian local time in Chapter~\ref{ch:singular}), and consider the graded partition $\cS_n = \{t_i = (i/n)^2 : 0 \le i \le n\}$. Compute its mesh $|\cS_n|$ and apply \eqref{eq:pqglob} to derive an explicit convergence rate in $n$.
 \end{enumerate}
 \end{exercise}
 

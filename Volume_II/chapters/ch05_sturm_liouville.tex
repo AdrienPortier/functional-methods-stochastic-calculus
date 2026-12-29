@@ -114,7 +114,7 @@ Consider $\dd S_t = r S_t\,\dd t + \delta S_t^\beta\,\dd W_t$ ($\delta > 0, \bet
 \begin{equation}\label{eq:v2-cev-potential}
   V(y) = \frac{1}{8}\,r^2 y^2 + r + \frac{3}{8y^2}.
 \end{equation}
-On $[L, U] = [75, 135]$ with $S_0 = K = 100$, $r = 0.05$, $\delta = 2.5$ ($\sigma_0 = 25\%$), $T = 1$, discretizing $\cH = -\frac{1}{2}\partial_{yy} + V(y)$ on $J = [6.928, 9.295]$ gives a symmetric tridiagonal matrix with lowest eigenvalues $\lambda_1 = 0.957$, $\lambda_2 = 3.599$, $\lambda_3 = 8.002$, $\lambda_4 = 14.163$, $\lambda_5 = 22.080$. Since $e^{-\lambda_5} = 2.57\times 10^{-10}$, \emph{five} eigenmodes match the double-barrier call to $6\times 10^{-14}$ (Table~\ref{tab:v2-ch5-spectral} and Figure~\ref{fig:v2-spectral-cev}), exposing $-15.53\%$ underpricing by flat geometric Brownian motion (whose higher volatility near $U = 135$ overstates upper knock-out).
+On $[L, U] = [75, 135]$ with $S_0 = K = 100$, $r = 0.05$, $\delta = 2.5$ ($\sigma_0 = 25\%$), $T = 1$, discretizing $\cH = -\frac{1}{2}\partial_{yy} + V(y)$ on $J = [6.928, 9.295]$ gives a symmetric tridiagonal matrix whose lowest eigenvalues, extrapolated to zero step size, are $\lambda_1 = 0.957$, $\lambda_2 = 3.600$, $\lambda_3 = 8.004$, $\lambda_4 = 14.170$, $\lambda_5 = 22.097$. Since $e^{-\lambda_5} = 2.53\times 10^{-10}$, truncating the expansion after \emph{five} eigenmodes changes the double-barrier call by only $6\times 10^{-14}$ (Table~\ref{tab:v2-ch5-spectral} and Figure~\ref{fig:v2-spectral-cev}), exposing a $15.54\%$ underpricing by flat geometric Brownian motion (whose higher volatility near $U = 135$ overstates upper knock-out).
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -124,12 +124,12 @@ On $[L, U] = [75, 135]$ with $S_0 = K = 100$, $r = 0.05$, $\delta = 2.5$ ($\sigm
 \toprule
 Method & Double-barrier call & Difference vs.\ converged \\
 \midrule
-Sturm--Liouville ($N = 1$ mode)  & $3.843536$ & $+1.09 \times 10^{-1}$ \\
-Sturm--Liouville ($N = 2$ modes) & $3.737894$ & $+3.05 \times 10^{-3}$ \\
-Sturm--Liouville ($N = 3$ modes) & $3.734837$ & $-2.51 \times 10^{-6}$ \\
-Sturm--Liouville ($N = 5$ modes) & $3.734840$ & $+6.0 \times 10^{-14}$ \\
-Crank--Nicolson PDE ($200\times 200$) & $3.735145$ & $+3.05 \times 10^{-4}$ \\
-Flat GBM ($\sigma = 25\%$) & $3.154809$ & $-0.5800$ ($-15.53\%$) \\
+Sturm--Liouville ($N = 1$ mode)  & $3.843891$ & $+1.09 \times 10^{-1}$ \\
+Sturm--Liouville ($N = 2$ modes) & $3.738275$ & $+3.05 \times 10^{-3}$ \\
+Sturm--Liouville ($N = 3$ modes) & $3.735224$ & $-2.49 \times 10^{-6}$ \\
+Sturm--Liouville ($N = 5$ modes) & $3.735226$ & $+5.8 \times 10^{-14}$ \\
+Crank--Nicolson PDE ($200\times 200$) & $3.735145$ & $-8.1 \times 10^{-5}$ \\
+Flat GBM ($\sigma = 25\%$) & $3.154825$ & $-0.5804$ ($-15.54\%$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -137,7 +137,7 @@ Flat GBM ($\sigma = 25\%$) & $3.154809$ & $-0.5800$ ($-15.53\%$) \\
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig04_spectral_cev.pdf}
-\caption{Left: first four Dirichlet eigenfunctions $\varphi_n(S)$ of CEV ($\beta = 0.5$) on $[75, 135]$. Right: super-exponential convergence of \eqref{eq:v2-spec-semi} matching the PDE by $N = 5$ modes while flat GBM misses by $-15.53\%$.}
+\caption{Left: first four Dirichlet eigenfunctions $\varphi_n(S)$ of CEV ($\beta = 0.5$) on $[75, 135]$. Right: super-exponential convergence of \eqref{eq:v2-spec-semi} matching the PDE by $N = 5$ modes while flat GBM underprices by $15.54\%$.}
 \label{fig:v2-spectral-cev}
 \end{figure}
 
@@ -151,11 +151,11 @@ Since $U(y) \to +\infty$ as $|y| \to \infty$, $\cH$ has a purely discrete spectr
 \begin{equation}\label{eq:v2-bk-bond}
   P_{\mathrm{BK}}(0, T) = \sum_{n=0}^\infty e^{-\lambda_n T}\,\frac{\phi_n(y_0)}{\sqrt{m(y_0)}}\int_{\R} \phi_n(y)\sqrt{m(y)}\,\dd y.
 \end{equation}
-Because the ground state $\phi_0$ is strictly positive, the long-maturity yield converges exponentially at the spectral-gap rate $\lambda_1 - \lambda_0$ to the ground eigenvalue independently of $r_0$:
+Because the ground state $\phi_0$ is strictly positive, the long-maturity yield converges to the ground eigenvalue independently of $r_0$, with an $O(T^{-1})$ correction and then a remainder that decays exponentially at the spectral-gap rate $\lambda_1 - \lambda_0$ (Exercise~\ref{ex:v2ch5-3}):
 \[
   y_{\mathrm{BK}}(0, T) \defeq -\frac{1}{T}\ln P_{\mathrm{BK}}(0, T) = \lambda_0 + O\bigl(T^{-1}\bigr) \longrightarrow \lambda_0 \qquad (T \to \infty).
 \]
-At $\kappa = 0.25, \theta = \ln(0.03), \sigma_y = 0.35, r_0 = 2.5\%$, tridiagonal discretization yields $\lambda_0 = 0.032783$, $\lambda_1 = 0.290379$, $P_{\mathrm{BK}}(0, 5) = 0.864679$ ($y = 2.9079\%$), and $P_{\mathrm{BK}}(0, 10) = 0.736659$ ($y = 3.0563\%$).
+At $\kappa = 0.25, \theta = \ln(0.03), \sigma_y = 0.35, r_0 = 2.5\%$, tridiagonal discretization yields $\lambda_0 = 0.03279$, $\lambda_1 = 0.29041$, $P_{\mathrm{BK}}(0, 5) = 0.86471$ ($y = 2.907\%$), and $P_{\mathrm{BK}}(0, 10) = 0.73666$ ($y = 3.056\%$).
 
 \section{Guided Exercises}
 

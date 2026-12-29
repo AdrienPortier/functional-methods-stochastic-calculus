@@ -87,7 +87,7 @@ with irreducible residual variance $\Ex{\int_0^T M_t^2(\Lambda_t[f_t^2] - \Lambd
 By the $L^2$-isometry of $\Lambda_t$ (Volume~I, Chapter~2), the squared hedging error equals $\Ex{\int_0^T M_t^2 \Lambda_t[(f_t - \phi_t s_t)^2]\,\dd t}$. Minimizing the non-negative quadratic $\Lambda_t[f_t^2] - 2\phi\Lambda_t[f_t s_t] + \phi^2\Lambda_t[s_t^2]$ pointwise gives \eqref{eq:v2-mv-ratio}.
 \end{proof}
 
-For a jump-diffusion with volatility $\sigma$ and deterministic crash jump $J < 0$ (intensity $\lambda$), \eqref{eq:v2-mv-ratio} evaluates to the variance-weighted blend $\phi^{\mathrm{mv}} = \frac{\sigma^2 \partial_S u + \lambda(e^J - 1)^2 \Delta_{\mathrm{jump}}}{\sigma^2 + \lambda(e^J - 1)^2}$ of tangent slope $\partial_S u$ and crash secant slope $\Delta_{\mathrm{jump}} = \frac{u(S e^J) - u(S)}{S(e^J - 1)} < \partial_S u$, explaining why optimal jump hedging sits strictly below naive partial derivative $\partial_S u$.
+For a jump-diffusion with volatility $\sigma$ and deterministic crash jump $J < 0$ (intensity $\lambda$), \eqref{eq:v2-mv-ratio} evaluates to the variance-weighted blend $\phi^{\mathrm{mv}} = \frac{\sigma^2 \partial_S u + \lambda(e^J - 1)^2 \Delta_{\mathrm{jump}}}{\sigma^2 + \lambda(e^J - 1)^2}$ of tangent slope $\partial_S u$ and crash secant slope $\Delta_{\mathrm{jump}} = \frac{u(S e^J) - u(S)}{S(e^J - 1)} < \partial_S u$ (for $u$ strictly convex), explaining why optimal jump hedging sits strictly below naive partial derivative $\partial_S u$.
 
 \section{Strassen Convex Order, MOT Duality, and Martingale Sinkhorn}\label{sec:v2-ch10-mot}
 

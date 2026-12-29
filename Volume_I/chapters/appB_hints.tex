@@ -34,7 +34,7 @@ In~(a), $I^g_T = g(1) N_T^+ + g(-1) N_T^-$ and $B^g_T = \frac{\lambda T}{2}(g(1)
 \section*{Chapter~\ref{ch:calculus}: Unified Calculus Rules}
 
 \noindent\textbf{Exercise~\ref{ex:ch3-1}.}
-In~(a), applying \eqref{eq:ito} to $e^{\mathrm{i}\xi X_t}$ gives a drift $-\frac{1}{2}\xi^2 e^{\mathrm{i}\xi X_t}\,\dd t$, which cancels identically against $\dd\bigl(e^{\frac{1}{2}\xi^2 t}\bigr)$. In~(c), a symmetric compensated Poisson process $\tilde{N}_t / \sqrt{\lambda}$ (or a symmetric $\pm 1$ compound Poisson process with $\lambda = 1$) satisfies $\Ex{X_t} = 0$ and $\Ex{X_t^2} = t$ while having jump paths.
+In~(a), applying \eqref{eq:ito} to $e^{\mathrm{i}\xi X_t}$ gives a drift $-\frac{1}{2}\xi^2 e^{\mathrm{i}\xi X_t}\,\dd t$, which cancels identically against $\dd\bigl(e^{\frac{1}{2}\xi^2 t}\bigr)$. In~(c), a compensated Poisson process $\tilde{N}_t / \sqrt{\lambda}$ (or a symmetric $\pm 1$ compound Poisson process with $\lambda = 1$) satisfies $\Ex{X_t} = 0$ and $\Ex{X_t^2} = t$ while having jump paths.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:ch3-2}.}
 In~(a), $[X^1, X^2]_t = \rho\sigma_1\sigma_2 t + a_1 a_2 N_t$. In~(d), integrate $\frac{\dd}{\dd s}\Ex{X^1_s X^2_s X^3_s} = \Ex{\Lambda[g^\Pi_s]}$ using $\Ex{X^i_s} = \lambda a_i s$ and part~(b); at $\sigma_1 = \sigma_2 = 0$, $a_i = 1$, this reproduces $\Ex{N_t^3} = \lambda t + 3\lambda^2 t^2 + \lambda^3 t^3$.
@@ -85,7 +85,7 @@ In~(a), $p_r(0) = (\pi r)^{-1}$ ($\gamma = 1$), whose integral $\int_0^t r^{-1}\
 In~(a), for uniqueness, if $(z_1, k_1)$ and $(z_2, k_2)$ both satisfy~(i)--(iii), compute $(k_1(t) - k_2(t))^2 = 2\int_0^t (z_1(s) - z_2(s))\,\dd(k_1 - k_2)(s) \le 0$. In~(b), $\langle \widetilde{W}, \widetilde{W} \rangle_t = \int_0^t \mathrm{sgn}(W_s)^2\,\dd s = t$ (since $\{s : W_s = 0\}$ has Lebesgue measure zero). In~(c), $\Ex{|W_t|} = \sqrt{t}\,\Ex{|Z|} = \sqrt{2t/\pi}$.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:ch6-4}.}
-In~(a), $C_\theta = \frac{2^{\theta/2}}{\sqrt{\pi}}\Gamma\bigl(1 + \frac{\theta}{2}\bigr)$ (compare Worked Example~\ref{wex:ch6-heat-smooth}). In~(c), integrability of $r^{(\theta - 2)/\alpha}$ near $r = 0$ requires $\frac{\theta - 2}{\alpha} > -1 \iff \theta > 2 - \alpha$, which automatically forces $q > 1/2$ since $2 - \alpha > 1 - \alpha/2$ for $\alpha < 2$.
+In~(a), $C_\theta = \frac{2^{(1+\theta)/2}}{\sqrt{\pi}}\Gamma\bigl(1 + \frac{\theta}{2}\bigr)$ (compare Worked Example~\ref{wex:ch6-heat-smooth}). In~(c), integrability of $r^{(\theta - 2)/\alpha}$ near $r = 0$ requires $\frac{\theta - 2}{\alpha} > -1 \iff \theta > 2 - \alpha$, which automatically forces $q > 1/2$ since $2 - \alpha > 1 - \alpha/2$ for $\alpha < 2$.
 
 \vspace{-6pt}
 \section*{Chapter~\ref{ch:volterra}: Volterra Stochastic Sewing and Fractional Processes}

@@ -194,7 +194,7 @@ Integrating over $[t, T]$ and taking $\EE_{t,x}$ gives $J(t, x; \alpha) = w(t, x
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-4}.}
 (a)~$C(\mathrm{instant}) = \frac{1}{2}\kappa_{\mathrm{ow}} X_0^2$; for TWAP, $\int_0^T\int_0^T e^{-\rho|t-s|}\,\dd s\,\dd t = \frac{2}{\rho^2}(z - 1 + e^{-z})$, giving $C(\mathrm{TWAP}) = \frac{\kappa_{\mathrm{ow}} X_0^2}{z^2}(z - 1 + e^{-z})$; and $C(u^*) = \frac{\kappa_{\mathrm{ow}} X_0^2}{2 + z}$.
-(b)~Since $z - 1 + e^{-z} < \frac{1}{2}z^2$ for $z > 0$, $C(\mathrm{TWAP}) < C(\mathrm{instant})$. Putting $f(z) \defeq (2+z)(z - 1 + e^{-z}) - z^2 = z - 2 + (2+z)e^{-z}$ gives $f(0) = f'(0) = 0$ and $f''(z) = z e^{-z} > 0$, so $C(u^*) < C(\mathrm{TWAP})$. Both ratios approach $1$ as $z \downarrow 0$ and $z \to \infty$.
+(b)~Since $z - 1 + e^{-z} < \frac{1}{2}z^2$ for $z > 0$, $C(\mathrm{TWAP}) < C(\mathrm{instant})$. Putting $f(z) \defeq (2+z)(z - 1 + e^{-z}) - z^2 = z - 2 + (2+z)e^{-z}$ gives $f(0) = f'(0) = 0$ and $f''(z) = z e^{-z} > 0$, so $C(u^*) < C(\mathrm{TWAP})$. The ratio $C(u^*)/C(\mathrm{TWAP}) = \frac{z^2}{(2+z)(z - 1 + e^{-z})}$ approaches $1$ as $z \downarrow 0$ and as $z \to \infty$.
 (c)~$M(t) = \rho^{-1}(2 - e^{-\rho t} - e^{-\rho(T-t)})$ is strictly higher at the midpoint $T/2$ than at the endpoints ($M(T/2) - M(0) = \rho^{-1}(1 - e^{-z/2})^2 > 0$); placing discrete blocks at $0$ and $T$ raises endpoint marginal impact to make total marginal impact flat across $[0, T]$.
 
 \vspace{-4pt}

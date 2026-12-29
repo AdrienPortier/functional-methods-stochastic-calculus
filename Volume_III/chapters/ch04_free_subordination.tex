@@ -101,7 +101,7 @@ Each iteration shrinks the error by a steady contraction factor $\approx 0.08$, 
 \section{Extension to Multiplicative Convolution $\mu_1 \boxtimesfree \mu_2$ and Empirical Spectra}\label{sec:subord-mult}
 
 \begin{proposition}[Analytic subordination for multiplicative free convolution $\mu_1 \boxtimesfree \mu_2$ \citep{belinschi07}]\label{prop:bb-mult}
-Let $\mu_1, \mu_2$ be Borel probability measures on $[0, \infty)$, neither a Dirac mass, and define the $\eta$-transform $\eta_\mu(z) \defeq 1 - \bigl(z G_\mu(1/z)\bigr)^{-1}$ on $\C \setminus [0, \infty)$ together with $h_\mu^\times(w) \defeq \eta_\mu(w)/w$. Then there exist unique analytic maps $\Omega_1, \Omega_2 : \C \setminus [0, \infty) \to \C \setminus [0, \infty)$ such that
+Let $\mu_1, \mu_2$ be Borel probability measures on $[0, \infty)$, neither a Dirac mass, and define the $\eta$-transform $\eta_\mu(z) \defeq 1 - z\,G_\mu(1/z)^{-1}$ on $\C \setminus [0, \infty)$ together with $h_\mu^\times(w) \defeq \eta_\mu(w)/w$. Then there exist unique analytic maps $\Omega_1, \Omega_2 : \C \setminus [0, \infty) \to \C \setminus [0, \infty)$ such that
 \begin{equation}\label{eq:subord-mult}
   \eta_{\mu_1 \boxtimesfree \mu_2}(z) = \eta_{\mu_1}\bigl(\Omega_1(z)\bigr) = \eta_{\mu_2}\bigl(\Omega_2(z)\bigr),
   \qquad
@@ -116,7 +116,7 @@ converges geometrically on $\C \setminus [0, \infty)$ to $(\Omega_1(z), \Omega_2
 \end{proposition}
 
 \begin{proof}
-Recall that Voiculescu's $S$-transform satisfies $S_\mu(u) = \frac{1 + u}{u}\,\eta_\mu^{\langle -1\rangle}(u)$ near $u = 0$, or in $\Sigma$-coordinates $\Sigma_\mu(u) \defeq S_\mu(u/(1 - u)) = \eta_\mu^{\langle -1\rangle}(u)/u$. Setting $u \defeq \eta_{\mu_1 \boxtimesfree \mu_2}(z)$ and $\Omega_j(z) \defeq \eta_{\mu_j}^{\langle -1\rangle}(u)$, the multiplicative identity $\Sigma_{\mu_1 \boxtimesfree \mu_2}(u) = \Sigma_{\mu_1}(u)\Sigma_{\mu_2}(u)$ yields
+Recall that Voiculescu's $S$-transform satisfies $S_\mu(u) = \frac{1 + u}{u}\,\psi_\mu^{\langle -1\rangle}(u)$ near $u = 0$, or in $\Sigma$-coordinates $\Sigma_\mu(u) \defeq S_\mu(u/(1 - u)) = \eta_\mu^{\langle -1\rangle}(u)/u$. Setting $u \defeq \eta_{\mu_1 \boxtimesfree \mu_2}(z)$ and $\Omega_j(z) \defeq \eta_{\mu_j}^{\langle -1\rangle}(u)$, the multiplicative identity $\Sigma_{\mu_1 \boxtimesfree \mu_2}(u) = \Sigma_{\mu_1}(u)\Sigma_{\mu_2}(u)$ yields
 \[
   \frac{z}{u} = \frac{\Omega_1(z)}{u}\cdot\frac{\Omega_2(z)}{u}
   \quad\Longleftrightarrow\quad

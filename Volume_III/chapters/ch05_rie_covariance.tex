@@ -52,7 +52,7 @@ For (ii), \citet{ledoit11} evaluate the asymptotic weighted resolvent $\Theta_p(
 \[
   \underline{m}(z) = \biggl(-z + c\int \frac{\tau\,\dd H(\tau)}{1 + \tau\underline{m}(z)}\biggr)^{-1}
 \]
-for the companion Stieltjes transform $\underline{m}(z) \defeq c m_F(z) - (1 - c)/z$: they prove $\Theta_p(z) \to \Theta(z) \defeq \frac{1}{c}\bigl((1 - c + c z m_F(z))^{-1} - 1\bigr)$ uniformly on compact subsets of $\Cplus$. Taking imaginary parts as $z = \lambda + \mathrm{i}\varepsilon \to \lambda + \mathrm{i}0^+$ extracts the density-weighted oracle via Stieltjes--Perron inversion:
+for the companion Stieltjes transform $\underline{m}(z) \defeq c m_F(z) - (1 - c)/z$: they prove $\Theta_p(z) \to \Theta(z) \defeq \frac{1}{c}\bigl((1 - c - c z m_F(z))^{-1} - 1\bigr)$ uniformly on compact subsets of $\Cplus$. Taking imaginary parts as $z = \lambda + \mathrm{i}\varepsilon \to \lambda + \mathrm{i}0^+$ extracts the density-weighted oracle via Stieltjes--Perron inversion:
 \[
   \Im\Theta(\lambda + \mathrm{i}0^+) = \pi\,\varphi_{\mathrm{LP}}(\lambda)\,f(\lambda),
   \qquad
@@ -65,7 +65,7 @@ Because $\Im\breve{m}_F(\lambda) = \pi f(\lambda)$, dividing both sides by $c\,\
 \paragraph{Exact inversion check on isotropic noise ($\bSigma_p = \bI_p$).}
 When $\bSigma_p = \bI_p$, the sample spectrum follows Mar\v{c}enko--Pastur with $c z m_F(z)^2 + (z + c - 1)m_F(z) + 1 = 0$, so for every $\lambda \in [(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$, solving the quadratic yields $1 - c - c\lambda\breve{m}_F(\lambda) = \frac{1 - c + \lambda - \mathrm{i}\sqrt{(\lambda_+ - \lambda)(\lambda - \lambda_-)}}{2}$, whose squared modulus equals
 \[
-  \frac{(1 - c + \lambda)^2 + (4c\lambda - (\lambda - 1 - c)^2)}{4} = \frac{4\lambda}{4} = \lambda \quad \text{identically.}
+  \frac{(1 - c + \lambda)^2 + (4c - (\lambda - 1 - c)^2)}{4} = \frac{4\lambda}{4} = \lambda \quad \text{identically.}
 \]
 Hence $\varphi_{\mathrm{LP}}(\lambda) = \lambda / \lambda = 1$ collapses the \emph{entire} Mar\v{c}enko--Pastur noise bulk back onto the exact population eigenvalue $1$. In finite samples, replacing $\breve{m}_F(\lambda)$ by the regularized empirical Stieltjes transform $\widehat{m}(z_i) = \frac{1}{p}\sum_{j=1}^p (\hat{\lambda}_j - z_i)^{-1}$ at $z_i = \hat{\lambda}_i + \mathrm{i}\varepsilon_n$ ($\varepsilon_n = n^{-1/2}$) yields the completely \emph{oracle-free} RIE formula
 \begin{equation}\label{eq:rie}
@@ -87,7 +87,7 @@ Because the estimator must retain the noisy sample eigenvector $\bu_1$, the opti
 \end{workedexample}
 
 \paragraph{Frobenius recovery and the singular regime $c \ge 1$.}
-Tested at $p = 80$, $n = 200$ ($c = 0.40$), the plug-in RIE \eqref{eq:rie} cuts Frobenius error $\norm{\widehat{\bSigma} - \bSigma}_F$ by $-79.49\%$ ($5.6994 \to 1.1688$) on an isotropic population $\bSigma = \bI_{80}$, and by $-16.03\%$ to $-17.63\%$ ($7.5367 \to 6.3289$) on a $5$-factor spiked covariance $\bSigma = \mathrm{diag}(10, 7, 5, 3.5, 2.5, 1, \dots, 1)$ (Figure~\ref{fig:v3-rie-markowitz}(a)), pulling back BBP-inflated spikes and compressing the noisy bulk simultaneously.
+Tested at $p = 80$, $n = 200$ ($c = 0.40$), the plug-in RIE \eqref{eq:rie} cuts Frobenius error $\norm{\widehat{\bSigma} - \bSigma}_F$ by $79.49\%$ ($5.6994 \to 1.1688$) on an isotropic population $\bSigma = \bI_{80}$, and by $16.03\%$ to $17.63\%$ ($7.5367 \to 6.3289$) on a $5$-factor spiked covariance $\bSigma = \mathrm{diag}(10, 7, 5, 3.5, 2.5, 1, \dots, 1)$ (Figure~\ref{fig:v3-rie-markowitz}(a)), pulling back BBP-inflated spikes and compressing the noisy bulk simultaneously.
 
 \begin{remark}[Isotonic regularization and the singular $p > n$ extension]
 When $p$ approaches or exceeds $n$ ($c \ge 1$), $\mathbf{S}$ acquires $p - n$ exact zero eigenvalues and $\mathbf{S}^{-1}$ ceases to exist. In the singular regime $c > 1$, \citet{ledoit11} extend \eqref{eq:rie-limit} cleanly: every positive sample eigenvalue $\hat{\lambda}_i > 0$ shrinks via \eqref{eq:rie-limit}, while the $p - n$ zero eigenvalues lift to the strictly positive constant
@@ -129,7 +129,7 @@ Evaluating $\sigma_{\mathrm{OOS}}^{\mathrm{pred}} = \sigma_{\mathrm{oracle}}\sqr
 At $c = 0.85$, raw sample inversion reports an apparent in-sample volatility of $5.42\%$ (less than half the oracle floor), while true out-of-sample volatility reaches $36.1\%$ ($6.67\times$ higher), closely matching the simulated $37.23\%$ in Table~\ref{tab:v3-markowitz}.
 \end{workedexample}
 
-Table~\ref{tab:v3-markowitz} and Figure~\ref{fig:v3-rie-markowitz}(b) benchmark sample inversion, linear shrinkage, and the plug-in Stieltjes RIE \eqref{eq:rie} on $p = 60$ rotated $5$-factor assets averaged over $60$ Monte Carlo trials across $c \in [0.15, 0.85]$. For moderate aspect ratios ($c \le 0.50$), raw Stieltjes RIE \eqref{eq:rie} dominates both sample covariance (reducing risk by $-6.6\%$ to $-24.9\%$) and linear shrinkage, tracking the oracle within $1.2\%$--$5.8\%$. At extreme aspect ratios ($c \ge 0.70$), RIE still cuts sample error by $-34.9\%$ to $-39.7\%$, though $\varepsilon_n = n^{-1/2}$ under-regularizes the smallest eigenvalues relative to linear shrinkage when the true bulk is isotropic $\bI$, illustrating precisely why isotonic PAV pooling or QuEST \citep{ledoit17} is added as $c \uparrow 1$.
+Table~\ref{tab:v3-markowitz} and Figure~\ref{fig:v3-rie-markowitz}(b) benchmark sample inversion, linear shrinkage, and the plug-in Stieltjes RIE \eqref{eq:rie} on $p = 60$ rotated $5$-factor assets averaged over $60$ Monte Carlo trials across $c \in [0.15, 0.85]$. For moderate aspect ratios ($c \le 0.50$), raw Stieltjes RIE \eqref{eq:rie} dominates both sample covariance (reducing risk by $6.6\%$ to $24.9\%$) and linear shrinkage, tracking the oracle within $1.2\%$--$5.8\%$. At extreme aspect ratios ($c \ge 0.70$), RIE still cuts sample risk by $34.9\%$ to $39.7\%$, though $\varepsilon_n = n^{-1/2}$ under-regularizes the smallest eigenvalues relative to linear shrinkage when the true bulk is isotropic $\bI$, illustrating precisely why isotonic PAV pooling or QuEST \citep{ledoit17} is added as $c \uparrow 1$.
 
 \begin{table}[tbp]
 \centering\scriptsize
