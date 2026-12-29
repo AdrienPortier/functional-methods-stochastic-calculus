@@ -24,26 +24,28 @@ The navy curve in each panel implements the method developed or derived in the n
 | **(c) European call prices under Kou's model** | **Vol. II, Ch. 2.** Price via the capped payoff's Mellin transform on $R=1/2$ and subtract the closed-form leading trapezoidal aliasing term. | COS via put–call parity and Carr–Madan's damped FFT with $\alpha=0.60$, including $N=16\,384$. All methods price the same 100 strikes against independent adaptive quadrature. [Fang–Oosterlee (2008)](https://doi.org/10.1137/080718061), [Carr–Madan (1999)](https://doi.org/10.21314/JCF.1999.043). |
 | **(d) Brownian first-passage probability** | **Vol. II, Ch. 3.** Derive the Laplace transform from the resolvent and invert it with Fixed Talbot. Sweep every even order through 44. [Abate–Valkó (2004)](https://doi.org/10.1002/nme.995). | Gaver–Stehfest through order 32 and 80,000-path Monte Carlo with discrete monitoring. Errors use the analytic hitting probability. The script also compares inversion time with nodes and weights precomputed. [Stehfest (1970)](https://doi.org/10.1145/361953.361969). |
 | **(e) Sensitivity of an exceedance probability** | **Vol. II, Ch. 6.** Evaluate a Malliavin-weighted indicator for $\partial_{S_0}P(S_T>K)$. [Fournié et al. (1999)](https://doi.org/10.1007/s007800050068). | Forward finite differences with paired paths and a step of 0.05. Both estimators are assessed against the analytic derivative using RMSE across 60 trials. |
-| **(f) Covariance estimation in dimension 120** | **Vol. III, Ch. 5.** Apply the Ledoit–Péché shrinkage formula with the empirical Stieltjes resolvent at $\lambda_i+\mathrm{i}/\sqrt{n}$, then apply isotonic regression to the weights. [Ledoit–Péché (2011)](https://doi.org/10.1007/s00440-010-0298-3). | Sample covariance, data-fitted linear shrinkage and analytical nonlinear shrinkage with an Epanechnikov kernel. The four estimators share each observation matrix. [Ledoit–Wolf's linear estimator (2004)](https://doi.org/10.1016/S0047-259X(03)00096-4), [Ledoit–Wolf's nonlinear estimator (2020)](https://doi.org/10.1214/19-AOS1921). |
+| **(f) Covariance estimation on measured data** | **Vol. III, Ch. 5.** Apply the Ledoit–Péché formula with the empirical Stieltjes resolvent at $\lambda_i+\mathrm{i}/\sqrt{n-1}$ after rescaling the sample to unit mean variance, then apply isotonic regression to the weights and restore the scale. [Ledoit–Péché (2011)](https://doi.org/10.1007/s00440-010-0298-3). | Sample covariance, data-fitted linear shrinkage and analytical nonlinear shrinkage with an Epanechnikov kernel. The four estimators use the same subsamples from each measured dataset. [Ledoit–Wolf's linear estimator (2004)](https://doi.org/10.1016/S0047-259X(03)00096-4), [Ledoit–Wolf's nonlinear estimator (2020)](https://doi.org/10.1214/19-AOS1921). |
 
 <p align="center">
-  <picture><img src="docs/benchmarks/trilogy_techniques.png" width="900" alt="Six numerical comparisons with shared time budgets and distributions of covariance estimation errors across four populations"></picture>
+  <picture><img src="docs/benchmarks/trilogy_techniques.png" width="900" alt="Six numerical comparisons with shared time budgets and covariance estimation errors across four measured datasets, two sample sizes and two unit conventions"></picture>
 </p>
 
 Panels (b), (c) and (e) use logarithmic time axes. Within each panel, the dotted vertical line marks the same measured time budget for all methods. The script extends each initial sweep until it reaches or crosses that budget. Every measured point remains visible, including points beyond the budget. Rings mark the lowest measured error each method achieved within the budget. Timings use one BLAS thread and vary by machine.
 
-Panel (f) uses 200 independent Gaussian samples of size 200 per population. The four population spectra are isotropic, two factor models with 105 eigenvalues at 1 and 15 at either 1.7 or 4.5, and a spectrum spaced geometrically from 0.5 to 4.5. The upper plot shows the median signed eigenvalue error by rank for the strong-factor model. The lower plot shows all draws in relative Frobenius error $\|\widehat\Sigma-\Sigma\|_F/\|\Sigma\|_F$. Solid dots mark medians and horizontal segments span the 10th to 90th percentiles.
+Panel (f) uses four public measurement datasets. For each dataset and ratio $p/(n-1)\approx 0.35$ or $0.65$, all four methods receive the same 200 random subsets of rows drawn without replacement. Each method estimates the mean from its own subsample. The target is the covariance of the full observed dataset using divisor $N-1$. The same row draws are scored in original units and after each feature is divided by its full-dataset standard deviation. The second convention makes the empirical correlation matrix the target. The experiment treats the observed rows as a finite population and evaluates contemporaneous covariance.
 
-| Population | Sample covariance | Ledoit–Wolf linear | Ledoit–Wolf nonlinear | Vol. III resolvent RIE |
-| :--- | ---: | ---: | ---: | ---: |
-| Isotropic | 77.9% | 1.2% | 8.2% | 15.3% |
-| Weak factors | 76.0% | 20.1% | 21.2% | 24.4% |
-| Strong factors | 60.8% | 43.6% | 39.1% | 39.7% |
-| Gradual spectrum | 66.4% | 41.1% | 41.1% | 41.5% |
+| Dataset | Rows | Features kept | Source |
+| :--- | ---: | ---: | :--- |
+| Building energy | 19,735 | 25 | [Appliances Energy Prediction](https://doi.org/10.24432/C5VC8G) |
+| Cell imaging | 569 | 30 | [Diagnostic Wisconsin Breast Cancer](https://doi.org/10.24432/C5DW2B) |
+| Gas sensing | 13,910 | 128 | [Gas Sensor Array Drift](https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset) |
+| Materials | 21,263 | 81 | [Superconductivity Data](https://www.archive.ics.uci.edu/dataset/464/superconductivty%2Bdata) |
 
-The table gives median relative Frobenius errors. In the strong-factor model, the resolvent RIE improves on linear shrinkage in 200 of 200 draws and on analytical nonlinear shrinkage in 13 of 200 draws.
+For each estimator, the graph shows the relative Frobenius error $\|\widehat\Sigma-\Sigma\|_F/\|\Sigma\|_F$ for all 3,200 combinations of subsample and unit convention. Solid dots mark medians and horizontal segments span the 10th to 90th percentiles. The [eigenvalue figure](docs/benchmarks/covariance_spectra.png) shows rank-by-rank errors for the four datasets with standardized variables and $p/(n-1)\approx0.65$.
 
-Run the [benchmark script](benchmarks/trilogy_techniques.py) from the repository root to regenerate the figure.
+The resolvent implementation has the highest median error in all 16 dataset, ratio and scale combinations. With standardized inputs its median relative error ranges from 51.9% to 92.0%. The rank plots show substantial underestimation of the largest eigenvalues. In the normalized sample spectrum, write $m=n-1$ and $z_i=\lambda_i+\mathrm{i}/\sqrt{m}$. The term $j=i$ in the empirical resolvent contributes $\lambda_i/\sqrt{m}$ to the magnitude of the imaginary part of $1-c-cz_i\widehat m(z_i)$. The other terms have the same sign because $\mathrm{Im}[z_i/(\lambda_j-z_i)]\ge0$. This gives the bound $\xi_i/\lambda_i\le m/\lambda_i^2$ before isotonic pooling and explains the strong attenuation when the normalized spectrum has large leading eigenvalues.
+
+Run the [benchmark script](benchmarks/trilogy_techniques.py) from the repository root to regenerate both figures. On first run it downloads the three UCI archives in the system's temporary directory and verifies their checksums. The cell imaging data ships with scikit-learn.
 
 ```sh
 python -m pip install numpy scipy matplotlib scikit-learn threadpoolctl
