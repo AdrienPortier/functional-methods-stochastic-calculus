@@ -22,29 +22,15 @@ The navy curve in each panel implements the method developed or derived in the n
 | **(a) Fourth moment of a GBM time average** | **Vol. I, Ch. 4–5.** Solve the five-state moment system with a $5\times5$ matrix exponential. | Closed-form divided differences in `float64` and 150,000-path Monte Carlo. The error uses a 65-digit divided-difference reference, with drifts down to $10^{-14}$. |
 | **(b) Regime-switching CIR yields with transition jumps** | **Vol. II, Ch. 1.** Evolve the coupled affine transform by RK4 and recover yields at 1, 2, 5 and 10 years. | A 200-step Euler Monte Carlo baseline computes the same yields. An adaptive DOP853 solve sets the numerical reference, whose uncertainty matters near the smallest discrepancies. |
 | **(c) European call prices under Kou's model** | **Vol. II, Ch. 2.** Price via the capped payoff's Mellin transform on $R=1/2$ and subtract the closed-form leading trapezoidal aliasing term. | COS via put–call parity and Carr–Madan's damped FFT with $\alpha=0.60$, including $N=16\,384$. All methods price the same 100 strikes against independent adaptive quadrature. [Fang–Oosterlee (2008)](https://doi.org/10.1137/080718061), [Carr–Madan (1999)](https://doi.org/10.21314/JCF.1999.043). |
-| **(d) Brownian first-passage probability** | **Vol. II, Ch. 3.** Derive the Laplace transform from the resolvent and invert it with Fixed Talbot. Sweep every even order through 44. [Abate–Valkó (2004)](https://doi.org/10.1002/nme.995). | Gaver–Stehfest through order 32 and 80,000-path Monte Carlo with discrete monitoring. Errors use the analytic hitting probability. The script also compares inversion time with nodes and weights precomputed. [Stehfest (1970)](https://doi.org/10.1145/361953.361969). |
+| **(d) Brownian first-passage probability** | **Vol. II, Ch. 3.** Derive the Laplace transform from the resolvent and invert it with Fixed Talbot. Sweep every even order through 44. [Abate–Valkó (2004)](https://doi.org/10.1002/nme.995). | Gaver–Stehfest through order 32 and 80,000-path Monte Carlo with discrete monitoring. Errors use the analytic hitting probability. [Stehfest (1970)](https://doi.org/10.1145/361953.361969). |
 | **(e) Sensitivity of an exceedance probability** | **Vol. II, Ch. 6.** Evaluate a Malliavin-weighted indicator for $\partial_{S_0}P(S_T>K)$. [Fournié et al. (1999)](https://doi.org/10.1007/s007800050068). | Forward finite differences with paired paths and a step of 0.05. Both estimators are assessed against the analytic derivative using RMSE across 60 trials. |
+| **(f) Covariance eigenvalues** | **Vol. III, Ch. 5.** Apply the empirical resolvent and isotonic pooling in the original illustration with 120 variables and 240 observations. [Ledoit–Péché (2011)](https://doi.org/10.1007/s00440-010-0298-3). | Sample covariance and oracle linear shrinkage. The green curve labeled “Ledoit–Wolf” uses the true covariance to choose the shrinkage coefficient. |
 
 <p align="center">
-  <picture><img src="docs/benchmarks/trilogy_techniques.png" width="900" alt="Five numerical comparisons for Volumes I and II, with shared time budgets for yields, calls and sensitivities"></picture>
+  <picture><img src="docs/techniques.png" width="900" alt="Six numerical comparisons, including the original covariance eigenvalue comparison in panel F"></picture>
 </p>
 
-Panels (b), (c) and (e) use logarithmic time axes. Within each panel, the dotted vertical line marks the same measured time budget for all methods. The script extends each initial sweep until it reaches or crosses that budget. Every measured point remains visible, including points beyond the budget. Rings mark the lowest measured error each method achieved within the budget. Timings use one BLAS thread and vary by machine.
-
-Run the [benchmark script](benchmarks/trilogy_techniques.py) from the repository root to regenerate panels (a)–(e).
-
-```sh
-python -m pip install numpy scipy matplotlib threadpoolctl
-python benchmarks/trilogy_techniques.py
-```
-
-### Covariance eigenvalues (Vol. III, Ch. 5)
-
-<p align="center">
-  <picture><img src="docs/benchmarks/covariance_spectrum_original.png" width="760" alt="Original panel comparing sorted covariance eigenvalues for a synthetic example with 120 variables and 240 observations"></picture>
-</p>
-
-The original illustration uses one synthetic sample of 240 observations in dimension 120. The population has 117 unit eigenvalues and three elevated eigenvalues at 3.5, 5.5 and 8.5. The navy curve applies the Ledoit–Péché resolvent formula with isotonic pooling. The green curve labeled “Ledoit–Wolf” uses a linear shrinkage coefficient fitted with the true population covariance, so its score is an oracle comparison. The displayed Frobenius errors are 8.7 for the sample covariance, 6.1 for oracle linear shrinkage and 4.4 for the resolvent estimate. [Original figure generator](https://github.com/AdrienPortier/functional-methods-stochastic-calculus/blob/32c3a9e70db1212d54bec936d999671b041e819d/benchmarks/trilogy_techniques.py#L427-L454) · [Ledoit–Péché (2011)](https://doi.org/10.1007/s00440-010-0298-3)
+Panels (b), (c) and (e) use logarithmic time axes. The dotted vertical line marks the same measured time budget for all methods in a panel. Points beyond the budget show the rest of the sweep. Rings mark the lowest measured error each method achieved within the budget. Timings use one BLAS thread and vary by machine.
 
 ## [Volume I](PDFs/Volume%20I%20-%20Foundations.pdf)
 
