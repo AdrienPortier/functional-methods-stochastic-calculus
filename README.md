@@ -24,13 +24,15 @@ The navy curve in each panel implements the method developed or derived in the n
 | **(c) European call prices under Kou's model** | **Vol. II, Ch. 2.** Price via the capped payoff's Mellin transform on $R=1/2$ and subtract the closed-form leading trapezoidal aliasing term. | COS via put–call parity and Carr–Madan's damped FFT with $\alpha=0.60$, including $N=16\,384$. All methods price the same 100 strikes against independent adaptive quadrature. [Fang–Oosterlee (2008)](https://doi.org/10.1137/080718061), [Carr–Madan (1999)](https://doi.org/10.21314/JCF.1999.043). |
 | **(d) Brownian first-passage probability** | **Vol. II, Ch. 3.** Derive the Laplace transform from the resolvent and invert it with Fixed Talbot. Sweep every even order through 44. [Abate–Valkó (2004)](https://doi.org/10.1002/nme.995). | Gaver–Stehfest through order 32 and 80,000-path Monte Carlo with discrete monitoring. Errors use the analytic hitting probability. [Stehfest (1970)](https://doi.org/10.1145/361953.361969). |
 | **(e) Sensitivity of an exceedance probability** | **Vol. II, Ch. 6.** Evaluate a Malliavin-weighted indicator for $\partial_{S_0}P(S_T>K)$. [Fournié et al. (1999)](https://doi.org/10.1007/s007800050068). | Forward finite differences with paired paths and a step of 0.05. Both estimators are assessed against the analytic derivative using RMSE across 60 trials. |
-| **(f) Covariance eigenvalues** | **Vol. III, Ch. 5.** Apply the empirical resolvent and isotonic pooling in the original illustration with 120 variables and 240 observations. [Ledoit–Péché (2011)](https://doi.org/10.1007/s00440-010-0298-3). | Sample covariance and oracle linear shrinkage. The green curve labeled “Ledoit–Wolf” uses the true covariance to choose the shrinkage coefficient. |
+| **(f) Covariance eigenvalue errors by rank** | **Vol. III, Ch. 5.** Apply the empirical resolvent and isotonic pooling to samples with 120 variables and 240 observations. [Ledoit–Péché (2011)](https://doi.org/10.1007/s00440-010-0298-3). | Sample covariance and oracle linear shrinkage, whose coefficient uses the true covariance. The curves show mean and median absolute eigenvalue errors over 10,000 samples per distribution. |
 
 <p align="center">
-  <picture><img src="docs/techniques.png" width="900" alt="Six numerical comparisons, including the original covariance eigenvalue comparison in panel F"></picture>
+  <picture><img src="docs/techniques.png" width="900" alt="Six numerical comparisons, with mean and median covariance eigenvalue errors under Gaussian, uniform, and Student-t observations in panel F"></picture>
 </p>
 
 Panels (b), (c) and (e) use logarithmic time axes. The dotted vertical line marks the same measured time budget for all methods in a panel. Points beyond the budget show the rest of the sweep. Rings mark the lowest measured error each method achieved within the budget. Timings use one BLAS thread and vary by machine.
+
+Panel (f) uses independent, centered coordinates of unit variance under Gaussian, uniform and Student-t distributions with 3 degrees of freedom. All three use the original 120-dimensional population covariance. For ranks 1–117, whose population eigenvalue is 1, the curves show the sample mean and median of $|\widehat\lambda_i-1|$.
 
 ## [Volume I](PDFs/Volume%20I%20-%20Foundations.pdf)
 
