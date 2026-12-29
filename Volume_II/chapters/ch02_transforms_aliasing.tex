@@ -1,0 +1,234 @@
+\chapter{Transform Calculus: Universal Mellin Strip and Exact Aliasing Brackets}\label{ch:v2-transforms}
+\chaptermark{Transform Calculus and Exact Aliasing Brackets}
+
+\paragraph{Obstruction and guiding idea.}
+Chapter~\ref{ch:v2-duality} delivers the weighted exponential transform $\Phi(\zeta) \defeq \Ex{M_T S_T^\zeta}$ of an affine or L\'evy model by solving a low-dimensional ODE. Passing from $\Phi(\zeta)$ to the expectation $\Ex{M_T f(S_T)}$ of an unbounded payoff such as $(S_T - G)^+$ encounters two obstructions: classical damped Fourier inversion \citep{carr99} shifts the contour to $\Re\zeta = 1 + \alpha$ ($\alpha > 0$), which fails whenever higher exponential moments explode ($\Phi(1 + \alpha) = +\infty$); and uniform trapezoidal discretization introduces periodic aliasing error that typically requires fine meshes or ad hoc truncation intervals \citep{fang08}. The guiding idea is to rewrite piecewise-linear payoffs through the \emph{capped kernel} $\min(s, G)$, whose Mellin strip is the universal interval $R = \Re\zeta \in (0, 1)$ where $\Phi(R)$ is always finite. Applying Poisson summation to the capped kernel reveals that every aliasing copy is strictly positive and subtracts out in closed form, yielding a model-free two-sided bracket $I_{\Delta u}^c \le I \le I_{\Delta u}$ at machine precision.
+
+\section{Universal Mellin Valuation on the Strip $R \in (0, 1)$}\label{sec:v2-ch2-mellin}
+
+Let $S_T = e^{L_T} > 0$ be a strictly positive terminal variable and $M_T \ge 0$ a stochastic weighting satisfying $\Phi(0) = \Ex{M_T} < \infty$ and $\Phi(1) = \Ex{M_T S_T} < \infty$. By H\"older's inequality, for every $R \in (0, 1)$,
+\[
+  \Phi(R) = \Ex<big>{M_T^{1-R} (M_T S_T)^R} \le \Phi(0)^{1-R}\,\Phi(1)^R < \infty,
+\]
+so the entire open strip $0 < \Re\zeta < 1$ is automatically free of moment explosion for \emph{every} model with finite zeroth and first weighted moments.
+
+\begin{theorem}[Universal Mellin valuation]\label{th:v2-price}
+Let $f : (0, \infty) \to \R$ admit a Mellin representation $f(s) = \frac{1}{2\pi}\int_{\R} \hat{f}(\zeta)\,s^\zeta\,\dd u$ along $\zeta = R + \mathrm{i}u$ with $\hat{f}(R + \mathrm{i}\cdot) \in L^1(\R)$ and $\Phi(R) < \infty$. Then
+\begin{equation}\label{eq:v2-price}
+  \Ex{M_T f(S_T)} = \frac{1}{2\pi}\int_{\R} \hat{f}(\zeta)\,\Phi(\zeta)\,\dd u.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $|M_T S_T^\zeta \hat{f}(\zeta)| = M_T S_T^R |\hat{f}(\zeta)|$ has finite product integral $\Phi(R)\int_{\R} |\hat{f}(R + \mathrm{i}u)|\,\dd u < \infty$, Fubini's theorem exchanges expectation and integration directly, proving \eqref{eq:v2-price}.
+\end{proof}
+
+\paragraph{Role of the hypotheses and the capped kernel.}
+Integrability $\hat{f}(R + \mathrm{i}\cdot) \in L^1(\R)$ requires $\hat{f}(\zeta)$ to decay faster than $|u|^{-1}$ as $|u| \to \infty$, while $\Phi(R) < \infty$ guarantees Fubini's theorem. For the capped function $f(s) = \min(s, G)$ ($G > 0$), computing the Mellin transform $\int_0^\infty s^{-\zeta-1}\min(s, G)\,\dd s$ by splitting at $s = G$ gives absolute convergence if and only if $0 < \Re\zeta < 1$, with $\hat{f}(\zeta) = G^{1-\zeta}/(\zeta(1 - \zeta)) = O(|u|^{-2})$. Consequently,
+\begin{align*}
+  \min(s, G) &= \frac{1}{2\pi}\int_{\R} \frac{G^{1-\zeta}}{\zeta(1 - \zeta)}\,s^\zeta\,\dd u \qquad (0 < R < 1), \\
+  (s - G)^+ &= s - \min(s, G), \qquad (G - s)^+ = G - \min(s, G),
+\end{align*}
+which evaluates calls, puts, and capped payoffs strictly inside the universal strip $R \in (0, 1)$ (Table~\ref{tab:v2-payoffs}).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Standard terminal kernels ($s = S_T$, threshold $G > 0$) and admissible strips $R = \Re\zeta$ in \eqref{eq:v2-price}.}
+\label{tab:v2-payoffs}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Functional & $f(s)$ & Mellin kernel $\hat{f}(\zeta)$ & Admissible strip $R$ \\
+\midrule
+Capped payoff & $\min(s, G)$ & $G^{1-\zeta} / (\zeta(1 - \zeta))$ & $0 < R < 1$ (universal) \\
+Excess above $G$ & $s - \min(s, G)$ & $\Phi(1) - I(\min)$ & $0 < R < 1$ (no explosion) \\
+Shortfall below $G$ & $G - \min(s, G)$ & $G\Phi(0) - I(\min)$ & $0 < R < 1$ (no explosion) \\
+Indicator & $\one_{\{s > G\}}$ & $G^{-\zeta} / \zeta$ & $R > 0$ ($\Phi$ integrable) \\
+Logarithm & $\ln s$ & direct: $\Phi'(0)$ & no integral needed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Warm-Up and the Exact Trapezoidal Aliasing Theorem}\label{sec:v2-ch2-trapezoid}
+
+Before proving the general Poisson summation bracket, we observe the aliasing phenomenon directly on a one-dimensional lognormal law.
+
+\begin{workedexample}{Eliminating $+52.49$ Aliasing Bias on a Lognormal Law in One Line}\label{wex:v2ch2-bs-mellin}
+Let $S_T = S_0 \exp\!\left[-\frac{1}{2}\sigma^2 T + \sigma W_T\right]$ with $S_0 = G = 100$, $\sigma = 0.20$, $T = 1$, and $M \equiv 1$. The exact expectation is $I \defeq \Ex{\min(S_T, 100)} = 100 - 100\bigl(2\Phi(0.10) - 1\bigr) = 92.034433$.
+
+Along the symmetric line $R = \frac{1}{2}$ ($\zeta = \frac{1}{2} + \mathrm{i}u$), $\Phi(\zeta) = 100^\zeta \exp\!\left[-\frac{1}{2}\sigma^2 T\bigl(\frac{1}{4} + u^2\bigr)\right]$, so the Mellin integrand is real and even:
+\[
+  \frac{G^{1-\zeta}\Phi(\zeta)}{\zeta(1 - \zeta)}
+  = \frac{100\,\exp\!\left[-0.02\bigl(\tfrac{1}{4} + u^2\bigr)\right]}{\tfrac{1}{4} + u^2}.
+\]
+Discretizing with the coarse step $\Delta u = 2.0$ (period $\Tper \defeq 2\pi / \Delta u = \pi$) gives the raw trapezoidal sum $I_{2.0} = 144.521294$---a huge $+52.49$ ($57\%$) aliasing error. Yet subtracting the two-term closed-form asymptote of Theorem~\ref{th:v2-trapezoid} below,
+\[
+  \frac{G\Phi(0) + \Phi(1)}{e^{\Tper / 2} - 1}
+  = \frac{100 + 100}{e^{\pi/2} - 1}
+  = 52.486862,
+\]
+yields $I_{2.0}^c = 144.521294 - 52.486862 = 92.034433$, hitting the exact value to thirteen decimal places ($< 10^{-13}$ error) at $\Delta u = 2.0$.
+\end{workedexample}
+
+The mechanism behind this ten-order-of-magnitude collapse is completely model-independent.
+
+\begin{theorem}[Exact trapezoidal aliasing error and two-sided bracket]\label{th:v2-trapezoid}
+Let $S_T > 0$, $M_T \ge 0$, $G > 0$, and $\Phi(\zeta) = \Ex{M_T S_T^\zeta}$ with $\Phi(0), \Phi(1) < \infty$. Fix $R \in (0, 1)$ and step $\Delta u > 0$, set $\Tper \defeq 2\pi / \Delta u$, and define
+\begin{equation}\label{eq:v2-trapezoid}
+  I \defeq \Ex{M_T \min(S_T, G)}, \qquad
+  I_{\Delta u} \defeq \frac{\Delta u}{2\pi}\sum_{k \in \Z} \frac{G^{1-\zeta_k}\,\Phi(\zeta_k)}{\zeta_k(1 - \zeta_k)},
+  \qquad \zeta_k \defeq R + \mathrm{i}k\Delta u.
+\end{equation}
+\begin{enumerate}
+  \item \emph{Exact positive aliasing series:}
+  \begin{equation}\label{eq:v2-alias}
+  \begin{aligned}
+    I_{\Delta u} - I
+    = \sum_{j=1}^\infty \Bigl\{&e^{-j\Tper R}\,\Ex{M_T\min(e^{j\Tper} S_T, G)} \\
+      &+ e^{j\Tper R}\,\Ex{M_T\min(e^{-j\Tper} S_T, G)}\Bigr\} \ge 0.
+  \end{aligned}
+  \end{equation}
+  \item \emph{Closed-form plateau correction and model-free bracket:} defining
+  \begin{equation}\label{eq:v2-corr}
+    I_{\Delta u}^c \defeq I_{\Delta u}
+      - \frac{G\,\Phi(0)}{e^{\Tper R} - 1}
+      - \frac{\Phi(1)}{e^{\Tper(1 - R)} - 1},
+  \end{equation}
+  the exact expectation is bracketed for \emph{every} model and \emph{every} $\Delta u > 0$:
+  \begin{equation}\label{eq:v2-bracket}
+    I_{\Delta u}^c \;\le\; I \;\le\; I_{\Delta u}.
+  \end{equation}
+  \item \emph{Super-exponential tail certificate:} if $R = \frac{1}{2}$ and $\Phi(-\varpi), \Phi(1 + \varpi) < \infty$ for some $\varpi > 0$, then
+  \begin{equation}\label{eq:v2-errbound}
+    0 \;\le\; I - I_{\Delta u}^c
+    \;\le\; \frac{G^{1+\varpi}\Phi(-\varpi) + G^{-\varpi}\Phi(1+\varpi)}{e^{(\varpi + 1/2)\Tper} - 1}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The kernel $w(y) \defeq e^{-Ry}\min(e^y, 1)$ is continuous, non-negative, and exponentially decaying on $\R$ with Fourier transform $\int_{\R} e^{-\mathrm{i}uy} w(y)\,\dd y = 1/(\zeta(1 - \zeta))$ ($\zeta = R + \mathrm{i}u$). By the Poisson summation formula \citep{trefethen14},
+\[
+  \frac{\Delta u}{2\pi}\sum_{k \in \Z} \frac{e^{\mathrm{i}k\Delta u\,y}}{\zeta_k(1 - \zeta_k)}
+  = \sum_{j \in \Z} w(y + j\Tper).
+\]
+Set $y = \ln(S_T / G)$, multiply by $G e^{Ry} M_T$, and take expectations (justified by Tonelli's theorem since $w \ge 0$): the $j = 0$ term equals $I$, while $j \ge 1$ and $j \le -1$ yield \eqref{eq:v2-alias}, proving $I \le I_{\Delta u}$. Rewriting $\min(e^{j\Tper}s, G) = G - (G - e^{j\Tper}s)^+$ and $\min(e^{-j\Tper}s, G) = e^{-j\Tper}s - (e^{-j\Tper}s - G)^+$ and summing the two geometric series $\sum_{j=1}^\infty e^{-j\Tper R} = (e^{\Tper R} - 1)^{-1}$ and $\sum_{j=1}^\infty e^{-j\Tper(1 - R)} = (e^{\Tper(1 - R)} - 1)^{-1}$ yields
+\[
+  I - I_{\Delta u}^c
+  = \sum_{j=1}^\infty \left\{e^{-j\Tper R}\,\Ex{M_T(G - e^{j\Tper}S_T)^+}
+    + e^{j\Tper R}\,\Ex{M_T(e^{-j\Tper}S_T - G)^+}\right\} \ge 0,
+\]
+proving \eqref{eq:v2-bracket}. Applying the Markov bounds $(G - x)^+ \le G^{1+\varpi} x^{-\varpi}$ and $(x - G)^+ \le G^{-\varpi} x^{1+\varpi}$ at $R = \frac{1}{2}$ yields \eqref{eq:v2-errbound}.
+\end{proof}
+
+Each shifted copy $\min(e^{\pm j\Tper} S_T, G)$ sits on a flat plateau across the bulk of the distribution of $S_T$, producing $O(e^{-\Tper/2})$ raw bias; subtracting the two asymptotes $G\Phi(0)$ and $\Phi(1)$ cancels that plateau identically and leaves only extreme tail events requiring moves of $e^{\pm 2\pi/\Delta u}$. Table~\ref{tab:v2-step-errors} and Figure~\ref{fig:v2-aliasing} verify this error collapse on a 3-factor affine jump-diffusion benchmark: at $\Delta u = 1.5$, raw error drops from $2.37\times 10^{-1}$ to $1.22\times 10^{-15}$, attaining $10^{-8}$ accuracy in $22$ transform evaluations compared with $64$ for \citet{fang08} COS and $220$ for damped \citet{carr99} FFT.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Raw vs.\ corrected trapezoidal aliasing error on a 5-year jump-diffusion capped payoff ($G = 1$, $R = \frac{1}{2}$).}
+\label{tab:v2-step-errors}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Frequency step $\Delta u$ & $3.0$ & $2.0$ & $1.5$ & $1.0$ & $0.5$ \\
+\midrule
+Raw error $I_{\Delta u} - I$ & $9.11\times 10^{-1}$ & $4.42\times 10^{-1}$ & $2.37\times 10^{-1}$ & $7.61\times 10^{-2}$ & $3.15\times 10^{-3}$ \\
+Corrected error $I - I_{\Delta u}^c$ & $4.54\times 10^{-7}$ & $4.83\times 10^{-11}$ & $1.22\times 10^{-15}$ & $< 10^{-15}$ & $< 10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_aliasing_bracket.pdf}
+\caption{(a)~Ten-order-of-magnitude reduction from raw aliasing error $I_{\Delta u} - I$ to corrected error $I - I_{\Delta u}^c$ (Theorem~\ref{th:v2-trapezoid}). (b)~Transform evaluations required for $10^{-8}$ accuracy on a multi-factor affine benchmark: corrected bracket $I_{\Delta u}^c$ ($22$) vs.\ COS ($64$) vs.\ damped FFT ($220$).}
+\label{fig:v2-aliasing}
+\end{figure}
+
+\section{Laplace Integrals for Realized Quadratic Variation $\sqrt{Q_T}$}\label{sec:v2-ch2-variance}
+
+Theorem~\ref{th:v2-additive} of Chapter~\ref{ch:v2-duality} delivers the joint transform $\Psi(\zeta, \vartheta) \defeq \Ex{M_T S_T^\zeta e^{-\vartheta Q_T}}$ ($\Re\vartheta \ge 0$) of an additive functional $Q_T \ge 0$ (such as realized quadratic variation $Q_T = [\ln S, \ln S]_T$) at zero extra ODE dimension. Combining $\Psi(\zeta, \vartheta)$ with elementary Laplace identities evaluates fractional powers and nonlinear claims on $Q_T$ in one-dimensional integral form.
+
+\begin{proposition}[Laplace representations for $Q_T$, $\sqrt{Q_T}$, and $f(S_T)/\sqrt{Q_T}$ \citep{kallsen11,digraziano12}]\label{prop:v2-variance}
+Let $Q_T \ge 0$ with $\Ex{M_T Q_T} < \infty$, $P(0, T) \defeq \Psi(0, 0)$, and $K > 0$.
+\begin{enumerate}
+  \item \emph{First moment:} $\Ex{M_T Q_T} = -\partial_\vartheta \Psi(0, 0)$.
+  \item \emph{Square-root functional:}
+  \begin{equation}\label{eq:v2-volswap}
+    \Ex{M_T \sqrt{Q_T}} = \frac{1}{2\sqrt{\pi}}\int_0^\infty \frac{P(0, T) - \Psi(0, \vartheta)}{\vartheta^{3/2}}\,\dd\vartheta.
+  \end{equation}
+  \item \emph{Shortfall functional} (for any strip $R > 0$, $\vartheta = R + \mathrm{i}u$):
+  \begin{equation}\label{eq:v2-optvar}
+    \Ex{M_T(K - Q_T)^+} = \frac{1}{2\pi}\int_{\R} \frac{e^{\vartheta K}\,\Psi(0, \vartheta)}{\vartheta^2}\,\dd u.
+  \end{equation}
+  \item \emph{Inverse-square-root weighted claim} ($Q_T > 0$ a.s., $f \ge 0$ satisfying Theorem~\ref{th:v2-price}):
+  \begin{equation}\label{eq:v2-targetvol}
+    \Ex<bigg>{\frac{M_T f(S_T)}{\sqrt{Q_T}}}
+    = \frac{1}{\sqrt{\pi}}\int_0^\infty \left(\frac{1}{2\pi}\int_{\R} \hat{f}(\zeta)\,\Psi(\zeta, \vartheta)\,\dd u\right)\frac{\dd\vartheta}{\sqrt{\vartheta}},
+    \qquad \zeta = R + \mathrm{i}u.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Insert $\sqrt{x} = \frac{1}{2\sqrt{\pi}}\int_0^\infty (1 - e^{-\vartheta x})\vartheta^{-3/2}\,\dd\vartheta$, $x^{-1/2} = \frac{1}{\sqrt{\pi}}\int_0^\infty e^{-\vartheta x}\vartheta^{-1/2}\,\dd\vartheta$, and $(K - x)^+ = \frac{1}{2\pi}\int_{\R} e^{\vartheta(K - x)}\vartheta^{-2}\,\dd u$ ($\Re\vartheta = R > 0$) into the expectation. Non-negativity justifies Tonelli's theorem in~(ii) and~(iv), while $|\Psi(0, R + \mathrm{i}u)| \le P(0, T)$ and $|\vartheta|^{-2} \in L^1(\R)$ justify Fubini's theorem in~(iii).
+\end{proof}
+
+\section{Illustration: Log-Contract Identity and Concavity Discount}\label{sec:v2-ch2-illust}
+
+For a continuous positive martingale $\dd S_t / S_t = \sigma_t\,\dd W_t$ ($M \equiv 1$), It\^o's formula yields $\ln(S_T / S_0) = \int_0^T \sigma_t\,\dd W_t - \frac{1}{2}\int_0^T \sigma_t^2\,\dd t$, so taking expectations gives the exact identity of \citet{neuberger94}:
+\[
+  K_{\mathrm{var}} \defeq \Ex<Bigg>{\frac{Q_T}{T}} = -\frac{2}{T}\,\Ex<bigg>{\ln\frac{S_T}{S_0}} = -\frac{2}{T}\bigl(\Phi'(0) - \ln S_0\bigr).
+\]
+By contrast, the expectation of realized volatility $K_{\mathrm{vol}} \defeq \Ex{\sqrt{Q_T/T}}$ depends on the full law of $Q_T$ through \eqref{eq:v2-volswap}. Expanding the strictly concave function $\sqrt{V}$ around $\bar{V} = K_{\mathrm{var}}$ ($V \defeq Q_T / T$) yields the second-order concavity discount
+\[
+  \Ex{\sqrt{V}} \approx \sqrt{K_{\mathrm{var}}} - \frac{\Var(V)}{8\,K_{\mathrm{var}}^{3/2}}.
+\]
+At $K_{\mathrm{var}} = 0.04$ ($\sqrt{K_{\mathrm{var}}} = 20.00\%$) and $\mathrm{SD}(V) = 0.025$, this concavity term equals $-0.00977$ ($-97.7\,\mathrm{bps}$), pushing $K_{\mathrm{vol}}$ down to $19.023\%$. When jumps are present, $\ln(S_T/S_0)$ no longer replicates $Q_T$ exactly (Exercise~\ref{ex:v2ch2-3}), making Proposition~\ref{prop:v2-variance} indispensable.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[Mellin strip $R \in (0, 1)$ vs.\ moment explosion]\label{ex:v2ch2-1}
+Let $f(s) = \min(s, G)$ for $G > 0$.
+\begin{enumerate}
+  \item Compute $\hat{f}(\zeta) = \int_0^\infty s^{-\zeta - 1}\min(s, G)\,\dd s$ by splitting at $s = G$, proving absolute convergence iff $0 < \Re\zeta < 1$ with $\hat{f}(\zeta) = G^{1-\zeta}/(\zeta(1 - \zeta))$.
+  \item For a jump-diffusion whose upward log-jump follows $\mathrm{Exp}(\eta_+)$ ($\eta_+ > 1$), show that $\Phi(1 + \alpha) = +\infty$ for every damping shift $\alpha \ge \eta_+ - 1$, whereas Theorem~\ref{th:v2-price} at $R = \frac{1}{2}$ remains finite for all $T > 0$ and $\eta_+ > 1$.
+  \item Express $\Ex{M_T(S_T - G)^+}$ and $\Ex{M_T(G - S_T)^+}$ solely via $\Phi(0)$, $\Phi(1)$, and the $R = \frac{1}{2}$ integral, and verify put--call parity directly.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Exact aliasing positivity and super-exponential certificate]\label{ex:v2ch2-2}
+Consider $I_{\Delta u}$ and $I_{\Delta u}^c$ in Theorem~\ref{th:v2-trapezoid} with $\Tper = 2\pi / \Delta u$.
+\begin{enumerate}
+  \item Starting from \eqref{eq:v2-alias}, substitute $\min(e^{j\Tper} s, G) = G - (G - e^{j\Tper} s)^+$ and $\min(e^{-j\Tper} s, G) = e^{-j\Tper} s - (e^{-j\Tper} s - G)^+$, sum the geometric series in $j \ge 1$, and prove $I_{\Delta u}^c \le I \le I_{\Delta u}$.
+  \item Prove $(G - x)^+ \le G^{1+\varpi} x^{-\varpi}$ and $(x - G)^+ \le G^{-\varpi} x^{1+\varpi}$ for $x, G, \varpi > 0$, and deduce \eqref{eq:v2-errbound} at $R = \frac{1}{2}$.
+  \item In the lognormal model ($\Phi(\zeta) = S_0^\zeta \exp\!\left[\frac{1}{2}\sigma^2 T\,\zeta(\zeta - 1)\right]$) at $S_0 = G$, optimize $\frac{1}{2}\sigma^2 T\,\varpi(\varpi + 1) - \bigl(\varpi + \frac{1}{2}\bigr)\Tper$ over $\varpi > 0$ ($\Tper > \frac{1}{2}\sigma^2 T$) to prove super-exponential decay $\exp\!\left[-\frac{\Tper^2}{2\sigma^2 T} - \frac{\sigma^2 T}{8}\right]$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Jump-skew breakdown of log-contract variance replication]\label{ex:v2ch2-3}
+Let $L_t = \left(-\frac{1}{2}\sigma^2 - \lambda(\Ex{e^J} - 1)\right)t + \sigma W_t + \sum_{i=1}^{N_t} J_i$ ($\Ex{e^J} < \infty$) be a martingale log-price ($S_t = S_0 e^{L_t}$) with realized variance $Q_T = [L, L]_T$.
+\begin{enumerate}
+  \item Compute $\Ex{Q_T}$ and $-2\Ex{L_T}$ explicitly.
+  \item Prove the exact discrepancy $-2\Ex{L_T} - \Ex{Q_T} = 2\lambda T\,\Ex<big>{e^J - 1 - J - \frac{1}{2}J^2} = \frac{1}{3}\lambda T\,\Ex{J^3} + O(\Ex{J^4})$.
+  \item Show that $h(x) \defeq e^x - 1 - x - \frac{1}{2}x^2$ is strictly increasing with $h(0) = 0$, and deduce the sign of $-2\Ex{L_T} - \Ex{Q_T}$ for purely negative versus purely positive jumps.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Exact Laplace square-root expectation for Gamma variance]\label{ex:v2ch2-4}
+Suppose $Q_1 \sim \mathrm{Gamma}(k, \theta)$ with Laplace transform $\Psi(0, \vartheta) = (1 + \theta\vartheta)^{-k}$ ($k, \theta > 0$, $P(0, 1) = 1$).
+\begin{enumerate}
+  \item Verify from Proposition~\ref{prop:v2-variance}(i) that $K_{\mathrm{var}} = k\theta$ and $\Var(Q_1) = k\theta^2$.
+  \item Integrate \eqref{eq:v2-volswap} by parts in $\vartheta$ to prove $\Ex{\sqrt{Q_1}} = \sqrt{\theta}\,\Gamma\bigl(k + \frac{1}{2}\bigr)/\Gamma(k)$.
+  \item Using $\frac{\Gamma(k + 1/2)}{\Gamma(k)} = \sqrt{k}\bigl(1 - \frac{1}{8k} + O(k^{-2})\bigr)$, confirm that the leading concavity discount matches $\sqrt{K_{\mathrm{var}}} - \frac{\Var(Q_1)}{8 K_{\mathrm{var}}^{3/2}} = \sqrt{k\theta}\bigl(1 - \frac{1}{8k}\bigr)$, and compare both values at $k = 1$.
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Bridge to Chapter~\ref{ch:v2-resolvent}.}
+Mellin inversion recovers fixed-horizon expectations whenever the spatial transform $\Phi(\zeta)$ closes at fixed time $T$. When absorbing boundaries, early-exercise obstacles, or non-affine killing rates couple space and time so that $e^{T\cL^M}$ no longer factorizes directly, we shift from calendar time $T$ to Laplace time $q > 0$ via the resolvent $\cR_q^M = (q - \cL^M)^{-1}$.
+
+\enlargethispage{1.5\baselineskip}
+\vspace{-3pt}
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Damped FFT inversion is due to \citet{carr99}, cosine series inversion to \citet{fang08}, Fourier aliasing analysis to \citet{lee04} and \citet{trefethen14}, log-contract replication to \citet{neuberger94}, affine realized-variance transforms to \citet{kallsen11}, and inverse-square-root claims to \citet{digraziano12}.\looseness=-1

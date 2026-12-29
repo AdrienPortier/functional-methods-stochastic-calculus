@@ -1,0 +1,207 @@
+\chapter{Large Deviations, Varadhan Tilts, and Short-Time Geometry}\label{ch:v2-ldp}
+\chaptermark{Large Deviations and Short-Time Geometry}
+
+\paragraph{Obstruction and guiding idea.}
+Central limit theorems describe typical $O(\sqrt{\varepsilon})$ fluctuations around the mean, yet rare tail events of order $O(1)$ and short-time transition densities $p_T(\bx_0, \bx)$ as $T \downarrow 0$ decay exponentially as $\exp[-I/\varepsilon]$. In the framework of Volume~I, Chapter~4, \emph{Large Deviation Theory is the $\varepsilon \downarrow 0$ limit of the Esscher weighting $\Lambda$}: tilting a process by $\Lambda^{e_{\bz}}[g] = \Lambda[e^{\bz\cdot\by}g]$ shifts its mean to the rare target $\bx$, and Legendre--Fenchel duality $I = \Lambda^*$ transforms the increment functional directly into the convex rate function. On path space, the same Girsanov tilting at scale $1/\sqrt{\varepsilon}$ produces the Freidlin--Wentzell action functional and identifies short-time transition asymptotics with Riemannian geodesic distance.
+
+\section{Warm-Up: Cram\'er Rate Functions and Varadhan's Lemma in 1D}\label{sec:v2-ch7-warmup}
+
+Before abstract Polish spaces, we compute $I(x) = \Lambda^*(x) \defeq \sup_{z \in \R}\{z x - \psi(z)\}$ explicitly for two scalar laws with log-cumulant $\psi(z) \defeq \Lambda[e^{zy} - 1] = \ln\Ex{e^{z X_1}}$.
+
+\begin{workedexample}{Gaussian and Poisson Rate Functions and Varadhan Check}\label{wex:v2ch7-cramer}
+\begin{enumerate}
+  \item \emph{Gaussian $\mathcal{N}(\mu, \sigma^2)$:} $\psi(z) = \mu z + \frac{1}{2}\sigma^2 z^2$. Maximizing $z x - \psi(z)$ gives the Esscher tilt $z^* = (x - \mu)/\sigma^2$ and quadratic rate $I(x) = (x - \mu)^2 / (2\sigma^2)$.
+  \item \emph{Poisson($\lambda$) ($\lambda > 0$):} $\psi(z) = \lambda(e^z - 1)$. Setting $x = \lambda e^z$ gives $z^* = \ln(x/\lambda)$ for $x > 0$ and
+  \[
+    I(x) = x\ln\!\left(\frac{x}{\lambda}\right) - x + \lambda \quad (x > 0), \qquad I(0) = \lambda, \qquad I(x) = +\infty \quad (x < 0).
+  \]
+  At the mean $x = \lambda$, $I(\lambda) = I'(\lambda) = 0$ and $I''(\lambda) = 1/\lambda = 1/\Var(X_1)$, recovering the local CLT curvature.
+\end{enumerate}
+For $X^\varepsilon \sim \mathcal{N}(0, \varepsilon)$ ($I(x) = \frac{1}{2}x^2$) and $F(x) = cx$, direct Gaussian integration gives $\varepsilon\ln\Ex{\exp[c X^\varepsilon / \varepsilon]} = \frac{1}{2}c^2 = \sup_{x \in \R}\{cx - \frac{1}{2}x^2\}$ identically, illustrating Varadhan's integral lemma below.
+\end{workedexample}
+
+\section{Large Deviation Principle, Varadhan's Lemma, and Contraction}\label{sec:v2-ch7-ldp}
+
+\begin{definition}[Large deviation principle (LDP)]\label{def:v2-ldp}
+Let $\cX$ be a Polish space. A lower semicontinuous function $I : \cX \to [0, \infty]$ is a \emph{good rate function} if its sublevel sets $\{x \in \cX : I(x) \le c\}$ are compact for every $c < \infty$. A family of laws $(\mu_\varepsilon)_{\varepsilon > 0}$ satisfies an \emph{LDP} with speed $\varepsilon^{-1}$ and rate function $I$ if, for every Borel set $A \subset \cX$,
+\begin{equation}\label{eq:v2-ldp}
+  -\inf_{x \in A^\circ} I(x)
+  \le \liminf_{\varepsilon \downarrow 0} \varepsilon \ln \mu_\varepsilon(A)
+  \le \limsup_{\varepsilon \downarrow 0} \varepsilon \ln \mu_\varepsilon(A)
+  \le -\inf_{x \in \overline{A}} I(x).
+\end{equation}
+\end{definition}
+
+For a L\'evy process $\bX_t \in \R^d$ whose log-cumulant $\psi(\bz) \defeq \Lambda[e^{\bz\cdot\by} - 1]$ is finite on $\R^d$, the rescaled process $\bX^\varepsilon \defeq \varepsilon \bX_{1/\varepsilon}$ has scaled log-cumulant $\varepsilon\ln\Ex{e^{(\bz/\varepsilon)\cdot\bX^\varepsilon}} = \psi(\bz)$. Cram\'er's theorem (and G\"artner--Ellis for general $\varepsilon$-dependent laws whose limiting scaled log-cumulant $\psi(\bz)$ is finite and differentiable on $\R^d$) yields an LDP with good convex rate function
+\begin{equation}\label{eq:v2-cramer-rate}
+  I(\bx) = \Lambda^*(\bx) \defeq \sup_{\bz \in \R^d} \bigl\{\bz \cdot \bx - \psi(\bz)\bigr\}.
+\end{equation}
+The optimizer $\bz^* = \nabla I(\bx)$ is precisely the Esscher parameter in $\Lambda^{e_{\bz^*}}[g] = \Lambda[e^{\bz^*\cdot\by} g]$ (Volume~I, Chapter~4) that shifts the mean of the process to the rare point $\bx$.
+
+\begin{theorem}[Varadhan's integral lemma]\label{th:v2-varadhan}
+Suppose $(\bX^\varepsilon)_{\varepsilon > 0}$ satisfies an LDP on $\cX$ with good rate function $I$, and let $F : \cX \to \R$ be continuous and bounded. Then
+\begin{equation}\label{eq:v2-varadhan}
+  \lim_{\varepsilon \downarrow 0} \varepsilon \ln \Ex{\exp\!\left[F(\bX^\varepsilon) / \varepsilon\right]}
+  = \sup_{x \in \cX} \bigl\{F(x) - I(x)\bigr\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound.} Fix $x_0 \in \cX$ and $\delta > 0$. Choose an open neighborhood $U \ni x_0$ on which $F \ge F(x_0) - \delta$. Then $\Ex{e^{F(\bX^\varepsilon)/\varepsilon}} \ge e^{(F(x_0)-\delta)/\varepsilon}\PP(\bX^\varepsilon \in U)$; taking $\varepsilon\ln$ and applying \eqref{eq:v2-ldp} yields $\liminf \varepsilon\ln\Ex{e^{F(\bX^\varepsilon)/\varepsilon}} \ge F(x_0) - I(x_0) - \delta$. Sending $\delta \downarrow 0$ and taking $\sup_{x_0}$ gives the lower bound.
+
+\emph{Upper bound.} Let $M \defeq \sup |F| < \infty$, $L \defeq \sup_x(F(x) - I(x)) \ge -M$, and pick $c > 2M$ so $K_c \defeq \{I \le c\}$ is compact. For $\delta > 0$, cover $K_c$ by finitely many closed neighborhoods $\overline{U_{x_1}}, \dots, \overline{U_{x_N}}$ on which $F(y) \le F(x_j) + \delta$ and $I(y) \ge I(x_j) - \delta$. Splitting the expectation over $\bigcup_j \overline{U_{x_j}}$ and $K_c^c$ and applying \eqref{eq:v2-ldp} gives
+\[
+  \limsup_{\varepsilon \downarrow 0} \varepsilon\ln\Ex{e^{F(\bX^\varepsilon)/\varepsilon}}
+  \le \max\!\Bigl\{\max_{1 \le j \le N}\bigl(F(x_j) - I(x_j) + 2\delta\bigr),\; M - c\Bigr\}
+  \le L + 2\delta.
+\]
+Sending $\delta \downarrow 0$ concludes the proof.
+\end{proof}
+
+\begin{corollary}[Contraction principle]\label{cor:v2-contraction}
+If $(\bX^\varepsilon)$ satisfies an LDP on $\cX$ with good rate function $I$ and $\Phi : \cX \to \mathcal{Y}$ is continuous into a Hausdorff space $\mathcal{Y}$, then $(\Phi(\bX^\varepsilon))$ satisfies an LDP on $\mathcal{Y}$ with good rate function $J(y) \defeq \inf\{I(x) : \Phi(x) = y\}$ ($\inf\emptyset \defeq +\infty$).
+\end{corollary}
+
+\begin{proof}
+Compactness of $\{I \le c\}$ and continuity of $\Phi$ imply that $\{J \le c\} = \Phi(\{I \le c\})$ is compact, so $J$ is a good rate function. Since $\Phi^{-1}(B^\circ) \subset (\Phi^{-1}(B))^\circ$ and $\overline{\Phi^{-1}(B)} \subset \Phi^{-1}(\overline{B})$ for every Borel $B \subset \mathcal{Y}$, applying \eqref{eq:v2-ldp} to $\Phi^{-1}(B)$ yields the LDP bounds for $J$.
+\end{proof}
+
+\paragraph{Role of the hypotheses.}
+Compactness of sublevel sets (goodness of $I$) is critical in both Theorem~\ref{th:v2-varadhan} (to extract the finite cover of $K_c$) and Corollary~\ref{cor:v2-contraction} (to ensure the infimum defining $J(y)$ is attained). Boundedness of $F$ in Varadhan's lemma can be relaxed to an exponential moment tail condition, which is essential when $F$ grows linearly as in exponential tilting.
+
+\section{Freidlin--Wentzell Action and Riemannian Heat-Kernel Geodesics}\label{sec:v2-ch7-fw}
+
+Consider a uniformly elliptic small-noise diffusion on $[0, 1]$ (equivalently an unscaled diffusion at short horizon $T = \varepsilon$ via Brownian scaling $\bW_{\varepsilon s} \stackrel{d}{=} \sqrt{\varepsilon}\,\bW_s$):
+\begin{equation}\label{eq:v2-fw-sde}
+  \dd\bX_t^\varepsilon = \bb(\bX_t^\varepsilon)\,\dd t + \sqrt{\varepsilon}\,\bSigma(\bX_t^\varepsilon)\,\dd\bW_t,
+  \qquad \bX_0^\varepsilon = \bx_0 \in \R^d,
+\end{equation}
+with globally Lipschitz coefficients and uniformly positive definite covariance $\bC(\bx) \defeq \bSigma(\bx)\bSigma(\bx)^\top$.
+
+\begin{theorem}[Freidlin--Wentzell sample-path LDP]\label{th:v2-fw}
+The laws of $(\bX^\varepsilon)_{\varepsilon > 0}$ in $C([0, 1]; \R^d)$ satisfy an LDP with speed $\varepsilon^{-1}$ and good rate function
+\begin{equation}\label{eq:v2-fw-rate}
+  I(\bvarphi) =
+  \begin{cases}
+    \displaystyle\frac{1}{2}\int_0^1 \bigl(\dot{\bvarphi}(t) - \bb(\bvarphi(t))\bigr)^\top \bC(\bvarphi(t))^{-1} \bigl(\dot{\bvarphi}(t) - \bb(\bvarphi(t))\bigr)\,\dd t, & \bvarphi \in H^1_{\bx_0}, \\[8pt]
+    +\infty, & \text{otherwise},
+  \end{cases}
+\end{equation}
+where $H^1_{\bx_0}$ is the Cameron--Martin space of absolutely continuous curves started at $\bx_0$ with $\int_0^1 |\dot{\bvarphi}(t)|^2\,\dd t < \infty$.
+\end{theorem}
+
+Forcing $\sqrt{\varepsilon}\,\bW$ to track $\bvarphi \in H^1_{\bzero}$ requires Girsanov drift $\dot{\bvarphi}/\sqrt{\varepsilon}$ at log-likelihood cost $-\frac{1}{2\varepsilon}\int_0^1 |\dot{\bvarphi}|^2\,\dd t$; weighting by the local metric $\bC(\bvarphi)^{-1}$ produces \eqref{eq:v2-fw-rate}. Applying Corollary~\ref{cor:v2-contraction} to $\bvarphi \mapsto \bvarphi(1)$ identifies the short-time transition density with the squared Riemannian geodesic distance:
+\begin{equation}\label{eq:v2-varadhan-geo}
+  \lim_{T \downarrow 0}\bigl(-2T \ln p_T(\bx_0, \bx)\bigr) = d_{\bC}^2(\bx_0, \bx)
+  \defeq \inf_{\bvarphi(0)=\bx_0,\,\bvarphi(1)=\bx} \int_0^1 \dot{\bvarphi}(t)^\top \bC(\bvarphi(t))^{-1}\dot{\bvarphi}(t)\,\dd t.
+\end{equation}
+
+In one dimension, pairing \eqref{eq:v2-varadhan-geo} with the Liouville--Schr\"odinger heat kernel of Chapter~\ref{ch:v2-spectral} sharpens the leading geodesic distance to first order in $T$.
+
+\begin{theorem}[Zeroth- and first-order heat-kernel geodesic expansion \citep{berestycki02,henry08,gatheral12}]\label{thm:v2-gatheral-iv}
+Let $\dd x_t = -\frac{1}{2}a(x_t)^2\,\dd t + a(x_t)\,\dd W_t$ ($x_0 = 0$) with $a \in C^3(\R)$ bounded above and below by positive constants, travel-time distance $y(k) \defeq \int_0^k a(z)^{-1}\,\dd z$, and harmonic-mean volatility $\sigma_0(k) \defeq k / y(k)$ ($k \ne 0$), $\sigma_0(0) \defeq a(0)$. Matching the call expectation $\Ex{(e^{x_T} - e^k)^+}$ to the constant-volatility benchmark ($a \equiv \sigma_{\mathrm{imp}}(k, T)$) yields, as $T \downarrow 0$ for fixed $k \in \R$,
+\begin{equation}\label{eq:v2-gatheral}
+  \sigma_{\mathrm{imp}}(k, T) = \sigma_0(k)\bigl(1 + \sigma_1(k)\,T + O(T^2)\bigr),
+  \qquad
+  \sigma_1(k) = \frac{\sigma_0(k)^2}{k^2}\,\ln\!\left(\frac{\sqrt{a(0)\,a(k)}}{\sigma_0(k)}\right)
+\end{equation}
+for $k \ne 0$, with $\sigma_1(0) = \frac{1}{24}\bigl(2 a(0)a''(0) - a'(0)^2\bigr)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:v2-liouville}, the transition density relates to the Schr\"odinger heat kernel $K_T(0, y) = (2\pi T)^{-1/2} e^{-y^2/(2T)}(1 + O(T))$ via $p_T(0, x) = \sqrt{a(0)/a(x)^3}\,e^{-x/2} K_T(0, y(x))$. Integrating $(e^x - e^k)p_T(0, x)$ over $x > k$ ($k > 0$, and $k < 0$ by parity) via Laplace's method near $x = k$ ($u = \frac{y(k)}{a(k)T}(x - k)$, $\int_0^\infty u e^{-u}\,\dd u = 1$) gives
+\[
+  C(k, T) = \frac{T^{3/2}}{\sqrt{2\pi}}\,e^{k/2}\,\frac{\sqrt{a(0)\,a(k)}}{y(k)^2}\,\exp\!\left[-\frac{y(k)^2}{2T}\right]\bigl(1 + O(T)\bigr).
+\]
+Equating the $O(T^{-1})$ exponent and $O(1)$ prefactor against constant-$a$ Black--Scholes ($y(k) = k/\sigma$) forces $\sigma_0(k) = k/y(k)$ and $\exp[k^2\sigma_1(k)/\sigma_0(k)^2] = \sqrt{a(0)a(k)}/\sigma_0(k)$, proving \eqref{eq:v2-gatheral}. Expanding $a$ to second order at $0$ gives $\sigma_1(0)$.
+\end{proof}
+
+\section{Illustrations: Rare-Event Tilting and Short-Time Geodesics}\label{sec:v2-ch7-illust}
+
+\paragraph{1. Rare-event importance sampling via Varadhan's Esscher tilt.}
+To estimate $\PP(W_1 \ge a)$ for large $a > 0$, Cram\'er's theorem selects the tilt $\theta^* = I'(a) = a$. Under the tilted measure $\QQ$ ($W_1 \sim \mathcal{N}(a, 1)$), the unbiased estimator $Z_{\mathrm{IS}} = \one_{\{W_1 \ge a\}}\exp[-a W_1 + \frac{1}{2}a^2]$ has exact second moment $\Ex[_{\QQ}]{Z_{\mathrm{IS}}^2} = e^{a^2}\Phi(-2a)$. Comparing naive variance $p(1-p)$ against $\Var_{\QQ}(Z_{\mathrm{IS}})$ (Table~\ref{tab:v2-ldp-is}) shows exponential variance reduction: at $a = 4.5$ ($50\,000$ paths), naive Monte Carlo records zero hits while the Esscher tilt gives $\widehat{p}_{\mathrm{IS}} = 3.3823\times 10^{-6}$ ($\mathrm{SE} = 3.42\times 10^{-8}$, $58\,018\times$ variance reduction).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Exact variance reduction of Varadhan's Esscher tilt $\theta^* = a$ for $\PP(W_1 \ge a)$.}
+\label{tab:v2-ldp-is}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Threshold $a$ (in $\sigma$) & $2.5$ & $3.5$ & $4.5$ & $5.0$ \\
+\midrule
+Exact tail probability $\PP(W_1 \ge a)$ & $6.210 \times 10^{-3}$ & $2.326 \times 10^{-4}$ & $3.398 \times 10^{-6}$ & $2.867 \times 10^{-7}$ \\
+Exact variance reduction factor & $56.1\times$ & $1\,090\times$ & $57\,820\times$ & $6.14 \times 10^5\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{2. Hyperbolic Poincar\'e geodesics and sub-basis-point CEV smiles.}
+For a two-dimensional correlated stochastic-volatility diffusion $\dd F_t = \alpha_t\,\dd W_t^1$, $\dd\alpha_t = \nu\alpha_t\,\dd W_t^2$ ($\dd\langle W^1, W^2\rangle_t = \rho\,\dd t$, $\bar{\rho} = \sqrt{1 - \rho^2}$), the inverse covariance metric $\dd s^2 = \bar{\rho}^{-2}\alpha^{-2}(\dd F^2 - \frac{2\rho}{\nu}\dd F\,\dd\alpha + \frac{1}{\nu^2}\dd\alpha^2)$ maps under $u = \frac{\nu}{\bar{\rho}}(F - F_0) - \frac{\rho}{\bar{\rho}}\alpha$, $v = \alpha$ to the Poincar\'e upper half-plane metric $\nu^{-2} v^{-2}(\dd u^2 + \dd v^2)$ (Figure~\ref{fig:v2-poincare-geodesics}), whose distance to $\{F = K\}$ yields the closed geodesic formula $d(F_0, K) = \frac{1}{\nu}\ln\bigl(\frac{\sqrt{1 - 2\rho z + z^2} + z - \rho}{1 - \rho}\bigr)$ ($z \defeq \nu(F_0 - K)/\alpha_0$, \citealp{hagan02}). In one dimension, applying Theorem~\ref{thm:v2-gatheral-iv} to the CEV diffusion $a(x) = \sigma_0 e^{-x/2}$ ($\beta = \frac{1}{2}$, $\sigma_0 = 25\%$) gives $\sigma_0(k) = \sigma_0\frac{k/2}{e^{k/2}-1}$ and $\sigma_1(k) = \frac{\sigma_0(k)^2}{k^2}\ln\bigl(\frac{\sinh(k/4)}{k/4}\bigr)$: even at $T = 1$ and $K = 80$ ($S_0 = 100$), this one-line heat-kernel expansion matches exact non-central $\chi^2$ pricing to $+0.023\,\mathrm{bps}$ (Table~\ref{tab:v2-geodesic}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig16_poincare_geodesics.pdf}
+\caption{Poincar\'e upper half-plane geometry of the correlated two-factor volatility metric: semicircular geodesics, hyperbolic spheres centered at $(u_0, v_0)$, and small-noise Freidlin--Wentzell paths concentrating around the minimal geodesic.}
+\label{fig:v2-poincare-geodesics}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{CEV ($\beta = 0.5$, $S_0 = 100$, $\sigma_0 = 25\%$) heat-kernel geodesic IV \eqref{eq:v2-gatheral} vs.\ exact non-central $\chi^2$ values (errors in bps).}
+\label{tab:v2-geodesic}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$T$ (yr) & Strike $K$ & Exact IV (\%) & Geod.\ 0th (\%) & Geod.\ 1st (\%) & Err 0th (bps) & Err 1st (bps) \\
+\midrule
+$0.05$ & $80$  & $26.4215$ & $26.4206$ & $26.4215$ & $-0.096$ & $+0.00006$ \\
+$0.25$ & $80$  & $26.4254$ & $26.4206$ & $26.4254$ & $-0.479$ & $+0.00140$ \\
+$1.00$ & $80$  & $26.4396$ & $26.4206$ & $26.4398$ & $-1.898$ & $+0.02265$ \\
+$1.00$ & $100$ & $25.0161$ & $25.0000$ & $25.0163$ & $-1.610$ & $+0.01714$ \\
+$1.00$ & $120$ & $23.8918$ & $23.8778$ & $23.8920$ & $-1.404$ & $+0.01361$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[Bernoulli Cram\'er rate function and Kullback--Leibler divergence]\label{ex:v2ch7-1}
+Let $X_1, X_2, \dots \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Bernoulli}(p)$ ($p \in (0, 1)$).
+\begin{enumerate}
+  \item Compute $\psi(z) = \ln(1 - p + p e^z)$ and maximize $z x - \psi(z)$ for $x \in (0, 1)$ to obtain $z^* = \ln\bigl(\frac{x(1-p)}{p(1-x)}\bigr)$ and $I(x) = x\ln\frac{x}{p} + (1 - x)\ln\frac{1-x}{1-p} = D_{\mathrm{KL}}(\mathrm{Ber}(x)\,\|\,\mathrm{Ber}(p))$.
+  \item Verify that tilting $\mathrm{Bernoulli}(p)$ by $m(y) = e^{z^* y - \psi(z^*)}$ produces $\mathrm{Bernoulli}(x)$, shifting the mean directly to $x$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Optimal Freidlin--Wentzell paths for Brownian motion and Ornstein--Uhlenbeck]\label{ex:v2ch7-2}
+Minimize the Freidlin--Wentzell action \eqref{eq:v2-fw-rate} over $\varphi \in H^1_0$ with $\varphi(1) = a \ne 0$:
+\begin{enumerate}
+  \item For $\dd X_t^\varepsilon = \sqrt{\varepsilon}\,\dd W_t$, apply Cauchy--Schwarz to $a = \int_0^1 \dot{\varphi}\,\dd t$ to prove $I(\varphi) \ge \frac{1}{2}a^2$ with unique minimizer $\varphi^*(t) = a t$.
+  \item For $\dd X_t^\varepsilon = -\kappa X_t^\varepsilon\,\dd t + \sqrt{\varepsilon}\,\dd W_t$ ($\kappa > 0$), solve the Euler--Lagrange equation $\ddot{\varphi} = \kappa^2\varphi$ to prove $\varphi^*(t) = a\frac{\sinh(\kappa t)}{\sinh(\kappa)}$ and $I(\varphi^*) = \frac{\kappa a^2}{1 - e^{-2\kappa}}$, confirming equality with $\frac{a^2}{2\Var(X_1^\varepsilon)/\varepsilon}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Contraction principle for the Brownian running maximum]\label{ex:v2ch7-3}
+Let $X_t^\varepsilon = \sqrt{\varepsilon}\,W_t$ on $[0, 1]$ and $\Phi(\varphi) \defeq \sup_{t \in [0, 1]}\varphi(t)$.
+\begin{enumerate}
+  \item For $a \ge 0$, show that any $\varphi \in H^1_0$ with $\Phi(\varphi) = a$ hits $a$ at some $\tau \in (0, 1]$, and prove $I(\varphi) \ge \frac{a^2}{2\tau} \ge \frac{1}{2}a^2$.
+  \item Apply Corollary~\ref{cor:v2-contraction} to deduce the rate function $J(a) = \frac{1}{2}a^2$ ($a \ge 0$), and check it directly against the reflection principle $\PP(\sup_{t \le 1}\sqrt{\varepsilon} W_t \ge a) = 2\Phi(-a/\sqrt{\varepsilon})$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[General CEV heat-kernel geodesics and ATM curvature limit]\label{ex:v2ch7-4}
+Consider the CEV local volatility $a(x) = \sigma_0 e^{(\beta - 1)x}$ with $\beta \in [0, 1)$.
+\begin{enumerate}
+  \item Compute $y(k) = \int_0^k a(z)^{-1}\,\dd z$ and $\sigma_0(k) = k / y(k)$ explicitly.
+  \item Substitute $a(x)$ into $\sigma_1(0) = \frac{1}{24}(2a(0)a''(0) - a'(0)^2)$ of Theorem~\ref{thm:v2-gatheral-iv} to prove $\sigma_1(0) = \frac{1}{24}(1 - \beta)^2\sigma_0^2 > 0$.
+  \item Derive $\sigma_1(k) = \frac{\sigma_0(k)^2}{k^2}\ln\bigl(\frac{\sinh(\frac{1-\beta}{2}k)}{\frac{1-\beta}{2}k}\bigr)$ ($k \ne 0$) from \eqref{eq:v2-gatheral}, and confirm its $k \to 0$ limit matches~(b).
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Bridge to Part~III (Chapter~\ref{ch:v2-control}).}
+Parts~I and~II analyzed linear expectations $\Ex{M_T f(\bX_T)}$ governed by a fixed linear operator $\cL^M$. Part~III now breaks linearity in three fundamental ways: optimization over dynamic controls and impulse barriers (Chapter~\ref{ch:v2-control}), value-dependent discounting in Backward SDEs (Chapter~\ref{ch:v2-bsde}), and law-dependent or worst-case probability measures in McKean--Vlasov dynamics and Martingale Optimal Transport (Chapter~\ref{ch:v2-mckean}).
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Sample-path large deviations originate in Freidlin--Wentzell and Dembo--Zeitouni; short-time Riemannian heat-kernel implied-volatility asymptotics follow \citet{berestycki02,berestycki04}, \citet{henry08}, \citet{gatheral12}, and \citet{hagan02}.

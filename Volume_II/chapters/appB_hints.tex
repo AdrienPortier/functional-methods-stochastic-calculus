@@ -1,0 +1,143 @@
+\chapter{Hints and Check Formulas}\label{app:vol2-hints}
+
+This appendix collects concise hints and structural check formulas for all forty guided exercises of Volume~II, kept separate from the problem statements so readers can work independently before consulting an indication. Full solution outlines appear in Appendix~\ref{app:vol2-solutions}.
+
+\section*{Chapter~\ref{ch:v2-duality}: Operator Duality, Affine Invariance, and Regime Switching}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch1-1}.}
+In~(b), linearize the Riccati ODE $\dot{a} = \frac{1}{2}q^2 - 2\kappa a - 2\sigma^2 a^2$ via $a = \frac{\dot{w}}{2\sigma^2 w}$, yielding $\ddot{w} + 2\kappa\dot{w} - q^2\sigma^2 w = 0$ with $w(0) = 1, \dot{w}(0) = 0$. In~(c), note that $\gamma(a_t) = -\sigma^2 a_t = -\frac{1}{2}\frac{\dot{w}}{w}$ integrates directly to $-\frac{1}{2}\ln w(T)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch1-2}.}
+In~(a), write the double integral as $\int_0^\infty g(y)\bigl(\int_y^\infty \frac{1}{2}f''(x)\,\dd x\bigr)\dd y$ and integrate by parts once in $x$ (then integrate by parts in $y$, using $f(0) = 0$ and $g'(0^+) = 0$). In~(b), compute both sides explicitly in terms of $\Phi((x-y)/\sqrt{t})$ and $\Phi((x+y)/\sqrt{t})$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch1-3}.}
+In~(a), $\bL = \begin{psmallmatrix} \bQ^\top & \bzero \\ \mathbf{D}_{\sigma^2} & \bQ^\top \end{psmallmatrix}$ where $\bQ = \begin{psmallmatrix} -\alpha & \alpha \\ \beta & -\beta \end{psmallmatrix}$ and $\mathbf{D}_{\sigma^2} = \mathrm{diag}(\sigma_1^2, \sigma_2^2)$ (note the transpose: $\cL(\one_{\{j=1\}}) = -\alpha\one_{\{j=1\}} + \beta\one_{\{j=2\}}$). In~(b), $\Ex[_{0,1}]{X_t^2} = \int_0^t \bigl(p_{11}(s)\sigma_1^2 + p_{12}(s)\sigma_2^2\bigr)\,\dd s$ with $p_{11}(s) = \frac{\beta}{\gamma} + \frac{\alpha}{\gamma} e^{-\gamma s}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch1-4}.}
+In~(a), the drift $r S u_S$ and discounting $-ru$ cancel identically, leaving $\frac{1}{2}(\sigma_t^2 - \sigma_0^2)S^2\Gamma_{\mathrm{BS}}$.
+
+\section*{Chapter~\ref{ch:v2-transforms}: Transform Calculus and Exact Aliasing Brackets}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch2-1}.}
+In~(a), split $\int_0^G s^{-\zeta}\,\dd s + G\int_G^\infty s^{-\zeta - 1}\,\dd s$: the first integral requires $\Re\zeta < 1$ and the second requires $\Re\zeta > 0$. In~(b), the upward jump MGF $\frac{\eta_+}{\eta_+ - \zeta}$ has a pole at $\zeta = \eta_+$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch2-2}.}
+In~(b), on $\{x < G\}$ we have $(G/x)^\varpi > 1$, so $G - x < G \le G(G/x)^\varpi$; symmetrically on $\{x > G\}$, $x - G < x \le x(x/G)^\varpi$. In~(c), the optimal exponent occurs at $\varpi^* = \frac{\Tper}{\sigma^2 T} - \frac{1}{2} > 0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch2-3}.}
+In~(a), $\Ex{Q_T} = (\sigma^2 + \lambda\Ex{J^2})T$ and $-2\Ex{L_T} = (\sigma^2 + 2\lambda(\Ex{e^J} - 1 - \Ex{J}))T$. In~(c), check $h'(x) = e^x - 1 - x \ge 0$ with strict inequality for $x \ne 0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch2-4}.}
+In~(b), integrating $\int_0^\infty (1 - (1+\theta\vartheta)^{-k})\vartheta^{-3/2}\,\dd\vartheta$ by parts ($u = 1 - (1+\theta\vartheta)^{-k}$, $\dd v = \vartheta^{-3/2}\,\dd\vartheta$) produces $2k\theta\int_0^\infty \vartheta^{-1/2}(1+\theta\vartheta)^{-(k+1)}\,\dd\vartheta$, which is a Beta integral. At $k = 1$, exact is $\frac{\sqrt{\pi}}{2}\sqrt{\theta} \approx 0.8862\sqrt{\theta}$ vs.\ $0.8750\sqrt{\theta}$.
+
+\section*{Chapter~\ref{ch:v2-resolvent}: Resolvents, Erlangization, and Analytic Laplace Inversion}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch3-1}.}
+In~(a), the characteristic polynomial of the adjoint ODE is $\frac{1}{2}\sigma^2 r^2 - \mu r - q = 0$, giving roots $\gamma_- > 0$ (used on $z < 0$) and $-\beta_+ < 0$ (used on $z > 0$). In~(c), use $\int_0^\infty z e^{-\beta_+ z}\,\dd z = \beta_+^{-2}$ and $\int_0^\infty z^2 e^{-\beta_+ z}\,\dd z = 2\beta_+^{-3}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch3-2}.}
+In~(a), $\Delta_n = \frac{T}{n}\sum_{j=1}^n (\xi_j - 1)$ gives $\Ex{\Delta_n^3} = \frac{2T^3}{n^2}$ and $\Ex{\Delta_n^4} = \frac{T^4}{n^4}(9n + 3n(n-1)) = \frac{3T^4}{n^2} + \frac{6T^4}{n^3}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch3-3}.}
+In~(b), apply $\cR_p$ on the left and $\cR_q$ on the right to $(q - \cL) - (p - \cL) = (q - p)\,\mathrm{id}$. In~(c), use $\norm{(q_0 - q)\cR_{q_0}} \le |q_0 - q|/q_0 < 1$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch3-4}.}
+In~(a), substitute $e^{\lambda x}$ into $\frac{1}{2}\sigma^2\lambda^2 + \mu\lambda - q = 0$ and keep the positive root $\beta_+(q) > 0$ for boundedness as $x \to -\infty$. In~(c), notice $\lim_{q\downarrow 0}\sqrt{\mu^2 + 2\sigma^2 q} = |\mu|$.
+
+\section*{Chapter~\ref{ch:v2-wh}: Operator Wiener--Hopf Factorization for Two-Sided Jumps}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch4-1}.}
+In~(a), $\lim_{q\downarrow 0}\gamma_-(q) = (\mu + |\mu|)/\sigma^2$. In~(b), for $y \le k_H$, $(\cE_Q^+ \one_{(k_H,\infty)})(y) = e^{-\beta_+(k_H - y)}$; convolve with $\gamma_- e^{-\gamma_-(x-y)}\,\one_{(0, x)}(y)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch4-2}.}
+In~(a), $(\eta_- + \beta)(\Psi(\beta) - q) = 0$ is a cubic with signs $-\infty, +\infty, -\infty, +\infty$ at $-\infty, -\eta_-^+, 0, +\infty$. In~(c), with no upward jumps, $X$ crosses any positive level continuously, so $\overline{X}_{e_q}$ is memoryless.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch4-3}.}
+In~(a), $e^{-\eta_-(y+u)}/e^{-\eta_- y} = e^{-\eta_- u}$ cancels $y$ identically. In~(b), the Mills ratio $\bar{\Phi}(y + u)/\bar{\Phi}(y)$ decays like $e^{-yu - u^2/2}$ and depends strongly on $y$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch4-4}.}
+In~(a), $\overline{X}_{e_q} + \widetilde{\underline{X}}_{e_q} \stackrel{d}{=} X_{e_q}$ is symmetric in its two independent summands. In~(c), $\Ex{W_t^+} = \sqrt{t/(2\pi)}$ and $\int_0^\infty t^{-1/2} e^{-qt}\,\dd t = \sqrt{\pi/q}$.
+
+\section*{Chapter~\ref{ch:v2-spectral}: Sturm--Liouville Spectral Expansions}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch5-1}.}
+In~(a), $-\int \frac{2\alpha_r(\bar{r} - r)}{\xi_r^2 r}\,\dd r = -\gamma\ln r + \beta r$, giving $s(r) \propto r^{-\gamma} e^{\beta r}$. In~(b)--(c), substitute $r = \frac{1}{4}\xi_r^2 y^2$ into $\eta(r) = b/a - \frac{1}{2}a'$ and apply \eqref{eq:v2-potential}.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch5-2}.}
+In~(c), $\int_0^L (L - 2x)^2\,\dd x = L^3/3$ and $2\int_0^L x^2(L - x)^2\,\dd x = L^5/15$, giving ratio $5/L^2 \approx 5.000/L^2$ vs.\ $\pi^2/(2L^2) \approx 4.935/L^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch5-3}.}
+In~(a), compute $(\sqrt{m})'/\sqrt{m} = -\kappa(y-\theta)/\sigma_y^2$ and $(\sqrt{m})''/\sqrt{m} = \kappa^2(y-\theta)^2/\sigma_y^4 - \kappa/\sigma_y^2$. In~(b), write $-\cL^M f = -\frac{\sigma_y^2}{2m}(m f')' + e^y f$ before integrating by parts.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch5-4}.}
+In~(a), apply $[A, A^\dagger]$ to a test function $\phi$: $(\partial_y + y)(-\partial_y + y)\phi = (-\partial_{yy} + y^2 + 1)\phi$ while $(-\partial_y + y)(\partial_y + y)\phi = (-\partial_{yy} + y^2 - 1)\phi = 2\cH\phi$.
+
+\section*{Chapter~\ref{ch:v2-malliavin}: Malliavin Calculus on Path Space}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch6-1}.}
+In~(a), $D_t(W_T^4) = 4W_T^3$ and expand $W_T^3 = (W_t + \Delta)^3$ with $\Delta \sim \mathcal{N}(0, T-t)$ independent of $\cF_t$. In~(b), $D_t F = W_T$, $\Ex[_t]{W_T} = W_t$, and $\norm{F}_{1,2}^2 = \frac{1}{2}T^2 + T^2 = \frac{3}{2}T^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch6-2}.}
+In~(a), $F = W_T^2$ has $D_t F = 2W_T$, so \eqref{eq:v2-skorokhod-pullout} gives $W_T^2\cdot W_T - \int_0^T 2W_T\,\dd t$. In~(c), $\Var(\delta(u)) = \Ex{(W_T^3 - 2TW_T)^2} = (15 - 12 + 4)T^3 = 7T^3 > 3T^3$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch6-3}.}
+In~(a), $D_t F = h(t)$ is deterministic and $\delta(u) = W(h)/\norm{h}_H^2 = F/\norm{h}_H^2$. In~(b), $\Ex{W_T^{-2}} = \int_{\R} z^{-2}(2\pi T)^{-1/2} e^{-z^2/(2T)}\,\dd z = +\infty$ because $z^{-2}$ is non-integrable at $0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch6-4}.}
+In~(a), $Y_t = e^{-\kappa t}$. In~(b), equality in Cauchy--Schwarz forces $a^*(t)e^{-\kappa t} = c\,e^{\kappa t}$, so $a^*(t) = c e^{2\kappa t}$, normalized by $\int_0^T a^*(t)\,\dd t = 1$.
+
+\section*{Chapter~\ref{ch:v2-ldp}: Large Deviations and Short-Time Geometry}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch7-1}.}
+In~(a), $\psi'(z) = \frac{p e^z}{1 - p + p e^z} = x$ solves directly to $e^{z^*} = \frac{x(1-p)}{p(1-x)}$. In~(b), evaluate $e^{z^* y - \psi(z^*)}$ at $y = 0$ and $y = 1$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch7-2}.}
+In~(b), the general solution of $\ddot{\varphi} = \kappa^2\varphi$ with $\varphi(0) = 0$ is $C\sinh(\kappa t)$; substitute into $\frac{1}{2}\int_0^1 (\dot{\varphi} + \kappa\varphi)^2\,\dd t = \frac{1}{2}C^2\kappa^2\int_0^1 e^{2\kappa t}\,\dd t$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch7-3}.}
+In~(a), $a = \varphi(\tau) - \varphi(0) = \int_0^\tau \dot{\varphi}(t)\,\dd t$, so Cauchy--Schwarz gives $a^2 \le \tau\int_0^\tau \dot{\varphi}^2\,\dd t \le 2\tau I(\varphi)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch7-4}.}
+In~(a), $y(k) = \frac{e^{(1-\beta)k} - 1}{\sigma_0(1-\beta)}$. In~(c), simplify $\frac{\sqrt{a(0)a(k)}}{\sigma_0(k)} = \frac{e^{(\beta-1)k/2}(e^{(1-\beta)k} - 1)}{(1-\beta)k} = \frac{\sinh(\frac{1-\beta}{2}k)}{\frac{1-\beta}{2}k}$.
+
+\section*{Chapter~\ref{ch:v2-control}: Stochastic Control, HJB, and Impulse QVI}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch8-1}.}
+In~(b), $\dd w(s, X_s) = \bigl(\dot{p} X_s^2 + \dot{\psi} + 2p X_s\alpha_s + \sigma^2 p\bigr)\,\dd s + 2p\sigma X_s\,\dd W_s$; substitute $\dot{p} = p^2 - q$ and $\dot{\psi} = -\sigma^2 p$ to complete the square $(p X_s + \alpha_s)^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-2}.}
+In~(b), if $v$ has a local minimum at $x_0$, $\varphi \equiv v(x_0)$ touches $v$ from below with $|\varphi'(x_0)| - 1 = -1 < 0$. In~(c), the maximum of $v - \psi_\varepsilon^\pm$ cannot occur in $(-1, 1)$ since $|(\psi_\varepsilon^\pm)'| = 1 + \varepsilon > 1$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-3}.}
+In~(b), on $[0, h]$, $u''(x) = -2x/\sigma^2$ with $u'(0) = 0, u(h) = 0$ solves to $u(x) = (h^3 - x^3)/(3\sigma^2)$. In~(c), set $g'(h) = -2c_{\mathrm{fix}}\sigma^2 h^{-3} + \frac{1}{3}r_{\mathrm{hold}} = 0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-4}.}
+In~(a), for TWAP integrate $\frac{1}{2}\kappa_{\mathrm{ow}}(X_0/T)^2 \int_0^T\int_0^T e^{-\rho|t-s|}\,\dd s\,\dd t$. In~(b), use $e^{-z} > 1 - z + \frac{1}{2}z^2 - \frac{1}{6}z^3$ and check $(2 + z)(z - 1 + e^{-z}) > z^2$ by differentiating twice.
+
+\section*{Chapter~\ref{ch:v2-bsde}: Backward SDEs and Nonlinear $g$-Expectations}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch9-1}.}
+In~(a), under $\QQ$ ($\dd\QQ/\dd\PP = \exp[-\theta W_T - \frac{1}{2}\theta^2 T]$), $\widetilde{W}_t = W_t + \theta t$ is a $\QQ$-Brownian motion, so $\Ex[^{\QQ}_t]{W_T} = W_t - \theta(T - t)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch9-2}.}
+In~(a), $(c, \bzero)$ solves \eqref{eq:v2-bsde} when $g(s, \bzero) \equiv 0$; for translation invariance, $(Y^\xi + c, \bm{Z}^\xi)$ solves the BSDE for $\xi + c$. In~(c), write $\kappa|z| = \sup_{|\theta|\le\kappa} \theta z$ and invoke Proposition~\ref{prop:v2-bsde-comp}(i)--(ii).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch9-3}.}
+In~(a), expand $e^{-s_f^+ T} = 1 - s_f^+ T + \frac{1}{2}(s_f^+ T)^2 - O((s_f^+ T)^3)$. In~(c), $s_f^+ > s_f^-$ implies $e^{-s_f^+ T} < e^{-s_f^- T}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch9-4}.}
+In~(b), H\"older's inequality gives $\Ex{e^{\gamma(\lambda\xi_1 + (1-\lambda)\xi_2)}} \le (\Ex{e^{\gamma\xi_1}})^\lambda(\Ex{e^{\gamma\xi_2}})^{1-\lambda}$; take $\gamma^{-1}\ln$ of both sides. For $\gamma \to \infty$, use $\norm{e^\xi}_{L^\gamma} \to \norm{e^\xi}_{L^\infty}$.
+
+\section*{Chapter~\ref{ch:v2-mckean}: McKean--Vlasov, Gy\"ongy, and Martingale OT}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch10-1}.}
+In~(a), $\Ex{(X - Y)^2} = (m_1 - m_2)^2 + \sigma_1^2 + \sigma_2^2 - 2\Cov(X, Y)$ and $\Cov(X, Y) \le \sigma_1\sigma_2$. In~(b), use $X = m_1 + \sigma_1 Z$, $Y = m_2 + \sigma_2 Z$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch10-2}.}
+In~(a), $\Delta_t^i = \kappa\sigma\int_0^t e^{-\kappa(t-u)}\bigl(\int_0^u \dd\bar{W}_s^N\bigr)\dd u$; exchange the order of integration. In~(b), $\Var(\bar{W}_s^N) = s / N$ so $\dd\langle\bar{W}^N\rangle_s = \dd s / N$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch10-3}.}
+In~(a), substitute $\sigma_{\mathrm{Dup}}^2(t, S_t) = L(t, S_t)^2\,\Ex{V_t \mid S_t}$ and apply the tower property.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch10-4}.}
+In~(c), take $h(x) = x - m_1$: under $Y = T(X)$, $\Ex{h(X)(Y - X)} = \bigl(\frac{\sigma_2}{\sigma_1} - 1\bigr)\sigma_1^2 = \sigma_1(\sigma_2 - \sigma_1) > 0$.

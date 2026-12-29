@@ -1,0 +1,558 @@
+\chapter{Two-Parameter Germs and Stochastic Sewing in \texorpdfstring{$L^2$}{L2}}\label{ch:sewing}
+\chaptermark{Two-Parameter Germs and Stochastic Sewing}
+
+A classical stochastic integral $\int_0^T Y_s\,\dd X_s$ is built as a limit of Riemann sums $\sum_i Y_{t_i}(X_{t_{i+1}} - X_{t_i})$. Each summand is a function of two time instants, $A_{s,t} = Y_s(X_t - X_s)$, which we call a \emph{two-parameter germ} (or simply a \emph{germ}). This chapter establishes a general criterion on $A$ guaranteeing that the sums $\sum_i A_{t_i, t_{i+1}}$ converge as the mesh shrinks to zero, without assuming that $A_{s,t}$ is a linear product or that $X$ is a martingale. The same criterion gives rigorous meaning to first-order equality of germs, so heuristic rules such as $(\dd W)^2 = \dd t$ become exact identities.
+
+The entire convergence mechanism hinges on one object: the \emph{additive defect}
+\begin{equation}\label{eq:defect-def}
+  \delta A_{s,u,t} \defeq A_{s,t} - A_{s,u} - A_{u,t}, \qquad 0 \le s \le u \le t \le T,
+\end{equation}
+which measures how far $A$ deviates from telescoping when the interval $[s,t]$ is split at an intermediate point $u$.
+
+\section{Three Motivating Computations}\label{sec:three}
+
+Before introducing any abstract space, let us compute $\delta A_{s,u,t}$ explicitly on three elementary one-dimensional stochastic processes and track both its conditional expectation and its $L^2$ norm.
+
+\begin{example}[Squares of Brownian increments]\label{ex:brown}
+Let $W$ be a standard real Brownian motion and set $A_{s,t} = (W_t - W_s)^2$ for $s \le t$. Along a partition $0 = t_0 < \dots < t_n = T$ with step sizes $r_i = t_{i+1} - t_i$, the sum $S_n = \sum_{i=0}^{n-1} (W_{t_{i+1}} - W_{t_i})^2$ has independent terms with $(W_{t_{i+1}}-W_{t_i})^2 / r_i \sim \chi^2_1$. Hence we know its exact moments explicitly:
+\[
+  \Ex{S_n} = \sum_{i=0}^{n-1} r_i = T, \qquad
+  \Var(S_n) = \sum_{i=0}^{n-1} 2 r_i^2 \le 2T \max_i r_i \longrightarrow 0.
+\]
+Thus $S_n \to T$ in $L^2(\Omega)$ as $\max_i r_i \to 0$. Now compute the additive defect \eqref{eq:defect-def}:
+\[
+  \delta A_{s,u,t} = \bigl((W_u - W_s) + (W_t - W_u)\bigr)^2 - (W_u - W_s)^2 - (W_t - W_u)^2 = 2(W_u - W_s)(W_t - W_u).
+\]
+Because $W_t - W_u$ is independent of $\cF_u$ and centered, the conditional expectation given $\cF_s$ vanishes identically:
+\[
+  \Ex[_s]{\delta A_{s,u,t}} = 2\,\Ex[_s]{(W_u - W_s)\,\Ex[_u]{W_t - W_u}} = 0.
+\]
+Meanwhile, its $L^2$ norm satisfies
+\[
+  \norm{\delta A_{s,u,t}}_2 = 2\sqrt{(u-s)(t-u)} \le t - s,
+\]
+using the arithmetic--geometric inequality $2\sqrt{ab} \le a+b$.
+\end{example}
+
+\begin{example}[Squares of Poisson increments]\label{ex:poisson}
+Let $N$ be a standard Poisson process of intensity $\lambda > 0$, and again choose the \emph{exact same} nonlinear function of the increment, $A_{s,t} = (N_t - N_s)^2$. On any sample path, $N$ has finitely many jumps of size $1$ on $[0,T]$. Once the partition mesh is smaller than the shortest inter-jump spacing, every increment $N_{t_{i+1}} - N_{t_i}$ is either $0$ or $1$, so $(N_{t_{i+1}} - N_{t_i})^2 = N_{t_{i+1}} - N_{t_i}$ and the sum equals $N_T$ exactly (mean $\lambda T$, variance $\lambda T$). For $s \le u \le t$, the additive defect is $\delta A_{s,u,t} = 2(N_u - N_s)(N_t - N_u)$. Using independence of increments:
+\[
+  \Ex[_s]{\delta A_{s,u,t}} = 2\lambda^2 (u-s)(t-u) \le \frac{\lambda^2}{2}(t-s)^2,
+\]
+and $\Ex{(\delta A_{s,u,t})^2} = 4\bigl(\lambda(u-s) + \lambda^2(u-s)^2\bigr)\bigl(\lambda(t-u) + \lambda^2(t-u)^2\bigr) \le C^2(t-s)^2$, so $\norm{\delta A_{s,u,t}}_2 \le C(t-s)$ with $C$ depending only on $\lambda$ and $T$.
+\end{example}
+
+The same quadratic function $x \mapsto x^2$ produces elapsed time $t$ for Brownian motion and the jump count $N_t$ for a Poisson process. Figure~\ref{fig:squares} displays both effects simultaneously on a sample path of $X_t = W_t + N_t$, together with the threshold estimator of Chapter~\ref{ch:integral} that separates the two components.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig01_squares_and_threshold.pdf}
+  \caption{(a)~Sample path of $X_t = W_t + N_t$ with jumps at $t \in \{0.27, 0.61, 0.83\}$. (b)~Convergence of quadratic sums $\sum (X_{t_{i+1}} - X_{t_i})^2$ across mesh sizes $2^{-4}$ and $2^{-7}$ toward the exact quadratic variation $[X,X]_t = t + N_t$. Retaining only increments with $|\Delta X| < a = 0.25$ isolates the continuous component $t$ (Example~\ref{ex:threshold}).}
+  \label{fig:squares}
+\end{figure}
+
+\begin{example}[The It\^o integral $\int W\,\dd W$]\label{ex:ito}
+Let $W$ be a real Brownian motion started at $0$ and define $A_{s,t} = W_s(W_t - W_s)$. Its additive defect is
+\[
+  \delta A_{s,u,t} = W_s(W_t - W_s) - W_s(W_u - W_s) - W_u(W_t - W_u) = -(W_u - W_s)(W_t - W_u).
+\]
+Again $\Ex[_s]{\delta A_{s,u,t}} = 0$ and $\norm{\delta A_{s,u,t}}_2 = \sqrt{(u-s)(t-u)} \le \frac{1}{2}(t-s)$. As the mesh shrinks, $\sum_i W_{t_i}(W_{t_{i+1}} - W_{t_i})$ converges in $L^2$ to $\cA_t = \frac{1}{2}(W_t^2 - t)$ (whose expectation is $0$ and variance is $\frac{1}{2}t^2$), and the discrepancy between the true increment and the germ is
+\[
+  \cA_t - \cA_s - A_{s,t} = \frac{1}{2}\bigl((W_t - W_s)^2 - (t-s)\bigr),
+\]
+which satisfies $\Ex[_s]{\cA_t - \cA_s - A_{s,t}} = 0$ and $\norm{\cA_t - \cA_s - A_{s,t}}_2 = (t-s)/\sqrt{2}$.
+\end{example}
+
+In all three examples, the additive defect $\delta A_{s,u,t}$ is small in two distinct ways:
+\begin{enumerate}
+  \item its \emph{conditional expectation} $\Ex[_s]{\delta A_{s,u,t}}$ decays strictly faster than $(t-s)^1$ (order $2$ or identically $0$);
+  \item its \emph{$L^2$ norm} $\norm{\delta A_{s,u,t}}$ decays strictly faster than $(t-s)^{1/2}$ (here order $1$).
+\end{enumerate}
+The main theorem of this chapter shows that these two exponent thresholds, strictly above $1$ for the predictable part and strictly above $1/2$ for the fluctuating part, suffice to construct a unique integral.
+
+\section{Hilbert-Space Framework and Almost-Orthogonal Sums}
+
+To keep the theory equally valid for classical random variables, random matrices, and free operators, we work in an abstract Hilbert space $\cH$ (real or complex) equipped with a non-decreasing family $(\EE_t)_{0 \le t \le T}$ of orthogonal projections:
+\[
+  \EE_s \EE_t = \EE_t \EE_s = \EE_s, \qquad 0 \le s \le t \le T.
+\]
+We say that a vector $z \in \cH$ is \emph{known at time $t$} (or \emph{$\cF_t$-adapted}) if $\EE_t z = z$. Two concrete instances cover the entire trilogy:
+\begin{itemize}
+  \item \emph{Classical probability (Volumes~I--II).} $\cH = L^2(\Omega, \cF, \PP)$ with a filtration $(\cF_t)_{0 \le t \le T}$ and conditional expectation $\Ex[_t]{z} = \Ex{z \mid \cF_t}$.
+  \item \emph{Noncommutative probability (Volume~III).} $\cH = L^2(\cM, \tau)$, where $\cM$ is a von Neumann algebra with a faithful normal tracial state $\tau$ and $\EE_t$ is the conditional expectation onto a subalgebra $\cM_t$ (including $N\times N$ random matrices with $\tau(\mathbf{M}) = \Ex{\tr_N(\mathbf{M})}$ and free variables).
+\end{itemize}
+Because the proofs in this chapter use \emph{only} the Hilbert inner product and the tower property $\EE_s\EE_t = \EE_s$, every theorem proved here transfers verbatim to Volume~III.
+
+\begin{definition}[Germ, sewability, and first-order equivalence]\label{def:germ}
+Let $\cH$ be a Hilbert space and $(\EE_t)_{0 \le t \le T}$ a non-decreasing family of orthogonal projections. A \emph{germ} in $\cH$ is a continuous map $(s,t) \mapsto A_{s,t}$, defined on the simplex $0 \le s \le t \le T$ with values in $\cH$, such that $A_{s,s} = 0$ and $\Ex[_t]{A_{s,t}} = A_{s,t}$ for all $s \le t$.
+
+A germ $A$ is called \emph{sewable} if there exist constants $C \ge 0$ and $\varepsilon > 0$ such that its additive defect $\delta A_{s,u,t} = A_{s,t} - A_{s,u} - A_{u,t}$ satisfies, for all $0 \le s \le u \le t \le T$,
+\begin{equation}\label{eq:sew-hyp}
+  \norm{\Ex[_s]{\delta A_{s,u,t}}} \le C(t-s)^{1+\varepsilon}, \qquad
+  \norm{\delta A_{s,u,t}} \le C(t-s)^{(1+\varepsilon)/2}.
+\end{equation}
+Two germs $A$ and $A'$ are \emph{equivalent to first order}, written $A \doteq A'$, if there exist $C \ge 0$ and $\varepsilon > 0$ such that, for all $0 \le s \le t \le T$,
+\begin{equation}\label{eq:equiv}
+  \norm{\Ex[_s]{A_{s,t} - A'_{s,t}}} \le C(t-s)^{1+\varepsilon}, \qquad
+  \norm{A_{s,t} - A'_{s,t}} \le C(t-s)^{(1+\varepsilon)/2}.
+\end{equation}
+\end{definition}
+
+First-order equivalence $\doteq$ is an equivalence relation compatible with linear combinations. The three computations of Section~\ref{sec:three} read simply
+\[
+  (W_t - W_s)^2 \doteq t - s, \qquad
+  (N_t - N_s)^2 \doteq N_t - N_s, \qquad
+  W_s(W_t - W_s) \doteq \tfrac{1}{2}(W_t^2 - t) - \tfrac{1}{2}(W_s^2 - s),
+\]
+or, in differential shorthand, $(\dd W)^2 = \dd t$, $(\dd N)^2 = \dd N$, and $W\,\dd W = \frac{1}{2}\dd(W^2 - t)$.
+
+Given a partition $\cS = \{s = t_0 < t_1 < \dots < t_n = t\}$ of $[s,t]$, we denote its mesh by $|\cS| \defeq \max_{0 \le i < n} (t_{i+1} - t_i)$. The entire probabilistic mechanism of the sewing theorem rests on the following elementary Pythagorean bound.
+
+\begin{lemma}[Sum of almost-orthogonal vectors]\label{lem:orth}
+Let $(\EE_t)$ be a non-decreasing family of orthogonal projections on $\cH$, let $t_0 < t_1 < \dots < t_n$, and let $D_0, \dots, D_{n-1} \in \cH$ satisfy $\Ex[_{t_{i+1}}]{D_i} = D_i$ for each $i$. Suppose that $\norm{\Ex[_{t_i}]{D_i}} \le a_i$ and $\norm{D_i} \le b_i$ for non-negative scalars $a_i, b_i$. Then
+\begin{equation}\label{eq:orth-bound}
+  \norm<Bigg>{\sum_{i=0}^{n-1} D_i} \le \sum_{i=0}^{n-1} a_i + \Biggl(\sum_{i=0}^{n-1} b_i^2\Biggr)^{1/2},
+  \qquad
+  \norm<Bigg>{\Ex[_{t_0}]<Bigg>{\sum_{i=0}^{n-1} D_i}} \le \sum_{i=0}^{n-1} a_i.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Decompose each term orthogonally as $D_i = \Ex[_{t_i}]{D_i} + D'_i$, where $D'_i = (I - \EE_{t_i})D_i$. Since $\EE_{t_i}$ is an orthogonal projection, $\norm{D'_i} \le \norm{D_i} \le b_i$, and $D'_i$ is known at time $t_{i+1}$. Whenever $i < j$, we have $t_{i+1} \le t_j$, so $D'_i = \EE_{t_j} D'_i$ while $\EE_{t_j} D'_j = 0$; by self-adjointness of $\EE_{t_j}$,
+\[
+  \langle D'_i, D'_j \rangle = \langle \EE_{t_j} D'_i, D'_j \rangle = \langle D'_i, \EE_{t_j} D'_j \rangle = 0.
+\]
+Hence the vectors $D'_0, \dots, D'_{n-1}$ are pairwise orthogonal, so
+\[
+  \norm<Bigg>{\sum_i D'_i}^2 = \sum_i \norm{D'_i}^2 \le \sum_i b_i^2.
+\]
+Applying the triangle inequality to $\sum_i D_i = \sum_i \Ex[_{t_i}]{D_i} + \sum_i D'_i$ yields the first inequality of \eqref{eq:orth-bound}. The second follows from the tower property $\Ex[_{t_0}]{D_i} = \Ex[_{t_0}]{\Ex[_{t_i}]{D_i}}$ and contractivity of $\EE_{t_0}$.
+\end{proof}
+
+Lemma~\ref{lem:orth} explains the two critical exponents $1$ and $1/2$. Over $n \approx T/r$ intervals of length $r$, predictable terms add in $L^1$ ($n \cdot r^p \approx T r^{p-1} \to 0$ iff $p > 1$), whereas orthogonal martingale differences add in variance ($\bigl(\sum r^{2q}\bigr)^{1/2} \approx T^{1/2} r^{q-1/2} \to 0$ iff $q > 1/2$). Figure~\ref{fig:sewing-geom} illustrates the dyadic splitting geometry and this $(p,q)$ convergence region.
+
+\begin{workedexample}{Checking Almost-Orthogonality on a Dyadic Refinement}\label{wex:ch1-orth}
+To see Lemma~\ref{lem:orth} working concretely on a small grid, take the It\^o germ $A_{s,t} = W_s(W_t - W_s)$ on $[0,1]$ and compare its Riemann sum $\Sigma_1$ on the $2$-step grid $\bigl\{0, \frac{1}{2}, 1\bigr\}$ against its refinement $\Sigma_2$ on the $4$-step grid $\bigl\{0, \frac{1}{4}, \frac{1}{2}, \frac{3}{4}, 1\bigr\}$.
+
+\emph{Step 1: Express the refinement difference via defects.} Splitting $\bigl[0,\frac{1}{2}\bigr]$ at $\frac{1}{4}$ and $\bigl[\frac{1}{2}, 1\bigr]$ at $\frac{3}{4}$ gives
+\[
+  \Sigma_1 - \Sigma_2 = \delta A_{0, 1/4, 1/2} + \delta A_{1/2, 3/4, 1} = D_0 + D_1,
+\]
+where Example~\ref{ex:ito} identifies each defect explicitly:
+\[
+  D_0 = -(W_{1/4} - W_0)(W_{1/2} - W_{1/4}), \qquad
+  D_1 = -(W_{3/4} - W_{1/2})(W_1 - W_{3/4}).
+\]
+
+\emph{Step 2: Verify the orthogonality conditions.} Clearly $D_0$ is $\cF_{1/2}$-measurable and $D_1$ is $\cF_1$-measurable. By independence of Brownian increments,
+\[
+  \Ex[_0]{D_0} = 0, \qquad
+  \Ex[_{1/2}]{D_1} = -\Ex[_{1/2}]{(W_{3/4} - W_{1/2})\,\Ex[_{3/4}]{W_1 - W_{3/4}}} = 0,
+\]
+so both predictable bounds vanish ($a_0 = a_1 = 0$). By the tower property,
+\[
+  \langle D_0, D_1 \rangle = \Ex{D_0 D_1} = \Ex{D_0\,\Ex[_{1/2}]{D_1}} = 0.
+\]
+
+\emph{Step 3: Compare Pythagorean vs.\ triangle bounds.} Using $\Ex{(W_v - W_u)^2} = v - u$, we have
+\[
+  \norm{D_0}_2 = \sqrt{\tfrac{1}{4}\cdot\tfrac{1}{4}} = \frac{1}{4}, \qquad
+  \norm{D_1}_2 = \sqrt{\tfrac{1}{4}\cdot\tfrac{1}{4}} = \frac{1}{4}.
+\]
+Because $D_0 \perp D_1$, Lemma~\ref{lem:orth} holds with equality:
+\[
+  \norm{\Sigma_1 - \Sigma_2}_2 = \sqrt{\norm{D_0}_2^2 + \norm{D_1}_2^2} = \sqrt{\frac{1}{16} + \frac{1}{16}} = \frac{\sqrt{2}}{4} \approx 0.3536.
+\]
+By contrast, the ordinary triangle inequality gives $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$. Repeating this step across $2^n$ intervals of length $r_n = 2^{-n}$ yields $\norm{\Sigma_n - \Sigma_{n+1}}_2 = \sqrt{2^n (r_n/2)^4} = \frac{1}{2} 2^{-n/2}$, which forms a convergent geometric series---whereas the naive triangle sum $2^n (r_n/2)^2 = \frac{1}{4}$ fails to decay at all.
+\end{workedexample}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.95, transform shape]
+  % Left panel: Additive defect and dyadic refinement
+  \begin{scope}[xshift=0cm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (-0.25, 2.55) {(a) Additive defect $\delta A_{s,u,t}$ and dyadic scales};
+    \draw[->, black!70] (-0.1, 0) -- (4.7, 0) node[right] {$t$};
+    \foreach \x/\l in {0/s, 2.0/u, 4.3/t} {
+      \fill[covernavy] (\x, 0) circle (1.4pt);
+      \node[below=2pt] at (\x, 0) {$\l$};
+    }
+    \draw[diagblue, line width=1.15pt] (0,0) .. controls (1.1, 1.95) and (3.2, 1.95) .. (4.3,0)
+      node[midway, above, text=diagblue] {$A_{s,t}$};
+    \draw[diagrust, densely dashed, line width=1.05pt] (0,0) .. controls (0.55, 0.88) and (1.45, 0.88) .. (2.0,0)
+      node[midway, below=1pt, text=diagrust] {$A_{s,u}$};
+    \draw[diagrust, densely dashed, line width=1.05pt] (2.0,0) .. controls (2.65, 0.95) and (3.65, 0.95) .. (4.3,0)
+      node[midway, below=1pt, text=diagrust] {$A_{u,t}$};
+    \draw[<->, diagteal, thick] (2.15, 0.78) -- (2.15, 1.40)
+      node[midway, right=2pt, text=diagteal] {$\delta A_{s,u,t}$};
+
+    % Dyadic stack underneath
+    \foreach \k/\n/\y in {0/1/-1.05, 1/2/-1.65, 2/4/-2.25} {
+      \draw[black!45] (0, \y) -- (4.2, \y);
+      \pgfmathsetmacro{\w}{4.2/\n}
+      \foreach \i in {1,...,\n} {
+        \draw[diagblue, line width=0.8pt] ({(\i-1)*\w}, \y)
+          .. controls ({(\i-1)*\w + 0.25*\w}, {\y + 0.10*\w + 0.10})
+          and ({\i*\w - 0.25*\w}, {\y + 0.10*\w + 0.10}) .. ({\i*\w}, \y);
+        \fill[covernavy] ({(\i-1)*\w}, \y) circle (0.9pt);
+        \fill[covernavy] ({\i*\w}, \y) circle (0.9pt);
+      }
+      \node[right, font=\scriptsize] at (4.25, \y) {$\Sigma_{\k}$};
+    }
+    \node[font=\scriptsize, text=black!65, anchor=west] at (0, -2.62)
+      {$\Sigma_n - \Sigma_{n+1} = \sum_{2^n} \delta A$ (Pythagorean sum)};
+  \end{scope}
+
+  % Right panel: (p, q) phase diagram for Theorem 1.5
+  \begin{scope}[xshift=7.0cm, yshift=-2.15cm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (-0.15, 4.70) {(b) Convergence region in $(p, q)$};
+    % Axes: p from 0 to 2.2 (x: 0..4.6), q from 0 to 1.6 (y: 0..3.6)
+    % Scale: x = 2.0 * p, y = 2.2 * q
+    \fill[diagteal!12] (2.0, 1.1) rectangle (4.7, 3.8);
+    \fill[diagrust!8] (0, 0) rectangle (2.0, 3.8);
+    \fill[diagrust!8] (2.0, 0) rectangle (4.7, 1.1);
+    \draw[->, thick] (0, 0) -- (4.9, 0) node[right] {$p$ (drift)};
+    \draw[->, thick] (0, 0) -- (0, 4.0) node[above] {$q$ (norm)};
+    \draw[diagrust, densely dashed, thick] (2.0, 0) -- (2.0, 3.85);
+    \draw[diagrust, densely dashed, thick] (0, 1.1) -- (4.75, 1.1);
+    \draw[diagblue!45, densely dotted, line width=0.8pt] (2.0, 1.1) -- (4.2, 3.52);
+    \node[below, font=\scriptsize] at (2.0, 0) {$1$};
+    \node[below, font=\scriptsize] at (4.0, 0) {$2$};
+    \node[left, font=\scriptsize] at (0, 1.1) {$\tfrac{1}{2}$};
+    \node[left, font=\scriptsize] at (0, 2.2) {$1$};
+    \node[left, font=\scriptsize] at (0, 3.3) {$\tfrac{3}{2}$};
+
+    \node[font=\scriptsize\bfseries, text=diagteal, align=center, fill=diagteal!12, inner sep=1.5pt] at (3.35, 3.38)
+      {Sewable\\[-1pt]rate $|\cS|^{\min(p-1,\,q-\frac{1}{2})}$};
+    \node[font=\scriptsize, text=diagrust, align=center] at (1.0, 2.45)
+      {Drift diverges\\[-1pt]($p \le 1$)};
+    \node[font=\scriptsize, text=diagrust, align=center] at (3.45, 0.52)
+      {Variance diverges ($q \le \tfrac{1}{2}$)};
+
+    \fill[covernavy] (4.48, 2.34) circle (1.7pt);
+    \node[left=2pt, font=\scriptsize, fill=diagteal!12, inner sep=1pt] at (4.48, 2.34) {It\^o ($p=\infty, q=1$)};
+    \fill[covernavy] (4.48, 1.50) circle (1.7pt);
+    \node[left=2pt, font=\scriptsize, fill=diagteal!12, inner sep=1pt] at (4.48, 1.50) {Local time ($q=\tfrac{3}{4}$)};
+    \fill[covernavy] (2.55, 1.92) circle (1.7pt);
+    \node[right=2pt, font=\scriptsize, fill=diagteal!12, inner sep=1pt] at (2.55, 1.92) {$C^\theta$ drift};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a)~The additive defect $\delta A_{s,u,t} = A_{s,t} - A_{s,u} - A_{u,t}$ and dyadic refinement $\Sigma_n \to \Sigma_{n+1}$. (b)~The stochastic sewing convergence region. The predictable defect exponent $p$ must exceed $1$ and the $L^2$-norm exponent $q$ must exceed $1/2$, which gives the global convergence rate $|\cS|^{\min(p-1,\,q-1/2)}$.}
+\label{fig:sewing-geom}
+\end{figure}
+
+\section{The Hilbert-Space Stochastic Sewing Theorem}
+
+\begin{theorem}[Hilbert-space stochastic sewing]\label{th:sewing}
+Let $\cH$ be a Hilbert space, $(\EE_t)_{0 \le t \le T}$ a non-decreasing family of orthogonal projections on $\cH$, and $A$ a sewable germ; that is, there exist $C \ge 0$ and $\varepsilon > 0$ such that, for all $0 \le s \le u \le t \le T$,
+\[
+  \norm{\Ex[_s]{\delta A_{s,u,t}}} \le C(t-s)^{1+\varepsilon}, \qquad
+  \norm{\delta A_{s,u,t}} \le C(t-s)^{(1+\varepsilon)/2}.
+\]
+Then there exists a unique map $\cA : [0,T] \to \cH$ satisfying $\cA_0 = 0$, $\Ex[_t]{\cA_t} = \cA_t$ for all $t \in [0,T]$, and such that, for some constant $K$ and all $0 \le s \le t \le T$,
+\begin{equation}\label{eq:sew-concl}
+  \norm{\Ex[_s]{\cA_t - \cA_s - A_{s,t}}} \le K(t-s)^{1+\varepsilon}, \qquad
+  \norm{\cA_t - \cA_s - A_{s,t}} \le K(t-s)^{(1+\varepsilon)/2}.
+\end{equation}
+The map $\cA$ is continuous, and $K$ may be chosen to depend only on $C$, $\varepsilon$, and $T$. The map $\cA$ is also the $L^2$-limit of Riemann sums of $A$; for every partition $\cS = \{s = t_0 < \dots < t_n = t\}$ of $[s,t]$,
+\begin{equation}\label{eq:riemann}
+  \norm<Bigg>{\cA_t - \cA_s - \sum_{i=0}^{n-1} A_{t_i, t_{i+1}}}
+  \le K\bigl((t-s)|\cS|^{\varepsilon} + (t-s)^{1/2}|\cS|^{\varepsilon/2}\bigr).
+\end{equation}
+\end{theorem}
+
+We call $\cA$ the \emph{sewing} (or \emph{integral}) of $A$ and write $\cA_t = \int_0^t A$. Writing $\dd\cA$ for the exact additive germ $(s,t) \mapsto \cA_t - \cA_s$, the estimate \eqref{eq:sew-concl} reads $A \doteq \dd\cA$, so every sewable germ is equivalent to first order to the increments of a \emph{unique} adapted process.
+
+\begin{proof}
+Throughout the proof, $K$ denotes a constant depending only on $C$, $\varepsilon$, and $T$, allowed to change from line to line.
+
+\emph{Uniqueness.} Suppose $\cA$ and $\cA'$ both satisfy \eqref{eq:sew-concl}, and set $D = \cA - \cA'$. Then $\norm{\Ex[_s]{D_t - D_s}} \le 2K(t-s)^{1+\varepsilon}$ and $\norm{D_t - D_s} \le 2K(t-s)^{(1+\varepsilon)/2}$. Dividing $[s,t]$ into $n$ equal subintervals of length $r = (t-s)/n$ and applying Lemma~\ref{lem:orth} to $D_{t_{i+1}} - D_{t_i}$ yields
+\[
+  \norm{D_t - D_s} \le 2K\bigl(n r^{1+\varepsilon} + (n r^{1+\varepsilon})^{1/2}\bigr) \longrightarrow 0 \qquad (n \to \infty).
+\]
+
+\emph{Construction on dyadic grids.} Let $r_n = T 2^{-n}$ and $\cD_n = \{k r_n : 0 \le k \le 2^n\}$. For $t \in \cD_m$ and $n \ge m$, let $\cA^n_t$ be the sum of $A_{a,b}$ over consecutive intervals $[a,b]$ of $\cD_n$ contained in $[0,t]$. For $s < t$ in $\cD_m$, the difference $(\cA^n_t - \cA^n_s) - (\cA^{n+1}_t - \cA^{n+1}_s)$ equals the sum of the $(t-s)/r_n$ defects $\delta A_{a,c,b}$ over intervals $[a,b]$ of $\cD_n$ in $[s,t]$, where $c = (a+b)/2$. Lemma~\ref{lem:orth} gives
+\begin{equation}\label{eq:dyad}
+\begin{gathered}
+  \bignorm{(\cA^n_t - \cA^n_s) - (\cA^{n+1}_t - \cA^{n+1}_s)}
+  \le C\bigl((t-s)r_n^{\varepsilon} + (t-s)^{1/2}r_n^{\varepsilon/2}\bigr), \\
+  \bignorm{\Ex[_s]{(\cA^n_t - \cA^n_s) - (\cA^{n+1}_t - \cA^{n+1}_s)}}
+  \le C(t-s)r_n^{\varepsilon}.
+\end{gathered}
+\end{equation}
+Because $\sum_{n \ge 0} r_n^{\varepsilon/2} < \infty$, the sequence $(\cA^n_t)_{n \ge m}$ is Cauchy in $\cH$ and converges to a limit $\cA_t$ satisfying $\Ex[_t]{\cA_t} = \cA_t$. Whenever $s < t$ are consecutive points of $\cD_m$, we have $\cA^m_t - \cA^m_s = A_{s,t}$, and summing \eqref{eq:dyad} over $n \ge m$ with $t-s = r_m$ yields \eqref{eq:sew-concl} for such dyadic pairs.
+
+\emph{Arbitrary dyadic pairs.} Let $s < t$ lie in $\bigcup_n \cD_n$, and choose the smallest integer $m$ such that $[s,t]$ contains an interval of $\cD_m$. It contains at most two such intervals (any three consecutive intervals of $\cD_m$ contain an interval of $\cD_{m-1}$); let $[u,v]$ be their union. Binary expansion of $t - v < r_m$ produces points $v = v_0 < v_1 < \dots < v_p = t$ such that each $[v_j, v_{j+1}]$ belongs to a dyadic grid of strictly decreasing step $r_{k_j}$ ($k_j > m$), with $t - v_j \le 2 r_{k_j}$. Doing the same on the left with $u = u_0 > u_1 > \dots > u_q = s$, the definition of the defect yields
+\begin{align*}
+  A_{s,t} &= A_{s,u} + A_{u,v} + A_{v,t} + \delta A_{s,u,t} + \delta A_{u,v,t}, \\
+  A_{v,t} &= \sum_j A_{v_j, v_{j+1}} + \sum_j \delta A_{v_j, v_{j+1}, t}, \qquad
+  A_{s,u} = \sum_j A_{u_{j+1}, u_j} + \sum_j \delta A_{s, u_{j+1}, u_j},
+\end{align*}
+and $A_{u,v}$ splits similarly if $[u,v]$ consists of two intervals. The top-level defects span at most $t - s \le 4 r_m$, while each indexed defect spans at most $2 r_{k_j}$. Their norms form a geometric series bounded by $K r_m^{(1+\varepsilon)/2}$, and their projections under $\EE_s = \EE_s \EE_{v_j}$ form a geometric series bounded by $K r_m^{1+\varepsilon}$. Summing \eqref{eq:sew-concl} over the covering dyadic intervals (at most two per level $k \ge m$) and using $r_m \le t-s$ establishes \eqref{eq:sew-concl} for all dyadic pairs $s < t$.
+
+\emph{Continuous extension.} Since $\norm{\cA_t - \cA_s} \le \norm{A_{s,t}} + K(t-s)^{(1+\varepsilon)/2}$ and $A$ is uniformly continuous on $\{s \le t\}$ with $A_{s,s} = 0$, $\cA$ is uniformly continuous on the dyadics and extends continuously to $[0,T]$. Approaching $t$ from below by dyadics gives $\Ex[_t]{\cA_t} = \cA_t$. The norm bound in \eqref{eq:sew-concl} passes immediately to the limit; for the conditional bound, take dyadics $s_n \downarrow s$ and $t_n \to t$ and use $\EE_s = \EE_s \EE_{s_n}$ before passing to the limit.
+
+\emph{Arbitrary partitions.} Apply Lemma~\ref{lem:orth} to $D_i = \cA_{t_{i+1}} - \cA_{t_i} - A_{t_i, t_{i+1}}$ with $a_i = K(t_{i+1}-t_i)^{1+\varepsilon}$ and $b_i = K(t_{i+1}-t_i)^{(1+\varepsilon)/2}$. Since $\sum_i (t_{i+1}-t_i)^{1+\varepsilon} \le (t-s)|\cS|^{\varepsilon}$, \eqref{eq:riemann} follows.
+\end{proof}
+
+\begin{remark}[Sharpness of the exponents $1$ and $1/2$]
+Setting $\varepsilon = 0$ in either condition destroys convergence. The deterministic germ $A_{s,t} = (t-s)\ln\frac{1}{t-s}$ has defect of order $t-s$ ($p = 1$), yet its uniform mesh-$r$ sums equal $T\ln\frac{1}{r} \to \infty$. Similarly, for Brownian motion $W$, the germ $A_{s,t} = (W_t - W_s)\ln\frac{1}{t-s}$ satisfies $\Ex[_s]{\delta A_{s,u,t}} = 0$ ($p = \infty$) and $\norm{\delta A_{s,u,t}} \le C(t-s)^{1/2}$ ($q = 1/2$), yet its uniform sums equal $W_T \ln\frac{1}{r}$ and diverge in $L^2$. Exercise~\ref{ex:ch1-4} verifies both boundary failures explicitly.
+\end{remark}
+
+\begin{workedexample}{Sewing $\int_0^t W_s^2\,\dd W_s$ Directly by First-Order Equivalence}\label{wex:ch1-cubic}
+Let us prove the classical identity
+\[
+  \int_0^t W_s^2\,\dd W_s = \frac{1}{3}W_t^3 - \int_0^t W_r\,\dd r
+\]
+purely from Definition~\ref{def:germ} and Theorem~\ref{th:sewing}, without appealing to It\^o's formula.
+
+\emph{Step 1: Expand the remainder $R_{s,t} = \cA_t - \cA_s - A_{s,t}$.} Put $A_{s,t} = W_s^2(W_t - W_s)$, $\cA_t = \frac{1}{3}W_t^3 - \int_0^t W_r\,\dd r$, and $\Delta = W_t - W_s$. Writing $W_t = W_s + \Delta$ and expanding $(W_s + \Delta)^3 = W_s^3 + 3W_s^2\Delta + 3W_s\Delta^2 + \Delta^3$ gives
+\begin{align*}
+  R_{s,t}
+  &= \frac{1}{3}(W_t^3 - W_s^3) - \int_s^t W_r\,\dd r - W_s^2\Delta \\
+  &= W_s\bigl(\Delta^2 - (t-s)\bigr) + \frac{1}{3}\Delta^3 - \int_s^t (W_r - W_s)\,\dd r,
+\end{align*}
+where we wrote $\int_s^t W_r\,\dd r = W_s(t-s) + \int_s^t (W_r - W_s)\,\dd r$ to group $W_s(\Delta^2 - (t-s))$ cleanly.
+
+\emph{Step 2: Check the conditional expectation.} Since $\Delta \sim \mathcal{N}(0, t-s)$ is independent of $\cF_s$, we have $\Ex[_s]{\Delta^2 - (t-s)} = 0$, $\Ex[_s]{\Delta^3} = 0$, and $\Ex[_s]{W_r - W_s} = 0$ for every $r \in [s,t]$. Therefore
+\[
+  \Ex[_s]{R_{s,t}} = 0 \qquad (p = \infty).
+\]
+
+\emph{Step 3: Bound the $L^2$ norm of each term.} Recall that for $Z \sim \mathcal{N}(0,1)$, $\Ex{Z^4} = 3$ and $\Ex{Z^6} = 15$:
+\begin{enumerate}[label=(\roman*)]
+  \item By independence of $W_s$ and $\Delta$, $\norm{W_s(\Delta^2 - (t-s))}_2 = \sqrt{s \cdot 2(t-s)^2} = \sqrt{2s}\,(t-s)$.
+  \item $\norm<big>{\frac{1}{3}\Delta^3}_2 = \frac{1}{3}\sqrt{15(t-s)^3} = \frac{\sqrt{15}}{3}(t-s)^{3/2}$.
+  \item By Fubini's theorem,
+\[
+  \Ex<Bigg>{\Biggl(\int_s^t (W_r - W_s)\,\dd r\Biggr)^2} = \int_s^t\!\int_s^t \min(r-s, u-s)\,\dd r\,\dd u = \frac{1}{3}(t-s)^3,
+\]
+so
+\[
+  \norm<Bigg>{\int_s^t (W_r - W_s)\,\dd r}_2 = \frac{1}{\sqrt{3}}(t-s)^{3/2}.
+\]
+\end{enumerate}
+By the triangle inequality, $\norm{R_{s,t}}_2 \le \bigl(\sqrt{2T} + \bigl(\frac{\sqrt{15}}{3} + \frac{1}{\sqrt{3}}\bigr)\sqrt{T}\bigr)(t-s)$ for all $0 \le s \le t \le T$. Thus $R_{s,t}$ satisfies \eqref{eq:sew-concl} with $\varepsilon = 1$, i.e., $A \doteq \dd\cA$. By uniqueness in Theorem~\ref{th:sewing}, $\int_0^t W_s^2\,\dd W_s = \frac{1}{3}W_t^3 - \int_0^t W_r\,\dd r$.
+\end{workedexample}
+
+\section{Four Fundamental Consequences and Convergence Rates}
+
+The next four propositions provide the basic operations of the calculus: identifying equal integrals, extracting the compensator (drift), computing the $L^2$-isometry (variance), and upgrading norms to conditional norms.
+
+\begin{proposition}[Equivalent germs yield identical integrals]\label{prop:equiv}
+Let $A$ be a sewable germ and $A'$ a germ satisfying $A' \doteq A$ in the sense of \eqref{eq:equiv}. Then $A'$ is sewable and $\int_0^t A' = \int_0^t A$ for all $t \in [0,T]$. Conversely, any two sewable germs with the same integral satisfy $A' \doteq A$.
+\end{proposition}
+
+\begin{proof}
+Because $\EE_s = \EE_s\EE_u$, the defect of $A' - A$ satisfies \eqref{eq:sew-hyp}, so $A'$ is sewable. The integral $\cA$ of $A$ also satisfies \eqref{eq:sew-concl} for $A'$, hence coincides with $\int A'$ by uniqueness. Conversely, $A \doteq \dd\cA \doteq A'$.
+\end{proof}
+
+\begin{proposition}[Compensator and martingale extraction]\label{prop:comp}
+Let $A$ be a sewable germ with integral $\cA_t = \int_0^t A$, and let $B : [0,T] \to \cH$ satisfy $B_0 = 0$ and $\Ex[_t]{B_t} = B_t$. Suppose there exist $C \ge 0$ and $\varepsilon > 0$ such that
+\[
+  \norm{\Ex[_s]{A_{s,t} - (B_t - B_s)}} \le C(t-s)^{1+\varepsilon}, \qquad 0 \le s \le t \le T.
+\]
+Then $M = \cA - B$ is a martingale, meaning $\Ex[_s]{M_t} = M_s$ for all $s \le t$. We call $B$ the \emph{compensator} of $\cA$.
+\end{proposition}
+
+\begin{proof}
+Shrinking $\varepsilon$ if needed, \eqref{eq:sew-concl} gives $\norm{\Ex[_s]{M_t - M_s}} \le K(t-s)^{1+\varepsilon}$. Along any partition $\cS$ of $[s,t]$, $\Ex[_s]{M_t - M_s} = \sum_i \Ex[_s]{\Ex[_{t_i}]{M_{t_{i+1}} - M_{t_i}}}$ has norm at most $K(t-s)|\cS|^{\varepsilon} \to 0$.
+\end{proof}
+
+\begin{proposition}[Abstract $L^2$-isometry]\label{prop:iso}
+Under the assumptions of Proposition~\ref{prop:comp}, let $M = \cA - B$ be the associated martingale. Suppose there exist $C \ge 0$, $\varepsilon > 0$, and an integrable function $q : [0,T] \to [0,\infty)$ such that, for all $0 \le s \le t \le T$,
+\begin{gather*}
+  \norm{A_{s,t}} \le C(t-s)^{1/2}, \qquad
+  \norm{B_t - B_s} \le C(t-s)^{(1+\varepsilon)/2}, \\
+  \Biggl|\norm{A_{s,t}}^2 - \int_s^t q_r\,\dd r\Biggr| \le C(t-s)^{1+\varepsilon}.
+\end{gather*}
+Then $\norm{M_t - M_s}^2 = \int_s^t q_r\,\dd r$ for all $0 \le s \le t \le T$.
+\end{proposition}
+
+\begin{proof}
+Combining \eqref{eq:sew-concl} with the bound on $B$ gives $\norm{M_t - M_s - A_{s,t}} \le K(t-s)^{(1+\varepsilon)/2}$, whence $\bigl|\norm{M_t - M_s}^2 - \norm{A_{s,t}}^2\bigr| \le K(t-s)^{1+\varepsilon/2}$. Since martingale increments over disjoint intervals are orthogonal, summing $\norm{M_{t_{i+1}} - M_{t_i}}^2$ over partitions with $|\cS| \to 0$ yields $\norm{M_t - M_s}^2 = \int_s^t q_r\,\dd r$.
+\end{proof}
+
+For $A_{s,t} = Y_s(W_t - W_s)$, we have $\norm{A_{s,t}}^2 = (t-s)\Ex{Y_s^2}$, recovering It\^o's isometry; for $Y_s(N_t - N_s - \lambda(t-s))$, we get $q_r = \lambda\,\Ex{Y_r^2}$; in Volume~III, the exact same proposition yields the Biane--Speicher free isometry in $L^2(\cM, \tau)$.
+
+In the classical setting $\cH = L^2(\Omega, \cF, \PP)$, conditioning on arbitrary events $G \in \cF_s$ upgrades unconditional norms to almost-sure conditional bounds, which will make the integrator class of Chapter~\ref{ch:integral} closed under integration.
+
+\begin{proposition}[Conditional sewing bounds]\label{prop:cond}
+In $\cH = L^2(\Omega, \cF, \PP)$ with $\Ex[_t]{\,\cdot\,} = \Ex{\,\cdot \mid \cF_t}$, let $A$ be a germ for which there exist $C \ge 0$ and $\varepsilon > 0$ such that, almost surely for all $0 \le s \le u \le t \le T$,
+\[
+  \abs{\Ex[_s]{\delta A_{s,u,t}}} \le C(t-s)^{1+\varepsilon}, \qquad
+  \Ex[_s]{\abs{\delta A_{s,u,t}}^2} \le C^2(t-s)^{1+\varepsilon}.
+\]
+Then $A$ is sewable, and its integral $\cA$ satisfies, almost surely for each fixed $s \le t$,
+\[
+  \abs{\Ex[_s]{\cA_t - \cA_s - A_{s,t}}} \le K(t-s)^{1+\varepsilon}, \qquad
+  \Ex[_s]{\abs{\cA_t - \cA_s - A_{s,t}}^2} \le K^2(t-s)^{1+\varepsilon},
+\]
+where $K$ depends only on $C$, $\varepsilon$, and $T$.
+\end{proposition}
+
+\begin{proof}
+Fix $s$ and any $G \in \cF_s$ with $\PP(G) > 0$, and set $\PP^G(\cdot) = \PP(\cdot \mid G)$. For $r \ge s$, conditional expectations given $\cF_r$ coincide under $\PP$ and $\PP^G$ on $G$. Hence $A$ restricted to $[s,T]$ satisfies \eqref{eq:sew-hyp} in $L^2(\PP^G)$ with the same constant $C$. Its sewing in $L^2(\PP^G)$ is $\cA - \cA_s$ by uniqueness. Applying Theorem~\ref{th:sewing} under $\PP^G$ yields
+\begin{align*}
+  \Ex{\one_G \abs{\Ex[_s]{\cA_t - \cA_s - A_{s,t}}}^2} &\le K^2(t-s)^{2+2\varepsilon}\PP(G), \\
+  \Ex{\one_G \abs{\cA_t - \cA_s - A_{s,t}}^2} &\le K^2(t-s)^{1+\varepsilon}\PP(G).
+\end{align*}
+Since $G \in \cF_s$ is arbitrary, both inequalities hold almost surely.
+\end{proof}
+
+In applications, the drift exponent $p$ and norm exponent $q$ are often unrelated (for instance, $p = \infty$ whenever $\Ex[_s]{\delta A_{s,u,t}} = 0$). Separating them yields the exact rate of convergence.
+
+\begin{theorem}[Rate of convergence]\label{th:rate}
+Let $A$ be a germ in $\cH$. Suppose there exist exponents $p > 1$, $q > \frac{1}{2}$ and constants $C_1, C_2 \ge 0$ such that, for all $0 \le s \le u \le t \le T$,
+\begin{equation}\label{eq:pq}
+  \norm{\Ex[_s]{\delta A_{s,u,t}}} \le C_1(t-s)^p, \qquad
+  \norm{\delta A_{s,u,t}} \le C_2(t-s)^q.
+\end{equation}
+Then $A$ is sewable, and its integral $\cA$ satisfies, for a constant $K = K(p,q)$, all $s \le t$, and every partition $\cS = \{s = t_0 < \dots < t_n = t\}$,
+\begin{align}
+  \norm{\Ex[_s]{\cA_t - \cA_s - A_{s,t}}} &\le K C_1 (t-s)^p, \nonumber \\
+  \norm{\cA_t - \cA_s - A_{s,t}} &\le K\bigl(C_1 (t-s)^p + C_2 (t-s)^q\bigr), \label{eq:pqloc} \\
+  \norm<Bigg>{\cA_t - \cA_s - \sum_{i=0}^{n-1} A_{t_i, t_{i+1}}}
+  &\le K\bigl(C_1 (t-s)|\cS|^{p-1} + C_2 (t-s)^{1/2}|\cS|^{q-1/2}\bigr). \label{eq:pqglob}
+\end{align}
+In particular, Riemann sums of $A$ converge to $\cA$ at rate $|\cS|^{\min(p-1,\,q-1/2)}$.
+\end{theorem}
+
+\begin{proof}
+Hypothesis \eqref{eq:sew-hyp} holds with $\varepsilon = \min(p-1, 2q-1, 1)$. Let $\Sigma_n$ be the sum of $A$ over $2^n$ equal subintervals of $[s,t]$ of length $r = (t-s)2^{-n}$. Lemma~\ref{lem:orth} applied to the $2^n$ defects in $\Sigma_n - \Sigma_{n+1}$ gives
+\begin{align*}
+  \norm{\Sigma_n - \Sigma_{n+1}} &\le C_1(t-s)^p 2^{-n(p-1)} + C_2(t-s)^q 2^{-n(q-1/2)}, \\
+  \norm{\Ex[_s]{\Sigma_n - \Sigma_{n+1}}} &\le C_1(t-s)^p 2^{-n(p-1)}.
+\end{align*}
+Summing over $n \ge 0$ (using $\Sigma_0 = A_{s,t}$ and $\Sigma_n \to \cA_t - \cA_s$ from \eqref{eq:riemann}) gives \eqref{eq:pqloc}. Applying Lemma~\ref{lem:orth} to $D_i = \cA_{t_{i+1}} - \cA_{t_i} - A_{t_i, t_{i+1}}$ with $a_i = K C_1 r_i^p$ and $b_i = K(C_1 r_i^p + C_2 r_i^q)$ yields \eqref{eq:pqglob}.
+\end{proof}
+
+Figure~\ref{fig:sewing-dyadic} visualizes both sides of Theorem~\ref{th:rate}: the geometric contraction of the dyadic defect triangles $\delta A_{s,u,t}$ toward the sewn limit $\cA_t$, and the orthogonal Hilbert-space split separating the $O(h^p)$ drift projection $\Ex[_s]{\delta A}$ from the $O(h^q)$ martingale difference $Z$. A direct consequence is the jump from strong Euler order $1/2$ to Milstein order $1$.
+
+\begin{proposition}[Euler and Milstein germs for Brownian integrals]\label{prop:milstein}
+Let $W$ be a standard Brownian motion and $f \in C^2_b(\R)$. The Euler germ $A^0_{s,t} = f(W_s)(W_t - W_s)$ and the Milstein germ $A^1_{s,t} = A^0_{s,t} + \frac{1}{2}f'(W_s)\bigl((W_t - W_s)^2 - (t - s)\bigr)$ both sew to the It\^o integral $\cA_t = \int_0^t f(W_s)\,\dd W_s$. On any partition $\cS$ of $[0, T]$, their $L^2$ approximation errors satisfy $\norm{\cA_T - \Sigma(A^0, \cS)}_2 \le K|\cS|^{1/2}$ and $\norm{\cA_T - \Sigma(A^1, \cS)}_2 \le K|\cS|$.
+\end{proposition}
+
+\begin{proof}
+Putting $x = W_u - W_s$ and $z = W_t - W_u$, we obtain $\delta A^0_{s,u,t} = -(f(W_u) - f(W_s))z$ ($q = 1$) and $\delta A^1_{s,u,t} = -(f(W_u) - f(W_s) - f'(W_s)x)z - \frac{1}{2}(f'(W_u) - f'(W_s))(z^2 - (t - u))$ ($q = 3/2$). Both have zero conditional expectation given $\cF_u$ ($p = \infty$), and $A^1_{s,t} - A^0_{s,t}$ is centered with $L^2$-norm $O(t - s)$, so $A^1 \doteq A^0$. Theorem~\ref{th:rate} immediately gives strong $L^2$ rates $|\cS|^{q - 1/2}$.
+\end{proof}
+
+\begin{workedexample}{Exact Euler vs.\ Milstein $L^2$ Errors on $\int_0^1 W_s^2\,\dd W_s$}\label{wex:ch1-milstein}
+Proposition~\ref{prop:milstein} predicts that the Euler germ $A^0$ converges at rate $O(h^{1/2})$ and the Milstein germ $A^1$ at rate $O(h)$ on a uniform grid $\cS_n = \{t_i = ih : 0 \le i \le n\}$ of $[0,1]$ with $h = 1/n$. For $f(x) = x^2$ (whose exact integral $\cA_1 = \frac{1}{3}W_1^3 - \int_0^1 W_r\,\dd r$ was obtained in Worked Example~\ref{wex:ch1-cubic}), we can compute \emph{both} $L^2$ errors in closed form.
+
+\emph{Step 1: Milstein per-step error.} Since $f'(x) = 2x$, the Milstein germ is $A^1_{t_i, t_{i+1}} = W_{t_i}^2 \Delta_i + W_{t_i}(\Delta_i^2 - h)$, where $\Delta_i = W_{t_{i+1}} - W_{t_i}$. Subtracting from the exact increment $\cA_{t_{i+1}} - \cA_{t_i}$ computed in Worked Example~\ref{wex:ch1-cubic} cancels the leading $W_{t_i}(\Delta_i^2 - h)$ term completely:
+\[
+  D^1_i \defeq \cA_{t_{i+1}} - \cA_{t_i} - A^1_{t_i, t_{i+1}} = \frac{1}{3}\Delta_i^3 - \int_{t_i}^{t_{i+1}} (W_r - W_{t_i})\,\dd r.
+\]
+Let $\tilde{W}_u = W_{t_i + u} - W_{t_i}$ ($0 \le u \le h$) and decompose $\tilde{W}_u = \frac{u}{h}\tilde{W}_h + \tilde{B}_u$, where $\tilde{B}$ is a Brownian bridge independent of $\tilde{W}_h$. Integrating gives $\int_0^h \tilde{W}_u\,\dd u = \frac{h}{2}\tilde{W}_h + \int_0^h \tilde{B}_u\,\dd u$. Writing $\tilde{W}_h = \sqrt{h}\,Z$ and $\int_0^h \tilde{B}_u\,\dd u = \frac{h^{3/2}}{\sqrt{12}}\,Y$ with independent $Z, Y \sim \mathcal{N}(0,1)$ (confirming $\Var\Bigl(\int_0^h \tilde{W}_u\,\dd u\Bigr) = \bigl(\frac{1}{4} + \frac{1}{12}\bigr)h^3 = \frac{1}{3}h^3$), we obtain
+\[
+  D^1_i = h^{3/2}\!\left(\frac{1}{3}Z^3 - \frac{1}{2}Z - \frac{1}{\sqrt{12}}Y\right).
+\]
+Using $\Ex{Z^6} = 15$, $\Ex{Z^4} = 3$, $\Ex{Z^2} = \Ex{Y^2} = 1$, and $Z \perp Y$:
+\[
+  \Ex{(D^1_i)^2} = h^3\!\left(\frac{15}{9} - \frac{3}{3} + \frac{1}{4} + \frac{1}{12}\right) = h^3\!\left(\frac{5}{3} - 1 + \frac{1}{3}\right) = h^3.
+\]
+Since $D^1_0, \dots, D^1_{n-1}$ are independent and centered, summing variances yields the exact global Milstein error:
+\[
+  \norm{\cA_1 - \Sigma(A^1, \cS_n)}_2 = \sqrt{\sum_{i=0}^{n-1} h^3} = \sqrt{n h^3} = h = \frac{1}{n}.
+\]
+
+\emph{Step 2: Euler per-step error.} For Euler, $D^0_i = W_{t_i}(\Delta_i^2 - h) + D^1_i$. Because $W_{t_i}$ is independent of $(\Delta_i, D^1_i)$ with $\Ex{W_{t_i}} = 0$, the cross-term vanishes and $\Ex{(D^0_i)^2} = 2 t_i h^2 + h^3$. Since $D^0_i$ are martingale differences ($\Ex[_{t_i}]{D^0_i} = 0$), they are pairwise orthogonal:
+\[
+  \norm{\cA_1 - \Sigma(A^0, \cS_n)}_2^2
+  = \sum_{i=0}^{n-1} \bigl(2 i h^3 + h^3\bigr)
+  = 2 h^3 \frac{n(n-1)}{2} + n h^3
+  = n^2 h^3 = h.
+\]
+Hence $\norm{\cA_1 - \Sigma(A^0, \cS_n)}_2 = \sqrt{h} = n^{-1/2}$ \emph{exactly}. At $n = 16$, the Euler error is $0.2500$ while the Milstein error is $0.0625$; at $n = 64$, Euler drops only to $0.1250$ whereas Milstein drops to $0.0156$.
+\end{workedexample}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig17_sewing_dyadic.pdf}
+\caption{Geometric mechanism of Hilbert-space stochastic sewing (Theorems~\ref{th:sewing} and~\ref{th:rate}): (a)~dyadic chord refinements $\Sigma_n \to \cA_t$ with geometrically shrinking additive defect triangles $\delta A_{s,u,t}$; (b)~orthogonal decomposition $\delta A_{s,u,t} = \Ex[_s]{\delta A_{s,u,t}} \oplus Z$ in $\cH = \cH_s \oplus \cH_s^\perp$.}
+\label{fig:sewing-dyadic}
+\end{figure}
+
+\section{A Three-Step Recipe and the Deterministic Limit}
+
+Throughout this volume, constructing a process or proving an identity between two stochastic processes follows the exact same three-step recipe:
+\begin{enumerate}[label=\arabic*.]
+  \item Write down a candidate germ $A_{s,t}$ expressing the desired increment using information available at time $s$.
+  \item Compute its additive defect $\delta A_{s,u,t}$ and determine the drift exponent $p$ and norm exponent $q$ in \eqref{eq:pq}.
+  \item Verify $p > 1$ and $q > 1/2$. Existence, uniqueness, and the convergence rate $\min(p-1, q-1/2)$ then follow immediately; two germs whose difference meets the same thresholds define the same process.
+\end{enumerate}
+
+Table~\ref{tab:exponents} shows how six distinct results in stochastic analysis reduce to this two-exponent check.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Drift exponent $p$ and norm exponent $q$ across Volume~I ($p = \infty$ means $\Ex[_s]{\delta A_{s,u,t}} = 0$).}
+\label{tab:exponents}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Target object & Germ $A_{s,t}$ & $p$ & $q$ & Result \\
+\midrule
+It\^o integral $\int f(W)\,\dd W$ & $f(W_s)(W_t - W_s)$ & $\infty$ & $1$ & Ex.~\ref{ex:ito} \\
+Milstein correction & $+\frac{1}{2}f'(W_s)\bigl((W_t-W_s)^2 - (t-s)\bigr)$ & $\infty$ & $3/2$ & Prop.~\ref{prop:milstein} \\
+Weak It\^o ($f' \in C^\theta$) & $\frac{1}{2}\int_0^{t-s}(\mathcal{P}_r f)''(W_s)\,\dd r$ & $\infty$ & $(1+\theta)/2$ & Thm.~\ref{th:weakito} \\
+Brownian local time $L^a_t$ & $\int_0^{t-s} p_r(a - W_s)\,\dd r$ & $\infty$ & $3/4$ & Cor.~\ref{cor:stable} \\
+$\alpha$-stable local time & $\int_0^{t-s} p_r(a - X_s)\,\dd r$ & $\infty$ & $1 - \frac{1}{2\alpha}$ & Cor.~\ref{cor:stable} \\
+Uniqueness ($C^\theta$ drift) & $\int_0^{t-s}\bigl(\mathcal{P}_r f(Y_s) - \mathcal{P}_r f(Z_s)\bigr)\,\dd r$ & $1 + \frac{\theta}{2}$ & $(1+\theta)/2$ & Thm.~\ref{th:regul} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}[Deterministic limit: the Young integral]\label{ex:young}
+Take $\cH = \R$ and $\EE_t = \mathrm{id}$ for all $t$ (no randomness). Conditions \eqref{eq:sew-hyp} collapse to the single inequality $|\delta A_{s,u,t}| \le C(t-s)^{1+\varepsilon}$. If $Y$ and $X$ are deterministic H\"older functions of exponents $a$ and $b$ with $a + b > 1$, then $A_{s,t} = Y_s(X_t - X_s)$ has defect $-(Y_u - Y_s)(X_t - X_u) = O((t-s)^{a+b})$ and is sewable; its integral is the classical Young integral $\int Y\,\dd X$. Thus the deterministic Young integral and the stochastic It\^o integral are simply two choices of the projection family $(\EE_t)$ inside one theorem.
+\end{example}
+
+\paragraph{Bridge to Chapter~\ref{ch:integral}.}
+Theorem~\ref{th:sewing} tells us \emph{when} a local germ $A_{s,t}$ assembles into a global process, yet checking \eqref{eq:sew-hyp} by hand for each new process and integrand would be tedious. The natural next step is to specify $A_{s,t} = g_s(\bX_t - \bX_s)$ for an entire class of driving processes $\bX$ and smooth increment functions $g_s$ at once. Chapter~\ref{ch:integral} introduces the infinitesimal increment functional $\Lambda_s[g]$ that characterizes all such driving processes and feeds them directly into the sewing engine.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol1-hints}; selected solution outlines appear in Appendix~\ref{app:vol1-solutions}.}
+
+\begin{exercise}[Cubic Brownian increments and vanishing cubic variation]\label{ex:ch1-1}
+Let $W$ be a standard real Brownian motion and set $A_{s,t} = (W_t - W_s)^3$ for $0 \le s \le t \le T$.
+\begin{enumerate}
+  \item Set $x = W_u - W_s$ and $y = W_t - W_u$ for $s \le u \le t$, and expand the additive defect $\delta A_{s,u,t}$ in terms of $x$ and $y$.
+  \item Prove that $\Ex[_s]{\delta A_{s,u,t}} = 0$ ($p = \infty$), evaluate $\Ex{(\delta A_{s,u,t})^2}$ directly using $\Ex{x^4 y^2} = 3(u-s)^2(t-u)$ and $\Ex{x^3 y^3} = 0$, and deduce the exact bound $\norm{\delta A_{s,u,t}}_2 \le \frac{3\sqrt{3}}{2}(t-s)^{3/2}$ ($q = 3/2$).
+  \item Using Theorem~\ref{th:sewing} and Proposition~\ref{prop:equiv}, prove that $A \doteq 0$ and $\int_0^T A = 0$ (i.e., $(\dd W)^3 = 0$).
+  \item Compute the exact $L^2$ norm of the uniform Riemann sum $S_n = \sum_{i=0}^{n-1}(W_{t_{i+1}} - W_{t_i})^3$ on $[0,T]$ with step $h = T/n$, and verify that it matches the rate $O(h^{q - 1/2}) = O(h)$ predicted by Theorem~\ref{th:rate}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[The midpoint Stratonovich germ via first-order equivalence]\label{ex:ch1-2}
+Let $W$ be a standard real Brownian motion and define the midpoint germ $A^{\mathrm{S}}_{s,t} \defeq \frac{1}{2}(W_s + W_t)(W_t - W_s)$.
+\begin{enumerate}
+  \item Rewrite $A^{\mathrm{S}}_{s,t} - W_s(W_t - W_s)$ explicitly as a multiple of $(W_t - W_s)^2$.
+  \item Using Example~\ref{ex:brown} and the compatibility of $\doteq$ with linear combinations, prove that $A^{\mathrm{S}}_{s,t} \doteq W_s(W_t - W_s) + \frac{1}{2}(t - s)$.
+  \item Deduce from Example~\ref{ex:ito} and Proposition~\ref{prop:equiv} that $\int_0^t A^{\mathrm{S}} = \frac{1}{2}W_t^2$.
+  \item Verify the result of~(c) directly by simplifying $A^{\mathrm{S}}_{s,t}$ algebraically and checking that $\delta A^{\mathrm{S}}_{s,u,t} \equiv 0$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Compensated Poisson quadratic variation and $(p, q)$ exponents]\label{ex:ch1-3}
+Let $N$ be a standard Poisson process of intensity $\lambda > 0$, let $\tilde{N}_t \defeq N_t - \lambda t$ be the compensated martingale, and define $A_{s,t} \defeq (\tilde{N}_t - \tilde{N}_s)^2$.
+\begin{enumerate}
+  \item Compute $\delta A_{s,u,t}$ and verify that $\Ex[_s]{\delta A_{s,u,t}} = 0$. Explain why the drift exponent improves from $p = 2$ (in Example~\ref{ex:poisson}) to $p = \infty$.
+  \item Compute $\norm{\delta A_{s,u,t}}_2$ explicitly and show that $\norm{\delta A_{s,u,t}}_2 \le \lambda(t - s)$, giving $q = 1$.
+  \item Expand $A_{s,t} - (N_t - N_s) = \bigl((N_t - N_s)^2 - (N_t - N_s)\bigr) - 2\lambda(t-s)(N_t - N_s) + \lambda^2(t-s)^2$, and prove that $A_{s,t} \doteq N_t - N_s$ by verifying both inequalities of \eqref{eq:equiv}.
+  \item Conclude that $\int_0^t A = N_t$. Apply Propositions~\ref{prop:comp} and~\ref{prop:iso} to show that the compensator of $N_t$ is $B_t = \lambda t$ and that $\Var(\tilde{N}_t - \tilde{N}_s) = \lambda(t - s)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Sharpness of $p > 1$, $q > 1/2$, and graded partitions]\label{ex:ch1-4}
+This exercise verifies the boundary cases $\varepsilon = 0$ in Theorem~\ref{th:sewing} and applies Theorem~\ref{th:rate} to a non-uniform grid.
+\begin{enumerate}
+  \item On $[0, 1/e]$, consider the deterministic germ $A^{(1)}_{s,t} = (t-s)\ln\frac{1}{t-s}$. Compute $\delta A^{(1)}_{s, u, t}$ at the midpoint $u = \frac{s+t}{2}$ and show it equals $(t-s)\ln 2$ (exponent $p = 1$). Evaluate the uniform sum over $n$ equal subintervals of $[0, 1/e]$ and show it diverges as $\frac{1}{e}\ln(en)$.
+  \item On $[0, 1/e]$, consider the stochastic germ $A^{(2)}_{s,t} = (W_t - W_s)\ln\frac{1}{t-s}$. Verify that $\Ex[_s]{\delta A^{(2)}_{s,u,t}} = 0$ while at $u = \frac{s+t}{2}$, $\norm{\delta A^{(2)}_{s, u, t}}_2 = (\ln 2)(t-s)^{1/2}$ ($q = 1/2$). Show that the $n$-step uniform Riemann sum has $L^2$ norm $e^{-1/2}\ln(en) \to \infty$.
+  \item Now suppose a sewable germ $A$ on $[0,1]$ satisfies \eqref{eq:pq} with $p = 3/2$ and $q = 3/4$ (typical of Brownian local time in Chapter~\ref{ch:singular}), and consider the graded partition $\cS_n = \{t_i = (i/n)^2 : 0 \le i \le n\}$. Compute its mesh $|\cS_n|$ and apply \eqref{eq:pqglob} to derive an explicit convergence rate in $n$.
+\end{enumerate}
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+The deterministic sewing lemma is due to \cite{gubinelli04} and \cite{feyel08} (who also treated multiplicative sewing in monoids). The stochastic sewing lemma with the two conditions \eqref{eq:sew-hyp} was introduced by \cite{le20} in $L^p$ ($p \ge 2$) and extended to Banach spaces in \cite{le23}. Theorem~\ref{th:sewing} is its Hilbert-space formulation. Slightly less general in the commutative setting than $L^p$ sewing, it relies strictly on orthogonal projections and therefore applies unchanged to $L^2(\cM, \tau)$ in Volume~III.

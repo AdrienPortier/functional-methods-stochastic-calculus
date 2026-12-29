@@ -1,0 +1,321 @@
+\chapter{Noncommutative Increments and Free Stochastic Calculus}\label{ch:noncom}
+\chaptermark{Noncommutative Increments and Free Calculus}
+
+In classical stochastic calculus (Volume~I, Chapters~\ref{ch:sewing}--\ref{ch:calculus}), every coefficient commutes with every increment, so a quadratic differential always collects into a single term: $A_s\,(\dd X_s)^2 = (\dd X_s)\,A_s\,\dd X_s$. When a process takes values in random matrices or noncommuting operators, this identity breaks down immediately. Inserting a coefficient $\bA$ between two increments alters the quadratic variation in a fundamentally structural way.
+
+\begin{example}[A $2\times 2$ obstruction to classical It\^o calculus]\label{ex:2x2-obstruction}
+Let $\bG_t = \begin{pmatrix} g_{11}(t) & g_{12}(t) \\ \overline{g_{12}(t)} & g_{22}(t) \end{pmatrix}$ be a $2\times 2$ Hermitian Brownian motion whose diagonal entries are independent real centered Gaussians of variance $t/2$ and whose off-diagonal entry is an independent complex Gaussian with $\Ex{|g_{12}(t)|^2} = t/2$ and $\Ex{g_{12}(t)^2} = 0$. Fix the deterministic rank-one projection $\bA = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$. Direct matrix multiplication yields
+\[
+  \bA\,\bG_t^2 = \begin{pmatrix} g_{11}^2 + |g_{12}|^2 & g_{11} g_{12} + g_{12} g_{22} \\ 0 & 0 \end{pmatrix},
+  \qquad
+  \bG_t\,\bA\,\bG_t = \begin{pmatrix} g_{11}^2 & g_{11} g_{12} \\ \overline{g_{12}} g_{11} & |g_{12}|^2 \end{pmatrix}.
+\]
+Taking expectations produces two completely different matrices:
+\[
+  \Ex{\bA\,\bG_t^2} = t\,\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} = t\,\bA,
+  \qquad
+  \Ex{\bG_t\,\bA\,\bG_t} = \frac{t}{2}\,\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = t\,\tr_2(\bA)\,\bI_2.
+\]
+Thus $\bA\,(\dd\bG_t)^2 = \bA\,\dd t$ whereas $(\dd\bG_t)\,\bA\,(\dd\bG_t) = \tr_2(\bA)\,\bI_2\,\dd t$. Expanding $(\bX_t + \dd\bX_t)^3 - \bX_t^3$ generates the interleaved term $(\dd\bX_t)\,\bX_t\,(\dd\bX_t)$, which classical scalar It\^o calculus cannot represent.
+\end{example}
+
+Remarkably, the Hilbert-space stochastic sewing theorem (Volume~I, Theorem~\ref{th:sewing}) uses only orthogonal projections in a Hilbert space, never commutativity, and therefore transfers verbatim to noncommutative processes. The sole new ingredient is replacing Volume~I's scalar increment functional $\Lambda[x^n]$ by a multilinear map $\Lambda^n(a_1, \dots, a_{n-1})$ that tracks the interleaved coefficients.
+
+\begin{example}[General $N\times N$ Hermitian Brownian matrix: where the trace appears]\label{ex:gue}
+Let $\bG_t$ be an $N \times N$ Hermitian Brownian motion (GUE process), whose entries are centered complex Gaussian processes with $\Ex{G_{t,ij} G_{t,kl}} = \frac{t}{N}\delta_{il}\delta_{jk}$ and $G_{t,ji} = \overline{G_{t,ij}}$. Generalizing Example~\ref{ex:2x2-obstruction}, a direct entrywise calculation for any deterministic $N \times N$ matrix $\bA$ yields
+\[
+  \Ex{\bG_t\,\bA\,\bG_t} = t\,\tr_N(\bA)\,\bI_N, \qquad \tr_N(\bA) \defeq \frac{1}{N}\Tr(\bA).
+\]
+For $N = 1$, this reduces to $A t$; for every $N \ge 2$, the middle matrix $\bA$ enters only through its normalized trace.
+\end{example}
+
+\section{Noncommutative Probability and Free Independence}
+
+\begin{primer}{Tracial von Neumann algebras and Voiculescu's freeness}
+A \emph{tracial noncommutative probability space} $(\cM, \tau)$ consists of a von Neumann algebra $\cM$ of bounded operators on a Hilbert space (with $N \times N$ bounded random matrices as the concrete finite-dimensional prototype) equipped with a faithful, normal linear functional $\tau : \cM \to \C$ satisfying $\tau(1) = 1$, $\tau(a^*a) \ge 0$, and the \emph{tracial property} $\tau(ab) = \tau(ba)$. For $N \times N$ random matrices, $\tau(\bA) = \Ex{\tr_N(\bA)}$. The noncommutative $L^p$-norm is $\norm{a}_p \defeq \tau(|a|^p)^{1/p}$, and $\Lp(\cM) \defeq \bigcap_{p < \infty} L^p(\cM)$ is an algebra by H\"older's inequality. Given a filtration of subalgebras $(\cM_t)_{0 \le t \le T}$, the orthogonal projection $\EE_t$ of $L^2(\cM, \tau)$ onto $L^2(\cM_t, \tau)$ satisfies $\tau \circ \EE_t = \tau$ and the bimodule property
+\begin{equation}\label{eq:bimod}
+  \Ex[_t]{a\,x\,b} = a\,\Ex[_t]{x}\,b, \qquad a, b \in \Lp(\cM_t).
+\end{equation}
+\emph{Freeness} is the noncommutative analogue of classical independence introduced by Voiculescu. Subalgebras $\cB_1, \cB_2 \subset \cM$ are \emph{free} if $\tau(c_1 c_2 \cdots c_m) = 0$ whenever $\tau(c_k) = 0$ and adjacent factors $c_k, c_{k+1}$ come from alternating subalgebras.
+\end{primer}
+
+\begin{example}[Freeness on two factors vs.\ classical independence]\label{ex:free2}
+Let $x$ be free from $\cM_s$ with mean $\kappa_1 = \tau(x)$ and variance $\kappa_2 = \tau(x^2) - \tau(x)^2$, and let $a, b \in \cM_s$. Writing $x = \kappa_1 + x'$, $a = \tau(a) + a'$, $b = \tau(b) + b'$ with centered primes, freeness kills $\tau(x' a' x' b') = 0$, $\tau(x'^2 b') = 0$, and $\tau(x' a' x') = \tau(x'^2 a') = 0$, which gives
+\begin{equation}\label{eq:free2}
+  \tau(x\,a\,x\,b) = \kappa_2\,\tau(a)\tau(b) + \kappa_1^2\,\tau(ab).
+\end{equation}
+In contrast, classical commuting independence gives $(\kappa_2 + \kappa_1^2)\tau(ab)$; freeness decouples $a$ and $b$ in the variance term.
+\end{example}
+
+For $n$ factors, freeness is governed by \emph{non-crossing partitions}. A partition $\pi$ of $\{1, \dots, n\}$ is \emph{non-crossing} if no four indices $i < j < k < l$ satisfy $i, k \in V_1$ and $j, l \in V_2$ for distinct blocks $V_1 \ne V_2$. Let $\NC(n)$ denote the set of non-crossing partitions of $\{1,\dots,n\}$. The \emph{free cumulants} $\kappa_n$ of $x$ are defined recursively by
+\begin{equation}\label{eq:cumul}
+  \tau(x^n) = \sum_{\pi \in \NC(n)} \prod_{V \in \pi} \kappa_{|V|}.
+\end{equation}
+Replacing $\NC(n)$ by all partitions recovers classical cumulants. They agree for $n \le 3$ and first diverge at $n = 4$ because of the single crossing pairing $\{\{1,3\}, \{2,4\}\}$ (Figure~\ref{fig:nc4}). When $\kappa_2 = 1$ is the only non-zero cumulant, the fourth moment equals $3$ classically (Gaussian) and $2$ freely (Wigner semicircle).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % Non-crossing pairing 1: {1,2}{3,4}
+  \begin{scope}[xshift=0cm]
+    \node[font=\scriptsize\bfseries, covernavy] at (1.5, 1.35) {Non-crossing: $\{1,2\}\{3,4\}$};
+    \foreach \i in {1,2,3,4} {
+      \fill[covernavy] ({(\i-1)*1.0}, 0) circle (1.8pt);
+      \node[below=2pt] at ({(\i-1)*1.0}, 0) {$\i$};
+    }
+    \draw[diagblue, thick] (0,0) .. controls (0, 0.75) and (1, 0.75) .. (1,0);
+    \draw[diagblue, thick] (2,0) .. controls (2, 0.75) and (3, 0.75) .. (3,0);
+    \node[font=\scriptsize, text=diagteal] at (1.5, -0.68) {counted in $\NC(4)$ ($+1$)};
+  \end{scope}
+
+  % Non-crossing pairing 2: {1,4}{2,3}
+  \begin{scope}[xshift=4.4cm]
+    \node[font=\scriptsize\bfseries, covernavy] at (1.5, 1.35) {Non-crossing: $\{1,4\}\{2,3\}$};
+    \foreach \i in {1,2,3,4} {
+      \fill[covernavy] ({(\i-1)*1.0}, 0) circle (1.8pt);
+      \node[below=2pt] at ({(\i-1)*1.0}, 0) {$\i$};
+    }
+    \draw[diagblue, thick] (0,0) .. controls (0, 1.05) and (3, 1.05) .. (3,0);
+    \draw[diagblue, thick] (1,0) .. controls (1, 0.55) and (2, 0.55) .. (2,0);
+    \node[font=\scriptsize, text=diagteal] at (1.5, -0.68) {counted in $\NC(4)$ ($+1$)};
+  \end{scope}
+
+  % Crossing pairing: {1,3}{2,4}
+  \begin{scope}[xshift=8.8cm]
+    \node[font=\scriptsize\bfseries, diagrust] at (1.5, 1.35) {Crossing: $\{1,3\}\{2,4\}$};
+    \foreach \i in {1,2,3,4} {
+      \fill[covernavy] ({(\i-1)*1.0}, 0) circle (1.8pt);
+      \node[below=2pt] at ({(\i-1)*1.0}, 0) {$\i$};
+    }
+    \draw[diagrust, densely dashed, thick] (0,0) .. controls (0, 0.95) and (2, 0.95) .. (2,0);
+    \draw[diagrust, densely dashed, thick] (1,0) .. controls (1, 0.95) and (3, 0.95) .. (3,0);
+    \fill[diagrust] (1.5, 0.70) circle (2.2pt);
+    \node[font=\scriptsize, text=diagrust] at (1.5, -0.68) {dropped as $N \to \infty$ ($+1/N^2$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three pair partitions of $\{1,2,3,4\}$. Two are non-crossing (total $2$, Wigner semicircle fourth moment) while the single crossing pairing $\{1,3\}\{2,4\}$ carries weight $1/N^2$ for $N\times N$ Gaussian matrices, interpolating from classical Gaussian ($c_1 = 3$) to free semicircle ($c_\infty = 2$).}
+\label{fig:nc4}
+\end{figure}
+
+For interleaved coefficients $x\,a_1\,x\,a_2\cdots x\,a_n$ with $x$ free from $\{a_1,\dots,a_n\}$, the \emph{Kreweras complement} $K(\pi)$ (the largest partition of the $a_i$'s remaining non-crossing with $\pi$) gives the exact moment--cumulant formula \cite[Thm.~14.4]{nica06}:
+\begin{equation}\label{eq:kreweras}
+  \tau(x\,a_1\,x\,a_2 \cdots x\,a_n) = \sum_{\pi \in \NC(n)} \prod_{V \in \pi} \kappa_{|V|} \prod_{W \in K(\pi)} \tau\!\Biggl(\prod_{i \in W} a_i\Biggr).
+\end{equation}
+A self-adjoint process $X$ ($X_0 = 0$) is a \emph{free L\'evy process} if $X_t - X_s$ is free from $\cM_s$ with stationary continuous law; its free cumulants scale linearly as $(t-s)\kappa_n$ (free Brownian motion: $\kappa_2 = 1$, all other $\kappa_n = 0$; free Poisson process of rate $\lambda$: $\kappa_n = \lambda$ for all $n \ge 1$).
+
+\begin{workedexample}{Non-Crossing Partitions, Catalan Numbers, and Free vs.\ Classical Cumulants}\label{wex:v3ch1-nc-catalan}
+Let $m_n \defeq \tau(x^n)$ be the moments of a centered self-adjoint variable ($\kappa_1 = m_1 = 0$) and let $\NC(n)$ denote the lattice of non-crossing partitions of $\{1, \dots, n\}$, whose cardinality is the $n$-th \emph{Catalan number} $C_n \defeq \frac{1}{n + 1}\binom{2n}{n}$ ($C_1 = 1, C_2 = 2, C_3 = 5, C_4 = 14$).
+
+\emph{Step 1: Invert \eqref{eq:cumul} up to $n = 4$.} Because singletons vanish ($\kappa_1 = 0$), only blocks of size $\ge 2$ survive:
+\begin{align*}
+  m_2 &= \kappa_2, \qquad m_3 = \kappa_3, \\
+  m_4 &= \kappa_4 + \underbrace{\kappa_2^2}_{\{1,2\}\{3,4\}} + \underbrace{\kappa_2^2}_{\{1,4\}\{2,3\}} = \kappa_4 + 2\kappa_2^2
+  \quad\Longrightarrow\quad \kappa_4^{\mathrm{free}} = m_4 - 2 m_2^2.
+\end{align*}
+Classically, the crossing pairing $\{1,3\}\{2,4\}$ adds a third $\kappa_2^2$, giving $c_4^{\mathrm{class}} = m_4 - 3 m_2^2$.
+
+\emph{Step 2: Two canonical laws.}
+\begin{itemize}
+  \item \emph{Standard Wigner semicircle ($\kappa_2 = 1$, all other $\kappa_n = 0$):} only non-crossing pair partitions contribute, so all odd moments vanish and $m_{2k} = C_k$ ($m_2 = 1, m_4 = 2, m_6 = 5$ vs.\ classical Gaussian $1, 3, 15$).
+  \item \emph{Unit free Poisson ($\kappa_n = 1$ for all $n \ge 1$):} every partition in $\NC(n)$ contributes $1$, so $m_n = |\NC(n)| = C_n$ ($m_1 = 1, m_2 = 2, m_3 = 5, m_4 = 14$).
+\end{itemize}
+\end{workedexample}
+
+\section{The Multilinear Increment Functional Unifying $N = 1$, Finite $N$, and $N = \infty$}
+
+\begin{definition}[Noncommutative increment functional]\label{def:K}
+Let $(\cM, \tau, (\cM_t)_{0 \le t \le T})$ be a filtered tracial von Neumann algebra. A self-adjoint adapted process $X$ with $X_t \in \Lp(\cM_t)$ has \emph{increment functional} $\Lambda = (\Lambda^n)_{n \ge 1}$ if for each $n \ge 1$ and $s \in [0,T]$ there is a multilinear map $\Lambda^n_s : \Lp(\cM_s)^{n-1} \to \Lp(\cM_s)$ ($\Lambda^1_s \in \Lp(\cM_s)$) such that:
+\begin{enumerate}
+  \item For every $q \ge 1$, there exist $p, C, \varepsilon > 0$ such that for all $s \le t$ and $a_1, \dots, a_{n-1} \in \Lp(\cM_s)$, with $x = X_t - X_s$,
+  \begin{gather}
+    \norm{\Lambda^n_s(a_1,\dots,a_{n-1})}_q \le C\prod_{i=1}^{n-1}\norm{a_i}_p, \label{eq:K1} \\
+    \bignorm{\Ex[_s]{x\,a_1\,x\cdots a_{n-1}\,x} - (t-s)\Lambda^n_s(a_1,\dots,a_{n-1})}_q \le C(t-s)^{1+\varepsilon}\prod_{i=1}^{n-1}\norm{a_i}_p. \label{eq:K2}
+  \end{gather}
+  \item Whenever $a_1, \dots, a_{n-1}$ are adapted, bounded in every $L^p$, and H\"older continuous in $L^2$, the map $s \mapsto \Lambda^n_s(a_1(s), \dots, a_{n-1}(s))$ is H\"older in $L^2$.
+\end{enumerate}
+\end{definition}
+
+Taking $a_i = 1$ in \eqref{eq:K2} gives $\norm{X_t - X_s}_p \le C_p(t-s)^{1/p}$ for every even $p \ge 2$. The next theorem shows that classical L\'evy processes ($N=1$), finite-$N$ matrix jump-diffusions, and free L\'evy processes ($N=\infty$) all satisfy Definition~\ref{def:K}, differing only in how $\Lambda^n$ averages the interleaved coefficients.
+
+\begin{theorem}[Classical, free, and matrix increment functionals unified]\label{th:forms}
+The following three families satisfy Definition~\ref{def:K}:
+\begin{enumerate}
+  \item \emph{Classical L\'evy ($N=1$):} for a real L\'evy process with finite moments and cumulants $\kappa_n$,
+  \[
+    \Lambda^n(a_1, \dots, a_{n-1}) = \kappa_n\,a_1 \cdots a_{n-1}.
+  \]
+  \item \emph{Free L\'evy ($N=\infty$):} for a bounded free L\'evy process with free cumulants $\kappa_n$,
+  \[
+    \Lambda^n(a_1, \dots, a_{n-1}) = \kappa_n\,\tau(a_1)\cdots\tau(a_{n-1})\,1.
+  \]
+  \item \emph{Hermitian random matrices (finite $N$):} given $\gamma \in \R$, $\sigma \ge 0$, and a compactly supported finite measure $\nu$ on $\R \setminus \{0\}$, define the $N\times N$ Hermitian jump-diffusion
+  \begin{equation}\label{eq:XN}
+    \bX^N_t \defeq \gamma t\,\bI_N + \sigma \bG_t + \sum_{i=1}^{J_t} x_i\,\bu_i \bu_i^*,
+  \end{equation}
+  where $\bG$ is the GUE Brownian matrix (Example~\ref{ex:gue}), $J$ is an independent Poisson process of intensity $N\nu(\R)$, $x_i \sim \nu/\nu(\R)$ are scalar jump amplitudes, and $\bu_i$ are i.i.d.\ uniform unit vectors on the unit sphere in $\C^N$. Then
+  \begin{equation}\label{eq:KN}
+  \begin{aligned}
+    \Lambda^n(\bA_1, \dots, \bA_{n-1}) ={}& \gamma\one_{n=1}\bI_N + \sigma^2 \tr_N(\bA_1)\one_{n=2}\bI_N \\
+    &+ N\int x^n\,\nu(\dd x)\,\Ex[_{\bu}]<Bigg>{\prod_{i=1}^{n-1}(\bu^* \bA_i \bu)\,\bu\bu^*}.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Follows immediately from independence and $\Ex{(X_t-X_s)^n} = (t-s)\kappa_n + O((t-s)^2)$. (ii) Applying \eqref{eq:kreweras} to $\tau(x a_1 x\cdots a_{n-1} x b)$, the single-block partition yields $(t-s)\kappa_n\tau(a_1)\cdots\tau(a_{n-1})\tau(b)$, while all partitions with $\ge 2$ blocks contribute $O((t-s)^2)$. (iii) Over $[s,t]$, $\ge 2$ jumps occur with probability $O((t-s)^2)$; a single rank-one jump $x \bu\bu^*$ occurs with probability $N\nu(\R)(t-s) + O((t-s)^2)$ and satisfies $(x\bu\bu^*)\bA_1(x\bu\bu^*)\cdots(x\bu\bu^*) = x^n \prod_i(\bu^*\bA_i\bu)\,\bu\bu^*$. Example~\ref{ex:gue} gives the Gaussian term for $n=2$.
+\end{proof}
+
+Formula \eqref{eq:KN} interpolates continuously across dimension. For $N = 1$, $\bu^* \bA \bu = A$ and \eqref{eq:KN} reduces to (i) with $\kappa_1 = \gamma + \int x\,\dd\nu$, $\kappa_2 = \sigma^2 + \int x^2\,\dd\nu$, $\kappa_n = \int x^n\,\dd\nu$. As $N \to \infty$, concentration on the sphere forces $\bu^*\bA\bu \to \tr_N(\bA)$ and $N\Ex{\bu\bu^*} = \bI_N$, so \eqref{eq:KN} converges to (ii).
+
+\section{Noncommutative Stochastic Integration and It\^o's Formula}
+
+Applying Volume~I, Theorem~\ref{th:sewing} in $\cH = L^2(\cM, \tau)$ immediately constructs interleaved stochastic integrals and unifies the It\^o and Biane--Speicher isometries.
+
+\begin{theorem}[Interleaved stochastic integral and unified isometry]\label{th:nc}
+Let $X$ satisfy Definition~\ref{def:K}, let $n \ge 1$, and let $a_0, \dots, a_n$ be adapted processes bounded in every $L^p(\cM)$ and H\"older in $L^2(\cM)$. Then the germ $\Gamma_{st} = a_0(s)\,x\,a_1(s)\,x\cdots x\,a_n(s)$ ($x = X_t - X_s$) is sewable in $L^2(\cM)$. Its integral $\int_0^t a_0\,\dd X\,a_1\cdots\dd X\,a_n$ has compensator $\int_0^t a_0\,\Lambda^n_s(a_1,\dots,a_{n-1})\,a_n\,\dd s$. When $n = 1$ and $\Lambda^1 = 0$, $\int_0^T a\,\dd X\,b$ is a martingale satisfying
+\begin{equation}\label{eq:isonc}
+  \norm<Bigg>{\int_0^T a\,\dd X\,b}_2^2 = \int_0^T \tau\bigl(b^*\,\Lambda^2_s(a^*a)\,b\bigr)\,\dd s.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Splitting $x = y + z$ ($y = X_u - X_s$, $z = X_t - X_u$), every term of $\delta\Gamma_{sut}$ is a word $w = c_0 z c_1 z\cdots z c_k$ ($k \ge 1$) with $c_j \in \Lp(\cM_u)$ at least one of which contains $y$ or $a_i(s) - a_i(u)$, hence has $L^p$-norm $O((t-s)^{\varepsilon_p})$. By \eqref{eq:bimod} and \eqref{eq:K2}, $\norm{\Ex[_s]{w}}_2 \le C(t-s)^{1+\varepsilon'}$ and $\norm{w}_2^2 = \tau(w^*w) \le C(t-s)^{1+\varepsilon'}$, verifying Theorem~\ref{th:sewing}. Propositions~\ref{prop:comp} and~\ref{prop:iso} yield the compensator and \eqref{eq:isonc}.
+\end{proof}
+
+When $\kappa_2 = 1$, substituting Theorem~\ref{th:forms} into \eqref{eq:isonc} yields both $\int_0^T \norm{a_s b_s}_2^2\,\dd s$ (classical It\^o isometry) and $\int_0^T \norm{a_s}_2^2\norm{b_s}_2^2\,\dd s$ (Biane--Speicher free isometry) from one formula.
+
+\begin{theorem}[Noncommutative It\^o formula for polynomials]\label{th:itonc}
+For any $X$ satisfying Definition~\ref{def:K} and any polynomial $f$,
+\[
+  f(X_t) - f(X_0) = \int_0^t \bigl[f(X_s + x) - f(X_s)\bigr](\dd X_s),
+\]
+where the bracket is expanded as a finite sum of interleaved monomials integrated via Theorem~\ref{th:nc}. For $f(x) = x^p$, the compensator is $\int_0^t \cL f(X_s)\,\dd s$ with
+\begin{equation}\label{eq:gennc}
+  \cL(x^p)(X) = \sum_{n=1}^p \sum_{p_0 + \dots + p_n = p - n} X^{p_0}\,\Lambda^n\bigl(X^{p_1}, \dots, X^{p_{n-1}}\bigr)\,X^{p_n}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The germ $f(X_t) - f(X_s)$ is identically additive; expanding $(X_s + x)^p - X_s^p$ yields words $X_s^{p_0} x X_s^{p_1}\cdots x X_s^{p_n}$ to which Theorem~\ref{th:nc} applies termwise.
+\end{proof}
+
+\begin{example}[Exact fourth-moment interpolation from Gaussian to Wigner semicircle]\label{ex:m4}
+Take $\bX^N_t$ in \eqref{eq:XN} with $\kappa_1 = 0$, $\kappa_2 = \sigma^2 + \int x^2\,\dd\nu$, and $\kappa_4 = \int x^4\,\dd\nu$. Applying \eqref{eq:gennc} to $p = 2$ (giving $\Ex{\tr_N (\bX^N_t)^2} = \kappa_2 t$) and then $p = 4$ (using $\Ex[_{\bu}]{(\bu^*\bA\bu)^2} = ((\Tr\bA)^2 + \Tr\bA^2)/(N(N+1))$ for the jump case) yields the exact finite-$N$ formula
+\begin{equation}\label{eq:m4}
+  \Ex<big>{\tr_N\bigl((\bX^N_t)^4\bigr)} = \kappa_4 t + c_N\,\kappa_2^2 t^2, \qquad
+  c_N = \begin{cases} 2 + \dfrac{1}{N^2} & \text{if } \nu = 0 \text{ (GUE)}, \\[6pt] 2 + \dfrac{2}{N+1} & \text{if } \sigma = 0 \text{ (rank-1 jumps)}. \end{cases}
+\end{equation}
+At $N = 1$, $c_1 = 3$ (classical Gaussian kurtosis); as $N \to \infty$, $c_N \to 2$ (free semicircle), matching the vanishing of the crossing pairing in Figure~\ref{fig:nc4}.
+\end{example}
+
+\section{Multiplicative Integrals: Unitary and Positive Free Exponentials}
+
+Multiplicative sewing (Volume~I, Chapter~\ref{ch:mult}) extends directly to free L\'evy increments, constructing both unitary free Brownian motion and the positive free exponential martingale (the noncommutative counterpart of geometric Brownian motion).
+
+\begin{proposition}[Ordered products of free L\'evy increments]\label{prop:multfree}
+Let $X$ be a bounded free L\'evy process with free cumulants $\kappa_n$, and let $g(x) = \sum_{n \ge 1} g_n x^n$ be an entire function. As $|\cS| \to 0$, the time-ordered products $\prod_i (1 + g(X_{t_{i+1}} - X_{t_i}))$ converge in $L^2(\cM)$ to a limit $M_t$ satisfying
+\begin{equation}\label{eq:exptrace}
+  \tau(M_t) = \exp\!\left[t \sum_{n \ge 1} g_n \kappa_n\right].
+\end{equation}
+In particular, $g(x) = e^{\mathrm{i}x} - 1$ for free Brownian motion yields Biane's unitary free Brownian motion with $\tau(M_t) = e^{-t/2}$.
+\end{proposition}
+
+\begin{proof}
+Because $x = X_t - X_s$ is free from $\cM_s$, $\Ex[_s]{U_{st}} = \tau(U_{st})1$ and $\Ex[_s]{U_{st}U_{st}^*} = (1 + O(t-s))1$ are scalars, which gives the stability bound \eqref{eq:stab} of Volume~I. Every monomial of length $n$ in the defect $1 + g(y+z) - (1+g(y))(1+g(z))$ contains both $y$ and $z$, so freeness bounds its $L^2$-norm by $C^n(t-s)$ and its trace by $C^n(t-s)^2$. Summing in $n$ invokes Volume~I, Theorem~\ref{th:mult}, and $\frac{\dd}{\dd t}\tau(M_t) = \tau(M_t)\sum g_n\kappa_n$ gives \eqref{eq:exptrace}.
+\end{proof}
+
+To build a strictly positive multiplicative martingale---the noncommutative analogue of classical geometric Brownian motion---consider the linear matrix stochastic differential equation (SDE) ($\bM_0^{(N)} = \bI_N$, $\sigma > 0$) driven by an $N\times N$ matrix $\bW_t^{(N)}$ of independent standard real Brownian motions:
+\begin{equation}\label{eq:free-bs-sde}
+  \dd\bM_t^{(N)} = -\frac{\sigma^2}{2}\bM_t^{(N)}\,\dd t + \frac{\sigma}{\sqrt{N}}\bM_t^{(N)}\,\dd\bW_t^{(N)},
+  \qquad \bSigma_t^{(N)} \defeq \bM_t^{(N)} \bigl(\bM_t^{(N)}\bigr)^\top.
+\end{equation}
+For $N = 1$, $\Sigma_t^{(1)} = \exp\!\left[2\sigma W_t - 2\sigma^2 t\right]$ is the classical exponential martingale (geometric Brownian motion), whose variance grows exponentially as $e^{4\sigma^2 t} - 1$. In the $N \to \infty$ free limit, noncommutativity suppresses this exponential variance growth completely.
+
+\begin{theorem}[Positive free exponential martingale: linear variance and exact support]\label{th:free-bs}
+For every $N \ge 1$, $\bSigma_t^{(N)}$ is a symmetric positive definite martingale ($\Ex{\bSigma_t^{(N)}} = \bI_N$). As $N \to \infty$, its empirical spectral distribution converges to the \emph{free log-normal} (or \emph{free multiplicative exponential}) law $\mu_t$ of parameter $c \defeq 2\sigma^2 t > 0$ \citep{biane97}, characterized by:
+\begin{enumerate}
+  \item \emph{Linear variance:} $\tau(\bSigma_t) = 1$, $\tau(\bSigma_t^2) = 1 + c$, hence $\Var(\bSigma_t) = 2\sigma^2 t$ (linear in $t$, versus $e^{4\sigma^2 t} - 1$ classically).
+  \item \emph{Multiplicative $S$-transform and resolvent:} $S_{\mu_t}(u) = e^{-cu}$, which yields the Cauchy transform relation $z = (1 + u^{-1})e^{cu}$ and $G_{\mu_t}(z) = (1+u)/z$.
+  \item \emph{Exact compact support $[a_-(t), a_+(t)] \subset (0,\infty)$:} with $u_\pm = -\frac{1}{2} \pm \sqrt{\frac{1}{4} + \frac{1}{c}}$,
+  \begin{equation}\label{eq:fbs-edges}
+    a_\pm(t) = \biggl(1 + \frac{1}{u_\pm}\biggr)e^{c u_\pm}, \qquad a_-(t)\,a_+(t) = e^{-c}.
+  \end{equation}
+  \item \emph{Explicit parametric density:} letting $b_{\max}(c) \in (0, \pi/c)$ be the unique positive root of $\frac{b}{\tan(cb)} + \frac{1}{4} - b^2 = 0$, the two branches $a_\pm(b) = -\frac{1}{2} \pm \sqrt{\frac{b}{\tan(cb)} + \frac{1}{4} - b^2}$ ($u = a_\pm(b) + \mathrm{i}b$) give
+  \begin{equation}\label{eq:fbs-density}
+    x(b) = \biggl|\frac{1+u}{u}\biggr| e^{c \Re u}, \qquad \rho_t(x(b)) = \frac{b}{\pi\,x(b)}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\dd\bW_t^{(N)}(\dd\bW_t^{(N)})^\top = N\bI_N\,\dd t$, It\^o's product rule cancels the drift in $\dd\bSigma_t^{(N)}$ and proves the martingale property. In $\frac{1}{N}\Ex{\Tr((\dd\bSigma_t^{(N)})^2)}$, the non-crossed terms vanish as $O(1/N)$ while the two crossed terms each contribute $\sigma^2 (\tr_N \bSigma_t^{(N)})^2\,\dd t$, so $\frac{\dd}{\dd t}\tau(\bSigma_t^2) = 2\sigma^2$. Over $[t, t+\dd t]$, $\bSigma_{t+\dd t}$ is isospectral to $\bSigma_t^{1/2}\bA_{\dd t}\bSigma_t^{1/2}$ where $\bA_{\dd t} = \bI_N + \sqrt{2\sigma^2\dd t}\,\bG + O(\dd t)$ is asymptotically free from $\bSigma_t$ with $S$-transform $1 - 2\sigma^2 u\,\dd t + O(\dd t^2)$. Multiplicativity of Voiculescu's $S$-transform gives $\partial_t S_{\mu_t}(u) = -2\sigma^2 u S_{\mu_t}(u)$, hence $S_{\mu_t}(u) = e^{-cu}$. Setting $z'(u) = 0$ gives $cu^2 + cu - 1 = 0$, which yields $u_\pm$ and $a_- a_+ = e^{c(u_- + u_+)} = e^{-c}$. Solving $\Im z(a + \mathrm{i}b) = 0$ yields $\tan(cb) = b/\bigl(\bigl(a+\frac{1}{2}\bigr)^2 + b^2 - \frac{1}{4}\bigr)$, i.e., $a_\pm(b)$, and Stieltjes--Perron inversion gives $\rho_t(x) = \frac{1}{\pi}\Im\frac{1+u}{x} = \frac{b}{\pi x}$.
+\end{proof}
+
+In mathematical finance, $\bSigma_t$ is sometimes termed the \emph{Free Black--Scholes} martingale because $N = 1$ recovers the Black--Scholes geometric Brownian martingale. Chapter~\ref{ch:dualint} will turn Theorem~\ref{th:free-bs} into exact closed-form tail probabilities and truncated expectations via the Voiculescu--Stieltjes dual integral, contrasting them directly with the classical log-normal law (Figure~\ref{fig:fbs-risk}).
+
+\begin{workedexample}{Support Edges and Linear Variance of the Positive Free Exponential at $c = 0.50$}\label{wex:v3ch1-fbs-edges}
+Set $\sigma = 0.50$ and $t = 1$ so the variance parameter is $c = 2\sigma^2 t = 0.50$ (the benchmark plotted in Figure~\ref{fig:fbs-risk}).
+
+\emph{Step 1: Compute the critical parameters $u_\pm$ and support edges $[a_-, a_+]$.} From Theorem~\ref{th:free-bs}(iii), $\sqrt{\frac{1}{4} + \frac{1}{0.50}} = \sqrt{2.25} = 1.50$, giving exact integers $u_+ = +1.0$ and $u_- = -2.0$. Plugging into \eqref{eq:fbs-edges} yields
+\begin{align*}
+  a_-(1) &= \left(1 - \frac{1}{2}\right)e^{0.5(-2)} = \frac{1}{2}e^{-1} = 0.1839, \\
+  a_+(1) &= \left(1 + \frac{1}{1}\right)e^{0.5(1)} = 2\,e^{0.5} = 3.2974,
+\end{align*}
+with geometric-mean check $a_-(1) a_+(1) = e^{-0.5} = 0.6065$ identically.
+
+\emph{Step 2: Compare variance against the classical exponential martingale ($N = 1$).} In \eqref{eq:free-bs-sde} at $N = 1$, $\Sigma_t^{(1)} = \exp\!\left[2\sigma W_t - 2\sigma^2 t\right]$ has exponential variance $\Var(\Sigma_1^{(1)}) = e^{2c} - 1 = e^1 - 1 = 1.7183$ and unbounded support $(0, \infty)$. In the free limit $N \to \infty$, eigenvalue repulsion suppresses exponential variance blow-up to linear $\Var(\bSigma_1) = c = 0.5000$ ($3.44\times$ smaller) and confines the entire spectrum to $[0.1839, 3.2974]$.
+\end{workedexample}
+
+\paragraph{Bridge to Chapter~\ref{ch:largeN}.}
+Theorem~\ref{th:forms} places scalar L\'evy processes ($N = 1$), $N\times N$ Hermitian jump-diffusions (finite $N$), and free L\'evy processes ($N = \infty$) inside one multilinear functional $\Lambda^n$, while Example~\ref{ex:m4} showed on the fourth moment how finite-$N$ expectations converge toward the free limit as $N \to \infty$. Two quantitative questions arise immediately: at what rate does the entire random empirical spectrum of $\bX^N_t$ concentrate onto a deterministic limiting law, and when can low-rank perturbations escape that bulk limit? Chapter~\ref{ch:largeN} answers both questions by feeding $\Lambda^n_N - \Lambda^n_\infty$ directly into the noncommutative It\^o formula \eqref{eq:gennc}.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol3-hints}; selected solution outlines appear in Appendix~\ref{app:vol3-solutions}.}
+
+\begin{exercise}[Entrywise GUE trace formula and finite-$N$ fourth moment]\label{ex:v3ch1-1}
+Let $\bG_t$ be an $N \times N$ Hermitian GUE Brownian motion with centered complex Gaussian entries satisfying $\Ex{G_{t, ij} G_{t, kl}} = \frac{t}{N}\delta_{il}\delta_{jk}$ (Example~\ref{ex:gue}).
+\begin{enumerate}
+  \item Compute the $(i, l)$ entry of $\Ex{\bG_t \bA \bG_t} = \sum_{j, k} A_{jk}\,\Ex{G_{t, ij} G_{t, kl}}$ directly to prove $\Ex{\bG_t \bA \bG_t} = t\,\tr_N(\bA)\,\bI_N$.
+  \item Apply the same rule to $\bA = \bI_N$ to verify $\Ex{\tr_N(\bG_t^2)} = t$.
+  \item Using Wick's theorem (pairing the four Gaussian factors in all three ways) on $\Ex{\tr_N(\bG_t^4)}$, show that the two non-crossing pairings each contribute $t^2$ while the single crossing pairing contributes $t^2 / N^2$, confirming $c_N = 2 + N^{-2}$ in \eqref{eq:m4} ($c_1 = 3$, $c_2 = 2.25$, $c_\infty = 2$).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Counting non-crossing pair partitions up to $n = 6$]\label{ex:v3ch1-2}
+Let $X$ be a standard Wigner semicircular variable ($\kappa_2 = 1$, $\kappa_n = 0$ for $n \ne 2$).
+\begin{enumerate}
+  \item Draw or list all $C_3 = 5$ non-crossing pair partitions of $\{1, 2, 3, 4, 5, 6\}$ (versus $(6 - 1)!! = 15$ classical pair partitions of a standard Gaussian).
+  \item Using \eqref{eq:cumul}, verify that $m_6 = 5$ for the semicircle, and verify the same value by integrating $x^6 \frac{1}{2\pi}\sqrt{4 - x^2}\,\dd x$ on $[-2, 2]$ via $x = 2\cos\theta$.
+  \item Compute the Kreweras complement $K(\pi)$ for both non-crossing pair partitions $\pi_1 = \{\{1, 2\}, \{3, 4\}\}$ and $\pi_2 = \{\{1, 4\}, \{2, 3\}\}$ in \eqref{eq:kreweras} to evaluate $\tau(x a_1 x a_2 x a_3 x a_4)$ when $x$ is free from $\{a_1, a_2, a_3, a_4\}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Free It\^o generator \eqref{eq:gennc} on $x^3$ and $x^4$]\label{ex:v3ch1-3}
+Let $X_t$ be standard free Brownian motion ($\Lambda^2(a) = \tau(a)\,1$, all other $\Lambda^n = 0$, $X_0 = 0$).
+\begin{enumerate}
+  \item Expand all compositions $p_0 + p_1 + p_2 = p - 2$ in \eqref{eq:gennc} for $p = 3$ and $p = 4$ to prove
+  \[
+    \cL(x^3)(X) = 2 X + \tau(X)\,1, \qquad
+    \cL(x^4)(X) = 3 X^2 + 2\tau(X)\,X + \tau(X^2)\,1.
+  \]
+  \item Compare $\cL(x^4)(X)$ with the classical Brownian generator $\frac{1}{2}\partial_{xx}(x^4) = 6 x^2$: explain why the coefficient drops from $6$ to $3 + 1 = 4$ under the trace.
+  \item Take traces in $\frac{\dd}{\dd t}\tau(X_t^p) = \tau(\cL(x^p)(X_t))$ starting from $m_0 = 1, m_1 = 0$ to solve sequentially for $m_2(t) = t$ and $m_4(t) = 2 t^2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Small-volatility semicircle limit of the positive free exponential]\label{ex:v3ch1-4}
+Consider the positive free exponential martingale $\bSigma_t$ with variance parameter $c = 2\sigma^2 t > 0$ and support edges $a_\pm(t) = (1 + u_\pm^{-1})e^{c u_\pm}$, where $u_\pm = -\frac{1}{2} \pm \sqrt{\frac{1}{4} + \frac{1}{c}}$ (Theorem~\ref{th:free-bs}).
+\begin{enumerate}
+  \item Expand $u_\pm = \pm c^{-1/2} - \frac{1}{2} + O(c^{1/2})$ as $c \downarrow 0$ and substitute into \eqref{eq:fbs-edges} to prove that $a_\pm(t) = 1 \pm 2\sqrt{c} + \frac{3}{2}c + O(c^{3/2})$---matching the support edges $1 \pm 2\sqrt{c}$ of a Wigner semicircle centered at $1$ with variance $c$ up to a positive $O(c)$ skewness shift.
+  \item Verify directly from $u_- + u_+ = -1$ and $u_- u_+ = -1/c$ that $(1 + u_-^{-1})(1 + u_+^{-1}) = 1$, proving the geometric-mean identity $a_-(t) a_+(t) = e^{-c}$ for every $c > 0$.
+  \item Introduce the standardized variable $Y_c \defeq (\bSigma_t - 1)/\sqrt{c}$, whose Cauchy transform is $G_{Y_c}(\zeta) = \sqrt{c}\,G_{\mu_t}(1 + \sqrt{c}\,\zeta)$ for $\zeta \in \Cplus$. Using Theorem~\ref{th:free-bs}(ii) ($G_{\mu_t}(z) = (1 + u)/z$ and $z = (1 + u^{-1})e^{cu}$ at $z = 1 + \sqrt{c}\,\zeta$), show that $w_c \defeq \sqrt{c}\,u = G_{Y_c}(\zeta) + O(\sqrt{c})$ and expand $1 + \sqrt{c}\,\zeta = (1 + \sqrt{c}/w_c)\exp[\sqrt{c}\,w_c]$ to order $O(\sqrt{c})$ to prove that $G_{Y_c}(\zeta)$ converges as $\sigma \downarrow 0$ to the standard Wigner semicircle Cauchy transform solving $G(\zeta)^2 - \zeta G(\zeta) + 1 = 0$.
+\end{enumerate}
+\end{exercise}
+
+\enlargethispage{1.5\baselineskip}
+\vspace{-3pt}
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Noncommutative stochastic integration began on Fock space in \cite{hudson84} and representation-freely in \cite{accardi92}. Free Brownian stochastic calculus is due to \cite{biane98}, free L\'evy It\^o calculus to \cite{anshelevich02}, free multiplicative Brownian motion to \cite{biane97}, and noncommutative $C^2$ It\^o formulas to \cite{nikitopoulos22}. A comprehensive martingale-based noncommutative calculus and $L^p$-integrator theory covering matrix, free, and $q$-Brownian processes is established in \cite{jekel26,jekel26b}; rough-path sewing for free Brownian motion appears in \cite{deya13}.\looseness=-1

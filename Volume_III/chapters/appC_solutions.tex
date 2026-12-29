@@ -1,0 +1,112 @@
+\chapter{Selected Solutions}\label{app:vol3-solutions}
+
+This appendix gathers concise solution outlines for all twenty guided exercises of Volume~III.
+
+\section*{Chapter~\ref{ch:noncom}: Noncommutative Increments and Free Calculus}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch1-1}.}
+(a)~$\bigl(\Ex{\bG_t \bA \bG_t}\bigr)_{il} = \sum_{j, k} A_{jk}\,\Ex{G_{t, ij} G_{t, kl}} = \frac{t}{N}\delta_{il}\sum_{j=1}^N A_{jj} = t\,\tr_N(\bA)\,\delta_{il}$.
+(b)~Setting $\bA = \bI_N$ gives $\Ex{\bG_t^2} = t\bI_N$, hence $\Ex{\tr_N(\bG_t^2)} = t$.
+(c)~By Wick's theorem, $\Ex{G_{ij} G_{jk} G_{kl} G_{li}}$ splits into three pairings: $(1,2)(3,4)$ and $(1,4)(2,3)$ each contract three free indices giving $N^3 \cdot (t/N)^2 / N = t^2$, while the crossing pairing $(1,3)(2,4)$ forces $i = k, j = l$ (one free index) giving $N \cdot (t/N)^2 / N = t^2/N^2$, hence $c_N = 2 + N^{-2}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch1-2}.}
+(a)~The five non-crossing pair partitions of $\{1..6\}$ are $\{12\}\{34\}\{56\}$, $\{12\}\{36\}\{45\}$, $\{14\}\{23\}\{56\}$, $\{16\}\{23\}\{45\}$, and $\{16\}\{25\}\{34\}$ (confirming $C_3 = 5$).
+(b)~With $x = 2\cos\theta$, $\frac{2}{\pi}\int_0^\pi (2\cos\theta)^6 \sin^2\theta\,\dd\theta = \frac{128}{\pi}\cdot\frac{5\pi}{128} = 5$.
+(c)~For $\pi_1 = \{\{1,2\},\{3,4\}\}$, $K(\pi_1) = \{\{1\},\{2,4\},\{3\}\}$; for $\pi_2 = \{\{1,4\},\{2,3\}\}$, $K(\pi_2) = \{\{1,3\},\{2\},\{4\}\}$; hence $\tau(x a_1 x a_2 x a_3 x a_4) = \tau(a_1)\tau(a_2 a_4)\tau(a_3) + \tau(a_1 a_3)\tau(a_2)\tau(a_4)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch1-3}.}
+(a)~For $p = 3$, $(p_0, p_1, p_2) \in \{(1,0,0), (0,1,0), (0,0,1)\}$ gives $\cL(x^3) = X + \tau(X)1 + X = 2X + \tau(X)1$; for $p = 4$, the six compositions of $2$ yield $\cL(x^4) = 3 X^2 + 2\tau(X)X + \tau(X^2)1$.
+(b)~In commuting Brownian motion, all six compositions collapse to $6 x^2$; under freeness, the middle terms pull $\tau$ inside, and $\tau(X) = 0$ kills the two $(1,1,0)/(0,1,1)$ terms, dropping the trace coefficient from $6$ to $3 + 1 = 4$.
+(c)~$\dot{m}_2 = 1 \implies m_2(t) = t$, and $\dot{m}_4 = 4 m_2 = 4t \implies m_4(t) = 2 t^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch1-4}.}
+(a)~With $u_\pm = \pm c^{-1/2} - \frac{1}{2} \pm \frac{1}{8}c^{1/2} + O(c^{3/2})$, $1 + u_\pm^{-1} = 1 \pm c^{1/2} + \frac{1}{2}c + O(c^{3/2})$ and $e^{c u_\pm} = \exp\bigl[\pm c^{1/2} - \frac{1}{2}c + O(c^{3/2})\bigr] = 1 \pm c^{1/2} + O(c^{3/2})$, whose product expands to $1 \pm 2\sqrt{c} + \frac{3}{2}c + O(c^{3/2})$.
+(b)~Since $u_+ + u_- = -1$ and $u_+ u_- = -1/c$, $(1 + u_+^{-1})(1 + u_-^{-1}) = \frac{(u_+ + 1)(u_- + 1)}{u_+ u_-} = \frac{u_+ u_- + u_+ + u_- + 1}{u_+ u_-} = 1$, giving $a_- a_+ = e^{c(u_- + u_+)} = e^{-c}$.
+(c)~At $z = 1 + \sqrt{c}\,\zeta$, $w_c \defeq \sqrt{c}\,u = \sqrt{c}\bigl(z G_{\mu_t}(z) - 1\bigr) = (1 + \sqrt{c}\,\zeta)G_{Y_c}(\zeta) - \sqrt{c} = G_{Y_c}(\zeta) + O(\sqrt{c})$ since $|G_{Y_c}(\zeta)| \le (\Im\zeta)^{-1}$. Substituting $u = w_c/\sqrt{c}$ into $1 + \sqrt{c}\,\zeta = (1 + \sqrt{c}/w_c)\exp[\sqrt{c}\,w_c] = 1 + \sqrt{c}(w_c + w_c^{-1}) + O(c)$ and dividing by $\sqrt{c}$ gives $\zeta = G(\zeta) + G(\zeta)^{-1}$ as $\sigma \downarrow 0$, i.e.\ $G(\zeta)^2 - \zeta G(\zeta) + 1 = 0$ (standard Wigner semicircle).
+
+\section*{Chapter~\ref{ch:largeN}: Large-$N$ Limits, Free Burgers, and BBP}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch2-1}.}
+(a)~As $|z| \to \infty$, $\sqrt{z^2 - 4} = z - 2/z - 2/z^3 - \dots$, so $w_-(z) = \frac{1}{2}(z - \sqrt{z^2 - 4}) = z^{-1} + z^{-3} + \dots \to 0$ selects the unique Cauchy transform.
+(b)~On $z = x + \mathrm{i}0^+$ ($|x| < 2$), $\sqrt{z^2 - 4} = +\mathrm{i}\sqrt{4 - x^2}$, so $-\frac{1}{\pi}\Im w_-(x + \mathrm{i}0^+) = \frac{1}{2\pi}\sqrt{4 - x^2}$.
+(c)~Matching coefficients of $z^{-(2k+1)}$ in $\frac{1}{2}\bigl(z - z\sqrt{1 - 4/z^2}\bigr) = \sum_{k=0}^\infty C_k z^{-(2k+1)}$ proves $m_{2k} = C_k$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch2-2}.}
+(a)--(b)~Integrating $\dot{m}_1 = \lambda$, $\dot{m}_2 = \lambda(2\lambda t + 1)$, and $\dot{m}_3 = \lambda\bigl(3(\lambda t + \lambda^2 t^2) + 3\lambda t + 1\bigr)$ from $0$ yields $m_1 = \lambda t$, $m_2 = \lambda t + (\lambda t)^2$, and $m_3 = \lambda t + 3(\lambda t)^2 + (\lambda t)^3$.
+(c)~At $\lambda t = 1$, $(m_1, m_2, m_3) = (1, 2, 5)$; rescaling $Y = q X$ ($q = (\lambda t)^{-1}$) gives $\Ex{Y} = 1$, $\Ex{Y^2} = 1 + q \implies \Var(Y) = q$, and $\Ex{(Y - 1)^3} = (1 + 3q + q^2) - 3(1 + q) + 2 = q^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch2-3}.}
+(a)~For $z > \lambda_+$, $\det(z\bSigma_p^{-1} - \mathbf{S}_0) = \det\bigl(z\bI_p - \mathbf{S}_0 - z\frac{\theta}{1+\theta}\bv_1\bv_1^\top\bigr) = \det(z\bI_p - \mathbf{S}_0)\bigl(1 - \frac{\theta}{1+\theta}z\,\bv_1^\top(z\bI_p - \mathbf{S}_0)^{-1}\bv_1\bigr) = 0$. Replacing the quadratic form by $G_{\mathrm{MP}(q)}(z)$ yields $z G_{\mathrm{MP}(q)}(z) = 1 + \theta^{-1}$, i.e.\ $T_{\mathrm{MP}(q)}(z) = \theta^{-1}$.
+(b)~From $z = w^{-1} + (1 - qw)^{-1}$, $z w - 1 = \frac{w}{1 - qw} = \theta^{-1}$ solves linearly to $w = (\theta + q)^{-1}$. Setting $z'(w) = -w^{-2} + q(1 - qw)^{-2} = 0$ gives the upper-edge value $w_+ = (q + \sqrt{q})^{-1}$. Since $G_{\mathrm{MP}(q)}$ maps $(\lambda_+, \infty)$ bijectively onto $(0, w_+)$, a physical outlier exists iff $w < w_+ \iff \theta > \theta_c \defeq \sqrt{q}$, at $z = (\theta + q) + \frac{\theta + q}{\theta} = (1 + \theta)(1 + q/\theta) = \lambda_1 + \frac{q\lambda_1}{\lambda_1 - 1}$.
+(c)~Near $\lambda_+$, $\rho_{\mathrm{MP}(q)}(x) \sim C\sqrt{\lambda_+ - x}$, so $\int_{\lambda_-}^{\lambda_+} \frac{x}{\lambda_+ - x}\rho_{\mathrm{MP}(q)}(x)\,\dd x = \frac{w_+}{1 - q w_+} = \frac{1}{\sqrt{q}} < \infty$. For $\theta \le \sqrt{q}$, $\theta^{-1} \ge q^{-1/2}$ cannot be attained on $(\lambda_+, \infty)$, and $w = (\theta + q)^{-1} \ge w_+$ crosses onto the unphysical branch ($z'(w) \ge 0$, $\lambda_{\mathrm{out}}'(\theta) = 1 - q/\theta^2 \le 0$), so the spike merges into the bulk edge $\lambda_+$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch2-4}.}
+(a)~From \eqref{eq:var-tr}: GUE has $\mathrm{SD} = 1/N = 0.01$; rank-1 jumps have $\mathrm{SD} = 1/\sqrt{N} = 0.10$.
+(b)~Achieving $\mathrm{SD}/\sqrt{M} = 10^{-3}$ requires $M = 100$ draws for GUE vs.\ $M = 10\,000$ draws for rank-1 jumps.
+(c)~On $[0, 1]$, $J_1 \sim \mathrm{Poisson}(N)$ has $\mathrm{SD}(J_1) = \sqrt{N}$ jumps, each shifting $\tr_N \bX^N$ by $1/N$, creating aggregate $O(N^{-1/2})$ Poisson counting noise.
+
+\section*{Chapter~\ref{ch:dualint}: The Voiculescu--Stieltjes Dual Integral}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch3-1}.}
+(a)~$\Phi(w) = -\frac{1}{q}\ln(1 - qw)$, $\Psi_1(w) = \ln w - \ln(1 - qw)$, and $\Psi_2(w) = \frac{1}{q(1 - qw)}$, matching Theorem~\ref{th:free-spread}.
+(b)~Direct differentiation cancels all auxiliary terms, leaving $\VSprim_0'(w) = w K'(w)$ and $\VSprim_1'(w) = w K(w) K'(w)$.
+(c)~At $w_+ = (q + \sqrt{q})^{-1} > 0$, $1 - qw_+ = \frac{1}{1 + \sqrt{q}} > 0$, so every logarithm and rational term is purely real (zero imaginary part).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch3-2}.}
+(a)~With $u = 4 - x^2$, $\frac{1}{4\pi}\int_0^4 \sqrt{u}\,\dd u = \frac{1}{4\pi}\cdot\frac{2}{3}(8) = \frac{4}{3\pi} = 0.42441$.
+(b)~$\VSprim_1(\mathrm{i}) = \frac{1}{3}(-\mathrm{i}) - \mathrm{i} = -\frac{4}{3}\mathrm{i} \implies -\frac{1}{\pi}\Im\VSprim_1(\mathrm{i}) = \frac{4}{3\pi}$.
+(c)~$e_{50\%} = 2 \times \frac{4}{3\pi} = \frac{8}{3\pi} = 0.8488$ vs.\ Gaussian $2\phi(0) = \sqrt{2/\pi} = 0.7979$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch3-3}.}
+(a)~As $\phi \downarrow 0^+$, $\sin\phi \sim \phi$ and $\sin\bigl(\frac{2-\alpha}{2}\pi + (\alpha-1)\phi\bigr) \to \sin\bigl(\frac{2-\alpha}{2}\pi\bigr)$, giving $r(\phi) \propto \phi^{1/\alpha}$ and $x(\phi) \sim r(\phi)^{-1} \propto \phi^{-1/\alpha}$.
+(b)~$\Im\ln w = \phi$ and $\Im(c_\alpha w^\alpha) = r^\alpha\sin\bigl(\frac{2-\alpha}{2}\pi + \alpha\phi\bigr) \sim \phi$, so \eqref{eq:alpha-tail} gives $\mu_\alpha((K, \infty)) \sim \frac{1}{\pi}\bigl(1 - \frac{\alpha-1}{\alpha}\bigr)\phi = \frac{\phi}{\alpha\pi} \propto K^{-\alpha}$.
+(c)~For Pareto tail $1 - F(x) \sim C x^{-\alpha}$ ($\alpha > 1$), $e_p = \frac{\alpha}{\alpha - 1}q_p$ asymptotically ($= 3$ for $\alpha = 1.5$).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch3-4}.}
+(a)~Setting $d = 2, q_1 = q_2 = 1$ in Theorem~\ref{th:free-prod} kills the $\frac{1 - q_j}{q_j}$ sum and gives $(1 + u)^3 = K u$ with $\mu((K, \infty)) = \frac{1}{\pi}\Im(\ln u - 2 u)$.
+(b)~$K'(u) = \frac{(1 + u)^2(2u - 1)}{u^2} = 0 \implies u_+ = \frac{1}{2}$, yielding $K_+ = (3/2)^3/(1/2) = \frac{27}{4} = 6.75$.
+(c)~At $K = 1$, $u(1) = -0.33764 + 0.56228\mathrm{i}$ gives $\mu((1, \infty)) = \frac{1}{\pi}(2.1116 - 2(0.56228)) = 0.31418$.
+
+\section*{Chapter~\ref{ch:free-sub}: Analytic Subordination for Free Convolution}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch4-1}.}
+(a)~$G_{\mathrm{Bern}}(z) = \frac{z}{z^2 - 1} \implies F_{\mathrm{Bern}}(z) = z - \frac{1}{z} \implies h_{\mathrm{Bern}}(z) = -\frac{1}{z}$.
+(b)~Symmetry $\omega_1 = \omega_2 = \omega$ reduces $\omega = z + h_{\mathrm{Bern}}(\omega)$ to $\omega^2 - z\omega + 1 = 0$, with $\omega(z) = \frac{1}{2}(z + \sqrt{z^2 - 4}) \in \Cplus$ (satisfying $\omega(z) \sim z$ at $\infty$).
+(c)~Since $\omega^2 - 1 = \omega(\omega - \omega^{-1}) = \omega\sqrt{z^2 - 4}$, $G_{\mathrm{Bern}}(\omega) = \frac{1}{\sqrt{z^2 - 4}}$; taking $-\frac{1}{\pi}\Im$ on $x + \mathrm{i}0^+$ ($|x| < 2$) yields $\frac{1}{\pi\sqrt{4 - x^2}}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch4-2}.}
+(a)~$\omega_1 + \omega_2 - z = (z - 2g) + (z - g) - z = z - 3g = 1/g$ since $3g^2 - zg + 1 = 0$.
+(b)~Rewriting $3g^2 - zg + 1 = 0$ as $g^2 - (z - 2g)g + 1 = 0$ and $2g^2 - (z - g)g + 1 = 0$ proves $g = G_{\mathrm{SC}(1)}(\omega_1) = G_{\mathrm{SC}(2)}(\omega_2)$.
+(c)~At $z = 2 + 0.5\mathrm{i}$, $\omega_1^* = (2 + 0.5\mathrm{i}) - 2(0.27572 - 0.39883\mathrm{i}) = 1.4486 + 1.2977\mathrm{i}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch4-3}.}
+(a)~Substituting $z = w^{-1}$ and $G(z) = w(1 + \psi(w))$ into $q z G^2 - (z + q - 1)G + 1 = 0$ simplifies directly to $q w \psi^2 + (q w + w - 1)\psi + w = 0$.
+(b)~Setting $\psi(w) = u$ solves linearly for $w = \chi(u) = \frac{u}{(1 + u)(1 + q u)}$, giving $S_{\mathrm{MP}(q)}(u) = \frac{1}{1 + q u}$.
+(c)~$\eta(z) = 1 - (1 + \psi(z))^{-1} = \frac{\psi(z)}{1 + \psi(z)}$, and $\Sigma(u) = S(u/(1 - u)) = \frac{1}{1 + q u/(1 - u)}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch4-4}.}
+(a)~Combining $\omega_1 + \omega_2 - z = F_{\mu_{\mathrm{obs}}}(z)$ with $F_{\mu_{\mathrm{obs}}}(z) = F_{\mu_{\mathrm{noise}}}(\omega_2) = \omega_2 + h_{\mu_{\mathrm{noise}}}(\omega_2)$ yields $\omega_1(z) = z + h_{\mu_{\mathrm{noise}}}(\omega_2(z))$ and $\omega_2(z) = F_{\mu_{\mathrm{obs}}}(z) - h_{\mu_{\mathrm{noise}}}(\omega_2(z))$.
+(b)~For $\mu_{\mathrm{noise}} = \mathrm{SC}(\sigma^2)$, $h_{\mathrm{SC}(\sigma^2)}(\omega_2(z)) = -\sigma^2 G_{\mathrm{SC}(\sigma^2)}(\omega_2(z)) = -\sigma^2 G_{\mu_{\mathrm{obs}}}(z)$, giving $\omega_1(z) = z - \sigma^2 G_{\mu_{\mathrm{obs}}}(z)$ and $\omega_2(z) = F_{\mu_{\mathrm{obs}}}(z) + \sigma^2 G_{\mu_{\mathrm{obs}}}(z)$ in closed form. When $\mu_{\mathrm{obs}} = \mathrm{SC}(\sigma_{\mathrm{sig}}^2 + \sigma^2)$, $g \defeq G_{\mu_{\mathrm{obs}}}(z)$ satisfies $(\sigma_{\mathrm{sig}}^2 + \sigma^2)g^2 - zg + 1 = 0 \iff \sigma_{\mathrm{sig}}^2 g^2 - (z - \sigma^2 g)g + 1 = 0$, proving $G_{\mathrm{SC}(\sigma_{\mathrm{sig}}^2)}(\omega_1(z)) = g$.
+(c)~Taking $z = x + \mathrm{i}\varepsilon \to x + \mathrm{i}0^+$ gives $\Im\omega_1(x + \mathrm{i}0^+) = -\sigma^2\Im G_{\mu_{\mathrm{obs}}}(x + \mathrm{i}0^+) = \pi\sigma^2\rho_{\mu_{\mathrm{obs}}}(x) > 0$ on the support of $\mu_{\mathrm{obs}}$. Because $G_{\mu_{\mathrm{sig}}}(\omega_1(x + \mathrm{i}0^+)) = G_{\mu_{\mathrm{obs}}}(x + \mathrm{i}0^+)$ only pins $G_{\mu_{\mathrm{sig}}}$ along a curve strictly above $\R$, recovering $\rho_{\mu_{\mathrm{sig}}}$ requires downward analytic continuation to the real axis, which amplifies measurement noise and makes deconvolution ill-posed.
+
+\section*{Chapter~\ref{ch:rie}: Optimal Spectral Cleaning of Covariance (RIE)}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch5-1}.}
+(a)~$\bw^* = \frac{\bSigma^{-1}\mathbf{1}}{\mathbf{1}^\top \bSigma^{-1}\mathbf{1}}$ gives $w_1^* = \frac{\sigma_2^2 - \rho\sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2}$, $w_2^* = \frac{\sigma_1^2 - \rho\sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2}$, and $\sigma_{\mathrm{GMVP}}^2 = \frac{\sigma_1^2\sigma_2^2(1 - \rho^2)}{\sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2}$. For $\sigma_1 < \sigma_2$, the numerator of $w_2^*$ vanishes at $\rho = \sigma_1/\sigma_2$ and turns negative for $\rho > \sigma_1/\sigma_2$.
+(b)~For $\hat{\sigma}_1 = \sigma(1 - \varepsilon)$ and $\hat{\sigma}_2 = \sigma(1 + \varepsilon)$, $\hat{\sigma}_2^2 - \rho\hat{\sigma}_1\hat{\sigma}_2 = \sigma^2[(1 - \rho) + 2\varepsilon + (1 + \rho)\varepsilon^2]$ and $\hat{\sigma}_1^2 + \hat{\sigma}_2^2 - 2\rho\hat{\sigma}_1\hat{\sigma}_2 = 2\sigma^2[(1 - \rho) + (1 + \rho)\varepsilon^2]$, yielding $\hat{w}_1^* = \frac{1}{2} + \Delta$ and $\hat{w}_2^* = \frac{1}{2} - \Delta$ with $\Delta = \frac{\varepsilon}{(1 - \rho) + (1 + \rho)\varepsilon^2}$.
+(c)~$|\Delta| > \frac{1}{2} \iff 2|\varepsilon| > (1 - \rho) + (1 + \rho)\varepsilon^2 \iff (1 - |\varepsilon|)^2 < \rho(1 - \varepsilon^2) \iff \rho > \frac{1 - |\varepsilon|}{1 + |\varepsilon|}$, flipping one weight negative and reversing sign under $\varepsilon \mapsto -\varepsilon$; when $1 - \rho = O(\varepsilon^2)$, $|\Delta| = O(|\varepsilon|^{-1})$. Expanding $\widehat{\bw}^* = \bw_{\mathrm{EW}} + \Delta(1, -1)^\top$ in the eigenbasis $\frac{1}{\sqrt{2}}(1, 1)^\top$, $\frac{1}{\sqrt{2}}(1, -1)^\top$ of $\bSigma$ (eigenvalues $\sigma^2(1 + \rho)$ and $\lambda_{\min} = \sigma^2(1 - \rho)$) yields $\widehat{\bw}^{*\top}\bSigma\widehat{\bw}^* = \sigma_{\mathrm{EW}}^2 + 2\sigma^2(1 - \rho)\Delta^2$: inverting the vanishing eigenvalue $\lambda_{\min} \to 0$ drives the $2 \times 2$ instability.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch5-2}.}
+(a)~Orthonormality of $\{\bu_i\}$ implies $\langle \bu_i\bu_i^\top, \bu_j\bu_j^\top\rangle_F = \Tr(\bu_i\bu_i^\top\bu_j\bu_j^\top) = (\bu_i^\top\bu_j)^2 = \delta_{ij}$. Orthogonally projecting $\bSigma$ onto $\mathcal{V}_{\bU}$ yields $\xi_i^* = \langle \bSigma, \bu_i\bu_i^\top\rangle_F = \bu_i^\top\bSigma\bu_i$, with orthogonal residual $\bSigma - \widehat{\bSigma}(\bxi^*)$ whose squared norm is $\sum_{i \ne j}(\bu_i^\top\bSigma\bu_j)^2$, giving the Pythagorean identity and $\sum_i \xi_i^* = \sum_i \bu_i^\top\bSigma\bu_i = \Tr(\bSigma)$.
+(b)~Writing $\bSigma = \sum_k \lambda_k\bv_k\bv_k^\top$ gives $\xi_i^* = \sum_k p_{ik}\lambda_k$ with $p_{ik} = |\langle \bu_i, \bv_k\rangle|^2 \ge 0$ and $\sum_k p_{ik} = \sum_i p_{ik} = 1$, hence $\lambda_{\min} \le \xi_i^* \le \lambda_{\max}$ and, by Jensen's inequality on $(x - \bar{\lambda})^2$, $\sum_i (\xi_i^* - \bar{\lambda})^2 \le \sum_i \sum_k p_{ik}(\lambda_k - \bar{\lambda})^2 = \sum_k (\lambda_k - \bar{\lambda})^2$. Conversely, $\hat{\lambda}_p = \max_{\norm{\bu}=1}\bu^\top\mathbf{S}\bu \ge \bv_p^\top\mathbf{S}\bv_p \implies \Ex{\hat{\lambda}_p} \ge \lambda_{\max}$ (and $\Ex{\hat{\lambda}_1} \le \lambda_{\min}$): sample extremes spread outward while eigenvector mismatch pulls $\xi_i^*$ inward toward $\bar{\lambda}$.
+(c)~By~(a), $\norm{a\mathbf{S} + b\bI_p - \bSigma}_F^2 = \norm{\widehat{\bSigma}(\bxi^*) - \bSigma}_F^2 + \sum_{i=1}^p (a\hat{\lambda}_i + b - \xi_i^*)^2$. Minimizing the quadratic over $(a, b)$ is ordinary least-squares regression of $\xi_i^*$ on $\hat{\lambda}_i$, yielding $b^* = \bar{\lambda} - a^*\bar{\hat{\lambda}}$ and $a^* = \frac{\sum_i (\hat{\lambda}_i - \bar{\hat{\lambda}})(\xi_i^* - \bar{\lambda})}{\sum_i (\hat{\lambda}_i - \bar{\hat{\lambda}})^2}$, where $\sum_i \hat{\lambda}_i\xi_i^* = \Tr(\mathbf{S}\bSigma)$ gives the Frobenius inner-product form. For $\bSigma = \bI_p$, $\xi_i^* \equiv 1$ forces $(a^*, b^*) = (0, 1)$, whereas for curved spectra the residual $\sum_i (a^*\hat{\lambda}_i + b^* - \xi_i^*)^2 > 0$ measures the loss incurred by restricting to an affine shrinkage curve.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch5-3}.}
+(a)~Choosing $\Im\breve{m}_F(\lambda) > 0$ gives $\breve{m}_F(\lambda) = \frac{1 - c - \lambda + \mathrm{i}\sqrt{(\lambda_+ - \lambda)(\lambda - \lambda_-)}}{2c\lambda}$.
+(b)~$1 - c - c\lambda\breve{m}_F(\lambda) = \frac{1}{2}\bigl(1 - c + \lambda - \mathrm{i}\sqrt{4c\lambda - (\lambda - 1 - c)^2}\bigr)$, whose squared modulus simplifies to $\frac{1}{4}\bigl[(1 - c + \lambda)^2 + 4c\lambda - (\lambda - 1 - c)^2\bigr] = \lambda$.
+(c)~Hence $\varphi_{\mathrm{LP}}(\lambda) = \lambda / \lambda \equiv 1$ across the entire Mar\v{c}enko--Pastur bulk.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch5-4}.}
+(a)~Since $\bSigma_p = \bI_p + (\lambda_1 - 1)\bv_1\bv_1^\top$, $\xi_1^* = \bu_1^\top \bSigma_p \bu_1 = 1 + (\lambda_1 - 1)|\langle \bu_1, \bv_1\rangle|^2$; inserting \eqref{eq:bbp-spike} yields the formula.
+(b)~For $\lambda_1 > 1 + \sqrt{c}$, $|\langle \bu_1, \bv_1\rangle|^2 \in (0, 1)$, so $1 < \xi_1^* < \lambda_1 < \hat{\lambda}_1$; as $\lambda_1 \downarrow 1 + \sqrt{c}$, $1 - c/(\lambda_1 - 1)^2 \downarrow 0 \implies \xi_1^* \downarrow 1$.
+(c)~At $\lambda_1 = 3.0, c = 0.40$: $\hat{\lambda}_1 = 3.600$, $|\langle \bu_1, \bv_1\rangle|^2 = 0.750$, and $\xi_1^* = 2.500$.

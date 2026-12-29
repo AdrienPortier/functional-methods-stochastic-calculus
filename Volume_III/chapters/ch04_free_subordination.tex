@@ -1,0 +1,229 @@
+\chapter{Analytic Subordination for Free Convolution}\label{ch:free-sub}
+\chaptermark{Analytic Subordination for Free Convolution}
+
+Chapter~\ref{ch:dualint} established exact elementary closed forms whenever Voiculescu's $R$-transform $R_\mu(w)$ or $S$-transform $S_\mu(u)$ is available explicitly. For arbitrary empirical eigenvalue distributions $\widehat{\mu} = \frac{1}{p}\sum_{i=1}^p \delta_{\lambda_i}$, mixtures, or composite laws, however, a fundamental obstruction arises: computing $R_{\mu_1}$ and $R_{\mu_2}$ directly requires globally inverting the degree-$p$ rational Cauchy transforms $G_{\mu_1}$ and $G_{\mu_2}$ on $\Cplus$, which breaks down across tangled branch cuts and disconnected spectral supports.
+
+This chapter resolves that obstruction through the \emph{Belinschi--Bercovici analytic subordination algorithm} \citep{belinschi07}. Rather than inverting $G_{\mu_1}$ or $G_{\mu_2}$, subordination reformulates both additive free convolution $\mu_1 \boxplusfree \mu_2$ and multiplicative free convolution $\mu_1 \boxtimesfree \mu_2$ as globally convergent hyperbolic fixed-point maps strictly inside the upper half-plane $\Cplus$. We prove geometric convergence via Denjoy--Wolff geometry, extend the scheme to $\boxtimesfree$ and free additive deconvolution, and validate the method to machine precision ($10^{-16}$) against exact benchmarks and $400 \times 400$ random matrix spectra.
+
+\section{Analytic Subordination and the Denjoy--Wolff Fixed Point}\label{sec:subord-theory}
+
+\begin{primer}{Voiculescu's $R$- and $S$-Transforms and Why Subordination Avoids Branch Cuts}
+In classical probability, sums of independent variables are linearized by the log-characteristic function $\ln\varphi_{X+Y}(t) = \ln\varphi_X(t) + \ln\varphi_Y(t)$. In free probability, two algebraic transforms play the exact same role for sums and products of free random matrices \citep{voiculescu86,nica06}:
+\begin{enumerate}
+  \item \emph{Voiculescu's $R$-transform (additive free convolution $\boxplusfree$):} define $R_\mu(w) \defeq G_\mu^{\langle -1\rangle}(w) - w^{-1}$ near $w = 0$, where $G_\mu^{\langle -1\rangle}$ is the compositional inverse of $G_\mu(z)$. Then $R_{\mu_1 \boxplusfree \mu_2}(w) = R_{\mu_1}(w) + R_{\mu_2}(w)$ identically, expanding as the free cumulant series $R_\mu(w) = \sum_{n=1}^\infty \kappa_n w^{n-1}$.
+  \item \emph{Voiculescu's $S$-transform (multiplicative free convolution $\boxtimesfree$):} for laws on $(0, \infty)$ with non-zero mean, define the moment generating series $\psi_\mu(z) \defeq \int \frac{zx}{1 - zx}\,\mu(\dd x) = z^{-1} G_\mu(z^{-1}) - 1$, let $\chi_\mu$ be its inverse ($\psi_\mu(\chi_\mu(u)) = u$), and set $S_\mu(u) \defeq \frac{1 + u}{u}\chi_\mu(u)$. Then $S_{\mu_1 \boxtimesfree \mu_2}(u) = S_{\mu_1}(u) S_{\mu_2}(u)$ identically.
+\end{enumerate}
+For an empirical spectrum $\widehat{\mu} = \frac{1}{p}\sum_{i=1}^p \delta_{\lambda_i}$, $G_{\widehat{\mu}}$ is a degree-$p$ rational function whose inverse $G_{\widehat{\mu}}^{\langle -1\rangle}$ has $p$ competing branches. Analytic subordination eliminates inversion completely by keeping every evaluation strictly in the forward upper half-plane $\Cplus$.
+\end{primer}
+
+For any Borel probability measure $\mu$ on $\R$, recall its Cauchy transform $G_\mu(z) \defeq \int_{\R} (z - x)^{-1}\,\mu(\dd x)$ mapping $\Cplus \to \Cminus$ with asymptotic expansion $G_\mu(z) = z^{-1} + m_1 z^{-2} + m_2 z^{-3} + \dots$ as $\Im z \to +\infty$. Define the \emph{reciprocal Cauchy transform} and the \emph{Herglotz shift function}
+\begin{equation}\label{eq:F-h-def}
+  F_\mu(z) \defeq \frac{1}{G_\mu(z)}, \qquad
+  h_\mu(z) \defeq F_\mu(z) - z \qquad (z \in \Cplus).
+\end{equation}
+Because $F_\mu(z)$ maps $\Cplus$ analytically into $\Cplus$ with $\Im F_\mu(z) \ge \Im z$ (equality iff $\mu$ is a point mass $\delta_a$, where $F_\mu(z) = z - a$), the shift function $h_\mu$ maps $\Cplus$ analytically into $\overline{\Cplus}$ with $\lim_{y \to +\infty} h_\mu(\mathrm{i}y)/(\mathrm{i}y) = 0$.
+
+\begin{workedexample}{Computing $R_{\mathrm{sc}}$ and $R_{\mathrm{MP}}$ by Hand and Proving $\mathrm{SC}(\sigma_1^2) \boxplusfree \mathrm{SC}(\sigma_2^2) = \mathrm{SC}(\sigma_1^2 + \sigma_2^2)$}\label{wex:v3ch4-r-transforms}
+\emph{Step 1: Wigner semicircle $\mathrm{SC}(\sigma^2)$.} Its Cauchy transform satisfies $\sigma^2 G(z)^2 - z G(z) + 1 = 0$. Setting $w = G(z)$ and solving for $z = G^{\langle -1\rangle}(w)$ directly gives $z = \frac{1}{w} + \sigma^2 w$, whence
+\[
+  R_{\mathrm{SC}(\sigma^2)}(w) = G^{\langle -1\rangle}(w) - \frac{1}{w} = \sigma^2 w.
+\]
+By additivity of $R$, $R_{\mathrm{SC}(\sigma_1^2) \boxplusfree \mathrm{SC}(\sigma_2^2)}(w) = (\sigma_1^2 + \sigma_2^2)w$, proving in one line that $\mathrm{SC}(\sigma_1^2) \boxplusfree \mathrm{SC}(\sigma_2^2) = \mathrm{SC}(\sigma_1^2 + \sigma_2^2)$.
+
+\emph{Step 2: Mar\v{c}enko--Pastur $\mathrm{MP}(q)$.} From $q z w^2 - (z + q - 1)w + 1 = 0$ (Worked Example~\ref{wex:v3ch2-mp-invert}), isolating $z$ gives $z(w - qw^2) = 1 + (1 - q)w$, so
+\[
+  z = \frac{1 + (1 - q)w}{w(1 - qw)} = \frac{1}{w} + \frac{1}{1 - qw}
+  \quad\Longrightarrow\quad
+  R_{\mathrm{MP}(q)}(w) = \frac{1}{1 - qw} = \sum_{n=1}^\infty q^{n-1} w^{n-1}.
+\]
+\end{workedexample}
+
+\begin{theorem}[Belinschi--Bercovici analytic subordination and fixed-point convergence \citep{belinschi07}]\label{thm:bb-subord}
+Let $\mu_1, \mu_2$ be Borel probability measures on $\R$, neither of which is a Dirac mass. Then:
+\begin{enumerate}
+  \item \emph{Existence and uniqueness:} there exist unique analytic maps $\omega_1, \omega_2 : \Cplus \to \Cplus$ with $\Im\omega_j(z) \ge \Im z$ and $\lim_{y \to +\infty} \omega_j(\mathrm{i}y)/(\mathrm{i}y) = 1$ such that, for every $z \in \Cplus$,
+  \begin{equation}\label{eq:subord}
+    G_{\mu_1 \boxplusfree \mu_2}(z) = G_{\mu_1}\bigl(\omega_1(z)\bigr) = G_{\mu_2}\bigl(\omega_2(z)\bigr),
+    \qquad
+    \omega_1(z) + \omega_2(z) - z = F_{\mu_1 \boxplusfree \mu_2}(z).
+  \end{equation}
+  \item \emph{Globally convergent fixed-point map:} for every fixed $z \in \Cplus$, define $f_z : \Cplus \to \Cplus$ by
+  \begin{equation}\label{eq:bb-map}
+    f_z(w) \defeq z + h_{\mu_2}\bigl(z + h_{\mu_1}(w)\bigr).
+  \end{equation}
+  Then $\omega_1(z)$ is the unique fixed point of $f_z$ in $\Cplus$, and the alternating iteration
+  \begin{equation}\label{eq:bb-iter}
+    \omega_2^{(k+1)} = z + h_{\mu_1}\bigl(\omega_1^{(k)}\bigr), \qquad
+    \omega_1^{(k+1)} = z + h_{\mu_2}\bigl(\omega_2^{(k+1)}\bigr),
+  \end{equation}
+  converges geometrically to $(\omega_1(z), \omega_2(z))$ from \emph{every} starting point $\omega_1^{(0)} \in \Cplus$ (in particular $\omega_1^{(0)} = z$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We verify the algebraic equivalence between Voiculescu's $R$-transform additivity and \eqref{eq:bb-map}, then establish global convergence of \eqref{eq:bb-iter}. On the far upper half-plane where $G_{\mu_1}$, $G_{\mu_2}$, and $G_{\mu_1 \boxplusfree \mu_2}$ are univalent, set $\omega_j(z) \defeq G_{\mu_j}^{\langle -1\rangle}\bigl(G_{\mu_1 \boxplusfree \mu_2}(z)\bigr)$ ($j = 1, 2$), so $u \defeq G_{\mu_1 \boxplusfree \mu_2}(z) = G_{\mu_1}(\omega_1(z)) = G_{\mu_2}(\omega_2(z))$. By definition of $R_\mu(u) = G_\mu^{\langle -1\rangle}(u) - u^{-1}$, Voiculescu's additivity $R_{\mu_1 \boxplusfree \mu_2}(u) = R_{\mu_1}(u) + R_{\mu_2}(u)$ translates identically into
+\begin{align*}
+  z - \frac{1}{u} &= \left(\omega_1(z) - \frac{1}{u}\right) + \left(\omega_2(z) - \frac{1}{u}\right) \\
+  \Longleftrightarrow\quad
+  \omega_1(z) + \omega_2(z) - z &= \frac{1}{u} = F_{\mu_1}\bigl(\omega_1(z)\bigr) = F_{\mu_2}\bigl(\omega_2(z)\bigr),
+\end{align*}
+proving \eqref{eq:subord}. Substituting $F_{\mu_j}(w) = w + h_{\mu_j}(w)$ isolates $\omega_2(z) = z + h_{\mu_1}(\omega_1(z))$ and $\omega_1(z) = z + h_{\mu_2}(\omega_2(z))$, so $\omega_1(z) = f_z(\omega_1(z))$.
+
+Now fix $z \in \Cplus$ ($\Im z = \varepsilon > 0$). Because neither $\mu_1$ nor $\mu_2$ is a Dirac mass, the Nevanlinna representation $h_{\mu_j}(w) = a_j + \int_{\R} \frac{1 + xw}{x - w}\,\rho_j(\dd x)$ with non-zero finite positive measure $\rho_j$ forces $\Im h_{\mu_j}(w) > 0$ on $\Cplus$, hence $\Im f_z(w) > \varepsilon$ strictly. Moreover, as $|w| \to \infty$ inside $\Cplus$, $|h_{\mu_1}(w)| = o(|w|)$ implies that $f_z$ maps the closed disk $D_R \defeq \{w \in \Cplus : |w - \mathrm{i}R| \le R - \varepsilon/2\}$ strictly inside its interior for sufficiently large $R$. By the Earle--Hamilton / Denjoy--Wolff theorem on the hyperbolic Poincar\'e metric of $\Cplus$ \citep{belinschi07}, $f_z$ is a strict hyperbolic contraction on $D_R$, possessing a unique attracting fixed point $\omega_1(z) \in \Cplus$ to which $f_z^{\circ k}(w_0)$ converges geometrically from every $w_0 \in \Cplus$. Analytic continuation in $z$ extends \eqref{eq:subord} to all of $\Cplus$.
+\end{proof}
+
+Figure~\ref{fig:v3-subord-geom} illustrates the geometric power of Theorem~\ref{thm:bb-subord}: for any $z = x + \mathrm{i}\varepsilon \in \Cplus$, the iterates $\omega_1^{(k)}$ spiral directly into the unique attracting fixed point inside nested hyperbolic contraction disks, requiring \emph{zero} root-finding, \emph{zero} branch tracking, and \emph{zero} knowledge of the support endpoints of $\mu_1 \boxplusfree \mu_2$. Recovering the spectral density $\rho_{\mu_1 \boxplusfree \mu_2}(x)$ along the real axis requires only Stieltjes--Perron inversion at small $\varepsilon > 0$:
+\begin{equation}\label{eq:stieltjes-perron}
+  \rho_{\mu_1 \boxplusfree \mu_2}(x) = -\frac{1}{\pi}\lim_{\varepsilon \downarrow 0} \Im G_{\mu_1}\bigl(\omega_1(x + \mathrm{i}\varepsilon)\bigr).
+\end{equation}
+
+\begin{workedexample}{Three Hand Iterations of Belinschi--Bercovici Subordination on $\mathrm{SC}(1) \boxplusfree \mathrm{SC}(2)$}\label{wex:v3ch4-bb-hand}
+Trace the first three steps of \eqref{eq:bb-iter} on Row~1 of Table~\ref{tab:v3-subord} ($\mu_1 = \mathrm{SC}(1)$, $\mu_2 = \mathrm{SC}(2)$, exact sum $\mathrm{SC}(3)$) at $z = 2.0 + 0.5\mathrm{i}$ (where exact $G_{\mathrm{SC}(3)}(z) = 0.27572 - 0.39883\mathrm{i}$).
+
+\emph{Step 1: Closed-form Herglotz shift.} Since $z = G_{\mathrm{SC}(\sigma^2)}(z)^{-1} + \sigma^2 G_{\mathrm{SC}(\sigma^2)}(z)$, the shift function \eqref{eq:F-h-def} simplifies to $h_{\mathrm{SC}(\sigma^2)}(w) = F(w) - w = -\sigma^2 G_{\mathrm{SC}(\sigma^2)}(w)$ (which maps $\Cplus \to \Cplus$ because $\Im G < 0$).
+
+\emph{Step 2: Iterate \eqref{eq:bb-iter} from $\omega_1^{(0)} = z = 2.0 + 0.5\mathrm{i}$.}
+\begin{align*}
+  k = 1:&\quad \omega_2^{(1)} = 1.4698 + 0.7822\mathrm{i},\quad \omega_1^{(1)} = 1.4880 + 1.3983\mathrm{i}\quad (\text{err } 2.21\times 10^{-2}), \\
+  k = 2:&\quad \omega_2^{(2)} = 1.7375 + 0.8812\mathrm{i},\quad \omega_1^{(2)} = 1.4402 + 1.2983\mathrm{i}\quad (\text{err } 1.78\times 10^{-3}), \\
+  k = 3:&\quad \omega_2^{(3)} = 1.7253 + 0.9003\mathrm{i},\quad \omega_1^{(3)} = 1.4487 + 1.2970\mathrm{i}\quad (\text{err } 1.43\times 10^{-4}).
+\end{align*}
+Each iteration shrinks the error by a steady contraction factor $\approx 0.08$, locking onto the exact fixed point $\omega_1^* = 1.4486 + 1.2977\mathrm{i}$ to $10^{-16}$ in $15$ iterations.
+\end{workedexample}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_subordination_geom.pdf}
+\caption{(a)~Belinschi--Bercovici fixed-point spiral $\omega_1^{(k)} \to \omega_1(z)$ inside hyperbolic Denjoy--Wolff contraction disks in $\Cplus$ (Theorem~\ref{thm:bb-subord}). (b)~Exact free additive convolution $\mathrm{SC}(1) \boxplusfree \mathrm{SC}(2) = \mathrm{SC}(3)$ evaluated pointwise via Stieltjes--Perron inversion \eqref{eq:stieltjes-perron}.}
+\label{fig:v3-subord-geom}
+\end{figure}
+
+\section{Extension to Multiplicative Convolution $\mu_1 \boxtimesfree \mu_2$ and Empirical Spectra}\label{sec:subord-mult}
+
+\begin{proposition}[Analytic subordination for multiplicative free convolution $\mu_1 \boxtimesfree \mu_2$ \citep{belinschi07}]\label{prop:bb-mult}
+Let $\mu_1, \mu_2$ be Borel probability measures on $[0, \infty)$, neither a Dirac mass, and define the $\eta$-transform $\eta_\mu(z) \defeq 1 - \bigl(z G_\mu(1/z)\bigr)^{-1}$ on $\C \setminus [0, \infty)$ together with $h_\mu^\times(w) \defeq \eta_\mu(w)/w$. Then there exist unique analytic maps $\Omega_1, \Omega_2 : \C \setminus [0, \infty) \to \C \setminus [0, \infty)$ such that
+\begin{equation}\label{eq:subord-mult}
+  \eta_{\mu_1 \boxtimesfree \mu_2}(z) = \eta_{\mu_1}\bigl(\Omega_1(z)\bigr) = \eta_{\mu_2}\bigl(\Omega_2(z)\bigr),
+  \qquad
+  \Omega_1(z)\,\Omega_2(z) = z\,\eta_{\mu_1 \boxtimesfree \mu_2}(z),
+\end{equation}
+and the alternating fixed-point scheme
+\begin{equation}\label{eq:bb-mult-iter}
+  \Omega_2^{(k+1)} = z\,h_{\mu_1}^\times\bigl(\Omega_1^{(k)}\bigr), \qquad
+  \Omega_1^{(k+1)} = z\,h_{\mu_2}^\times\bigl(\Omega_2^{(k+1)}\bigr)
+\end{equation}
+converges geometrically on $\C \setminus [0, \infty)$ to $(\Omega_1(z), \Omega_2(z))$.
+\end{proposition}
+
+\begin{proof}
+Recall that Voiculescu's $S$-transform satisfies $S_\mu(u) = \frac{1 + u}{u}\,\eta_\mu^{\langle -1\rangle}(u)$ near $u = 0$, or in $\Sigma$-coordinates $\Sigma_\mu(u) \defeq S_\mu(u/(1 - u)) = \eta_\mu^{\langle -1\rangle}(u)/u$. Setting $u \defeq \eta_{\mu_1 \boxtimesfree \mu_2}(z)$ and $\Omega_j(z) \defeq \eta_{\mu_j}^{\langle -1\rangle}(u)$, the multiplicative identity $\Sigma_{\mu_1 \boxtimesfree \mu_2}(u) = \Sigma_{\mu_1}(u)\Sigma_{\mu_2}(u)$ yields
+\[
+  \frac{z}{u} = \frac{\Omega_1(z)}{u}\cdot\frac{\Omega_2(z)}{u}
+  \quad\Longleftrightarrow\quad
+  \Omega_1(z)\,\Omega_2(z) = z\,u = z\,\eta_{\mu_1 \boxtimesfree \mu_2}(z),
+\]
+proving \eqref{eq:subord-mult}. Rewriting $\Omega_2 = z\,\eta_{\mu_1}(\Omega_1)/\Omega_1 = z\,h_{\mu_1}^\times(\Omega_1)$ and symmetrically for $\Omega_1$ produces \eqref{eq:bb-mult-iter}, whose hyperbolic contraction on $\Cplus$ follows identically from the Earle--Hamilton theorem \citep{belinschi07}.
+\end{proof}
+
+Both \eqref{eq:bb-iter} and \eqref{eq:bb-mult-iter} apply directly when $\mu_1$ or $\mu_2$ is an \emph{empirical eigenvalue histogram} $\widehat{\mu} = \frac{1}{p}\sum_{i=1}^p \delta_{\lambda_i}$: its Cauchy transform is the exact rational sum $G_{\widehat{\mu}}(w) = \frac{1}{p}\sum_{i=1}^p (w - \lambda_i)^{-1}$, evaluated in $O(p)$ floating-point operations per iteration without fitting a parametric density.
+
+\paragraph{Numerical protocol near spectral edges.}
+When recovering $\rho_{\mu_1 \boxplusfree \mu_2}(x)$ on a real grid $\{x_m\}_{m=1}^M$ at small smoothing height $\varepsilon \in [10^{-3}, 10^{-2}]$:
+\begin{enumerate}
+  \item \emph{Warm-starting along the grid:} initialize $\omega_1^{(0)}(x_m + \mathrm{i}\varepsilon)$ with the converged value $\omega_1(x_{m-1} + \mathrm{i}\varepsilon)$ from the neighboring point, reducing total iterations by $3\times$--$5\times$.
+  \item \emph{Damped relaxation at square-root edges:} replace $\omega_1^{(k+1)} = f_z(\omega_1^{(k)})$ by $\omega_1^{(k+1)} = (1 - \alpha)\omega_1^{(k)} + \alpha f_z(\omega_1^{(k)})$ ($\alpha = 0.5$) whenever $|\omega_1^{(k+1)} - \omega_1^{(k)}|$ slows near a spectral endpoint where $\rho'(x) \to \infty$.
+  \item \emph{Moment conservation check:} verify $\int \rho_{\mu_1 \boxplusfree \mu_2}(x)\,\dd x = 1$ and mean/variance additivity $m_1 = m_{1,1} + m_{1,2}$, $\sigma^2 = \sigma_1^2 + \sigma_2^2$ (free cumulants $\kappa_1, \kappa_2$ always add identically).
+\end{enumerate}
+
+\begin{remark}[Free deconvolution of additive noise]
+In signal processing and spectral denoising, one observes a noisy spectrum $\mu_{\mathrm{obs}} = \mu_{\mathrm{sig}} \boxplusfree \mu_{\mathrm{noise}}$ with known noise law $\mu_{\mathrm{noise}}$ (e.g.\ $\mathrm{SC}(\sigma^2)$ or $\mathrm{MP}(q)$) and seeks to recover the clean signal spectrum $\mu_{\mathrm{sig}}$. By \eqref{eq:subord}, the subordination identities rearrange cleanly into
+\[
+\begin{gathered}
+  F_{\mu_{\mathrm{obs}}}(z) = F_{\mu_{\mathrm{sig}}}\bigl(\omega_1(z)\bigr), \qquad
+  \omega_1(z) = z + h_{\mu_{\mathrm{noise}}}\bigl(\omega_2(z)\bigr), \\
+  \omega_2(z) = F_{\mu_{\mathrm{obs}}}(z) - h_{\mu_{\mathrm{noise}}}\bigl(\omega_2(z)\bigr).
+\end{gathered}
+\]
+Because $G_{\mu_{\mathrm{obs}}}(z)$ and $h_{\mu_{\mathrm{noise}}}$ are known, iterating the scalar fixed point for $\omega_2(z)$ recovers $\omega_1(z)$ and hence $G_{\mu_{\mathrm{sig}}}(\omega_1(z))$ directly without inverting $R$-transforms, although recovering $\rho_{\mu_{\mathrm{sig}}}$ on $\R$ remains an ill-posed analytic continuation problem (Exercise~\ref{ex:v3ch4-4}).
+\end{remark}
+
+\section{Machine-Precision and $400\times 400$ Random-Matrix Benchmarks}\label{sec:subord-bench}
+
+We test Theorem~\ref{thm:bb-subord} across three canonical free convolution pairs at $z = 2.0 + 0.5\mathrm{i}$ (tolerance $10^{-14}$), and validate the full real-line density \eqref{eq:stieltjes-perron} of $\mathrm{MP}(0.5) \boxplusfree \mathrm{SC}(0.5)$ against a single $400 \times 400$ random matrix $\mathbf{S}_{\mathrm{Wishart}} + \bG$ ($\varepsilon = 2\times 10^{-3}$).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Belinschi--Bercovici subordination convergence at $z = 2.0 + 0.5\mathrm{i}$ (tol $10^{-14}$) and $400 \times 400$ random-matrix validation.}
+\label{tab:v3-subord}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Free convolution pair & Exact limit / validation & Iter. & $|G_{\mathrm{num}}(z) - G_{\mathrm{exact}}(z)|$ \\
+\midrule
+$\mathrm{SC}(1) \boxplusfree \mathrm{SC}(2)$ & Semicircle $\mathrm{SC}(3)$ & $15$ & $1.11\times 10^{-16}$ \\
+$\mathrm{Bern}(\pm 1) \boxplusfree \mathrm{Bern}(\pm 1)$ & Arcsine law on $[-2, 2]$ & $18$ & $0.00\times 10^{0}$ \\
+$\mathrm{MP}(0.5) \boxplusfree \mathrm{SC}(0.5)$ & $400\times 400$ RMT (mean $1.003$, var $1.003$) & $13$ & step $< 10^{-14}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:v3-subord} and Figure~\ref{fig:v3-subord-conv} confirm every theoretical prediction: both analytic benchmarks reach IEEE double precision ($1.11\times 10^{-16}$ and bit-exact $0.0$) in under $20$ scalar evaluations, and on the asymmetric sum $\mathrm{MP}(0.5) \boxplusfree \mathrm{SC}(0.5)$ (exact mean $1.0$, variance $1.0$, corresponding to a Wishart covariance matrix corrupted by independent additive GUE noise), the subordination density \eqref{eq:stieltjes-perron} tracks the $400\times 400$ empirical eigenvalue histogram across its entire support.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_subordination_conv.pdf}
+\caption{(a)~Geometric convergence of Belinschi--Bercovici fixed-point iteration \eqref{eq:bb-iter} down to machine precision ($10^{-16}$) in $13$--$18$ steps. (b)~Stieltjes--Perron density of $\mathrm{MP}(0.5) \boxplusfree \mathrm{SC}(0.5)$ matching a single $400\times 400$ Wishart $+$ GUE matrix realization.}
+\label{fig:v3-subord-conv}
+\end{figure}
+
+\paragraph{Bridge to Chapter~\ref{ch:rie}.}
+Proposition~\ref{prop:bb-mult} shows that multiplying a true population covariance $\bSigma_p$ (spectral law $H$) by an isotropic sample Wishart matrix $\mathbf{S}_0 \sim \frac{1}{n}\mathcal{W}_p(\bI_p, n)$ transforms the spectrum into the multiplicative free convolution $F = H \boxtimesfree \mathrm{MP}(c)$. Rather than merely computing the forward distortion $H \mapsto F$, high-dimensional statistics faces the converse inverse problem: given only one finite sample covariance matrix $\mathbf{S}$, how can one invert this sampling-noise distortion without knowing $H$? Chapter~\ref{ch:rie} shows that the exact same empirical resolvent $\widehat{m}(z)$ yields a closed-form optimal eigenvalue cleaning map---the Ledoit--P\'ech\'e Rotation-Invariant Estimator (RIE).
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol3-hints}; selected solution outlines appear in Appendix~\ref{app:vol3-solutions}.}
+
+\begin{exercise}[Free convolution of two Bernoullis yields the arcsine law]\label{ex:v3ch4-1}
+Let $\mu_1 = \mu_2 = \mathrm{Bern}(\pm 1) \defeq \frac{1}{2}\delta_{-1} + \frac{1}{2}\delta_{+1}$ (Row~2 of Table~\ref{tab:v3-subord}).
+\begin{enumerate}
+  \item Compute $G_{\mathrm{Bern}}(z) = \frac{1}{2}\bigl(\frac{1}{z-1} + \frac{1}{z+1}\bigr) = \frac{z}{z^2 - 1}$ and the Herglotz shift $h_{\mathrm{Bern}}(z) = F_{\mathrm{Bern}}(z) - z = -\frac{1}{z}$.
+  \item By symmetry $\omega_1(z) = \omega_2(z) \eqqcolon \omega(z)$ in \eqref{eq:bb-iter}, substitute $h_{\mathrm{Bern}}(\omega) = -1/\omega$ into $\omega = z + h_{\mathrm{Bern}}(\omega)$ to obtain $\omega^2 - z\omega + 1 = 0$, and select the branch $\omega(z) = \frac{1}{2}\bigl(z + \sqrt{z^2 - 4}\bigr) \in \Cplus$.
+  \item Evaluate $G_{\mu_1 \boxplusfree \mu_2}(z) = G_{\mathrm{Bern}}(\omega(z)) = \frac{\omega}{\omega^2 - 1} = \frac{1}{\sqrt{z^2 - 4}}$, and apply Stieltjes--Perron inversion to prove that $\mathrm{Bern}(\pm 1) \boxplusfree \mathrm{Bern}(\pm 1)$ is the exact \emph{arcsine density} $\frac{1}{\pi\sqrt{4 - x^2}}$ on $(-2, 2)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Algebraic subordination check on $\mathrm{SC}(1) \boxplusfree \mathrm{SC}(2)$]\label{ex:v3ch4-2}
+In Worked Example~\ref{wex:v3ch4-bb-hand}, let $g \defeq G_{\mathrm{SC}(3)}(z)$ solve $3 g^2 - zg + 1 = 0$.
+\begin{enumerate}
+  \item Set $\omega_1(z) \defeq z - 2g$ and $\omega_2(z) \defeq z - g$. Verify directly that $\omega_1(z) + \omega_2(z) - z = z - 3g = \frac{1}{g} = F_{\mathrm{SC}(3)}(z)$.
+  \item Show that $g$ simultaneously solves $1\cdot g^2 - \omega_1 g + 1 = 0$ and $2 g^2 - \omega_2 g + 1 = 0$, confirming $G_{\mathrm{SC}(1)}(\omega_1(z)) = G_{\mathrm{SC}(2)}(\omega_2(z)) = g$.
+  \item Verify at $z = 2.0 + 0.5\mathrm{i}$ ($g = 0.27572 - 0.39883\mathrm{i}$) that $\omega_1^* = 1.4486 + 1.2977\mathrm{i}$, matching Iteration~3 of Worked Example~\ref{wex:v3ch4-bb-hand}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Voiculescu's $S$-transform and $\eta$-transform for Mar\v{c}enko--Pastur]\label{ex:v3ch4-3}
+For $\mu = \mathrm{MP}(q)$ ($q \in (0, 1]$), recall $q z G(z)^2 - (z + q - 1)G(z) + 1 = 0$.
+\begin{enumerate}
+  \item Substitute $G(z) = \frac{1 + \psi(1/z)}{z}$ (with $w = 1/z$) to derive the quadratic for the moment series $\psi(w)$: $q w \psi(w)^2 + (q w + w - 1)\psi(w) + w = 0$.
+  \item Invert for $w = \chi(u)$ by setting $\psi(w) = u$ to prove $\chi(u) = \frac{u}{(1 + u)(1 + q u)}$, hence $S_{\mathrm{MP}(q)}(u) = \frac{1 + u}{u}\chi(u) = \frac{1}{1 + q u}$.
+  \item Verify directly from Proposition~\ref{prop:bb-mult} that $\eta_{\mathrm{MP}(q)}(z) = \frac{\psi(z)}{1 + \psi(z)}$ satisfies $\Sigma_{\mathrm{MP}(q)}(u) = \frac{1}{1 + q u/(1 - u)}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Free additive deconvolution of GUE noise]\label{ex:v3ch4-4}
+Suppose one observes the noisy spectrum $\mu_{\mathrm{obs}} = \mu_{\mathrm{sig}} \boxplusfree \mu_{\mathrm{noise}}$, where $\mu_{\mathrm{sig}}$ is an unknown signal law and $\mu_{\mathrm{noise}} = \mathrm{SC}(\sigma^2)$ ($\sigma > 0$) is known additive GUE noise.
+\begin{enumerate}
+  \item Starting from \eqref{eq:subord}, derive the general deconvolution equations $\omega_2(z) = F_{\mu_{\mathrm{obs}}}(z) - h_{\mu_{\mathrm{noise}}}(\omega_2(z))$ and $\omega_1(z) = z + h_{\mu_{\mathrm{noise}}}(\omega_2(z))$ on $\Cplus$.
+  \item Using $h_{\mathrm{SC}(\sigma^2)}(w) = -\sigma^2 G_{\mathrm{SC}(\sigma^2)}(w)$ (Worked Example~\ref{wex:v3ch4-bb-hand}) together with $G_{\mathrm{SC}(\sigma^2)}(\omega_2(z)) = G_{\mu_{\mathrm{obs}}}(z)$, prove that for GUE noise the fixed-point equation collapses in closed form to
+  \[
+    \omega_1(z) = z - \sigma^2 G_{\mu_{\mathrm{obs}}}(z), \qquad
+    \omega_2(z) = F_{\mu_{\mathrm{obs}}}(z) + \sigma^2 G_{\mu_{\mathrm{obs}}}(z),
+  \]
+  and verify algebraically that $G_{\mathrm{SC}(\sigma_{\mathrm{sig}}^2)}(\omega_1(z)) = G_{\mu_{\mathrm{obs}}}(z)$ when $\mu_{\mathrm{obs}} = \mathrm{SC}(\sigma_{\mathrm{sig}}^2 + \sigma^2)$.
+  \item Letting $z = x + \mathrm{i}\varepsilon$ with $\varepsilon \downarrow 0$ inside the support of $\mu_{\mathrm{obs}}$, show that $\Im\omega_1(x + \mathrm{i}0^+) = \pi\sigma^2\rho_{\mu_{\mathrm{obs}}}(x) > 0$. Explain conceptually why this strictly positive imaginary lift makes free additive deconvolution an ill-posed inverse problem.
+\end{enumerate}
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Analytic subordination for free convolution was discovered by Voiculescu and given its clean Denjoy--Wolff fixed-point proof by \citet{belinschi07}; see \citet{nica06} for the combinatorial backdrop.

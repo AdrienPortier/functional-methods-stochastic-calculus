@@ -1,0 +1,247 @@
+\chapter{Selected Solutions}\label{app:vol2-solutions}
+\begingroup\small
+
+This appendix provides concise solution outlines for all forty guided exercises of Volume~II.
+
+\section*{Chapter~\ref{ch:v2-duality}: Operator Duality, Affine Invariance, and Regime Switching}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch1-1}.}
+(a)~For $H(x, a) = e^{-ax^2}$, $\partial_a H = -x^2 H$, $\partial_x H = -2ax H$, and $\partial_{xx} H = (4a^2 x^2 - 2a)H$. Thus
+\[
+  \cL^M_x H = \bigl(2\kappa a x^2 + 2\sigma^2 a^2 x^2 - \sigma^2 a - \tfrac{1}{2}q^2 x^2\bigr)H
+  = \bigl(\tfrac{1}{2}q^2 - 2\kappa a - 2\sigma^2 a^2\bigr)\partial_a H - \sigma^2 a H.
+\]
+(b)~Setting $a = \frac{\dot{w}}{2\sigma^2 w}$ linearizes $\dot{a} = \beta(a)$ to $\ddot{w} + 2\kappa\dot{w} - q^2\sigma^2 w = 0$ with $w(0) = 1, \dot{w}(0) = 0$. The characteristic roots are $-\kappa \pm \gamma_q$ ($\gamma_q = \sqrt{\kappa^2 + q^2\sigma^2}$), yielding $w(t) = e^{-\kappa t}\bigl(\cosh(\gamma_q t) + \frac{\kappa}{\gamma_q}\sinh(\gamma_q t)\bigr)$ and
+\[
+  a_t = \frac{\dot{w}(t)}{2\sigma^2 w(t)} = \frac{q^2 \sinh(\gamma_q t)}{2\bigl(\gamma_q\cosh(\gamma_q t) + \kappa\sinh(\gamma_q t)\bigr)}.
+\]
+(c)~Integrating $\gamma(a_t) = -\sigma^2 a_t = -\frac{1}{2}\frac{\dot{w}}{w}$ from $0$ to $T$ gives $\exp\!\left[\int_0^T \gamma(a_t)\,\dd t\right] = w(T)^{-1/2} = \left(\frac{\gamma_q e^{\kappa T}}{\gamma_q\cosh(\gamma_q T) + \kappa\sinh(\gamma_q T)}\right)^{1/2}$. At $\kappa = 0, \sigma = 1$, $\gamma_q = q$, $a_T = \frac{q}{2}\tanh(qT)$, and $w(T)^{-1/2} = (\cosh(qT))^{-1/2}$, recovering \eqref{eq:v2-CM}.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch1-2}.}
+(a)~Integrating by parts in $x$ on $(y, \infty)$ gives $\iint (\frac{1}{2}f''(x))\one_{\{x\ge y\}} g(y)\,\dd x\,\dd y = -\frac{1}{2}\int_0^\infty f'(y) g(y)\,\dd y$. Starting from the right-hand side and integrating by parts in $y$ on $(0, x)$ using $g'(0^+) = 0$ gives $\int_0^\infty f(x)\bigl(\frac{1}{2}g'(x)\bigr)\dd x$; one more integration by parts with $f(0) = 0$ equals $-\frac{1}{2}\int_0^\infty f'(y) g(y)\,\dd y$.
+(b)~Direct integration of the Gaussian kernels yields
+\begin{align*}
+  \PP_x(X_t \ge y)
+  &= \int_y^\infty \bigl(\phi_t(z - x) - \phi_t(z + x)\bigr)\,\dd z
+   = \Phi\!\left(\frac{x - y}{\sqrt{t}}\right) - \Phi\!\left(\frac{-x - y}{\sqrt{t}}\right) \\
+  &= \int_0^x \bigl(\phi_t(w - y) + \phi_t(w + y)\bigr)\,\dd w = \PP_y(Y_t \le x).
+\end{align*}
+(c)~Letting $y \downarrow 0$ gives $\PP_x(\tau_0 > t) = \PP_0(|W_t| \le x) = 2\Phi(x/\sqrt{t}) - 1 = \mathrm{erf}(x/\sqrt{2t})$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch1-3}.}
+(a)~Applying $\cL$ to $\bm{p} = (\one_{\{j=1\}}, \one_{\{j=2\}}, x^2\one_{\{j=1\}}, x^2\one_{\{j=2\}})^\top$ gives $\cL(\one_{\{j=1\}}) = -\alpha\one_{\{j=1\}} + \beta\one_{\{j=2\}}$ and $\cL(x^2\one_{\{j=1\}}) = \sigma_1^2\one_{\{j=1\}} - \alpha x^2\one_{\{j=1\}} + \beta x^2\one_{\{j=2\}}$, so $\bL = \begin{psmallmatrix} \bQ^\top & \bzero \\ \mathbf{D}_{\sigma^2} & \bQ^\top \end{psmallmatrix}$.
+(b)~Setting $m_i(t) \defeq \Ex[_{0,i}]{X_t^2} = \bigl(\exp[t\bL]\bm{p}(0, i)\bigr)_3 + \bigl(\exp[t\bL]\bm{p}(0, i)\bigr)_4$, the Kolmogorov backward equation $\dot{\bm{m}} = \bQ\bm{m} + (\sigma_1^2, \sigma_2^2)^\top$ with $\bm{m}(0) = \bzero$ integrates to $m_1(t) = \int_0^t \bigl(p_{11}(s)\sigma_1^2 + p_{12}(s)\sigma_2^2\bigr)\,\dd s$. Substituting $p_{11}(s) = \frac{\beta}{\gamma} + \frac{\alpha}{\gamma} e^{-\gamma s}$ and $p_{12}(s) = \frac{\alpha}{\gamma}(1 - e^{-\gamma s})$ gives $\Ex[_{0,1}]{X_t^2} = \bar{\sigma}^2 t + \frac{\alpha(\sigma_1^2 - \sigma_2^2)}{\gamma^2}(1 - e^{-\gamma t})$.
+(c)~Expanding $1 - e^{-\gamma t} = \gamma t + O(t^2)$ gives $t^{-1}\Ex[_{0,1}]{X_t^2} \to \bar{\sigma}^2 + \frac{\alpha}{\gamma}(\sigma_1^2 - \sigma_2^2) = \sigma_1^2$ as $t \downarrow 0$, and $\to \bar{\sigma}^2$ as $t \to \infty$. Since $\partial_{xx}(x^{2r}) = 2r(2r-1)x^{2r-2}$, the span $\{x^{2r}\one_{\{j=i\}} : 0 \le r \le k, i \in \{1, 2\}\}$ of dimension $2(k+1)$ is $\cL$-invariant.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch1-4}.}
+(a)--(b)~Both operators share $r S u_S - r u$, leaving $(\cL'^M - \cL^{\mathrm{BS}})u = \frac{1}{2}(\sigma_t^2 - \sigma_0^2)S^2\Gamma_{\mathrm{BS}}$; Proposition~\ref{prop:v2-gap} yields the exact integral identity.
+(c)~When $f$ is convex, $\Gamma_{\mathrm{BS}} \ge 0$ everywhere; setting $\sigma_0 = \sigma_{\min}$ (resp.\ $\sigma_{\max}$) makes the integrand $\ge 0$ (resp.\ $\le 0$), yielding the price sandwich.
+
+\section*{Chapter~\ref{ch:v2-transforms}: Transform Calculus and Exact Aliasing Brackets}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch2-1}.}
+(a)~$\int_0^G s^{-\zeta}\,\dd s = \frac{G^{1-\zeta}}{1 - \zeta}$ converges absolutely iff $\Re\zeta < 1$, and $G\int_G^\infty s^{-\zeta - 1}\,\dd s = \frac{G^{1-\zeta}}{\zeta}$ iff $\Re\zeta > 0$; adding gives $\frac{G^{1-\zeta}}{\zeta(1-\zeta)}$ on $0 < \Re\zeta < 1$.
+(b)~The upward jump transform $\frac{\eta_+}{\eta_+ - (1 + \alpha)}$ diverges for $1 + \alpha \ge \eta_+$ ($\alpha \ge \eta_+ - 1$), whereas $R = \frac{1}{2} \in (0, 1) \subset (0, \eta_+)$ always yields $\Phi(\frac{1}{2}) \le \Phi(0)^{1/2}\Phi(1)^{1/2} < \infty$.
+(c)~Call $= \Phi(1) - I(\min)$ and Put $= G\Phi(0) - I(\min)$; subtracting gives Call $-$ Put $= \Phi(1) - G\Phi(0)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch2-2}.}
+(a)~Substituting $\min(e^{j\Tper}s, G) = G - (G - e^{j\Tper}s)^+$ and $\min(e^{-j\Tper}s, G) = e^{-j\Tper}s - (e^{-j\Tper}s - G)^+$ into \eqref{eq:v2-alias} and summing $\sum_{j=1}^\infty e^{-j\Tper R} = (e^{\Tper R} - 1)^{-1}$ and $\sum_{j=1}^\infty e^{-j\Tper(1-R)} = (e^{\Tper(1-R)} - 1)^{-1}$ gives $I - I_{\Delta u}^c = \sum_{j=1}^\infty \{e^{-j\Tper R}\Ex{M_T(G - e^{j\Tper}S_T)^+} + e^{j\Tper R}\Ex{M_T(e^{-j\Tper}S_T - G)^+}\} \ge 0$, proving $I_{\Delta u}^c \le I \le I_{\Delta u}$.
+(b)~On $\{0 < x < G\}$, $G - x < G \le G(G/x)^\varpi = G^{1+\varpi} x^{-\varpi}$; on $\{x > G\}$, $x - G < x \le x(x/G)^\varpi = G^{-\varpi} x^{1+\varpi}$. Plugging into $I - I_{\Delta u}^c$ at $R = \frac{1}{2}$ yields \eqref{eq:v2-errbound}.
+(c)~At $S_0 = G$, $\Phi(-\varpi) = G^{-\varpi} e^{\frac{1}{2}\sigma^2 T\varpi(\varpi+1)}$ and $\Phi(1+\varpi) = G^{1+\varpi} e^{\frac{1}{2}\sigma^2 T\varpi(\varpi+1)}$. Minimizing $\frac{1}{2}\sigma^2 T\varpi(\varpi+1) - (\varpi + \frac{1}{2})\Tper$ gives $\varpi^* = \frac{\Tper}{\sigma^2 T} - \frac{1}{2} > 0$, with minimum exponent $-\frac{\Tper^2}{2\sigma^2 T} - \frac{\sigma^2 T}{8}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch2-3}.}
+(a)~$\Ex{Q_T} = \Ex{[L, L]_T} = (\sigma^2 + \lambda\Ex{J^2})T$, while $\Ex{L_T} = (-\frac{1}{2}\sigma^2 - \lambda(\Ex{e^J} - 1 - \Ex{J}))T$.
+(b)~Subtracting gives $-2\Ex{L_T} - \Ex{Q_T} = 2\lambda T\,\Ex{e^J - 1 - J - \frac{1}{2}J^2} = \frac{1}{3}\lambda T\,\Ex{J^3} + O(\Ex{J^4})$.
+(c)~Since $h'(x) = e^x - 1 - x > 0$ for $x \ne 0$ and $h(0) = 0$, $h(x) < 0$ for $x < 0$ and $h(x) > 0$ for $x > 0$; thus crash jumps ($J < 0$) make $-2\Ex{L_T} < \Ex{Q_T}$ whereas upward jumps ($J > 0$) make $-2\Ex{L_T} > \Ex{Q_T}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch2-4}.}
+(a)~$-\Psi'(0) = k\theta$ and $\Psi''(0) - (\Psi'(0))^2 = k(k+1)\theta^2 - k^2\theta^2 = k\theta^2$.
+(b)~Integrating by parts in \eqref{eq:v2-volswap} (boundary terms vanish at $0$ and $\infty$) and substituting $u = \theta\vartheta$ yields
+\[
+  \Ex{\sqrt{Q_1}} = \frac{k\sqrt{\theta}}{\sqrt{\pi}}\int_0^\infty u^{-1/2}(1 + u)^{-(k+1)}\,\dd u
+  = \frac{k\sqrt{\theta}}{\sqrt{\pi}}\,B\!\left(\frac{1}{2}, k + \frac{1}{2}\right)
+  = \sqrt{\theta}\,\frac{\Gamma(k + \frac{1}{2})}{\Gamma(k)}.
+\]
+(c)~Stirling's ratio gives $\sqrt{k\theta}(1 - \frac{1}{8k} + O(k^{-2}))$, matching $\sqrt{K_{\mathrm{var}}} - \frac{\Var(Q_1)}{8 K_{\mathrm{var}}^{3/2}}$ identically. At $k = 1$, exact is $\frac{\sqrt{\pi}}{2}\sqrt{\theta} \approx 0.8862\sqrt{\theta}$ vs.\ approximation $0.8750\sqrt{\theta}$ (within $1.3\%$).
+
+\section*{Chapter~\ref{ch:v2-resolvent}: Resolvents, Erlangization, and Analytic Laplace Inversion}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch3-1}.}
+(a)~Solving $\frac{1}{2}\sigma^2 r^2 - \mu r - q = 0$ gives $r = (\mu \pm \sqrt{\mu^2 + 2\sigma^2 q})/\sigma^2$, i.e.\ $\gamma_- > 0$ (for $z < 0$) and $-\beta_+ < 0$ (for $z > 0$).
+(b)~Continuity gives $f(z) = C(e^{-\beta_+ z}\one_{\{z\ge 0\}} + e^{\gamma_- z}\one_{\{z<0\}})$, and unit mass requires $C(\beta_+^{-1} + \gamma_-^{-1}) = 1$, fixing $C = \frac{\beta_+\gamma_-}{\beta_+ + \gamma_-}$.
+(c)~$\Ex{X_{e_q}} = C(\beta_+^{-2} - \gamma_-^{-2}) = \frac{\gamma_- - \beta_+}{\beta_+\gamma_-} = \frac{2\mu/\sigma^2}{2q/\sigma^2} = \frac{\mu}{q}$, and $\Ex{X_{e_q}^2} = 2C(\beta_+^{-3} + \gamma_-^{-3}) = 2\frac{\beta_+^2 - \beta_+\gamma_- + \gamma_-^2}{\beta_+^2\gamma_-^2} = \frac{\sigma^2}{q} + \frac{2\mu^2}{q^2}$, so $\Var(X_{e_q}) = \frac{\sigma^2}{q} + \frac{\mu^2}{q^2}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch3-2}.}
+(a)~With $Z_j \defeq \xi_j - 1$ i.i.d.\ mean $0$, $\Ex{\Delta_n^3} = \frac{T^3}{n^3}\cdot n\Ex{Z_1^3} = \frac{2T^3}{n^2}$ and $\Ex{\Delta_n^4} = \frac{T^4}{n^4}\bigl(n\Ex{Z_1^4} + 3n(n-1)(\Ex{Z_1^2})^2\bigr) = \frac{3T^4}{n^2} + \frac{6T^4}{n^3}$.
+(b)~In $\Ex{h(T + \Delta_n)}$, the $n^{-2}$ contributions are $\frac{h'''(T)}{6}\frac{2T^3}{n^2} + \frac{h^{(4)}(T)}{24}\frac{3T^4}{n^2} = \bigl(\frac{T^3}{3}h'''(T) + \frac{T^4}{8}h^{(4)}(T)\bigr)n^{-2}$.
+(c)~$\frac{1}{3} - 2 + \frac{8}{3} = 1$, $\frac{1}{3} - 2(\frac{1}{2}) + \frac{8}{3}(\frac{1}{4}) = 0$, and $\frac{1}{3} - 2(\frac{1}{4}) + \frac{8}{3}(\frac{1}{16}) = 0$. On $h(t) = e^{-\lambda t}$, $c_2(T) = (-\frac{1}{3}\lambda^3 T^3 + \frac{1}{8}\lambda^4 T^4)e^{-\lambda T}$, matching the $n^{-2}$ expansion of $(1 + \lambda T/n)^{-n}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch3-3}.}
+(a)~$\norm{\cR_q f}_\infty \le \int_0^\infty e^{-(\Re q)t}\norm{\cP_t f}_\infty\,\dd t \le (\Re q)^{-1}\norm{f}_\infty$, and $q\cR_q 1 = q\int_0^\infty e^{-qt}\,\dd t = 1$.
+(b)~Multiplying $(q - \cL) - (p - \cL) = (q - p)\,\mathrm{id}$ on the left by $\cR_p$ and right by $\cR_q$ yields $\cR_p - \cR_q = (q - p)\cR_p\cR_q$; swapping $p, q$ proves $\cR_p\cR_q = \cR_q\cR_p$.
+(c)~Iterating $N$ times leaves remainder $(q_0 - q)^N \cR_{q_0}^N \cR_q$, whose norm is bounded by $(|q_0 - q|/q_0)^N (\Re q)^{-1} \to 0$ whenever $|q - q_0| < q_0$; differentiating $m$ times at $q = q_0$ gives $(-1)^m m! \cR_{q_0}^{m+1}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch3-4}.}
+(a)~The characteristic roots of $\frac{1}{2}\sigma^2\lambda^2 + \mu\lambda - q = 0$ are $\beta_+(q) > 0$ and $-\gamma_-(q) < 0$; boundedness as $x \to -\infty$ eliminates $e^{-\gamma_- x}$, and $u_q(a) = 1$ gives $u_q(x) = e^{-\beta_+(q)(a - x)}$.
+(b)~By It\^o's formula, $M_t \defeq e^{-q(t\wedge\tau_a)} u_q(X_{t\wedge\tau_a})$ is a bounded local martingale (since $0 < M_t \le 1$), hence a true martingale; letting $t \to \infty$ gives $u_q(x) = \Ex[_x]{e^{-q\tau_a}\one_{\{\tau_a < \infty\}}} = \Ex[_x]{e^{-q\tau_a}}$.
+(c)~As $q \downarrow 0$, $\beta_+(q) \to (-\mu + |\mu|)/\sigma^2$, so $\PP_x(\tau_a < \infty) = 1$ if $\mu \ge 0$ and $\exp[2\mu(a - x)/\sigma^2] < 1$ if $\mu < 0$. Differentiating $\beta_+'(q) = (\mu^2 + 2\sigma^2 q)^{-1/2}$ at $q = 0^+$ yields $\Ex[_x]{\tau_a} = (a - x)/\mu$ for $\mu > 0$ and $+\infty$ for $\mu = 0$.
+
+\section*{Chapter~\ref{ch:v2-wh}: Operator Wiener--Hopf Factorization for Two-Sided Jumps}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch4-1}.}
+(a)~$\lim_{q\downarrow 0}\gamma_-(q) = (\mu + |\mu|)/\sigma^2$, which equals $2\mu/\sigma^2$ for $\mu > 0$ and $0$ for $\mu \le 0$; the final-value theorem gives $\PP(\underline{X}_\infty > -x) = (1 - e^{-2\mu x/\sigma^2})\one_{\{\mu > 0\}}$.
+(b)~For $0 < y \le k_H$, $(\cE_Q^+ \one_{(k_H,\infty)})(y) = \PP(\overline{X}_{e_Q} > k_H - y) = e^{-\beta_+(k_H - y)}$. Applying $\cE_Q^-$ for $0 < x \le k_H$ gives
+\[
+  \widehat{V}_{\mathrm{DO}}(q, x)
+  = \frac{\gamma_-}{Q}\int_0^x e^{-\gamma_-(x - y)} e^{-\beta_+(k_H - y)}\,\dd y
+  = \frac{\gamma_-}{Q(\beta_+ + \gamma_-)} e^{-\beta_+ k_H}\bigl(e^{\beta_+ x} - e^{-\gamma_- x}\bigr).
+\]
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch4-2}.}
+(a)~Clearing denominators gives $(\eta_- + \beta)(\frac{1}{2}\sigma^2\beta^2 + \mu\beta - q) - \lambda\beta = 0$, a cubic with leading term $\frac{1}{2}\sigma^2\beta^3$. Checking signs at $-\infty$ ($-$), $-\eta_-^+$ ($+$), $0$ ($-$), and $+\infty$ ($+$) locates three roots $-\gamma_2 < -\eta_- < -\gamma_1 < 0 < \beta_1$.
+(b)~Factoring $\frac{q}{q - \Psi(\beta)} = \frac{\beta_1}{\beta_1 - \beta}\cdot\frac{\eta_- + \beta}{\eta_-}\frac{\gamma_1\gamma_2}{(\gamma_1 + \beta)(\gamma_2 + \beta)}$ separates upper and lower half-plane analytic factors; Liouville uniqueness identifies both laws.
+(c)~Because $X$ has no upward jumps, it crosses any positive threshold continuously without overshoot, so $\overline{X}_{e_q}$ has the memoryless single-exponential law $\mathrm{Exp}(\beta_1)$. As $\sigma \downarrow 0$ and $q \downarrow 0$, $\gamma_2 \to \infty$ and $\gamma_1 \to R = \frac{\theta\eta_-}{1+\theta}$, recovering the Cram\'er--Lundberg transform.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch4-3}.}
+(a)~$\PP(O > u \mid -J > y) = \frac{\PP(-J > y + u)}{\PP(-J > y)} = \frac{e^{-\eta_-(y + u)}}{e^{-\eta_- y}} = e^{-\eta_- u}$, independent of $y$.
+(b)~For Gaussian $J$, $\bar{\Phi}((y + u + m_J)/s_J)/\bar{\Phi}((y + m_J)/s_J)$ depends nonlinearly on $y$, so the Wiener--Hopf factors are not rational and have infinitely many complex poles.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch4-4}.}
+(a)~By Fubini's theorem and independence, $(\cE_q^+\cE_q^- f)(x) = \Ex{f(x + \overline{X}_{e_q} + \widetilde{\underline{X}}_{e_q})} = (\cE_q^-\cE_q^+ f)(x) = \Ex{f(x + X_{e_q})} = q(\cR_q f)(x)$.
+(b)~$\underline{X}_{e_q} = \inf_{s \le e_q} X_s = -\sup_{s \le e_q}(-X_s) = -\overline{\widehat{X}}_{e_q}$, so $\phi_q^-(\xi) = \Ex{e^{-\mathrm{i}\xi\overline{\widehat{X}}_{e_q}}} = \widehat{\phi}_q^+(-\xi)$; for drifted BM, negating $\mu \mapsto -\mu$ swaps $\beta_+$ and $\gamma_-$.
+(c)~Isolating the upper half-plane analytic part gives $\ln\phi_q^+(\xi) = \int_0^\infty t^{-1} e^{-qt}\,\Ex{(e^{\mathrm{i}\xi X_t} - 1)\one_{\{X_t > 0\}}}\,\dd t$; differentiating at $\xi = 0$ (dividing by $\mathrm{i}$) gives $\Ex{\overline{X}_{e_q}} = \int_0^\infty t^{-1} e^{-qt}\,\Ex{X_t^+}\,\dd t$. For $W_t$, $\Ex{W_t^+} = \sqrt{t/(2\pi)}$ yields $(2\pi)^{-1/2}\int_0^\infty t^{-1/2} e^{-qt}\,\dd t = (2q)^{-1/2}$.
+
+\section*{Chapter~\ref{ch:v2-spectral}: Sturm--Liouville Spectral Expansions}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch5-1}.}
+(a)~$s(r) = \exp[-\int \frac{2\alpha_r(\bar{r} - r)}{\xi_r^2 r}\,\dd r] \propto r^{-\gamma} e^{\beta r}$ and $m(r) = \frac{2}{\xi_r^2 r s(r)} \propto r^{\gamma - 1} e^{-\beta r}$, the stationary Gamma$(\gamma, \beta)$ density.
+(b)~With $r = \frac{1}{4}\xi_r^2 y^2$, $a(r) = \xi_r\sqrt{r} = \frac{1}{2}\xi_r^2 y$, $a'(r) = \frac{\xi_r}{2\sqrt{r}} = y^{-1}$, so $\tilde{\eta}(y) = \frac{\alpha_r\bar{r}}{\xi_r\sqrt{r}} - \frac{\alpha_r\sqrt{r}}{\xi_r} - \frac{1}{2y} = \bigl(\gamma - \frac{1}{2}\bigr)y^{-1} - \frac{1}{2}\alpha_r y$.
+(c)~Substituting $\tilde{\eta}$ and $\tilde{\eta}'(y) = -(\gamma - \frac{1}{2})y^{-2} - \frac{1}{2}\alpha_r$ into \eqref{eq:v2-potential} yields $V(y) = \frac{(\gamma - 1/2)(\gamma - 3/2)}{2y^2} + \frac{\alpha_r^2}{8}y^2 - \frac{\alpha_r\gamma}{2}$. At $\gamma = 0, \alpha_r = -r$ plus $k = r$, this equals $\frac{3}{8y^2} + \frac{1}{8}r^2 y^2 + r$, matching \eqref{eq:v2-cev-potential}.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch5-2}.}
+(a)~Integrating by parts with $f(l) = f(u) = g(l) = g(u) = 0$ kills the boundary term $[s^{-1} f' g]_l^u = 0$ and gives $\langle -\cL f, g\rangle_m = \int_I f' g' s^{-1}\,\dd x$. For $f \not\equiv 0$ vanishing at $l, u$, $f'$ cannot vanish identically, so $\langle -\cL f, f\rangle_m > 0$.
+(b)~Symmetry implies real eigenvalues ($\lambda_n = \langle -\cL\psi_n, \psi_n\rangle_m / \norm{\psi_n}_m^2 > 0$), and $(\lambda_m - \lambda_n)\langle\psi_m, \psi_n\rangle_m = 0$ implies orthogonality.
+(c)~Expanding $f = \sum c_n\psi_n$ gives $\langle -\cL f, f\rangle_m / \norm{f}_m^2 = (\sum \lambda_n c_n^2)/(\sum c_n^2) \ge \lambda_1$, with equality at $\psi_1$. For $f(x) = x(L - x)$ on $(0, L)$, $\int_0^L (L - 2x)^2\,\dd x / (2\int_0^L x^2(L-x)^2\,\dd x) = (L^3/3)/(L^5/15) = 5/L^2$, within $1.3\%$ of $\pi^2/(2L^2) \approx 4.9348/L^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch5-3}.}
+(a)~With $f = m^{-1/2} g$ and $h(y) \defeq (\sqrt{m})'/\sqrt{m} = -\kappa(y - \theta)/\sigma_y^2$, computing $f' = m^{-1/2}(g' - h g)$ and $f'' = m^{-1/2}(g'' - 2h g' + (h^2 - h')g)$ cancels the first derivative $g'$ identically and gives $\sqrt{m}(-\cL^M f) = -\frac{1}{2}\sigma_y^2 g'' + \bigl(e^y + \frac{1}{2}\sigma_y^2(h^2 + h')\bigr)g = \cH g$ with $U(y) = e^y + \frac{\kappa^2(y-\theta)^2}{2\sigma_y^2} - \frac{\kappa}{2}$.
+(b)~Since $-\cL^M f = -\frac{\sigma_y^2}{2m}(m f')' + e^y f$, multiplying by $f m$ and integrating by parts gives $\frac{1}{2}\sigma_y^2\int_{\R} (f')^2 m\,\dd y + \int_{\R} e^y f^2 m\,\dd y > 0$, forcing $\lambda_0 > 0$.
+(c)~Factoring $e^{-\lambda_0 T} c_0(y_0)$ out of \eqref{eq:v2-bk-bond} gives $P_{\mathrm{BK}}(0, T) = c_0(y_0)e^{-\lambda_0 T}(1 + O(e^{-(\lambda_1 - \lambda_0)T}))$; taking $-T^{-1}\ln$ yields $y_{\mathrm{BK}}(0, T) = \lambda_0 - T^{-1}\ln c_0(y_0) + O(T^{-1}e^{-(\lambda_1 - \lambda_0)T}) \to \lambda_0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch5-4}.}
+(a)~Direct operator composition gives $A A^\dagger = \frac{1}{2}(-\partial_{yy} + y^2 + 1) = \cH + 1$ and $A^\dagger A = \frac{1}{2}(-\partial_{yy} + y^2 - 1) = \cH$, so $[A, A^\dagger] = 1$.
+(b)~$A\phi_0 = 0 \iff \phi_0' + y\phi_0 = 0 \implies \phi_0(y) = C e^{-y^2/2}$; normalizing $\int_{\R} \phi_0^2\,\dd y = 1$ gives $C = \pi^{-1/4}$.
+(c)~$[\cH, A^\dagger] = A^\dagger[A, A^\dagger] = A^\dagger$, so $\cH(A^\dagger\phi_n) = (A^\dagger\cH + A^\dagger)\phi_n = (n + 1)(A^\dagger\phi_n)$, and $\norm{A^\dagger\phi_n}^2 = \langle \phi_n, A A^\dagger\phi_n\rangle = n + 1$ preserves normalization. Dividing $\phi_n$ by $\rho(y) = \sqrt{2}\,e^{-y^2/2}$ gives $\psi_0(y) \propto 1$, $\psi_1(y) \propto y$, and $\psi_2(y) \propto 2y^2 - 1$.
+
+\section*{Chapter~\ref{ch:v2-malliavin}: Malliavin Calculus on Path Space}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch6-1}.}
+(a)~$D_t(W_T^4) = 4W_T^3$. Writing $W_T = W_t + \Delta$ ($\Delta \sim \mathcal{N}(0, T-t) \perp \cF_t$) gives $\Ex[_t]{W_T^3} = W_t^3 + 3W_t(T - t)$; since $\Ex{W_T^4} = 3T^2$, Corollary~\ref{cor:v2-clark-ocone} yields $W_T^4 = 3T^2 + 4\int_0^T (W_t^3 + 3(T-t)W_t)\,\dd W_t$.
+(b)~$D_t(\frac{1}{2}(W_T^2 - T)) = W_T$, $\Ex[_t]{W_T} = W_t$, recovering $\int_0^T W_t\,\dd W_t$. Its Sobolev norm squared is $\Ex{F^2} + \Ex{\int_0^T W_T^2\,\dd t} = \frac{1}{2}T^2 + T^2 = \frac{3}{2}T^2$, so $\norm{F}_{1,2} = \sqrt{3/2}\,T$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch6-2}.}
+(a)~By \eqref{eq:v2-skorokhod-pullout} with $F = W_T^2$ ($D_t F = 2W_T$) and $\delta(\one_{[0,T]}) = W_T$, $\delta(W_T^2\one_{[0,T]}) = W_T^3 - 2TW_T$.
+(b)~$\Ex{W_T^3 - 2TW_T} = 0$, while $\Ex{\int_0^T 1\cdot W_T^2\,\dd t} = T^2 = 3T^2 - 2T^2 = \Ex{W_T(W_T^3 - 2TW_T)}$.
+(c)~$\Var(\delta(u)) = \Ex{W_T^6 - 4TW_T^4 + 4T^2 W_T^2} = (15 - 12 + 4)T^3 = 7T^3$, strictly exceeding $\Ex{\int_0^T u_t^2\,\dd t} = 3T^3$ by the trace term $\Ex{\iint (2W_T)(2W_T)\,\dd s\,\dd t} = 4T^3$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch6-3}.}
+(a)~$D_t F = h(t)$ gives $\langle DF, u\rangle_H = \int_0^T h(t)^2\,\dd t / \norm{h}_H^2 = 1$ and $\delta(u) = F / \norm{h}_H^2$. With $F \sim \mathcal{N}(0, \sigma_h^2)$ ($\sigma_h \defeq \norm{h}_H$), $\Ex{\one_{\{F>y\}} F/\sigma_h^2} = \int_y^\infty \frac{x}{\sigma_h^2}\frac{e^{-x^2/(2\sigma_h^2)}}{\sqrt{2\pi}\sigma_h}\,\dd x = \frac{1}{\sqrt{2\pi}\sigma_h}e^{-y^2/(2\sigma_h^2)}$.
+(b)~$D_t(W_T^2) = 2W_T$, so $\norm{DF}_H^2 = 4TW_T^2$. Since $z^{-2}$ is non-integrable at $0$, $\Ex{\norm{DF}_H^{-2}} = +\infty$ and $u_t = (2TW_T)^{-1} \notin L^2(\Omega\times[0,T])$, explaining the unbounded $\chi^2$ density at $y \downarrow 0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch6-4}.}
+(a)~$Y_t = e^{-\kappa t}$ gives $\pi_a = \sigma^{-1}\int_0^T a(t) e^{-\kappa t}\,\dd W_t$ with $\Var(\pi_a) = \sigma^{-2}\int_0^T a(t)^2 e^{-2\kappa t}\,\dd t$.
+(b)~Cauchy--Schwarz yields $1 \le \bigl(\int_0^T a(t)^2 e^{-2\kappa t}\,\dd t\bigr)\bigl(\int_0^T e^{2\kappa t}\,\dd t\bigr)$, with equality iff $a^*(t) = \frac{2\kappa e^{2\kappa t}}{e^{2\kappa T} - 1}$, giving $\Var(\pi_{a^*}) = \frac{2\kappa}{\sigma^2(e^{2\kappa T} - 1)}$.
+(c)~As $\kappa T \to \infty$, $\Var(\pi_{a^*}) \sim 2\kappa\sigma^{-2} e^{-2\kappa T}$ decays exponentially whereas $\Var(\pi_{1/T}) \sim (2\kappa\sigma^2 T^2)^{-1}$ decays only polynomially: early shocks are damped by $e^{-\kappa t}$, so optimal weighting concentrates near $T$.
+
+\section*{Chapter~\ref{ch:v2-ldp}: Large Deviations and Short-Time Geometry}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch7-1}.}
+(a)~$\psi(z) = \ln(1 - p + p e^z)$; setting $\psi'(z^*) = x$ yields $e^{z^*} = \frac{x(1-p)}{p(1-x)}$ and $1 - p + p e^{z^*} = \frac{1-p}{1-x}$, giving $I(x) = z^* x - \psi(z^*) = x\ln\frac{x}{p} + (1-x)\ln\frac{1-x}{1-p} = D_{\mathrm{KL}}(\mathrm{Ber}(x)\,\|\,\mathrm{Ber}(p))$.
+(b)~The tilted probabilities are $(1-p)e^{-\psi(z^*)} = 1 - x$ at $y = 0$ and $p e^{z^* - \psi(z^*)} = x$ at $y = 1$, i.e.\ $\mathrm{Bernoulli}(x)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch7-2}.}
+(a)~$a^2 = \bigl(\int_0^1 \dot{\varphi}\,\dd t\bigr)^2 \le \int_0^1 \dot{\varphi}^2\,\dd t = 2I(\varphi)$, with equality iff $\dot{\varphi} \equiv a$, i.e.\ $\varphi^*(t) = at$.
+(b)~Solving $\ddot{\varphi} = \kappa^2\varphi$ with $\varphi(0) = 0, \varphi(1) = a$ yields $\varphi^*(t) = a\frac{\sinh(\kappa t)}{\sinh(\kappa)}$. Since $\dot{\varphi}^* + \kappa\varphi^* = \frac{a\kappa e^{\kappa t}}{\sinh(\kappa)}$, $I(\varphi^*) = \frac{a^2\kappa^2}{2\sinh^2(\kappa)}\frac{e^{2\kappa} - 1}{2\kappa} = \frac{\kappa a^2}{1 - e^{-2\kappa}}$, matching $\frac{a^2}{2\Var(X_1^\varepsilon)/\varepsilon}$ identically.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch7-3}.}
+(a)~Any continuous $\varphi$ with $\varphi(0) = 0$ and $\sup_{[0,1]}\varphi = a > 0$ hits $a$ at some $\tau \in (0, 1]$; Cauchy--Schwarz on $[0, \tau]$ gives $I(\varphi) \ge \frac{1}{2}\int_0^\tau \dot{\varphi}^2\,\dd t \ge \frac{a^2}{2\tau} \ge \frac{1}{2}a^2$, attained uniquely by $\varphi^*(t) = at$ ($\tau = 1$).
+(b)~Corollary~\ref{cor:v2-contraction} yields $J(a) = \frac{1}{2}a^2$; by the reflection principle, $\varepsilon\ln(2\Phi(-a/\sqrt{\varepsilon})) \to -\frac{1}{2}a^2$ as $\varepsilon \downarrow 0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch7-4}.}
+(a)~$y(k) = \frac{e^{(1-\beta)k} - 1}{\sigma_0(1-\beta)}$ and $\sigma_0(k) = \sigma_0\frac{(1-\beta)k}{e^{(1-\beta)k} - 1}$.
+(b)~$a(0) = \sigma_0$, $a'(0) = (\beta - 1)\sigma_0$, $a''(0) = (\beta - 1)^2\sigma_0$, so $\sigma_1(0) = \frac{1}{24}(2 - 1)(1 - \beta)^2\sigma_0^2 = \frac{1}{24}(1-\beta)^2\sigma_0^2$.
+(c)~Since $\frac{\sqrt{a(0)a(k)}}{\sigma_0(k)} = \frac{e^{(\beta-1)k/2}(e^{(1-\beta)k}-1)}{(1-\beta)k} = \frac{\sinh(u)}{u}$ with $u = \frac{1-\beta}{2}k$, \eqref{eq:v2-gatheral} gives $\sigma_1(k) = \frac{\sigma_0(k)^2}{k^2}\ln\frac{\sinh u}{u}$. Using $\ln(1 + u^2/6 + O(u^4)) = u^2/6 + O(u^4)$ yields $\lim_{k\to 0}\sigma_1(k) = \sigma_0^2\frac{(1-\beta)^2}{24}$.
+
+\section*{Chapter~\ref{ch:v2-control}: Stochastic Control, HJB, and Impulse QVI}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch8-1}.}
+(a)--(b)~Applying It\^o's formula to $w(s, X_s) = p(s) X_s^2 + \psi(s)$ and substituting $\dot{p} = p^2 - q$, $\dot{\psi} = -\sigma^2 p$ gives
+\[
+  \dd w(s, X_s) + (q X_s^2 + \alpha_s^2)\,\dd s = (\alpha_s + p(s) X_s)^2\,\dd s + 2p(s)\sigma X_s\,\dd W_s.
+\]
+Integrating over $[t, T]$ and taking $\EE_{t,x}$ gives $J(t, x; \alpha) = w(t, x) + \Ex[_{t,x}]{\int_t^T (\alpha_s + p(s) X_s)^2\,\dd s}$.
+(c)~At $c = 0$, $p(t) = \sqrt{q}\tanh(\sqrt{q}(T-t))$, so $\psi(t) = \sigma^2\int_t^T p(s)\,\dd s = \sigma^2\ln\cosh(\sqrt{q}(T - t))$. Since $\ln\cosh(z) \sim z - \ln 2$, $T^{-1}v(0, x) \to \sigma^2\sqrt{q}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-2}.}
+(a)~For $n \ge 1$, the $n$-tooth sawtooth wave of period $2/n$ and slope $\pm 1$ on $[-1, 1]$ satisfies $v_n(\pm 1) = 0$ and $|v_n'(x)| = 1$ a.e.
+(b)~If $v$ has an interior local minimum at $x_0$, $\varphi(x) \equiv v(x_0)$ touches $v$ from below with $|\varphi'(x_0)| - 1 = -1 < 0$, violating the supersolution condition.
+(c)~Suppose $v - \psi_\varepsilon^+$ attains a positive maximum at $x_0 \in (-1, 1)$; subsolution requires $|(\psi_\varepsilon^+)'(x_0)| = 1 + \varepsilon \le 1$, impossible. Hence the maximum occurs on $\{-1, 1\}$ where $v - \psi_\varepsilon^+ \le 0$, giving $v \le (1 + \varepsilon)(1 - x)$ and symmetrically $v \le 1 - |x|$. Conversely, $\varphi_{\varepsilon,\delta}$ satisfies $|\varphi_{\varepsilon,\delta}'(x)| \le 1 - \varepsilon < 1$, so $v - \varphi_{\varepsilon,\delta}$ cannot attain an interior minimum; boundary comparison gives $v \ge \varphi_{\varepsilon,\delta} \to 1 - |x|$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-3}.}
+(a)~Optional stopping on $X_t^2 - \sigma^2 t$ at $\tau_h$ yields $h^2 - \sigma^2\Ex[_0]{\tau_h} = 0$, so $\Ex[_0]{\tau_h} = h^2/\sigma^2$.
+(b)~Integrating $u''(x) = -2x/\sigma^2$ on $[0, h]$ with $u'(0) = 0$ and $u(h) = 0$ gives $u(x) = (h^3 - x^3)/(3\sigma^2)$, hence $u(0) = h^3/(3\sigma^2)$.
+(c)~Setting $g'(h) = -2c_{\mathrm{fix}}\sigma^2 h^{-3} + \frac{1}{3}r_{\mathrm{hold}} = 0$ gives $h^* = (6 c_{\mathrm{fix}}\sigma^2 / r_{\mathrm{hold}})^{1/3}$ and $g(h^*) = \frac{1}{2}r_{\mathrm{hold}} h^*$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-4}.}
+(a)~$C(\mathrm{instant}) = \frac{1}{2}\kappa_{\mathrm{ow}} X_0^2$; for TWAP, $\int_0^T\int_0^T e^{-\rho|t-s|}\,\dd s\,\dd t = \frac{2}{\rho^2}(z - 1 + e^{-z})$, giving $C(\mathrm{TWAP}) = \frac{\kappa_{\mathrm{ow}} X_0^2}{z^2}(z - 1 + e^{-z})$; and $C(u^*) = \frac{\kappa_{\mathrm{ow}} X_0^2}{2 + z}$.
+(b)~Since $z - 1 + e^{-z} < \frac{1}{2}z^2$ for $z > 0$, $C(\mathrm{TWAP}) < C(\mathrm{instant})$. Putting $f(z) \defeq (2+z)(z - 1 + e^{-z}) - z^2 = z - 2 + (2+z)e^{-z}$ gives $f(0) = f'(0) = 0$ and $f''(z) = z e^{-z} > 0$, so $C(u^*) < C(\mathrm{TWAP})$. Both ratios approach $1$ as $z \downarrow 0$ and $z \to \infty$.
+(c)~$M(t) = \rho^{-1}(2 - e^{-\rho t} - e^{-\rho(T-t)})$ is strictly higher at the midpoint $T/2$ than at the endpoints ($M(T/2) - M(0) = \rho^{-1}(1 - e^{-z/2})^2 > 0$); placing discrete blocks at $0$ and $T$ raises endpoint marginal impact to make total marginal impact flat across $[0, T]$.
+
+\vspace{-4pt}
+\section*{Chapter~\ref{ch:v2-bsde}: Backward SDEs and Nonlinear $g$-Expectations}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch9-1}.}
+(a)~With $\Gamma_t = e^{-rt} \frac{\dd\QQ}{\dd\PP}\big|_{\cF_t}$, $\widetilde{W}_t = W_t + \theta t$ is a $\QQ$-Brownian motion, so \eqref{eq:v2-lin-bsde} gives
+\[
+  Y_t = e^{-r(T-t)}\Ex[^{\QQ}_t]{\widetilde{W}_T - \theta T} + c\int_t^T e^{-r(s-t)}\,\dd s
+  = e^{-r(T-t)}\bigl(W_t - \theta(T - t)\bigr) + c\,\frac{1 - e^{-r(T-t)}}{r}.
+\]
+(b)~It\^o differentiation gives $\dd Y_t = \bigl(r Y_t - c + \theta e^{-r(T-t)}\bigr)\,\dd t + e^{-r(T-t)}\,\dd W_t$, confirming $Z_t = e^{-r(T-t)}$ and the BSDE identically.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch9-2}.}
+(a)~Since $g(s, \bzero) \equiv 0$, $(c, \bzero)$ solves the BSDE with terminal value $c \in L^2(\cF_t)$, giving $\mathcal{E}_t^g[c] = c$. Monotonicity follows directly from Proposition~\ref{prop:v2-bsde-comp}(ii). Because $g$ is independent of $y$, $(Y^\xi + c, \bm{Z}^\xi)$ solves the BSDE for $\xi + c$ on $[t, T]$, giving translation invariance. By uniqueness on $[s, t]$, restricting $(Y^\xi, \bm{Z}^\xi)$ to $[s, t]$ with terminal value $Y_t^\xi = \mathcal{E}_t^g[\xi]$ proves $\mathcal{E}_s^g[\mathcal{E}_t^g[\xi]] = \mathcal{E}_s^g[\xi]$.
+(b)~Putting $\widetilde{Y} = Y^{\xi_1} + Y^{\xi_2}$ and $\widetilde{\bm{Z}} = \bm{Z}^{\xi_1} + \bm{Z}^{\xi_2}$, subadditivity gives $g(s, \widetilde{\bm{Z}}_s) \le g(s, \bm{Z}_s^{\xi_1}) + g(s, \bm{Z}_s^{\xi_2})$, so comparison yields $Y^{\xi_1+\xi_2} \le \widetilde{Y}$; positive homogeneity follows by scaling $(Y^\xi, \bm{Z}^\xi)$ by $\lambda \ge 0$.
+(c)~For any $|\theta_s| \le \kappa$, $\theta_s z \le \kappa |z|$, so comparison against the linear BSDE $g_\theta(z) = \theta_s z$ gives $\Ex[^{\QQ^\theta}_t]{\xi} \le \mathcal{E}_t^g[\xi]$; equality holds at $\theta_s^* = \kappa\,\mathrm{sgn}(Z_s^\xi)$. For $\xi = W_T$, $Z_s \equiv 1$ gives $\theta_s^* \equiv \kappa$ and $\mathcal{E}_0^g[W_T] = \Ex[^{\QQ^\kappa}]{W_T} = \kappa T$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch9-3}.}
+(a)~Solving $-\dot{U}_t = -(r + s_f^+)U_t$ ($U_T = 1$) gives $U_0(+1) = e^{-(r+s_f^+)T}$ and $\mathrm{XVA}_0(+1) = e^{-rT}(1 - e^{-s_f^+ T})$. Taylor expansion yields $s_f^+ T e^{-rT} - \mathrm{XVA}_0(+1) = \frac{1}{2}(s_f^+ T)^2 e^{-rT} + O((s_f^+ T)^3) > 0$.
+(b)~For $\xi = -1$, $U_t < 0$ solves $-\dot{U}_t = -(r + s_f^-)U_t$, giving $U_0(-1) = -e^{-(r+s_f^-)T}$.
+(c)~$U_0(+1) + U_0(-1) = e^{-(r+s_f^+)T} - e^{-(r+s_f^-)T} < 0 = U_0(0)$ whenever $s_f^+ > s_f^-$, breaking additivity strictly.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch9-4}.}
+(a)~By It\^o's formula, $\dd P_t = \gamma P_t \bm{Z}_t\cdot\dd\bW_t$, so $P_t = \Ex[_t]{e^{\gamma\xi}}$; matching Clark--Ocone (Corollary~\ref{cor:v2-clark-ocone}) identifies $\gamma P_t\bm{Z}_t = \Ex[_t]{D_t(e^{\gamma\xi})}$.
+(b)~H\"older's inequality yields $\rho_\gamma(\lambda\xi_1 + (1-\lambda)\xi_2) \le \lambda\rho_\gamma(\xi_1) + (1-\lambda)\rho_\gamma(\xi_2)$. Expanding $e^{\gamma\xi} = 1 + \gamma\xi + O(\gamma^2)$ gives $\rho_\gamma(\xi) \to \Ex{\xi}$ as $\gamma \downarrow 0$, while $\norm{e^\xi}_{L^\gamma} \to \norm{e^\xi}_{L^\infty}$ gives $\rho_\gamma(\xi) \to \operatorname{ess\,sup}\,\xi$ as $\gamma \to \infty$.
+(c)~For $\xi \sim \mathcal{N}(\mu, \sigma^2)$, $\Ex{e^{\gamma\xi}} = \exp[\gamma\mu + \frac{1}{2}\gamma^2\sigma^2]$, so $\rho_\gamma(\xi) = \mu + \frac{1}{2}\gamma\sigma^2$ exactly.
+
+\vspace{-6pt}
+\section*{Chapter~\ref{ch:v2-mckean}: McKean--Vlasov, Gy\"ongy, and Martingale OT}
+
+\noindent\textbf{Exercise~\ref{ex:v2ch10-1}.}
+(a)~$\Ex{(X - Y)^2} = (m_1 - m_2)^2 + \sigma_1^2 + \sigma_2^2 - 2\Cov(X, Y) \ge (m_1 - m_2)^2 + (\sigma_1 - \sigma_2)^2$ by Cauchy--Schwarz.
+(b)~The comonotonic pair $X = m_1 + \sigma_1 Z$, $Y = m_2 + \sigma_2 Z$ ($Z \sim \mathcal{N}(0, 1)$) attains $\Cov(X, Y) = \sigma_1\sigma_2$. For $\bar{X}_T^N \sim \mathcal{N}(x_0, \sigma^2 T/N)$ and $\delta_{x_0} = \mathcal{N}(x_0, 0)$, $W_2 = \sigma\sqrt{T/N}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch10-2}.}
+(a)~Integrating $\dot{\Delta}_t^i + \kappa\Delta_t^i = \kappa\sigma\bar{W}_t^N$ and exchanging integrals by stochastic Fubini gives $\Delta_t^i = \sigma\int_0^t \bigl(\int_s^t \kappa e^{-\kappa(t-u)}\,\dd u\bigr)\,\dd\bar{W}_s^N = \sigma\int_0^t (1 - e^{-\kappa(t-s)})\,\dd\bar{W}_s^N$.
+(b)~Since $\dd\langle\bar{W}^N\rangle_s = \dd s / N$, It\^o's isometry gives $\Ex{(\Delta_t^i)^2} = \frac{\sigma^2}{N}\int_0^t (1 - e^{-\kappa u})^2\,\dd u = \frac{\sigma^2}{N}\bigl(t - \frac{3 - 4e^{-\kappa t} + e^{-2\kappa t}}{2\kappa}\bigr) \sim \frac{\sigma^2\kappa^2 t^3}{3N}$ as $t \downarrow 0$.
+(c)~Writing $X_t^{i,N} - x_0 = \sigma\bar{W}_t^N + \sigma\int_0^t e^{-\kappa(t-s)}\,\dd(W_s^i - \bar{W}_s^N)$ with $\bar{W}^N \perp (W^i - \bar{W}^N)$ and $\dd\langle W^i - \bar{W}^N, W^j - \bar{W}^N\rangle_s = -\frac{1}{N}\dd s$ ($i \ne j$) yields $\Cov(X_t^{i,N}, X_t^{j,N}) = \frac{\sigma^2}{N}\bigl(t - \frac{1 - e^{-2\kappa t}}{2\kappa}\bigr) \to 0$.\looseness=-1
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch10-3}.}
+(a)~$\Ex{\sigma_{\mathrm{Dup}}^2(t, S_t)} = \Ex{L(t, S_t)^2\,\Ex{V_t \mid S_t}} = \Ex{\Ex{L(t, S_t)^2 V_t \mid S_t}} = \Ex{L(t, S_t)^2 V_t}$.
+(b)~When $V_t \equiv V_0$, $L(t, K) = \sigma_{\mathrm{Dup}}(t, K)/\sqrt{V_0}$ (pure local volatility); when $L \equiv 1$, $\sigma_{\mathrm{Dup}}^2(t, K) = \Ex{V_t \mid S_t = K}$ holds automatically.
+(c)~Multiplying $\Ex{\sigma^2 \mid S_1 = K}$ by the mixture density $p_{\mathrm{mix}}(K) = p_1 p_{\mathrm{LN}}(K; \sigma_1) + p_2 p_{\mathrm{LN}}(K; \sigma_2)$ cancels the Bayes denominator and integrates to $p_1\sigma_1^2 + p_2\sigma_2^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v2ch10-4}.}
+(a)~Testing $\phi(x) = \pm x$ forces $m_1 = m_2$; testing $\phi(x) = x^2$ forces $m_1^2 + \sigma_1^2 \le m_2^2 + \sigma_2^2$, hence $\sigma_1 \le \sigma_2$.
+(b)~Taking $Y = X + \sqrt{\sigma_2^2 - \sigma_1^2}\,Z$ ($Z \sim \mathcal{N}(0, 1) \perp X$) satisfies $Y \sim \mathcal{N}(m_1, \sigma_2^2)$ and $\Ex{Y \mid X} = X$.
+(c)~For $T(x) = m_1 + \frac{\sigma_2}{\sigma_1}(x - m_1)$, $T(x) - x = (\frac{\sigma_2}{\sigma_1} - 1)(x - m_1)$; $h(x) = x - m_1$ gives $\Ex{h(X)(T(X) - X)} = \sigma_1(\sigma_2 - \sigma_1) > 0$.\looseness=-1
+\par\endgroup

@@ -1,0 +1,207 @@
+\chapter{Backward SDEs and Nonlinear $g$-Expectations}\label{ch:v2-bsde}
+\chaptermark{Backward SDEs and Nonlinear $g$-Expectations}
+
+\paragraph{Obstruction and guiding idea.}
+In linear Feynman--Kac (Volume~I, Chapter~5), the killing rate $k(t, \bx)$ depends only on time and the underlying state $\bX_t$, so $\partial_t u + \cL u - k u = 0$ is linear and yields $u(t, \bx) = \Ex[_{t,\bx}]{M_{t, T} f(\bX_T)}$. The second fundamental breakdown of linearity occurs when the instantaneous accrual or killing rate depends nonlinearly on the \emph{value} $Y_t$ itself or on its \emph{martingale sensitivity} $\bm{Z}_t$ (as under asymmetric borrowing/lending spreads, recursive utility, or risk-sensitive control). Integrating a backward equation $\dd Y_t = -g(t, Y_t, \bm{Z}_t)\,\dd t$ from a random $\cF_T$-measurable terminal value $\xi$ naively would violate adaptedness. The guiding idea of \citet{pardoux90} is to solve simultaneously for an adapted pair $(Y_t, \bm{Z}_t)$ where $\bm{Z}_t\,\dd\bW_t$ is the exact martingale-representation control steering $Y_t$ to hit $\xi$ at $T$, defining time-consistent \emph{nonlinear $g$-expectations} $\mathcal{E}_t^g[\xi] \defeq Y_t$ \citep{peng19}.
+
+\section{Warm-Up: Linear Adjoint BSDE and the Quadratic Entropic BSDE}\label{sec:v2-ch9-warmup}
+
+Before proving general existence, we inspect two explicit 1D BSDEs on a Brownian filtration $(\cF_t)_{t \in [0, T]}$.
+
+\begin{workedexample}{Linear BSDE Adjoint and Cole--Hopf Entropic Solution}\label{wex:v2ch9-warmup}
+\emph{Part A: Linear BSDE as a stochastic weighting.} Consider $\dd Y_t = (r Y_t + \theta Z_t)\,\dd t + Z_t\,\dd W_t$ with $Y_T = \xi$ (driver $g(y, z) = -ry - \theta z$). Define the adjoint process $\Gamma_t \defeq \exp\!\left[-rt - \theta W_t - \frac{1}{2}\theta^2 t\right]$ solving $\dd\Gamma_t = \Gamma_t(-r\,\dd t - \theta\,\dd W_t)$, $\Gamma_0 = 1$. By It\^o's product rule, $\dd(\Gamma_t Y_t) = \Gamma_t(Z_t - \theta Y_t)\,\dd W_t$ has zero drift, so $\Gamma_t Y_t$ is a martingale and $Y_t = \Gamma_t^{-1}\Ex[_t]{\Gamma_T \xi}$. In particular, the linear BSDE adjoint $\Gamma_t$ is \emph{precisely} the multiplicative stochastic weighting $M_t$ of Volume~I.
+
+\emph{Part B: Nonlinear quadratic driver via Cole--Hopf.} Now replace the linear driver by $g(z) = \frac{\gamma}{2} z^2$ ($\gamma > 0$) with terminal condition $\xi = c W_T$ ($c \in \R$). Setting $P_t \defeq e^{\gamma Y_t}$ cancels the quadratic drift identically by It\^o's formula:
+\[
+  \dd P_t = \gamma P_t\bigl(-\tfrac{\gamma}{2} Z_t^2\,\dd t + Z_t\,\dd W_t\bigr) + \tfrac{1}{2}\gamma^2 P_t Z_t^2\,\dd t = \gamma P_t Z_t\,\dd W_t.
+\]
+Hence $P_t = \Ex[_t]{e^{\gamma\xi}} = \exp[\gamma c W_t + \frac{1}{2}\gamma^2 c^2(T - t)]$, giving
+\[
+  Y_t = \frac{1}{\gamma}\ln\Ex[_t]{e^{\gamma\xi}} = c W_t + \frac{1}{2}\gamma c^2(T - t), \qquad Z_t \equiv c.
+\]
+The nonlinear driver adds a variance-proportional risk charge $\frac{1}{2}\gamma c^2(T - t)$ onto the linear expectation $\Ex[_t]{\xi} = c W_t$.
+\end{workedexample}
+
+\section{Pardoux--Peng Existence, Uniqueness, and Comparison}\label{sec:v2-ch9-pp}
+
+Let $\bW$ be a $d$-dimensional Brownian motion on $[0, T]$ with its augmented filtration $(\cF_t)_{t \in [0, T]}$. Let $\mathcal{S}^2$ be the space of continuous adapted scalar processes $Y$ with $\Ex{\sup_{t \le T} |Y_t|^2} < \infty$, and $\mathcal{H}^2$ the space of adapted $\R^d$-valued processes $\bm{Z}$ with $\Ex{\int_0^T |\bm{Z}_t|^2\,\dd t} < \infty$. Given $\xi \in L^2(\cF_T)$ and a driver $g : [0, T]\times\Omega\times\R\times\R^d \to \R$, consider the BSDE
+\begin{equation}\label{eq:v2-bsde}
+  Y_t = \xi + \int_t^T g(s, Y_s, \bm{Z}_s)\,\dd s - \int_t^T \bm{Z}_s\cdot\dd\bW_s, \qquad t \in [0, T].
+\end{equation}
+
+\begin{theorem}[Existence and uniqueness \citep{pardoux90}]\label{th:v2-bsde}
+Assume $g(\cdot, 0, \bzero) \in L^2([0, T]\times\Omega)$ is progressively measurable and uniformly Lipschitz in $(y, \bz)$:
+\[
+  |g(s, y_1, \bz_1) - g(s, y_2, \bz_2)| \le L\bigl(|y_1 - y_2| + |\bz_1 - \bz_2|\bigr) \qquad \forall (y_i, \bz_i).
+\]
+Then \eqref{eq:v2-bsde} admits a unique adapted solution $(Y, \bm{Z}) \in \mathcal{S}^2 \times \mathcal{H}^2$.
+\end{theorem}
+
+\begin{proof}
+Endow $\mathcal{B} \defeq L^2([0, T]\times\Omega; \R) \times \mathcal{H}^2$ with the equivalent weighted Hilbert norm $\norm{(Y, \bm{Z})}_\beta^2 \defeq \Ex{\int_0^T e^{\beta s}(|Y_s|^2 + |\bm{Z}_s|^2)\,\dd s}$ for $\beta > 0$ to be chosen. Define the Picard map $\Phi(y, \bz) = (Y, \bm{Z})$ by taking the square-integrable martingale $N_t \defeq \Ex[_t]{\xi + \int_0^T g(s, y_s, \bz_s)\,\dd s}$, extracting its unique Brownian martingale representation $N_t = N_0 + \int_0^t \bm{Z}_s\cdot\dd\bW_s$ ($\bm{Z} \in \mathcal{H}^2$), and putting $Y_t \defeq N_t - \int_0^t g(s, y_s, \bz_s)\,\dd s \in \mathcal{S}^2$.
+
+For two inputs $(y^1, \bz^1), (y^2, \bz^2)$ with outputs $(Y^1, \bm{Z}^1), (Y^2, \bm{Z}^2)$, set $\Delta Y = Y^1 - Y^2$, $\Delta\bm{Z} = \bm{Z}^1 - \bm{Z}^2$, and $\Delta g_s = g(s, y_s^1, \bz_s^1) - g(s, y_s^2, \bz_s^2)$. Applying It\^o's formula to $e^{\beta t}|\Delta Y_t|^2$ on $[0, T]$ (with $\Delta Y_T = 0$) and taking expectations yields
+\[
+  |\Delta Y_0|^2 + \Ex<Bigg>{\int_0^T e^{\beta s}\bigl(\beta|\Delta Y_s|^2 + |\Delta\bm{Z}_s|^2\bigr)\,\dd s}
+  = \Ex<Bigg>{\int_0^T 2 e^{\beta s}\,\Delta Y_s\,\Delta g_s\,\dd s}.
+\]
+By the Lipschitz bound and Young's inequality $2ab \le 4L^2 a^2 + (4L^2)^{-1}b^2$,
+\[
+  2|\Delta Y_s\,\Delta g_s| \le 2L|\Delta Y_s|\bigl(|\Delta y_s| + |\Delta\bz_s|\bigr)
+  \le 4L^2|\Delta Y_s|^2 + \frac{1}{2}\bigl(|\Delta y_s|^2 + |\Delta\bz_s|^2\bigr).
+\]
+Choosing $\beta \defeq 4L^2 + 2$ gives $\beta - 4L^2 = 2 \ge 1$, so $\norm{(\Delta Y, \Delta\bm{Z})}_\beta^2 \le \frac{1}{2}\norm{(\Delta y, \Delta\bz)}_\beta^2$. Banach's fixed-point theorem yields a unique fixed point $(Y, \bm{Z})$, and Burkholder--Davis--Gundy confirms $Y \in \mathcal{S}^2$.
+\end{proof}
+
+\paragraph{Role of the hypotheses.}
+Uniform Lipschitz continuity in $(y, \bz)$ is what enables the exponential time-weighting $e^{\beta s}$ to absorb $4L^2|\Delta Y_s|^2$ globally on $[0, T]$. Quadratic growth in $\bz$ (as in Worked Example~\ref{wex:v2ch9-warmup}) violates the global Lipschitz hypothesis and requires bounded terminal data $\xi \in L^\infty$ (or BMO martingale estimates) for well-posedness.
+
+\begin{proposition}[Linear BSDE closed form and comparison theorem]\label{prop:v2-bsde-comp}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Linear BSDE:} If $g(s, y, \bz) = \phi_s + \alpha_s y + \btheta_s\cdot\bz$ with bounded adapted $(\alpha, \btheta)$ and $\phi \in L^2$, let $\Gamma_t$ solve $\dd\Gamma_t = \Gamma_t(\alpha_t\,\dd t + \btheta_t\cdot\dd\bW_t)$, $\Gamma_0 = 1$. Then
+  \begin{equation}\label{eq:v2-lin-bsde}
+    Y_t = \Gamma_t^{-1}\,\Ex[_t]<Bigg>{\Gamma_T \xi + \int_t^T \Gamma_s \phi_s\,\dd s}.
+  \end{equation}
+  \item \emph{Comparison theorem:} Let $(Y^1, \bm{Z}^1), (Y^2, \bm{Z}^2)$ solve \eqref{eq:v2-bsde} for Lipschitz drivers $g_1, g_2$ and terminal data $\xi_1, \xi_2$. If $\xi_1 \le \xi_2$ a.s.\ and $g_1(s, Y_s^2, \bm{Z}_s^2) \le g_2(s, Y_s^2, \bm{Z}_s^2)$ a.e., then $Y_t^1 \le Y_t^2$ for all $t \in [0, T]$ a.s.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(i), It\^o's product rule gives $\dd(\Gamma_t Y_t) = -\Gamma_t\phi_t\,\dd t + \Gamma_t(\bm{Z}_t + Y_t\btheta_t)\cdot\dd\bW_t$; integrating over $[t, T]$ and taking $\EE_t$ yields \eqref{eq:v2-lin-bsde}. In~(ii), put $\Delta Y = Y^1 - Y^2$, $\Delta\bm{Z} = \bm{Z}^1 - \bm{Z}^2$, $\Delta\xi = \xi_1 - \xi_2 \le 0$, and linearize the driver difference as $g_1(s, Y_s^1, \bm{Z}_s^1) - g_2(s, Y_s^2, \bm{Z}_s^2) = \alpha_s\Delta Y_s + \btheta_s\cdot\Delta\bm{Z}_s + \phi_s$, where $\phi_s \defeq g_1(s, Y_s^2, \bm{Z}_s^2) - g_2(s, Y_s^2, \bm{Z}_s^2) \le 0$ and the incremental ratios $\alpha_s$ and $(\btheta_s)_j$ are bounded by $L$. Since $\Gamma_t > 0$ strictly, \eqref{eq:v2-lin-bsde} immediately gives $\Delta Y_t = \Gamma_t^{-1}\Ex[_t]{\Gamma_T\Delta\xi + \int_t^T \Gamma_s\phi_s\,\dd s} \le 0$.
+\end{proof}
+
+\section{Nonlinear $g$-Expectations and Semilinear Feynman--Kac}\label{sec:v2-ch9-gexp}
+
+Whenever a Lipschitz driver satisfies $g(s, y, \bzero) \equiv 0$, defining $\mathcal{E}_t^g[\xi] \defeq Y_t^\xi$ produces a \emph{nonlinear $g$-expectation} \citep{peng19} obeying the core structural axioms of dynamic risk valuation (proved directly from Theorem~\ref{th:v2-bsde} and Proposition~\ref{prop:v2-bsde-comp} in Exercise~\ref{ex:v2ch9-2}):
+\begin{enumerate}
+  \item \emph{Constant preservation:} $\mathcal{E}_t^g[c] = c$ for every $c \in L^2(\cF_t)$;
+  \item \emph{Monotonicity:} $\xi_1 \le \xi_2$ a.s.\ implies $\mathcal{E}_t^g[\xi_1] \le \mathcal{E}_t^g[\xi_2]$;
+  \item \emph{Dynamic consistency (tower property):} $\mathcal{E}_s^g\bigl[\mathcal{E}_t^g[\xi]\bigr] = \mathcal{E}_s^g[\xi]$ for $0 \le s \le t \le T$;
+  \item \emph{Translation invariance} (when $g$ is independent of $y$): $\mathcal{E}_t^g[\xi + c] = \mathcal{E}_t^g[\xi] + c$ for $c \in L^2(\cF_t)$;
+  \item \emph{Convexity / sublinearity:} if $g(s, \cdot)$ is convex (or sublinear) in $\bz$, then $\xi \mapsto \mathcal{E}_t^g[\xi]$ is a dynamic convex (or coherent) risk operator.
+\end{enumerate}
+In the Markovian case where $\xi = h(\bX_T)$ for a diffusion $\dd\bX_t = \bb(\bX_t)\,\dd t + \bSigma(\bX_t)\,\dd\bW_t$, It\^o's formula identifies $Y_t = u(t, \bX_t)$ and $\bm{Z}_t = \bSigma(\bX_t)^\top\nabla u(t, \bX_t)$, where $u$ solves the \emph{semilinear Feynman--Kac PDE}
+\begin{equation}\label{eq:v2-semilinear-pde}
+  \partial_t u + \cL[u] + g\bigl(t, u, \bSigma^\top\nabla u\bigr) = 0, \qquad u(T, \bx) = h(\bx).
+\end{equation}
+
+\section{Illustration: Asymmetric Funding and Bilateral Credit Valuation}\label{sec:v2-ch9-illust}
+
+A clean mathematical mechanism where linearity fails naturally is valuation under \emph{asymmetric borrowing and lending rates} ($r_b > r_l$) and \emph{bilateral default intensities} ($\lambda_C, \lambda_I \ge 0$).
+
+\paragraph{1. Asymmetric borrowing/lending replication.}
+When borrowing cash costs $r_b > r_l$ (lending rate), a self-financing portfolio replicating $\xi = f(S_T)$ on $\dd S_t = r_l S_t\,\dd t + \sigma S_t\,\dd W_t$ holds cash $Y_t - \Delta_t S_t = Y_t - Z_t/\sigma$ and solves \eqref{eq:v2-bsde} with the piecewise-linear Lipschitz driver
+\[
+  g(y, z) = -r_l y - (r_b - r_l)\biggl(\frac{z}{\sigma} - y\biggr)^+.
+\]
+For a European call ($S_0 = K = 100, T = 1, \sigma = 20\%, r_l = 2\%$), $\Delta_t S_t > Y_t$ everywhere so the replicating portfolio always borrows cash and the exact nonlinear BSDE value equals $\mathrm{BSM}(r_b)$: at $r_b = 6\%$, linear pricing at $r_l = 2\%$ yields $8.9160$, whereas a 400-step discrete BSDE recursion recovers $10.9845$ (exact $10.9895$, a $+23.2\%$ nonlinear shift; Table~\ref{tab:v2-bsde-fund}).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Asymmetric-funding nonlinear BSDE ATM call ($S_0 = K = 100$, $T = 1$, $\sigma = 20\%$, $r_l = 2\%$): 400-step binomial BSDE vs.\ exact $\mathrm{BSM}(r_b)$.}
+\label{tab:v2-bsde-fund}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Borrowing rate $r_b$ (\%) & $2.0$ & $4.0$ & $6.0$ & $8.0$ & $10.0$ \\
+\midrule
+Binomial BSDE value & $8.9111$ & $9.9201$ & $10.9845$ & $12.1007$ & $13.2645$ \\
+Exact $\mathrm{BSM}(r_b)$ & $8.9160$ & $9.9251$ & $10.9895$ & $12.1058$ & $13.2697$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{2. Bilateral credit and funding valuation BSDE.}
+More generally, let a claim with risk-free value $V_t$ (under rate $r_t$) be exposed to counterparty default at intensity $\lambda_C$ (recovery $R_C$, post-default value $g_C \defeq V - (1 - R_C)V^+$) and own default at intensity $\lambda_I$ (recovery $R_I$, post-default value $g_I \defeq V + (1 - R_I)V^-$), while unsecured cash balances $U_t$ earn asymmetric funding spreads $s_f^+ \ge 0$ when $U_t > 0$ and $s_f^- \ge 0$ when $U_t < 0$ \citep{burgard11,brigo13}.
+
+\begin{theorem}[Bilateral credit and funding BSDE]\label{th:v2-xva-bsde}
+Under bounded adapted $(r_t, \lambda_C, \lambda_I, s_f^+, s_f^-)$ and $\xi \in L^2(\cF_T)$, the pre-default value $U_t$ solves the uniquely well-posed Lipschitz BSDE $-\dd U_t = g_{\mathrm{XVA}}(t, U_t, V_t)\,\dd t - \bm{Z}_t\cdot\dd\bW_t$, $U_T = \xi$, with driver
+\begin{equation}\label{eq:v2-xva-driver}
+  g_{\mathrm{XVA}}(t, u, v) \defeq -r_t u - s_f^+ u^+ + s_f^- u^- + \lambda_C(g_C - u) + \lambda_I(g_I - u).
+\end{equation}
+Equivalently, the valuation adjustment $\mathrm{XVA}_t \defeq V_t - U_t$ ($\mathrm{XVA}_T = 0$) solves
+\begin{equation}\label{eq:v2-xva-adj}
+\begin{aligned}
+  -\dd\,\mathrm{XVA}_t &= \Bigl[-(r_t + \lambda_C + \lambda_I)\mathrm{XVA}_t
+    + \lambda_C(1 - R_C)V_t^+ - \lambda_I(1 - R_I)V_t^- \\
+  &\qquad + s_f^+(V_t - \mathrm{XVA}_t)^+ - s_f^-(V_t - \mathrm{XVA}_t)^-\Bigr]\dd t - \widetilde{\bm{Z}}_t\cdot\dd\bW_t.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $u \mapsto u^\pm$ are $1$-Lipschitz and all rates are bounded, $g_{\mathrm{XVA}}$ is uniformly Lipschitz in $u$, so Theorem~\ref{th:v2-bsde} guarantees a unique solution $(U, \bm{Z})$. Subtracting the risky equation from the risk-free linear BSDE $-\dd V_t = -r_t V_t\,\dd t - \bm{Z}_t^V\cdot\dd\bW_t$ and simplifying $\lambda_C(g_C - U) = \lambda_C(\mathrm{XVA} - (1 - R_C)V^+)$ yields \eqref{eq:v2-xva-adj}.
+\end{proof}
+
+Figure~\ref{fig:v2-bsde-kink} displays the structural kink of \eqref{eq:v2-xva-driver} whenever $s_f^+ \ne s_f^-$: because the slope jumps from $-(r + s_f^-)$ for $u < 0$ to $-(r + s_f^+)$ for $u > 0$, valuation fails additivity strictly ($U_0(+1) + U_0(-1) = e^{-(r+s_f^+)T} - e^{-(r+s_f^-)T} < 0 = U_0(0)$; Exercise~\ref{ex:v2ch9-3}). Neglecting the second-order $O((s_f T)^2)$ feedback of $\mathrm{XVA}_t$ inside $(V_t - \mathrm{XVA}_t)^\pm$ linearizes \eqref{eq:v2-xva-adj} into Proposition~\ref{prop:v2-bsde-comp}(i), recovering the standard first-order integral decomposition with joint survival weight $S_{\mathrm{joint}}(0, t) = \exp[-\int_0^t (\lambda_C + \lambda_I)\,\dd u]$:
+\[
+  \mathrm{XVA}_0 \approx \int_0^T S_{\mathrm{joint}}(0, t)\Bigl[\bigl(\lambda_C(1 - R_C) + s_f^+\bigr)\Ex{M_t V_t^+} - \bigl(\lambda_I(1 - R_I) + s_f^-\bigr)\Ex{M_t V_t^-}\Bigr]\dd t.
+\]
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.98]
+  \draw[->, black!70] (-3.6, 0) -- (3.8, 0) node[right] {$u$};
+  \draw[->, black!70] (0, -2.5) -- (0, 2.2) node[above] {$g_{\mathrm{fund}}(u)$};
+  % Symmetric linear baseline (dashed)
+  \draw[dashed, diagslate, line width=0.8pt] (-3.1, 1.35) -- (3.1, -1.35) node[right, font=\scriptsize] {linear $-r u$};
+  % Asymmetric piecewise-linear funding driver
+  \draw[thick, covernavy, line width=1.4pt] (-3.1, 1.65) -- (0, 0);
+  \draw[thick, diagrust, line width=1.4pt] (0, 0) -- (3.1, -2.25);
+  \fill[black] (0, 0) circle (2pt);
+  \node[above right, font=\scriptsize, text=covernavy] at (-2.9, 1.65) {slope $-(r + s_f^-)$ ($u < 0$)};
+  \node[below left, font=\scriptsize, text=diagrust] at (3.2, -2.15) {slope $-(r + s_f^+)$ ($u > 0$)};
+  \node[above right, font=\scriptsize] at (0.12, 0.15) {kink at $u = 0$ when $s_f^+ > s_f^-$};
+\end{tikzpicture}
+\caption{Piecewise-linear kink in the funding driver $g_{\mathrm{fund}}(u) = -ru - s_f^+ u^+ + s_f^- u^-$ (Theorem~\ref{th:v2-xva-bsde}): distinct borrowing and lending spreads $s_f^+ > s_f^-$ make $g_{\mathrm{fund}}$ strictly concave, breaking valuation additivity.}
+\label{fig:v2-bsde-kink}
+\end{figure}
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[Closed-form linear BSDE with constant source term]\label{ex:v2ch9-1}
+Consider $Y_t = W_T + \int_t^T (c - r Y_s - \theta Z_s)\,\dd s - \int_t^T Z_s\,\dd W_s$ ($r > 0$, $c, \theta \in \R$).
+\begin{enumerate}
+  \item Apply Proposition~\ref{prop:v2-bsde-comp}(i) with $\Gamma_t = e^{-rt}\exp[-\theta W_t - \frac{1}{2}\theta^2 t]$ to prove
+  \[
+    Y_t = e^{-r(T - t)}\bigl(W_t - \theta(T - t)\bigr) + c\,\frac{1 - e^{-r(T - t)}}{r}.
+  \]
+  \item Differentiate $Y_t$ by It\^o's formula to identify $Z_t = e^{-r(T - t)}$ and verify the BSDE directly.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Comparison theorem and axioms of nonlinear $g$-expectations]\label{ex:v2ch9-2}
+Let $g(s, \bz)$ be deterministic, independent of $y$, uniformly Lipschitz in $\bz \in \R^d$, with $g(s, \bzero) \equiv 0$, and put $\mathcal{E}_t^g[\xi] \defeq Y_t^\xi$.
+\begin{enumerate}
+  \item Using Theorem~\ref{th:v2-bsde} and Proposition~\ref{prop:v2-bsde-comp}(ii), prove constant preservation, monotonicity, translation invariance, and dynamic consistency $\mathcal{E}_s^g[\mathcal{E}_t^g[\xi]] = \mathcal{E}_s^g[\xi]$.
+  \item Assuming $g(s, \cdot)$ is sublinear, prove that $\mathcal{E}_t^g$ is sublinear.
+  \item For $d = 1$ and $g(z) = \kappa |z|$ ($\kappa > 0$), prove the dual representation $\mathcal{E}_t^g[\xi] = \sup_{|\theta_s| \le \kappa} \Ex[^{\QQ^\theta}_t]{\xi}$ ($\frac{\dd\QQ^\theta}{\dd\PP} = \exp[\int_0^T \theta_s\,\dd W_s - \frac{1}{2}\int_0^T \theta_s^2\,\dd s]$), attained at $\theta_s^* = \kappa\,\mathrm{sgn}(Z_s^\xi)$, and evaluate $\mathcal{E}_0^g[W_T] = \kappa T$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Exact vs.\ linearized FVA feedback and breakdown of additivity]\label{ex:v2ch9-3}
+Consider deterministic terminal claims $\xi \in \R$ at $T > 0$ with constant $r > 0$, $\lambda_C = \lambda_I = 0$, and asymmetric spreads $s_f^+ > s_f^- \ge 0$ in Theorem~\ref{th:v2-xva-bsde}.
+\begin{enumerate}
+  \item For $\xi = +1$, solve $-\dot{U}_t = -(r + s_f^+)U_t$ ($U_T = 1$) to get $U_0(+1) = e^{-(r + s_f^+)T}$ and $\mathrm{XVA}_0(+1) = e^{-rT}(1 - e^{-s_f^+ T})$, and show that the linearized approximation $\mathrm{FCA}_{\mathrm{lin}} = s_f^+ T e^{-rT}$ overstates it by $\frac{1}{2}(s_f^+ T)^2 e^{-rT} + O((s_f^+ T)^3)$.
+  \item Repeat for $\xi = -1$ to obtain $U_0(-1) = -e^{-(r + s_f^-)T}$.
+  \item Deduce $U_0(+1) + U_0(-1) = e^{-(r + s_f^+)T} - e^{-(r + s_f^-)T} < 0 = U_0(0)$, demonstrating explicitly why $s_f^+ > s_f^-$ destroys valuation linearity.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Cole--Hopf quadratic BSDE and entropic risk measure]\label{ex:v2ch9-4}
+For bounded $\xi \in L^\infty(\cF_T)$ and $\gamma > 0$, define the entropic functional $\rho_\gamma(\xi) \defeq \frac{1}{\gamma}\ln\Ex{e^{\gamma\xi}}$ solving $Y_t = \xi + \frac{\gamma}{2}\int_t^T |\bm{Z}_s|^2\,\dd s - \int_t^T \bm{Z}_s\cdot\dd\bW_s$ at $t = 0$.
+\begin{enumerate}
+  \item Verify that $P_t \defeq e^{\gamma Y_t}$ is a bounded martingale, identifying $\bm{Z}_t$ via Clark--Ocone (Chapter~\ref{ch:v2-malliavin}) whenever $e^{\gamma\xi} \in \mathbb{D}^{1,2}$ as $\bm{Z}_t = \gamma^{-1} P_t^{-1}\Ex[_t]{D_t(e^{\gamma\xi})}$.
+  \item Using H\"older's inequality, prove that $\xi \mapsto \rho_\gamma(\xi)$ is convex and satisfies the limiting behaviors $\lim_{\gamma \downarrow 0} \rho_\gamma(\xi) = \Ex{\xi}$ and $\lim_{\gamma \to \infty} \rho_\gamma(\xi) = \operatorname{ess\,sup}\,\xi$.
+  \item Evaluate $\rho_\gamma(\xi)$ and the exact Taylor expansion in $\gamma$ for $\xi \sim \mathcal{N}(\mu, \sigma^2)$ (even though $\xi$ is unbounded, $e^{\gamma\xi} \in L^1$), confirming $\rho_\gamma(\xi) = \mu + \frac{1}{2}\gamma\sigma^2$.
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Bridge to Chapter~\ref{ch:v2-mckean}.}
+BSDEs broke linearity in the value process $(Y_t, \bm{Z}_t)$ while keeping the underlying forward law $\mu_t = \mathrm{Law}(\bX_t)$ linear. Chapter~\ref{ch:v2-mckean} confronts the third and final breakdown of linearity: generators $\cL^{\mu_t}$ that depend directly on the probability distribution $\mu_t$ (McKean--Vlasov SDEs and Gy\"ongy mimicking) and worst-case expectations over all martingale couplings (Martingale Optimal Transport).
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+BSDE existence, uniqueness, and comparison originate in \citet{pardoux90}; nonlinear $g$-expectations in \citet{peng19}; and the bilateral credit and funding BSDE in \citet{burgard11} and \citet{brigo13}.

@@ -1,0 +1,63 @@
+\documentclass[10pt,twoside,openany]{book}
+\input{../common/book_style.tex}
+\input{../common/macros_notation.tex}
+
+\hypersetup{
+  pdfauthor={\AuthorName},
+  pdftitle={\SeriesTitle, Volume III: Noncommutative Calculus and Random Matrices},
+  bookmarksopen=true,
+  bookmarksnumbered=true
+}
+\externaldocument{../Volume_I/main}
+\externaldocument{../Volume_II/main}
+
+\begin{document}
+\frontmatter
+
+\MakeEditorialCover{volIblue}{Volume III}{%
+  Noncommutative Calculus\\
+  and Random Matrices}{%
+  Free Sewing, Large-$N$ Limits, Dual Resolvents, and Spectral Cleaning}{%
+  Multilinear Increments, Free Burgers, Dual Integrals, Subordination, and RIE}{%
+  figures/cover_art_vol3.pdf}
+
+\clearpage\thispagestyle{empty}\vspace*{\fill}
+\begin{flushleft}\footnotesize\color{black!70}
+\textbf{\AuthorName}\\
+\texttt{\AuthorEmail}\\[1.1em]
+\textit{\SeriesTitle, Volume~III: Noncommutative Calculus and Random Matrices}\\
+Three-volume series: Volume~I (\textit{Foundations: Sewing, Increments, Regularity, and Memory}), Volume~II (\textit{Operators, Duality, and Nonlinear Analysis}), Volume~III (\textit{Noncommutative Calculus and Random Matrices}).\\
+Preliminary edition, \SeriesDate.
+\end{flushleft}\clearpage
+
+\phantomsection\pdfbookmark[0]{Contents}{toc}\tableofcontents
+\include{chapters/preface}
+\include{chapters/ch00_overview}
+
+\mainmatter
+\part{Noncommutative Sewing and Large-$N$ Limits}
+\include{chapters/ch01_noncommutative}
+\include{chapters/ch02_largeN}
+
+\part{Dual Resolvent Calculus and Spectral Estimation}
+\include{chapters/ch03_dual_integral}
+\include{chapters/ch04_free_subordination}
+\include{chapters/ch05_rie_covariance}
+
+\appendix
+\renewcommand{\chaptername}{\appendixname}
+\input{../common/appB_notation_core.tex}
+\include{chapters/appB_hints}
+\include{chapters/appC_solutions}
+
+\backmatter
+\input{../common/bibliography_master.tex}
+
+\MakeBackCover{volIblue}{Volume III}{Noncommutative Calculus and Random Matrices}{%
+  This concluding third volume extends the functional stochastic calculus of Volumes~I and~II beyond commuting random variables into tracial von Neumann algebras, large random matrices, and high-dimensional spectral estimation. Starting from Hilbert-space sewing in $L^2(\cM, \tau)$, it lifts scalar increment calculus to multilinear maps $\Lambda^n$, proves quantitative $O(N^{-1/2})$ convergence toward Voiculescu's free Burgers limit alongside the BBP phase transition, develops the Voiculescu--Stieltjes dual resolvent integral and Belinschi--Bercovici analytic subordination for free convolution, and inverts sampling-noise distortion on large covariance matrices via Ledoit--P\'ech\'e nonlinear shrinkage. Each chapter includes worked examples, guided exercises, and appendices of hints and solutions.}{%
+  \BackTopicGrid
+    {Multilinear Sewing $\Lambda^n$}{Noncommutative stochastic sewing in $L^2(\cM, \tau)$, unified $N=1$/finite-$N$/free isometry, polynomial It\^o formula, and positive free exponential martingales.}
+    {Large-$N$ Limits \& BBP}{Quantitative $O(N^{-1/2})$ spectral moment convergence, Voiculescu's free Burgers PDE, Wigner and Mar\v{c}enko--Pastur limits, fluctuations, and the BBP outlier transition.}
+    {Dual Resolvents \& Subordination}{Voiculescu--Stieltjes dual contour integrals for free $\alpha$-stable laws, Wishart sums and products, and Belinschi--Bercovici fixed-point subordination for $\boxplusfree$ and $\boxtimesfree$.}
+    {Spectral Covariance Cleaning (RIE)}{High-dimensional covariance inversion via the empirical resolvent: Frobenius oracle RIE, Ledoit--P\'ech\'e nonlinear shrinkage, and out-of-sample minimum-variance portfolios.}}
+\end{document}

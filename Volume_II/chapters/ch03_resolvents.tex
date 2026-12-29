@@ -1,0 +1,262 @@
+\chapter{Resolvents, Erlangization, and Analytic Laplace Inversion}\label{ch:v2-resolvent}
+\chaptermark{Resolvents and Analytic Laplace Inversion}
+
+\paragraph{Obstruction and guiding idea.}
+In Chapters~\ref{ch:v2-duality}--\ref{ch:v2-transforms}, spatial homogeneity or affine invariance allowed us to solve $\partial_\tau u = \cL^M u$ directly at fixed calendar time $T$. Once a problem introduces an absorbing barrier, a two-sided jump overshoot, an early-exercise boundary, or a non-affine killing rate, the time derivative $\partial_\tau u$ couples time and space in a way that blocks direct factorization of $\cP_T^M = e^{T\cL^M}$. The guiding idea is to lift the problem from calendar time $T$ to the Laplace variable $q > 0$---probabilistically, replacing $T$ by an independent exponential clock $e_q \sim \mathrm{Exp}(q)$. Inside our stochastic weighting calculus, this requires zero new machinery: it simply shifts $k(\bx) \mapsto k(\bx) + q$ and converts the parabolic evolution equation into the stationary spatial equation $(q - \cL^M)u_q = f$. Two inversion bridges then return from $q$ back to $T$: real-axis Erlangization with Richardson extrapolation (for nonlinear obstacles), and complex Fixed Talbot contour quadrature (for analytic resolvents).
+
+\section{Warm-Up: The Brownian Resolvent Kernel}\label{sec:v2-ch3-warmup}
+
+Before abstract semigroup theory, we compute the resolvent kernel of one-dimensional Brownian motion $X_t = \sigma W_t$ ($\sigma > 0$, $M \equiv 1$, $\cL = \frac{1}{2}\sigma^2\partial_{xx}$) explicitly.
+
+\begin{workedexample}{Computing the Brownian Resolvent Kernel Explicitly}\label{wex:v2ch3-bm-resolvent}
+For $q > 0$, we seek the Green's kernel $r_q(z)$ such that $(\cR_q f)(x) = \int_{\R} r_q(x - y) f(y)\,\dd y$ solves $\bigl(q - \frac{1}{2}\sigma^2\partial_{xx}\bigr)(\cR_q f) = f$.
+
+\emph{Step 1: Solve the Green's ODE.} Away from $z = 0$, $\frac{1}{2}\sigma^2 r_q''(z) = q r_q(z)$ has solutions $e^{\pm\alpha z}$ with $\alpha \defeq \sqrt{2q}/\sigma > 0$. Boundedness as $|z| \to \infty$ and continuity at $0$ force $r_q(z) = c\,e^{-\alpha |z|}$. Integrating $(q - \frac{1}{2}\sigma^2\partial_{xx})r_q = \delta_0$ across $(-\epsilon, \epsilon)$ and sending $\epsilon \downarrow 0$ imposes the derivative jump $-\frac{1}{2}\sigma^2(r_q'(0^+) - r_q'(0^-)) = 1$, giving $\sigma^2\alpha c = 1$ and
+\[
+  r_q(z) = \frac{1}{\sigma\sqrt{2q}}\,\exp\!\left[-\frac{\sqrt{2q}}{\sigma}|z|\right].
+\]
+
+\emph{Step 2: Exponential clock interpretation.} Multiplying by $q$ produces the symmetric Laplace density $q\,r_q(z) = \frac{\alpha}{2}e^{-\alpha|z|}$ of $\sigma W_{e_q}$ at an independent exponential clock $e_q \sim \mathrm{Exp}(q)$, with variance $2/\alpha^2 = \sigma^2/q = \sigma^2\,\Ex{e_q}$. In Fourier space, $\widehat{r}_q(\xi) = (q + \frac{1}{2}\sigma^2\xi^2)^{-1}$.
+\end{workedexample}
+
+\section{The Weighted Resolvent and Hilbert's Identity}\label{sec:v2-ch3-def}
+
+Let $(\bX_t)_{t \ge 0}$ be a time-homogeneous $\R^d$-valued Markov process with weighted semigroup $(\cP_t^M f)(\bx) \defeq \Ex[_{\bx}]{M_t f(\bX_t)}$ satisfying the exponential growth bound $\norm{\cP_t^M} \le C e^{\omega t}$ ($C \ge 1$, $\omega \in \R$) on a Banach space $B$ (such as $C_0(\R^d)$ or $L^2(\R^d, w)$).
+
+\begin{definition}[Weighted resolvent operator]\label{def:v2-resolvent}
+For every $q \in \C$ with $\Re q > \omega$, the \emph{weighted resolvent} $\cR_q^M : B \to B$ is the Bochner integral
+\begin{equation}\label{eq:v2-resolvent-def}
+  (\cR_q^M f)(\bx) \defeq \int_0^\infty e^{-qt}\,(\cP_t^M f)(\bx)\,\dd t.
+\end{equation}
+When $q > \max(0, \omega)$, let $e_q \sim \mathrm{Exp}(q)$ be independent of $(\bX, M)$ (density $q e^{-qt}\one_{\{t>0\}}$, mean $q^{-1}$, variance $q^{-2}$). Then
+\begin{equation}\label{eq:v2-exp-clock}
+  q\,(\cR_q^M f)(\bx) = \Ex[_{\bx}]{M_{e_q}\,f(\bX_{e_q})}.
+\end{equation}
+\end{definition}
+
+Absorbing $e^{-qt}$ into $M_t$ merely adds $q$ to the killing rate $k(\bx)$, shifting $\cL^M$ to $\cL^M - q$.
+
+\begin{theorem}[Resolvent equation and Hilbert first identity]\label{thm:v2-resolvent-hilbert}
+Assume $(\cP_t^M)_{t \ge 0}$ is strongly continuous on $B$ with $\norm{\cP_t^M} \le C e^{\omega t}$. For every $q \in \C$ with $\Re q > \omega$, $\cR_q^M$ maps $B$ bijectively onto $\cD(\cL^M)$ and satisfies
+\begin{equation}\label{eq:v2-resolvent-ode}
+  (q - \cL^M)\,\cR_q^M f = f \quad (f \in B), \qquad
+  \cR_q^M (q - \cL^M) u = u \quad (u \in \cD(\cL^M)).
+\end{equation}
+Moreover, for any $p, q \in \C$ with $\Re p, \Re q > \omega$, Hilbert's first resolvent identity holds:
+\begin{equation}\label{eq:v2-hilbert-id}
+  \cR_p^M - \cR_q^M = (q - p)\,\cR_p^M \cR_q^M.
+\end{equation}
+In particular, $q \mapsto \cR_q^M$ is holomorphic on $\{\Re q > \omega\}$ with derivatives
+\begin{equation}\label{eq:v2-resolvent-deriv}
+  \frac{\dd^m}{\dd q^m}\,\cR_q^M = (-1)^m\,m!\,(\cR_q^M)^{m+1} \qquad (m \in \N).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $f \in B$, $\Re q > \omega$, and $h > 0$, the semigroup property $\cP_h^M \cP_t^M = \cP_{t+h}^M$ gives
+\[
+  \frac{\cP_h^M \cR_q^M f - \cR_q^M f}{h}
+  = \frac{e^{qh} - 1}{h}\int_h^\infty e^{-qs}\cP_s^M f\,\dd s - \frac{1}{h}\int_0^h e^{-qs}\cP_s^M f\,\dd s.
+\]
+As $h \downarrow 0$, strong continuity sends the first term to $q\cR_q^M f$ and the second to $f$, so $\cR_q^M f \in \cD(\cL^M)$ and $(q - \cL^M)\cR_q^M f = f$. Commuting $\cL^M$ inside the Bochner integral for $u \in \cD(\cL^M)$ gives the second equality in \eqref{eq:v2-resolvent-ode}. For $p \ne q$, Fubini's theorem yields
+\[
+  \cR_p^M \cR_q^M f
+  = \int_0^\infty \biggl(\int_0^u e^{(q-p)t}\,\dd t\biggr) e^{-qu}\cP_u^M f\,\dd u
+  = \frac{\cR_p^M f - \cR_q^M f}{q - p},
+\]
+proving \eqref{eq:v2-hilbert-id}. Dividing by $p - q$ and letting $p \to q$ gives $\frac{\dd}{\dd q}\cR_q^M = -(\cR_q^M)^2$, and induction yields \eqref{eq:v2-resolvent-deriv}.
+\end{proof}
+
+\paragraph{Role of the hypotheses.}
+The growth bound $\norm{\cP_t^M} \le C e^{\omega t}$ ensures absolute convergence of the Bochner integral \eqref{eq:v2-resolvent-def} on $\{\Re q > \omega\}$, while strong continuity ensures $\cR_q^M f$ lies in the generator domain $\cD(\cL^M)$. Figure~\ref{fig:v2-resolvent-bridge} summarizes the two return routes from $\cR_q^M$ back to fixed calendar time $T$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  nodebox/.style={draw, sharp corners, minimum height=9.5mm, inner xsep=6pt, align=center}]
+  \node[nodebox, draw=covernavy, fill=covernavy!7] (parab) at (0, 0)
+    {\textbf{Calendar Time $T$}\\$\partial_\tau u = \cL^M u,\; u(0)=f$};
+  \node[nodebox, draw=diagblue, fill=diagblue!7] (res) at (6.0, 0)
+    {\textbf{Resolvent Domain $q$}\\$(q - \cL^M)u_q = f,\; u_q = \cR_q^M f$};
+  \node[nodebox, draw=diagteal, fill=diagteal!7] (erl) at (3.0, 1.85)
+    {\textbf{Probabilistic Lift (Real $q=n/T$)}\\$\bigl(\frac{n}{T}\cR_{n/T}^M\bigr)^n f \to \cP_T^M f$ at $O(n^{-1})$};
+  \node[nodebox, draw=diagrust, fill=diagrust!7] (tal) at (3.0, -1.85)
+    {\textbf{Analytic Lift (Complex $q \in \Talbot$)}\\$\frac{1}{2\pi\mathrm{i}}\int_{\Talbot} e^{qT}\cR_q^M f\,\dd q$ ($O(e^{-cN})$)};
+
+  \draw[->, thick, covernavy] (parab.east) -- node[above, font=\scriptsize] {Laplace $\int_0^\infty e^{-qt}\,\dd t$} (res.west);
+  \draw[->, thick, diagteal] (res.north) |- (erl.east);
+  \draw[->, thick, diagteal] (erl.west) -| node[pos=0.75, left=3pt, font=\scriptsize, align=right] {Obstacle /\\stopping} (parab.north);
+  \draw[->, thick, diagrust] (res.south) |- (tal.east);
+  \draw[->, thick, diagrust] (tal.west) -| node[pos=0.75, left=3pt, font=\scriptsize, align=right] {Linear\\inversion} (parab.south);
+\end{tikzpicture}
+\caption{Two-route resolvent bridge: linear resolvents invert along the complex Fixed Talbot contour $\Talbot$ to machine precision; nonlinear obstacle problems invert along the real axis by iterating $n$ Erlang stages.}
+\label{fig:v2-resolvent-bridge}
+\end{figure}
+
+\section{Erlangization and the Post--Widder Asymptotic Expansion}\label{sec:v2-ch3-erlang}
+
+When an obstacle operator such as $\max(g, \cdot)$ enters at each stage (as in Chapter~\ref{ch:v2-wh}'s optimal stopping recursion), complex values of $q$ are inadmissible because $\max$ is non-holomorphic. We instead concentrate the random horizon along the positive real axis by summing $n$ independent exponential clocks.
+
+\begin{definition}[Erlang-$n$ clock]\label{def:v2-erlang}
+For $T > 0$ and $n \in \N$, let $\tau_1, \dots, \tau_n \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Exp}(n/T)$ be independent of $(\bX, M)$. Their sum $E_n(T) \defeq \tau_1 + \dots + \tau_n \sim \mathrm{Gamma}(n, n/T)$ has density $f_{E_n(T)}(t) = \frac{(n/T)^n}{(n-1)!} t^{n-1} e^{-nt/T}\one_{\{t>0\}}$, mean $\Ex{E_n(T)} = T$, and variance $\Var(E_n(T)) = T^2/n$.
+\end{definition}
+
+By \eqref{eq:v2-resolvent-deriv} and the semigroup property, evaluating $\cP^M$ at $E_n(T)$ corresponds to iterating the normalized resolvent $n$ times:
+\begin{equation}\label{eq:v2-erlang-power}
+  u^{(n)}(T, \bx) \defeq \Ex[_{\bx}]{M_{E_n(T)}\,f(\bX_{E_n(T)})}
+  = \Bigl(\frac{n}{T}\,\cR_{n/T}^M\Bigr)^n f(\bx).
+\end{equation}
+
+\begin{theorem}[Post--Widder convergence and Richardson acceleration]\label{thm:v2-post-widder}
+Fix $T > 0$ and $\bx \in \R^d$, and put $h(t) \defeq (\cP_t^M f)(\bx)$. Assume $|h(t)| \le C e^{\omega t}$ on $[0, \infty)$ and $h \in C^{2m+2}([T-\delta, T+\delta])$ for some $\delta > 0$. Then for all $n > \omega T$,
+\begin{equation}\label{eq:v2-erlang-exp}
+  u^{(n)}(T, \bx) = \Ex{h(E_n(T))} = h(T) + \sum_{k=1}^{m} \frac{c_k(T)}{n^k} + O(n^{-m-1}),
+\end{equation}
+with leading coefficient
+\begin{equation}\label{eq:v2-erlang-c1}
+  c_1(T) = \frac{T^2}{2}\,h''(T).
+\end{equation}
+Consequently, raw Erlangization converges at rate $O(n^{-1})$, and $p$-point geometric Richardson extrapolation across $n, 2n, \dots, 2^{p-1}n$ removes $c_1, \dots, c_{p-1}$ and attains rate $O(n^{-p})$.
+\end{theorem}
+
+\begin{proof}
+Write $E_n(T) = T + \Delta_n$ where $\Delta_n = \sum_{j=1}^n (\tau_j - T/n)$ has $\Ex{\Delta_n} = 0$, $\Ex{\Delta_n^2} = T^2/n$, $\Ex{\Delta_n^{2r}} = O(n^{-r})$, and $\Ex{\Delta_n^{2r+1}} = O(n^{-r-1})$. On $\{|\Delta_n| \le \delta\}$, Taylor's theorem gives $h(T + \Delta_n) = h(T) + \sum_{j=1}^{2m+1} \frac{h^{(j)}(T)}{j!}\Delta_n^j + R_{2m+2}(\Delta_n)$ with $|R_{2m+2}| \le C_\delta |\Delta_n|^{2m+2}$. By a Chernoff bound on the cumulant generating function $-n[\ln(1 - \theta T/n) + \theta T/n]$, $\Ex{|h(T+\Delta_n)|\one_{\{|\Delta_n| > \delta\}}} = O(e^{-\kappa n})$ for some $\kappa > 0$, negligible relative to any power of $n^{-1}$. Taking expectations and grouping powers of $n^{-1}$ yields \eqref{eq:v2-erlang-exp}--\eqref{eq:v2-erlang-c1}. Applying Neville--Richardson elimination to $a_j = u^{(2^j n)}$ ($0 \le j \le p-1$) cancels $c_1, \dots, c_{p-1}$ identically.
+\end{proof}
+
+Explicitly, the 3-point and 4-point geometric Richardson combinations on $u_k \defeq u^{(2^k n)}$ read
+\begin{equation}\label{eq:v2-rich-34}
+\begin{aligned}
+  \mathrm{Rich}_3(n, 2n, 4n) &= \frac{u_0 - 6 u_1 + 8 u_2}{3}, \\
+  \mathrm{Rich}_4(n, 2n, 4n, 8n) &= \frac{-u_0 + 14 u_1 - 56 u_2 + 64 u_3}{21}.
+\end{aligned}
+\end{equation}
+
+\begin{workedexample}{Verifying Post--Widder and Richardson on $h(t) = e^{-\lambda t}$}\label{wex:v2ch3-erlang-exp}
+For $h(t) = e^{-\lambda t}$ ($\lambda > 0$), $u^{(n)}(T) = \Ex{e^{-\lambda E_n(T)}} = (1 + \lambda T / n)^{-n}$. Expanding $-n\ln(1 + \lambda T/n) = -\lambda T + \frac{\lambda^2 T^2}{2n} + O(n^{-2})$ yields $u^{(n)}(T) = h(T) + \frac{T^2}{2}h''(T) n^{-1} + O(n^{-2})$, confirming \eqref{eq:v2-erlang-c1}. At $\lambda T = 1$ (exact $e^{-1} = 0.367879$), $u^{(2)} = 0.444444$, $u^{(4)} = 0.409600$, and $u^{(8)} = 0.389744$ (raw error $+2.19\times 10^{-2}$), whereas $\mathrm{Rich}_3(2, 4, 8) = 0.368266$ slashes the error $56$-fold to $+3.87\times 10^{-4}$ with no extra evaluations.
+\end{workedexample}
+
+\section{Analytic Laplace Inversion via the Fixed Talbot Contour}\label{sec:v2-ch3-talbot}
+
+Whenever $\widehat{h}(q) = (\cR_q^M f)(\bx)$ extends analytically to $\C \setminus (-\infty, 0]$, the Bromwich inversion integral $h(T) = \frac{1}{2\pi\mathrm{i}}\int_{\gamma - \mathrm{i}\infty}^{\gamma + \mathrm{i}\infty} e^{qT}\widehat{h}(q)\,\dd q$ can be deformed into a left-bending contour along which $e^{qT}$ decays exponentially. Following \citet{talbot79} and \citet{abate04}, we parameterize the \emph{Fixed Talbot contour} $\Talbot$ on $\theta \in (-\pi, \pi)$ by
+\begin{equation}\label{eq:v2-talbot-contour}
+  q(\theta) = \frac{r_{\mathrm{T}}}{T}\,\theta\,(\cot\theta + \mathrm{i}), \qquad r_{\mathrm{T}} \defeq \frac{2N}{5}.
+\end{equation}
+For real-valued $h$, conjugate symmetry $\widehat{h}(\overline{q}) = \overline{\widehat{h}(q)}$ halves the $N$-node midpoint rule to $\theta_k \defeq \frac{k\pi}{N}$ ($0 \le k \le N-1$):
+\begin{equation}\label{eq:v2-talbot-rule}
+  h_N^{\mathrm{T}}(T) = \frac{r_{\mathrm{T}}}{N\,T}\Biggl[
+    \frac{1}{2}\,e^{r_{\mathrm{T}}}\,\widehat{h}\Bigl(\frac{r_{\mathrm{T}}}{T}\Bigr)
+    + \sum_{k=1}^{N-1} \Re\!\Bigl(e^{q(\theta_k) T}\,\widehat{h}\bigl(q(\theta_k)\bigr)\,\bigl(1 + \mathrm{i}\sigma(\theta_k)\bigr)\Bigr)
+  \Biggr],
+\end{equation}
+where $\sigma(\theta) \defeq \theta + (\theta\cot\theta - 1)\cot\theta$ (Figure~\ref{fig:v2-talbot-geom}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig22_talbot_contour_geom.pdf}
+\caption{Fixed Talbot deformation in the complex $q$-plane (Proposition~\ref{prop:v2-talbot-conv}): bending the Bromwich line into $\Talbot$ avoids the spectral cut $(-\infty, 0]$ while forcing exponential decay of $e^{qT}$ as $\Re q \to -\infty$.}
+\label{fig:v2-talbot-geom}
+\end{figure}
+
+\begin{proposition}[Geometric convergence of Fixed Talbot quadrature \citep{abate04}]\label{prop:v2-talbot-conv}
+Assume $\widehat{h}(q)$ is analytic in $\C \setminus (-\infty, 0]$ and satisfies $|\widehat{h}(q)| \le C |q|^{-\alpha}$ ($\alpha > 0$) outside a sector around $(-\infty, 0]$. Then in exact arithmetic,
+\[
+  \bigl|h_N^{\mathrm{T}}(T) - h(T)\bigr| = O\bigl(10^{-0.6 N}\bigr)
+\]
+as $N \to \infty$ (in IEEE double precision, balancing discretization error against $e^{r_{\mathrm{T}}} = e^{0.4N}$ round-off reaches near-machine accuracy at $N = 18$--$20$).
+\end{proposition}
+
+\begin{proof}[Derivation sketch]
+Along \eqref{eq:v2-talbot-contour}, $\Re(q(\theta)T) = r_{\mathrm{T}}\theta\cot\theta \to -\infty$ as $|\theta| \to \pi$, keeping $\Talbot$ strictly away from $(-\infty, 0]$. Under $q = q(\theta)$, the deformed Bromwich integral becomes $\frac{1}{2\pi}\int_{-\pi}^{\pi} g(\theta)\,\dd\theta$ for an integrand analytic in a strip $|\Im\theta| < a$ and vanishing faster than any power at $\pm\pi$. By Poisson summation (as in Chapter~\ref{ch:v2-transforms}), the midpoint rule error decays geometrically as $O(e^{-a N})$, with $r_{\mathrm{T}} = 2N/5$ balancing discretization and round-off at roughly $0.6N$ digits.
+\end{proof}
+
+\section{Illustration: Brownian First-Passage Survival Probability}\label{sec:v2-ch3-illust}
+
+Let $\tau_x \defeq \inf\{t > 0 : \sigma W_t \ge x\}$ ($x, \sigma > 0$). By the reflection principle, $h(T) \defeq \PP(\tau_x > T) = \mathrm{erf}\bigl(x / (\sigma\sqrt{2T})\bigr)$. On the other hand, stopping the exponential martingale $\exp\!\left[\theta\sigma W_t - \frac{1}{2}\theta^2\sigma^2 t\right]$ at $\tau_x$ with $\theta = \sqrt{2q}/\sigma$ gives $\Ex{e^{-q\tau_x}} = \exp[-x\sqrt{2q}/\sigma]$, so the survival resolvent is
+\begin{equation}\label{eq:v2-bm-surv-laplace}
+  \widehat{h}(q) = \int_0^\infty e^{-qt}\,\PP(\tau_x > t)\,\dd t
+  = \frac{1 - \exp\!\left[-x\sqrt{2q}/\sigma\right]}{q},
+\end{equation}
+which is analytic on $\C \setminus (-\infty, 0]$. Table~\ref{tab:v2-ch3-laplace} and Figure~\ref{fig:v2-erlang-talbot} compare real-axis Erlangization \eqref{eq:v2-erlang-power}, Richardson extrapolation \eqref{eq:v2-rich-34}, and Fixed Talbot inversion \eqref{eq:v2-talbot-rule} at $x = 0.35$, $\sigma = 0.25$, $T = 1$ (exact $h(1) = 0.838486681532$). Raw Erlangization halves its error whenever $n$ doubles ($O(n^{-1})$), $\mathrm{Rich}_4$ reaches $5.20\times 10^{-7}$, and Fixed Talbot reaches $2.33\times 10^{-15}$ in $N = 20$ complex resolvent evaluations.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Brownian first-passage survival $\PP(\tau_x > 1)$ for $x = 0.35$, $\sigma = 0.25$ (exact: $0.838486681532$).}
+\label{tab:v2-ch3-laplace}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rccc|rc@{}}
+\toprule
+\multicolumn{4}{c|}{Real-axis Erlangization \& Richardson} & \multicolumn{2}{c}{Fixed Talbot contour} \\
+\cmidrule(r){1-4}\cmidrule(l){5-6}
+$n$ & Raw error & $\mathrm{Rich}_3$ error & $\mathrm{Rich}_4$ error & Nodes $N$ & Talbot error \\
+\midrule
+$1$  & $2.34 \times 10^{-2}$ & $2.85 \times 10^{-3}$ & $5.21 \times 10^{-4}$ & $6$  & $4.13 \times 10^{-6}$ \\
+$2$  & $1.56 \times 10^{-2}$ & $8.12 \times 10^{-4}$ & $4.50 \times 10^{-5}$ & $8$  & $1.54 \times 10^{-6}$ \\
+$4$  & $9.82 \times 10^{-3}$ & $1.41 \times 10^{-4}$ & $5.20 \times 10^{-7}$ & $12$ & $9.97 \times 10^{-9}$ \\
+$8$  & $5.72 \times 10^{-3}$ & $1.72 \times 10^{-5}$ & --                    & $16$ & $4.37 \times 10^{-12}$ \\
+$16$ & $3.12 \times 10^{-3}$ & --                    & --                    & $20$ & $2.33 \times 10^{-15}$ \\
+$32$ & $1.63 \times 10^{-3}$ & --                    & --                    & \multicolumn{2}{c}{Runtime ($N=20$): $0.08\,\mathrm{ms}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_erlang_and_talbot.pdf}
+\caption{Left: Erlang-$n$ densities $f_{E_n(1)}$ concentrating around $T = 1$ with variance $1/n$. Right: log--log error comparison for $\PP(\tau_x > 1)$ contrasting $O(n^{-1})$ Erlangization, Richardson extrapolation, and Fixed Talbot ($2.33\times 10^{-15}$ at $N = 20$).}
+\label{fig:v2-erlang-talbot}
+\end{figure}
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[Resolvent of drifted Brownian motion and the asymmetric Laplace law]\label{ex:v2ch3-1}
+Let $X_t = \mu t + \sigma W_t$ ($\sigma > 0$, $\mu \in \R$) and let $e_q \sim \mathrm{Exp}(q)$ ($q > 0$) be independent of $W$.
+\begin{enumerate}
+  \item Solve $\frac{1}{2}\sigma^2 r''(z) - \mu r'(z) - q r(z) = 0$ on $z > 0$ and $z < 0$ to obtain the decay exponents
+  \[
+    \beta_+ = \frac{-\mu + \sqrt{\mu^2 + 2\sigma^2 q}}{\sigma^2} > 0, \qquad
+    \gamma_- = \frac{\mu + \sqrt{\mu^2 + 2\sigma^2 q}}{\sigma^2} > 0.
+  \]
+  \item Enforcing continuity at $0$ and unit mass, prove that $X_{e_q}$ has the asymmetric Laplace density
+  \[
+    f_{X_{e_q}}(z) = \frac{\beta_+ \gamma_-}{\beta_+ + \gamma_-}\bigl(e^{-\beta_+ z}\,\one_{\{z \ge 0\}} + e^{\gamma_- z}\,\one_{\{z < 0\}}\bigr).
+  \]
+  \item Compute $\Ex{X_{e_q}}$ and $\Var(X_{e_q})$ from $f_{X_{e_q}}$ and confirm they equal $\mu / q$ and $\sigma^2 / q + \mu^2 / q^2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Second Post--Widder coefficient $c_2(T)$ and Richardson weights]\label{ex:v2ch3-2}
+Let $\Delta_n = E_n(T) - T = \sum_{j=1}^n (\tau_j - T/n)$ with $\tau_j \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Exp}(n/T)$.
+\begin{enumerate}
+  \item Using the central moments of $\xi \sim \mathrm{Exp}(1)$ ($\Ex{(\xi-1)^2} = 1$, $\Ex{(\xi-1)^3} = 2$, $\Ex{(\xi-1)^4} = 9$), compute $\Ex{\Delta_n^3}$ and $\Ex{\Delta_n^4}$ exactly.
+  \item Deduce that the $n^{-2}$ coefficient in \eqref{eq:v2-erlang-exp} is $c_2(T) = \frac{T^3}{3}h'''(T) + \frac{T^4}{8}h^{(4)}(T)$.
+  \item Verify that the $3$-point weights $\bigl(\frac{1}{3}, -2, \frac{8}{3}\bigr)$ in \eqref{eq:v2-rich-34} satisfy $\sum_{j=0}^2 w_j = 1$ and $\sum_{j=0}^2 w_j 2^{-jk} = 0$ ($k = 1, 2$), and check $c_2(T)$ on $h(t) = e^{-\lambda t}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Contraction bound, algebraic Hilbert identity, and Neumann series]\label{ex:v2ch3-3}
+Let $(\cP_t)_{t \ge 0}$ be a strongly continuous Markov contraction semigroup ($\norm{\cP_t f}_\infty \le \norm{f}_\infty$, $\cP_t 1 = 1$, $M \equiv 1$, $\omega = 0$) with resolvent $\cR_q$ ($\Re q > 0$).
+\begin{enumerate}
+  \item Prove from \eqref{eq:v2-resolvent-def} that $\norm{\cR_q f}_\infty \le (\Re q)^{-1}\norm{f}_\infty$, and $\norm{q\cR_q} \le 1$ with $q\cR_q 1 = 1$ for $q > 0$.
+  \item Derive \eqref{eq:v2-hilbert-id} purely algebraically from $(q - \cL)\cR_q = \mathrm{id}$ and $\cR_p(p - \cL) = \mathrm{id}$, and deduce that $\cR_p$ and $\cR_q$ commute.
+  \item Fix $q_0 > 0$. Iterating $\cR_q = \cR_{q_0} + (q_0 - q)\cR_{q_0}\cR_q$, prove that $\cR_q = \sum_{m=0}^\infty (q_0 - q)^m \cR_{q_0}^{m+1}$ converges in operator norm for $|q - q_0| < q_0$ and reproduces \eqref{eq:v2-resolvent-deriv}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[First-passage Laplace transform of drifted Brownian motion]\label{ex:v2ch3-4}
+Let $X_t = \mu t + \sigma W_t$ ($\sigma > 0$, $\mu \in \R$) start at $x < a$, and put $\tau_a \defeq \inf\{t \ge 0 : X_t = a\}$.
+\begin{enumerate}
+  \item For $q > 0$, solve $\frac{1}{2}\sigma^2 u'' + \mu u' - q u = 0$ on $(-\infty, a)$ with $u(a) = 1$ and boundedness as $x \to -\infty$ to obtain $u_q(x) = \exp[-\beta_+(q)(a - x)]$ where $\beta_+(q) = (-\mu + \sqrt{\mu^2 + 2\sigma^2 q})/\sigma^2$.
+  \item Apply It\^o's formula to $e^{-q(t \wedge \tau_a)} u_q(X_{t \wedge \tau_a})$ and send $t \to \infty$ by dominated convergence to prove $\Ex[_x]{e^{-q\tau_a}} = \exp[-\beta_+(q)(a - x)]$.
+  \item Evaluate $\PP_x(\tau_a < \infty) = \lim_{q \downarrow 0}\Ex[_x]{e^{-q\tau_a}}$ for $\mu > 0$, $\mu = 0$, and $\mu < 0$, and prove $\Ex[_x]{\tau_a} = (a - x)/\mu$ when $\mu > 0$ whereas $\Ex[_x]{\tau_a} = +\infty$ when $\mu = 0$.
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Bridge to Chapter~\ref{ch:v2-wh}.}
+Working in the resolvent domain $q > 0$ turns time evolution into a stationary spatial equation and returns to calendar time $T$ via Fixed Talbot inversion or Erlangization. When $X$ is a spatially homogeneous L\'evy process with two-sided jumps, the memoryless exponential clock $e_q$ splits the resolvent itself into an exact product $q\cR_q = \cE_q^+ \cE_q^-$ of supremum and infimum operators---the subject of Chapter~\ref{ch:v2-wh}.
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Resolvent semigroups and the Post--Widder inversion formula are classical pillars of functional analysis; geometric Richardson extrapolation of Erlangized contracts originates in \citet{carr98}, and the Fixed Talbot contour quadrature follows \citet{talbot79} and \citet{abate04}.

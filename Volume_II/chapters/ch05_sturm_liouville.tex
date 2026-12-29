@@ -1,0 +1,215 @@
+\chapter{Sturm--Liouville Spectral Expansions for Non-Affine Diffusions}\label{ch:v2-spectral}
+\chaptermark{Sturm--Liouville Spectral Expansions}
+
+\paragraph{Obstruction and guiding idea.}
+When a one-dimensional diffusion $\dd X_t = b(X_t)\,\dd t + a(X_t)\,\dd W_t$ has nonlinear state-dependent volatility $a(x)$ or non-affine killing $k(x)$ (such as power-law volatility $a(x) = \delta x^\beta$ or exponential killing $k(x) = e^x$), both finite-dimensional exponential invariance (Chapter~\ref{ch:v2-duality}) and spatial translation invariance (Chapter~\ref{ch:v2-wh}) break down. Neither Riccati ODEs nor Fourier--Wiener--Hopf factorization diagonalize the weighted generator $\cL^M = \frac{1}{2}a(x)^2\partial_{xx} + b(x)\partial_x - k(x)$. The guiding idea is to let $\cL^M$ select its own orthogonal eigenbasis: multiplying by the \emph{speed density} $m(x)$ renders $\cL^M$ symmetric on $L^2(I, m)$, and the unitary \emph{Liouville (Lamperti) transformation} maps $-\cL^M$ onto a self-adjoint one-dimensional Schr\"odinger operator $\cH = -\frac{1}{2}\partial_{yy} + V(y)$ on $L^2(J, \dd y)$. Its discrete spectrum $0 < \lambda_1 < \lambda_2 < \dots \to \infty$ expands both the semigroup $\cP_T^M$ and the resolvent $\cR_q^M$ in super-exponentially convergent eigenfunction series.
+
+\section{Warm-Up: Ornstein--Uhlenbeck and the Quantum Harmonic Oscillator}\label{sec:v2-ch5-warmup}
+
+Before general Sturm--Liouville theory, we transform the unweighted Ornstein--Uhlenbeck generator directly into the harmonic oscillator of quantum mechanics.
+
+\begin{workedexample}{Liouville Reduction of Ornstein--Uhlenbeck to the Harmonic Oscillator}\label{wex:v2ch5-ou-harmonic}
+Consider $\dd X_t = -\kappa X_t\,\dd t + \sigma\,\dd W_t$ on $\R$ ($\kappa, \sigma > 0$, $M \equiv 1$, $\cL f = \frac{1}{2}\sigma^2 f'' - \kappa x f'$). Rescale to unit diffusion by $y(x) \defeq x / \sigma$, so $Y_t = X_t / \sigma$ has generator $\widetilde{\cL} = \frac{1}{2}\partial_{yy} - \kappa y\partial_y$. Multiply $g(y) \defeq \rho(y) f(\sigma y)$ by $\rho(y) \defeq e^{-\frac{1}{2}\kappa y^2}$ (the square root of the invariant Gaussian density): since $\rho' = -\kappa y\rho$ and $\rho'' = (\kappa^2 y^2 - \kappa)\rho$, differentiating $g = \rho\,(f\circ\sigma)$ twice gives
+\[
+  -\frac{1}{2}g'' + \biggl(\frac{1}{2}\kappa^2 y^2 - \frac{1}{2}\kappa\biggr)g
+  = \rho\,(-\widetilde{\cL})(f\circ\sigma).
+\]
+Thus $-\cL$ is unitarily equivalent to the shifted quantum harmonic oscillator $\cH = -\frac{1}{2}\partial_{yy} + \frac{1}{2}\kappa^2 y^2 - \frac{1}{2}\kappa$ on $L^2(\R, \dd y)$, whose exact eigenvalues are $\lambda_n = n\kappa$ ($n = 0, 1, 2, \dots$) with Hermite eigenfunctions $\phi_n(y) = c_n H_n(\sqrt{\kappa}\,y)e^{-\frac{1}{2}\kappa y^2}$---confirming $\lambda_0 = 0$ (stationarity) and matching the polynomial eigenvalues of Chapter~\ref{ch:v2-duality}.
+\end{workedexample}
+
+\section{Speed Measure, Scale Density, and the Liouville Reduction}\label{sec:v2-ch5-liouville}
+
+Consider a regular one-dimensional diffusion on an open interval $I = (l, u) \subseteq \R$ with smooth coefficients $b(x), k(x)$ and strictly positive volatility $a(x) > 0$ on $I$, generating $\cL^M f(x) = \frac{1}{2}a(x)^2 f''(x) + b(x) f'(x) - k(x) f(x)$ ($k \ge k_0 \in \R$). Fix an interior reference point $x_* \in I$ and define the \emph{scale density} $s(x)$ and \emph{speed density} $m(x)$ by
+\begin{equation}\label{eq:v2-scale-speed}
+  s(x) \defeq \exp\!\left[-\int_{x_*}^x \frac{2b(z)}{a(z)^2}\,\dd z\right], \qquad
+  m(x) \defeq \frac{2}{a(x)^2\,s(x)}.
+\end{equation}
+By the product rule, $\cL$ takes the symmetric Sturm--Liouville divergence form
+\begin{equation}\label{eq:v2-sl-div}
+  (\cL f)(x) = \frac{1}{m(x)}\,\frac{\dd}{\dd x}\biggl(\frac{1}{s(x)}\,\frac{\dd f}{\dd x}(x)\biggr),
+\end{equation}
+so $-\cL^M$ is symmetric on $L^2(I, m)$ ($\langle f, g\rangle_m \defeq \int_I f(x) g(x) m(x)\,\dd x$): for $f, g \in C_c^2(I)$, integration by parts gives $\langle -\cL^M f, g\rangle_m = \int_I f'(x) g'(x) s(x)^{-1}\,\dd x + \int_I k(x) f(x) g(x) m(x)\,\dd x$.
+
+\begin{theorem}[Liouville reduction to a Schr\"odinger operator \citep{linetsky04}]\label{thm:v2-liouville}
+Define the travel-time coordinate $y(x)$ and the linear map $U : L^2(I, m) \to L^2(J, \dd y)$ ($J \defeq (y(l), y(u))$) by
+\begin{equation}\label{eq:v2-liouville-map}
+  y(x) \defeq \int_{x_*}^x \frac{\dd z}{a(z)}, \qquad
+  (U f)(y) \defeq \rho(y)\,f\bigl(x(y)\bigr), \qquad
+  \rho(y) \defeq \sqrt{a(x(y))\,m(x(y))},
+\end{equation}
+where $x(y)$ is the inverse of $y(x)$. Then $U$ is unitary ($\norm{Uf}_{L^2(J)} = \norm{f}_{L^2(I, m)}$) and conjugates $-\cL^M$ into the one-dimensional Schr\"odinger operator
+\begin{equation}\label{eq:v2-schrodinger}
+  \cH \defeq U\,(-\cL^M)\,U^{-1} = -\frac{1}{2}\,\frac{\dd^2}{\dd y^2} + V(y),
+\end{equation}
+with explicit potential ($x = x(y)$)
+\begin{equation}\label{eq:v2-potential}
+  V(y) = k(x) + \frac{1}{2}\,\eta(x)^2 + \frac{1}{2}\,a(x)\,\eta'(x), \qquad
+  \eta(x) \defeq \frac{b(x)}{a(x)} - \frac{1}{2}\,a'(x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\dd y = \dd x / a(x)$, substituting $x = x(y)$ yields
+\[
+  \int_J |(Uf)(y)|^2\,\dd y = \int_I a(x) m(x)|f(x)|^2\,\frac{\dd x}{a(x)} = \int_I |f(x)|^2 m(x)\,\dd x,
+\]
+proving unitarity. By It\^o's formula, $Y_t \defeq y(X_t)$ solves $\dd Y_t = \tilde{\eta}(Y_t)\,\dd t + \dd W_t$ where $\tilde{\eta}(y) \defeq \eta(x(y)) = b(x)/a(x) - \frac{1}{2}a'(x)$. Computing $\frac{\dd}{\dd y}\ln\rho(y) = \frac{\dd}{\dd y}\bigl(-\frac{1}{2}\ln a - \frac{1}{2}\ln s\bigr) = -\frac{1}{2}a'(x) + b(x)/a(x) = \tilde{\eta}(y)$ gives $\rho' = \tilde{\eta}\rho$ and $\rho'' = (\tilde{\eta}' + \tilde{\eta}^2)\rho$. Differentiating $g = \rho\,(f\circ x)$ twice yields
+\[
+  \frac{1}{2}g'' = \rho\biggl(\frac{1}{2}(f\circ x)'' + \tilde{\eta}(f\circ x)' + \frac{1}{2}(\tilde{\eta}' + \tilde{\eta}^2)(f\circ x)\biggr)
+  = \rho\,\widetilde{\cL}(f\circ x) + \frac{1}{2}(\tilde{\eta}' + \tilde{\eta}^2)g.
+\]
+Rearranging gives $\bigl(-\frac{1}{2}\partial_{yy} + V\bigr)g = \rho\,(-\widetilde{\cL} + k\circ x)(f\circ x)$ with $V(y) = k(x) + \frac{1}{2}\tilde{\eta}^2 + \frac{1}{2}\tilde{\eta}'$, and $\tilde{\eta}'(y) = a(x)\eta'(x)$ proves \eqref{eq:v2-potential}.
+\end{proof}
+
+Figure~\ref{fig:v2-liouville-map} summarizes the reduction from a non-affine SDE to a discrete Sturm--Liouville spectrum.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.93, transform shape,
+  box/.style={draw, sharp corners, minimum height=11mm, inner xsep=6pt, align=center}]
+  \node[box, draw=covernavy, fill=covernavy!7] (sde) at (0, 0)
+    {Non-affine SDE\\$\dd X = b(X)\dd t + a(X)\dd W$};
+  \node[box, draw=diagblue, fill=diagblue!8] (schr) at (5.05, 0)
+    {Schr\"odinger $\cH$\\$-\frac{1}{2}\phi'' + V(y)\phi = \lambda\phi$};
+  \node[box, draw=diagteal, fill=diagteal!8] (spec) at (10.15, 0)
+    {Spectral Semigroup\\$\sum_{n=1}^\infty e^{-\lambda_n T} c_n(f)\,\phi_n$};
+  \draw[->, thick, diagblue] (sde) -- node[above=2pt, font=\scriptsize] {$y = \int \frac{\dd x}{a(x)}$} (schr);
+  \draw[->, thick, diagteal] (schr) -- node[above=2pt, font=\scriptsize] {$\cH\phi_n = \lambda_n \phi_n$} (spec);
+\end{tikzpicture}
+\caption{Liouville--Schr\"odinger spectral reduction (Theorems~\ref{thm:v2-liouville} and~\ref{thm:v2-spectral-expansion}).}
+\label{fig:v2-liouville-map}
+\end{figure}
+
+\section{Discrete Spectrum, Weyl Asymptotics, and Eigenfunction Expansions}\label{sec:v2-ch5-spec}
+
+\begin{theorem}[Spectral expansion of semigroup and resolvent on a bounded interval]\label{thm:v2-spectral-expansion}
+Let $-\infty < l < u < \infty$ with smooth $b, k$ ($k \ge 0$) and $a(x) > 0$ on $[l, u]$, so $\Delta y \defeq \int_l^u a(x)^{-1}\,\dd x < \infty$. Under Dirichlet killing boundary conditions at $l$ and $u$, $\cH = -\frac{1}{2}\partial_{yy} + V(y)$ on $L^2(J)$ has a purely discrete, simple spectrum $0 < \lambda_1 < \lambda_2 < \dots \to +\infty$ obeying Weyl's asymptotic law $\lambda_n = \frac{\pi^2 n^2}{2(\Delta y)^2} + O(1)$, with real orthonormal eigenbasis $\{\phi_n\}_{n \ge 1}$. For every $f \in L^2((l, u), m)$,
+\begin{align}
+  (\cP_T^{M,[l,u]} f)(x) &= \frac{1}{\rho(y(x))}\sum_{n=1}^\infty e^{-\lambda_n T}\,c_n(f)\,\phi_n\bigl(y(x)\bigr), \label{eq:v2-spec-semi} \\
+  (\cR_q^{M,[l,u]} f)(x) &= \frac{1}{\rho(y(x))}\sum_{n=1}^\infty \frac{c_n(f)}{q + \lambda_n}\,\phi_n\bigl(y(x)\bigr), \label{eq:v2-spec-res}
+\end{align}
+where $c_n(f) \defeq \int_J \rho(y)\,f(x(y))\,\phi_n(y)\,\dd y$.
+\end{theorem}
+
+\begin{proof}
+Smoothness of $a > 0, b, k$ on $[l, u]$ makes $V$ continuous and bounded on $\overline{J}$. Regular Sturm--Liouville theory on a compact interval guarantees self-adjointness with compact resolvent, simple eigenvalues satisfying Weyl's law, and an orthonormal eigenbasis $\{\phi_n\}$. Strict positivity $\lambda_1 > 0$ follows from the Dirichlet energy $\langle \cH\phi, \phi\rangle = \int_J \frac{1}{2}|\rho(\phi/\rho)'|^2\,\dd y + \int_J k(x(y))\phi(y)^2\,\dd y > 0$. Unitary equivalence $U\cP_T^{M,[l,u]} U^{-1} = e^{-T\cH}$ yields \eqref{eq:v2-spec-semi}, and Laplace integration against $e^{-qT}\,\dd T$ gives \eqref{eq:v2-spec-res}.
+\end{proof}
+
+\paragraph{Role of the hypotheses and unbounded intervals.}
+On a bounded interval $[l, u]$, compact resolvent is guaranteed automatically and the modes decay super-exponentially as $\exp[-c n^2 T]$. On an unbounded interval (such as $\R$ or $(0, \infty)$), a purely discrete spectrum still holds whenever the Schr\"odinger potential is confining ($V(y) \to +\infty$ as $y \to \partial J$)---as in the OU harmonic oscillator (Worked Example~\ref{wex:v2ch5-ou-harmonic}), the CIR radial oscillator (Exercise~\ref{ex:v2ch5-1}), and the Black--Karasinski model below.
+
+\begin{workedexample}{Exact Trigonometric Basis for Geometric Brownian Motion on $[L, U]$}\label{wex:v2ch5-bs-dirichlet}
+For $\dd S_t = r S_t\,\dd t + \sigma S_t\,\dd W_t$ on $[L, U]$ ($0 < L < U$, $k(S) \equiv r$), $y(S) = \frac{1}{\sigma}\ln(S/L) \in [0, \Delta y]$ with $\Delta y = \frac{1}{\sigma}\ln(U/L)$. Because $\eta(S) = r/\sigma - \sigma/2 \eqqcolon \nu_0$ is constant, the potential is flat: $V(y) \equiv r + \frac{1}{2}\nu_0^2$. Solving $-\frac{1}{2}\phi_n'' + V_0\phi_n = \lambda_n\phi_n$ with $\phi_n(0) = \phi_n(\Delta y) = 0$ yields the exact eigenpairs
+\[
+  \lambda_n^{\mathrm{GBM}} = r + \frac{1}{2}\nu_0^2 + \frac{\pi^2 n^2}{2(\Delta y)^2}, \qquad
+  \phi_n(y) = \sqrt{\frac{2}{\Delta y}}\sin\!\left(\frac{n\pi y}{\Delta y}\right) \qquad (n \ge 1),
+\]
+with $\rho(y) = \sqrt{2}\,e^{\nu_0 y}$. At $[L, U] = [75, 135]$, $r = 0.05$, $\sigma = 0.25$: $\lambda_1^{\mathrm{GBM}} = 0.9455$, $\lambda_2^{\mathrm{GBM}} = 3.6237$, $\lambda_3^{\mathrm{GBM}} = 8.0872$, $\lambda_4^{\mathrm{GBM}} = 14.3362$.
+\end{workedexample}
+
+\section{Illustrations: CEV Diffusion and Non-Affine Black--Karasinski}\label{sec:v2-ch5-illust}
+
+\paragraph{1. Constant Elasticity of Variance (CEV) diffusion ($\beta = 1/2$).}
+Consider $\dd S_t = r S_t\,\dd t + \delta S_t^\beta\,\dd W_t$ ($\delta > 0, \beta \in (0, 1)$, \citealp{cox76,schroder89,davydov01}) with $k(S) \equiv r$. At $\beta = \frac{1}{2}$, $a(S) = \delta\sqrt{S}$, so $y(S) = \frac{2}{\delta}\sqrt{S} \in (0, \infty)$, $\tilde{\eta}(y) = \frac{r}{2}y - \frac{1}{2y}$, and Theorem~\ref{thm:v2-liouville} yields the radial harmonic oscillator with inverse-square barrier:
+\begin{equation}\label{eq:v2-cev-potential}
+  V(y) = \frac{1}{8}\,r^2 y^2 + r + \frac{3}{8y^2}.
+\end{equation}
+On $[L, U] = [75, 135]$ with $S_0 = K = 100$, $r = 0.05$, $\delta = 2.5$ ($\sigma_0 = 25\%$), $T = 1$, discretizing $\cH = -\frac{1}{2}\partial_{yy} + V(y)$ on $J = [6.928, 9.295]$ gives a symmetric tridiagonal matrix with lowest eigenvalues $\lambda_1 = 0.957$, $\lambda_2 = 3.599$, $\lambda_3 = 8.002$, $\lambda_4 = 14.163$, $\lambda_5 = 22.080$. Since $e^{-\lambda_5} = 2.57\times 10^{-10}$, \emph{five} eigenmodes match the double-barrier call to $6\times 10^{-14}$ (Table~\ref{tab:v2-ch5-spectral} and Figure~\ref{fig:v2-spectral-cev}), exposing $-15.53\%$ underpricing by flat geometric Brownian motion (whose higher volatility near $U = 135$ overstates upper knock-out).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{1Y CEV double-barrier call ($S_0 = K = 100$, $[L, U] = [75, 135]$, $\beta = 0.5$, $\sigma_0 = 25\%$): spectral mode convergence vs.\ Crank--Nicolson PDE and flat GBM.}
+\label{tab:v2-ch5-spectral}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Double-barrier call & Difference vs.\ converged \\
+\midrule
+Sturm--Liouville ($N = 1$ mode)  & $3.843536$ & $+1.09 \times 10^{-1}$ \\
+Sturm--Liouville ($N = 2$ modes) & $3.737894$ & $+3.05 \times 10^{-3}$ \\
+Sturm--Liouville ($N = 3$ modes) & $3.734837$ & $-2.51 \times 10^{-6}$ \\
+Sturm--Liouville ($N = 5$ modes) & $3.734840$ & $+6.0 \times 10^{-14}$ \\
+Crank--Nicolson PDE ($200\times 200$) & $3.735145$ & $+3.05 \times 10^{-4}$ \\
+Flat GBM ($\sigma = 25\%$) & $3.154809$ & $-0.5800$ ($-15.53\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_spectral_cev.pdf}
+\caption{Left: first four Dirichlet eigenfunctions $\varphi_n(S)$ of CEV ($\beta = 0.5$) on $[75, 135]$. Right: super-exponential convergence of \eqref{eq:v2-spec-semi} matching the PDE by $N = 5$ modes while flat GBM misses by $-15.53\%$.}
+\label{fig:v2-spectral-cev}
+\end{figure}
+
+\paragraph{2. Non-affine Black--Karasinski short rate and the asymptotic long rate $\lambda_0$.}
+In the lognormal short-rate model of \citet{black91}, $r_t = e^{Y_t}$ where $\dd Y_t = \kappa(\theta - Y_t)\,\dd t + \sigma_y\,\dd W_t$. Because the killing rate $k(y) = e^y$ is exponential in $y$, no finite-dimensional Riccati ODE exists. Multiplying the weighted generator $\cL^M f(y) = \frac{1}{2}\sigma_y^2 f''(y) + \kappa(\theta - y)f'(y) - e^y f(y)$ by the Ornstein--Uhlenbeck speed density $m(y) = \exp\!\left[-\kappa(y-\theta)^2 / \sigma_y^2\right]$ conjugates $-\cL^M$ onto the self-adjoint Schr\"odinger operator on $L^2(\R, \dd y)$:
+\begin{equation}\label{eq:v2-bk-schro}
+  \cH = -\frac{1}{2}\sigma_y^2\frac{\dd^2}{\dd y^2} + U(y), \qquad
+  U(y) = e^y + \frac{\kappa^2(y - \theta)^2}{2\sigma_y^2} - \frac{\kappa}{2}.
+\end{equation}
+Since $U(y) \to +\infty$ as $|y| \to \infty$, $\cH$ has a purely discrete spectrum $0 < \lambda_0 < \lambda_1 < \dots \to \infty$ (with $\lambda_0 > 0$ guaranteed by the positive Dirichlet energy even when $U(y)$ dips negative near $\theta$; Exercise~\ref{ex:v2ch5-3}). Every zero-coupon bond price expands across all maturities $T > 0$ simultaneously as
+\begin{equation}\label{eq:v2-bk-bond}
+  P_{\mathrm{BK}}(0, T) = \sum_{n=0}^\infty e^{-\lambda_n T}\,\frac{\phi_n(y_0)}{\sqrt{m(y_0)}}\int_{\R} \phi_n(y)\sqrt{m(y)}\,\dd y.
+\end{equation}
+Because the ground state $\phi_0$ is strictly positive, the long-maturity yield converges exponentially at the spectral-gap rate $\lambda_1 - \lambda_0$ to the ground eigenvalue independently of $r_0$:
+\[
+  y_{\mathrm{BK}}(0, T) \defeq -\frac{1}{T}\ln P_{\mathrm{BK}}(0, T) = \lambda_0 + O\bigl(T^{-1}\bigr) \longrightarrow \lambda_0 \qquad (T \to \infty).
+\]
+At $\kappa = 0.25, \theta = \ln(0.03), \sigma_y = 0.35, r_0 = 2.5\%$, tridiagonal discretization yields $\lambda_0 = 0.032783$, $\lambda_1 = 0.290379$, $P_{\mathrm{BK}}(0, 5) = 0.864679$ ($y = 2.9079\%$), and $P_{\mathrm{BK}}(0, 10) = 0.736659$ ($y = 3.0563\%$).
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[Scale density, speed density, and Liouville potential of CIR]\label{ex:v2ch5-1}
+Consider $\dd r_t = \alpha_r(\bar{r} - r_t)\,\dd t + \xi_r\sqrt{r_t}\,\dd W_t$ on $(0, \infty)$ ($k \equiv 0$), and put $\gamma \defeq 2\alpha_r\bar{r}/\xi_r^2$, $\beta \defeq 2\alpha_r/\xi_r^2$.
+\begin{enumerate}
+  \item Compute $s(r)$ and $m(r)$ from \eqref{eq:v2-scale-speed} up to multiplicative constants, verifying that $m(r) \propto r^{\gamma - 1} e^{-\beta r}$ is the stationary Gamma density.
+  \item For $y(r) = \frac{2}{\xi_r}\sqrt{r}$, verify $\tilde{\eta}(y) = \bigl(\gamma - \frac{1}{2}\bigr)y^{-1} - \frac{1}{2}\alpha_r y$.
+  \item Apply Theorem~\ref{thm:v2-liouville} to derive the radial harmonic oscillator potential
+  \[
+    V(y) = \frac{\bigl(\gamma - \frac{1}{2}\bigr)\bigl(\gamma - \frac{3}{2}\bigr)}{2y^2} + \frac{\alpha_r^2}{8}y^2 - \frac{\alpha_r\gamma}{2},
+  \]
+  and check that $\gamma = 0, \alpha_r = -r$ (plus killing $r$) recovers \eqref{eq:v2-cev-potential}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Self-adjointness in $L^2(m)$ and Rayleigh--Ritz spectral gap]\label{ex:v2ch5-2}
+Let $\cL f = \frac{1}{m(x)}\frac{\dd}{\dd x}\bigl(\frac{1}{s(x)}f'(x)\bigr)$ on $I = (l, u)$ with Dirichlet boundary conditions $f(l) = f(u) = 0$.
+\begin{enumerate}
+  \item Integrate by parts to prove $\langle -\cL f, g\rangle_m = \int_I f'(x) g'(x) s(x)^{-1}\,\dd x = \langle f, -\cL g\rangle_m$ and $\langle -\cL f, f\rangle_m > 0$ for non-zero $f \in C^2([l, u])$ vanishing at $l, u$.
+  \item Deduce that all eigenvalues $\lambda_n$ are strictly positive and real, and eigenfunctions for distinct eigenvalues are $L^2(I, m)$-orthogonal.
+  \item Prove the Rayleigh--Ritz principle $\lambda_1 = \inf_{f(l)=f(u)=0} \frac{\int_I (f')^2 s^{-1}\,\dd x}{\int_I f^2 m\,\dd x}$. Testing $f(x) = x(L - x)$ for Brownian motion on $(0, L)$ ($s \equiv 1, m \equiv 2$), derive $\lambda_1 \le 5/L^2$ and compare with $\pi^2 / (2L^2)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Black--Karasinski Schr\"odinger reduction and asymptotic long rate]\label{ex:v2ch5-3}
+Consider $\cL^M f(y) = \frac{1}{2}\sigma_y^2 f''(y) + \kappa(\theta - y)f'(y) - e^y f(y)$ and $m(y) = \exp\!\left[-\kappa(y-\theta)^2 / \sigma_y^2\right]$.
+\begin{enumerate}
+  \item Verify directly that $g(y) = \sqrt{m(y)} f(y)$ satisfies $\sqrt{m(y)}(-\cL^M f)(y) = \cH g(y)$ with $\cH$ in \eqref{eq:v2-bk-schro}.
+  \item Integrating by parts against $m(y)$, prove $\int_{\R} g\,(\cH g)\,\dd y = \frac{1}{2}\sigma_y^2 \int_{\R} (f')^2 m\,\dd y + \int_{\R} e^y f^2 m\,\dd y > 0$ for non-zero $f \in C_c^\infty(\R)$, deducing $\lambda_0 > 0$ even where $U(y) < 0$.
+  \item From \eqref{eq:v2-bk-bond} (with $c_0(y_0) > 0$), prove that as $T \to \infty$,
+  \[
+    y_{\mathrm{BK}}(0, T) = \lambda_0 - \frac{1}{T}\ln c_0(y_0) + O\!\left(T^{-1} e^{-(\lambda_1 - \lambda_0)T}\right) \longrightarrow \lambda_0.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Ornstein--Uhlenbeck ladder operators and Hermite spectrum]\label{ex:v2ch5-4}
+For $\dd X_t = -X_t\,\dd t + \dd W_t$ ($\cH = -\frac{1}{2}\partial_{yy} + \frac{1}{2}y^2 - \frac{1}{2}$ from Worked Example~\ref{wex:v2ch5-ou-harmonic} at $\kappa = \sigma = 1$):
+\begin{enumerate}
+  \item Define $A \defeq \frac{1}{\sqrt{2}}(\partial_y + y)$ and $A^\dagger \defeq \frac{1}{\sqrt{2}}(-\partial_y + y)$ on Schwartz functions. Prove $[A, A^\dagger] = 1$ and $\cH = A^\dagger A$.
+  \item Solve $A\phi_0 = 0$ to obtain the normalized ground state $\phi_0(y) = \pi^{-1/4} e^{-y^2/2}$ ($\lambda_0 = 0$).
+  \item Using $[\cH, A^\dagger] = A^\dagger$, prove by induction that $\phi_n \defeq (n!)^{-1/2}(A^\dagger)^n\phi_0$ satisfies $\cH\phi_n = n\phi_n$, and write down the first three OU eigenfunctions $\psi_n = U^{-1}\phi_n$.
+\end{enumerate}
+\end{exercise}
+
+\enlargethispage{2\baselineskip}
+\vspace{-4pt}
+\paragraph{Bridge to Part~II (Chapter~\ref{ch:v2-malliavin}).}
+Part~I reduced linear Markov operators through algebraic invariance, Mellin contours, resolvents, Wiener--Hopf splitting, and one-dimensional spectral bases. When dimension grows or path-dependent, discontinuous functionals preclude explicit spectral or transform reductions, Part~II moves directly onto infinite-dimensional path space via adjoint integration by parts (Chapter~\ref{ch:v2-malliavin}) and variational large deviations (Chapter~\ref{ch:v2-ldp}).\looseness=-1
+
+\vspace{-4pt}
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Spectral expansions for one-dimensional diffusions are developed in \citet{linetsky04}, \citet{davydov01}, and \citet{li13}; the CEV transition law is due to \citet{cox76} and \citet{schroder89}; and lognormal short rates to \citet{black91}.\looseness=-1

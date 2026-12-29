@@ -1,0 +1,309 @@
+\chapter{Singular Integrands, Local Times, and Regularization by Noise}\label{ch:singular}
+\chaptermark{Singular Integrands and Regularization by Noise}
+
+\paragraph{The smoothness obstruction.}
+Throughout Part~I, every integrand $g_s$ belonged to $C^{2,\alpha}$ and every SDE drift was Lipschitz. Yet stochastic analysis routinely encounters functionals where pointwise evaluation fails completely: the local time $\int_0^t \delta_a(W_s)\,\dd s$ spent at a single point $a$, the second-order term $\frac{1}{2}\int_0^t \Delta f(\bW_s)\,\dd s$ when $f$ is only $C^{1,\theta}$ (so $\Delta f \in C^{\theta-1}$ is a negative-regularity distribution), or an SDE $\dd\bY_t = \mathbf{f}(\bY_t)\,\dd t + \dd\bW_t$ whose drift is merely $\theta$-H\"older (where the deterministic ODE loses uniqueness). In each case, the naive Riemann germ $f(\bX_s)(t-s)$ is either undefined or fails the sewing bounds of Chapter~\ref{ch:sewing}.
+
+\paragraph{Resolution via semigroup smoothing.}
+Classical treatments resolve these three problems with separate tools: mollifications, parabolic PDEs, or Zvonkin--Girsanov transformations. Within stochastic sewing, \emph{all three collapse to one device}: replace the singular integral $\int_s^t f(\bX_r)\,\dd r$ by its conditional expectation given $\cF_s$,
+\begin{equation}\label{eq:cond-germ}
+  A_{s,t} \defeq \Ex[_s]<Bigg>{\int_s^t f(\bX_r)\,\dd r} = \int_0^{t-s} \cP_r f(\bX_s)\,\dd r,
+  \qquad \cP_r f(\bx) \defeq \Ex{f(\bx + \bX_r - \bX_0)},
+\end{equation}
+where $\bX$ is a L\'evy process with transition semigroup $\cP_r$. Because convolution with the density $p_r$ of $\bX_r - \bX_0$ smooths measures and distributions into functions, the right-hand side of \eqref{eq:cond-germ} makes exact sense when $f$ is a Dirac mass or a distribution in $C^\beta$ ($\beta < 0$). Moreover, by the Markov property and the tower property of $\EE_s$, the predictable defect vanishes identically:
+\begin{equation}\label{eq:defnul}
+  \Ex[_s]{\delta A_{s,u,t}} = 0 \qquad (p = \infty).
+\end{equation}
+It remains only to verify the $L^2$-norm bound $\norm{\delta A_{s,u,t}}_2 \le C(t-s)^q$ with $q > 1/2$ in Theorem~\ref{th:rate} (Figure~\ref{fig:singular-geom}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  bx/.style={draw=covernavy!75, sharp corners, fill=diagtint, minimum height=9mm, inner xsep=6pt, align=center}]
+  \node[bx, fill=diagrust!10, draw=diagrust] (s1) at (0, 0) {\textbf{Singular target}\\$\delta_a$, $\Delta f$ ($f' \in C^\theta$),\\or $C^\theta$ drift};
+  \node[bx] (s2) at (4.75, 0) {\textbf{Semigroup smoothing}\\$\cP_r f(\bx) = (p_r * f)(\bx)$\\blow-up $\le C r^{-\gamma/2}$};
+  \node[bx, fill=diagteal!10, draw=diagteal] (s3) at (9.45, 0) {\textbf{Sewing integral}\\$p = \infty$ (or $1+\theta/2$)\\$q = 1 - \gamma/2 > \frac{1}{2}$};
+  \draw[->, thick, covernavy] (s1) -- node[above, font=\scriptsize] {cond.\ $\cF_s$} (s2);
+  \draw[->, thick, diagteal] (s2) -- node[above, font=\scriptsize] {Thm.~\ref{th:rate}} (s3);
+\end{tikzpicture}
+\caption{Stochastic sewing for singular integrands. Smoothing by the transition semigroup $\cP_r$ turns a measure or distribution into a function with integrable singularity $r^{-\gamma/2}$, so the norm exponent $q = 1 - \gamma/2$ exceeds $1/2$.}
+\label{fig:singular-geom}
+\end{figure}
+
+\section{Occupation Measures and Local Times of \texorpdfstring{$\alpha$}{alpha}-Stable Processes}
+
+\begin{theorem}[Additive functional of a measure]\label{th:local}
+Let $\bX$ be an $\R^d$-valued L\'evy process whose initial law has a bounded density. Suppose that for every $r \in (0,T]$, the increment $\bX_r - \bX_0$ has a density $p_r$ satisfying, for some $C \ge 0$ and $\gamma \in [0,1)$,
+\begin{equation}\label{eq:gammadens}
+  \sup_{\bx \in \R^d} p_r(\bx) \le C\,r^{-\gamma}, \qquad 0 < r \le T.
+\end{equation}
+Let $\mu$ be a finite positive measure on $\R^d$. Then the germ
+\begin{equation}\label{eq:germemu}
+  A_{s,t} \defeq \int_0^{t-s} \!\!\int_{\R^d} p_r(\by - \bX_s)\,\mu(\dd\by)\,\dd r
+\end{equation}
+is sewable in $L^2(\Omega)$. Its integral $\cA^\mu$ is an adapted, non-decreasing continuous process with $\cA^\mu_0 = 0$ satisfying, for all $0 \le s \le t \le T$,
+\[
+  \Ex[_s]{\cA^\mu_t - \cA^\mu_s} = A_{s,t}, \qquad
+  \norm{\cA^\mu_t - \cA^\mu_s}_2 \le K(t-s)^{1 - \gamma/2}.
+\]
+The Riemann sums of $A$ over $\cS$ converge to $\cA^\mu$ in $L^2$ at rate $|\cS|^{(1-\gamma)/2}$. Whenever $\mu(\dd\by) = f(\by)\,\dd\by$ with $f$ bounded, $\cA^\mu_t = \int_0^t f(\bX_s)\,\dd s$.
+\end{theorem}
+
+\begin{proof}
+Write $\cP_r\mu(\bx) = \int p_r(\by - \bx)\,\mu(\dd\by)$. The density $\rho_s$ of $\bX_s$ is bounded uniformly by $\norm{\rho_0}_\infty$, so \eqref{eq:gammadens} yields
+\[
+  \Ex{\cP_r\mu(\bX_s)^2} \le \norm{\cP_r\mu}_\infty \iint p_r(\by - \bx)\rho_s(\bx)\,\dd\bx\,\mu(\dd\by) \le C r^{-\gamma},
+\]
+hence $\norm{\cP_r\mu(\bX_s)}_2 \le C r^{-\gamma/2}$. Both terms of $\delta A_{s,u,t} = \int_{u-s}^{t-s}\cP_r\mu(\bX_s)\,\dd r - \int_0^{t-u}\cP_r\mu(\bX_u)\,\dd r$ therefore have $L^2$-norm at most $C(t-u)^{1-\gamma/2}$. Since $q = 1 - \gamma/2 > 1/2$ and $\Ex[_s]{\delta A_{s,u,t}} = 0$ ($C_1 = 0$), Theorem~\ref{th:rate} constructs $\cA^\mu$ with convergence rate $|\cS|^{(1-\gamma)/2}$. Positivity of $A$ implies $\cA^\mu$ is non-decreasing. When $\mu = f\,\dd\bx$, $B_t = \int_0^t f(\bX_s)\,\dd s$ satisfies $\Ex[_s]{B_t - B_s - A_{s,t}} = 0$ and $\norm{B_t - B_s - A_{s,t}}_2 \le 2\norm{f}_\infty (t-s)$, so $B = \cA^\mu$ by uniqueness.
+\end{proof}
+
+When $\mu = \delta_{\ba}$ is a Dirac mass at $\ba$, $L^{\ba}_t \defeq \cA^{\delta_{\ba}}_t$ is the \emph{local time} of $\bX$ at $\ba$. By $L^2$-continuity of translations, $\ba \mapsto L^{\ba}_t$ is continuous in $L^2(\Omega)$, which yields the occupation-time formula $\int_0^t f(\bX_s)\,\dd s = \int f(\ba) L^{\ba}_t\,\dd\ba$ for every compactly supported continuous $f$. The bounded initial-density hypothesis is not essential: for a deterministic start $\bX_0 = \bx_0$, the density of $\bX_s$ satisfies $\rho_s \le C s^{-\gamma}$, so summing the sewing bound dyadically over $[2^{-k-1}t, 2^{-k}t]$ still converges whenever $\gamma < 1$ and gives $\norm{\cA^\mu_t}_2 \le C t^{1-\gamma}$.
+
+\begin{corollary}[Exact existence threshold for $\alpha$-stable local time]\label{cor:stable}
+Let $X$ be a real strictly $\alpha$-stable L\'evy process whose increment densities are bounded. Whenever $\alpha > 1$, $X$ possesses a local time $L^a$ at every point $a \in \R$ satisfying $\norm{L^a_t - L^a_s}_2 \le K(t-s)^{1 - 1/(2\alpha)}$. For Brownian motion ($\alpha = 2$), the exponent equals $3/4$.
+\end{corollary}
+
+\begin{proof}
+By self-similarity, $p_r(x) = r^{-1/\alpha} p_1(x r^{-1/\alpha})$, so \eqref{eq:gammadens} holds with $\gamma = 1/\alpha < 1 \iff \alpha > 1$.
+\end{proof}
+
+In the symmetric case, the threshold $\alpha > 1$ is sharp. The second moment of $L^a_T$ would equal $2\iint_{s+r\le T} \rho_s(a) p_r(0)\,\dd r\,\dd s$, where $\int_0 p_r(0)\,\dd r = p_1(0)\int_0 r^{-1/\alpha}\,\dd r$ diverges for $\alpha \le 1$. Thus the sewing condition $q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$ matches the exact probabilistic threshold.
+
+\begin{example}[Fully worked Brownian local time: explicit germ, density, mean, and variance]\label{ex:bm-lt}
+For standard Brownian motion $W$ started at $W_0 = 0$ with density $p_r(x) = (2\pi r)^{-1/2} e^{-x^2/(2r)}$, the sewing germ \eqref{eq:germemu} integrates in closed form:
+\begin{equation}\label{eq:tlexpl}
+  A_{s,t} = \ell(W_s - a, t - s), \qquad
+  \ell(x, r) \defeq \sqrt{\frac{2r}{\pi}}\,e^{-x^2/(2r)} - |x|\,\mathrm{erfc}\!\biggl(\frac{|x|}{\sqrt{2r}}\biggr).
+\end{equation}
+From \eqref{eq:tlexpl} and L\'evy's theorem ($L^0_t \stackrel{d}{=} \sup_{s \le t} W_s \stackrel{d}{=} |W_t|$), we read off all exact distributional quantities:
+\begin{itemize}
+  \item \emph{Exact expectation at arbitrary level $a \in \R$:} $\Ex{L^a_t} = \ell(a, t)$; at $a = 0$, $\Ex{L^0_t} = \sqrt{2t/\pi} \approx 0.79788\sqrt{t}$.
+  \item \emph{Exact density of $L^0_t$:} folded normal $f_{L^0_t}(z) = \sqrt{\frac{2}{\pi t}}\,e^{-z^2/(2t)}\,\one_{z \ge 0}$.
+  \item \emph{Exact variance of $L^0_t$:} $\Var(L^0_t) = \bigl(1 - \frac{2}{\pi}\bigr)t \approx 0.36338\,t$.
+\end{itemize}
+Numerically, summing $\sum_i \ell(W_{t_i} - a, t_{i+1} - t_i)$ computes $L^a_T$ directly from discrete path values, with no bandwidth parameter to tune, at $L^2$ rate $O(|\cS|^{1/4})$. Figure~\ref{fig:lt-stable} verifies the $\alpha$-stable threshold and this sewing estimator against the folded-normal density on $8\,000$ paths (measured slope $0.351$, above the worst-case bound $0.25$).
+\end{example}
+
+\begin{workedexample}{Deriving the Closed-Form Brownian Local-Time Germ $\ell(x, r)$}\label{wex:ch6-lt-germ}
+Let us evaluate the integral $\ell(x, r) = \int_0^r p_u(x)\,\dd u = \int_0^r \frac{1}{\sqrt{2\pi u}}\,e^{-x^2/(2u)}\,\dd u$ of Example~\ref{ex:bm-lt} step by step.
+
+\emph{Step 1: Boundary case $x = 0$.} Directly,
+\[
+  \ell(0, r) = \int_0^r \frac{\dd u}{\sqrt{2\pi u}} = \sqrt{\frac{2r}{\pi}}.
+\]
+
+\emph{Step 2: General case $x \ne 0$.} Substitute $v = \frac{|x|}{\sqrt{2u}}$, so $u = \frac{x^2}{2v^2}$ and $\dd u = -\frac{x^2}{v^3}\,\dd v$. As $u$ runs from $0$ to $r$, $v$ decreases from $+\infty$ to $v_0 \defeq \frac{|x|}{\sqrt{2r}}$, giving
+\[
+  \ell(x, r) = \int_{v_0}^\infty \frac{v}{\sqrt{\pi}\,|x|}\,e^{-v^2}\,\frac{x^2}{v^3}\,\dd v
+  = \frac{|x|}{\sqrt{\pi}} \int_{v_0}^\infty \frac{e^{-v^2}}{v^2}\,\dd v.
+\]
+Integrate by parts with $\dd(-1/v) = v^{-2}\,\dd v$ and $\dd(e^{-v^2}) = -2v e^{-v^2}\,\dd v$:
+\[
+  \int_{v_0}^\infty \frac{e^{-v^2}}{v^2}\,\dd v
+  = \left[-\frac{e^{-v^2}}{v}\right]_{v_0}^\infty - 2\int_{v_0}^\infty e^{-v^2}\,\dd v
+  = \frac{e^{-v_0^2}}{v_0} - \sqrt{\pi}\,\mathrm{erfc}(v_0).
+\]
+Multiplying by $|x|/\sqrt{\pi}$ and substituting $v_0 = |x|/\sqrt{2r}$ recovers \eqref{eq:tlexpl} identically:
+\[
+  \ell(x, r) = \sqrt{\frac{2r}{\pi}}\,e^{-x^2/(2r)} - |x|\,\mathrm{erfc}\!\left(\frac{|x|}{\sqrt{2r}}\right).
+\]
+
+\emph{Step 3: Numerical profile at $T = 1$.} For $W_0 = 0$, the expected local time $\Ex{L^a_1} = \ell(a, 1)$ decays sharply with distance from $0$:
+\[
+  \Ex{L^0_1} = 0.7979, \qquad \Ex{L^{0.5}_1} = 0.3956, \qquad
+  \Ex{L^{1.0}_1} = 0.1666, \qquad \Ex{L^{2.0}_1} = 0.0170.
+\]
+\end{workedexample}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig04_local_time_and_stable.pdf}
+  \caption{(a)~Standard symmetric $\alpha$-stable densities $p_1(x)$ for $\alpha \in \{0.7, 1.1, 1.5, 2.0\}$; local time exists if and only if $\alpha > 1$ ($q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$). (b)~Brownian local time $L^0_1$: $L^2$ error of the window-free sewing sum $\sum \ell(W_{t_i}, \Delta t_i)$ vs.\ step count $n$ (confirming the $n^{-1/4}$ sewing rate) and inset comparing its simulated distribution against the exact folded-normal density $\sqrt{2/\pi}\,e^{-z^2/2}$.}
+  \label{fig:lt-stable}
+\end{figure}
+
+\section{Tanaka's Formula and Weak It\^o Calculus}
+
+\begin{proposition}[Tanaka's formula via sewing]\label{prop:tanaka}
+Let $W$ be a real Brownian motion (started at any $W_0$), $a \in \R$, and $L^a$ its local time at $a$. For all $t \in [0,T]$,
+\[
+  |W_t - a| = |W_0 - a| + \int_0^t \mathrm{sgn}(W_s - a)\,\dd W_s + L^a_t.
+\]
+\end{proposition}
+
+\begin{proof}
+First assume $W_0$ has a bounded density $\rho_0$. Since $\partial_r \cP_r |\cdot - a|(x) = \frac{1}{2}\partial_{xx}\cP_r|\cdot - a|(x) = p_r(a-x)$, integrating over $r \in [0, t-s]$ gives $\Ex[_s]{|W_t - a|} - |W_s - a| = A_{s,t} = \Ex[_s]{L^a_t - L^a_s}$, so $M_t \defeq |W_t - a| - |W_0 - a| - L^a_t$ is a martingale. Setting $x = W_t - W_s$, the discrepancy $|W_t - a| - |W_s - a| - \mathrm{sgn}(W_s - a)x$ vanishes unless $|W_s - a| \le |x|$, where it is at most $2|x|$. Its squared expectation is bounded by $4\,\Ex{x^2 \cdot 2|x|\norm{\rho_s}_\infty} \le C(t-s)^{3/2}$. Since $\norm{L^a_t - L^a_s}_2 \le C(t-s)^{3/4}$, we obtain $M_t - M_s \doteq \mathrm{sgn}(W_s - a)(W_t - W_s)$, which proves the identity by Proposition~\ref{prop:equiv}. For deterministic $W_0$, apply the identity on $[s,t]$ and let $s \downarrow 0$.
+\end{proof}
+
+\begin{theorem}[Weak It\^o formula for $C^{1,\theta}$ functions]\label{th:weakito}
+Let $\bW$ be a Brownian motion in $\R^d$ and let $f : \R^d \to \R$ be of class $C^1$ with bounded $\theta$-H\"older gradient ($\theta \in (0,1]$). Let $\cP_r$ be the heat semigroup. Then the germ
+\[
+  A_{s,t} \defeq \frac{1}{2}\int_0^{t-s} \cP_r(\Delta f)(\bW_s)\,\dd r, \qquad \cP_r(\Delta f) \defeq \operatorname{div}(\cP_r \nabla f),
+\]
+is sewable in $L^2(\Omega)$. Writing $\frac{1}{2}\int_0^t \Delta f(\bW_s)\,\dd s$ for its sewing integral, we have
+\begin{equation}\label{eq:weakito}
+  f(\bW_t) = f(\bW_0) + \int_0^t \nabla f(\bW_s) \cdot \dd\bW_s + \frac{1}{2}\int_0^t \Delta f(\bW_s)\,\dd s.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Standard heat-kernel smoothing gives $\norm{\operatorname{div}(\cP_r\nabla f)}_\infty \le C[\nabla f]_\theta\,r^{(\theta-1)/2}$, so $\norm{A_{s,t}}_2 \le C'(t-s)^{(1+\theta)/2}$ with $q = (1+\theta)/2 > 1/2$ and $\Ex[_s]{\delta A_{s,u,t}} = 0$. Let $\cA$ be the sewing of $A$. By the heat equation, $\Ex[_s]{f(\bW_t)} - f(\bW_s) = A_{s,t} = \Ex[_s]{\cA_t - \cA_s}$, so $M = f(\bW) - f(\bW_0) - \cA$ is a martingale. Finally, $\norm{f(\bW_t) - f(\bW_s) - \nabla f(\bW_s)\cdot(\bW_t - \bW_s)}_2 \le [\nabla f]_\theta \norm{|\bW_t - \bW_s|^{1+\theta}}_2 \le C(t-s)^{(1+\theta)/2}$, whence $M_t - M_s \doteq \nabla f(\bW_s)\cdot(\bW_t - \bW_s)$.
+\end{proof}
+
+\begin{workedexample}{Tanaka's Formula for $(W_t - a)^+$ and a $C^{1,1/2}$ Example}\label{wex:ch6-call-tanaka}
+Let $W$ be a standard real Brownian motion started at $W_0 = 0$, and fix a threshold $a \in \R$.
+
+\emph{Step 1: Positive-part decomposition from Proposition~\ref{prop:tanaka}.} Using the elementary identity $(x - a)^+ = \frac{1}{2}\bigl(|x - a| + (x - a)\bigr)$ together with $\frac{1}{2}(\mathrm{sgn}(x - a) + 1) = \one_{\{x > a\}}$ (outside the Lebesgue-null set $\{x = a\}$) gives
+\[
+  (W_T - a)^+ = (W_0 - a)^+ + \int_0^T \one_{\{W_s > a\}}\,\dd W_s + \frac{1}{2}L^a_T.
+\]
+
+\emph{Step 2: Non-zero deficit at the kink $a = 0$.} Because $\int_0^T \one_{\{W_s > 0\}}\,\dd W_s$ is a zero-mean martingale, the piecewise-smooth approximation $(W_T)^+ \approx \int_0^T \one_{\{W_s > 0\}}\,\dd W_s$ misses the strictly positive increasing process
+\[
+  (W_T)^+ - \int_0^T \one_{\{W_s > 0\}}\,\dd W_s = \frac{1}{2}L^0_T > 0.
+\]
+(In mathematical finance, this local-time deficit explains the stop-loss--start-gain paradox: switching a unit position on and off across $0$ incurs infinitesimal crossing losses accumulating to $\frac{1}{2}L^0_T$.) Taking expectations at $T = 1$ yields $\Ex{(W_1)^+} = \frac{1}{2}\Ex{L^0_1} = \frac{1}{\sqrt{2\pi}} \approx 0.3989$.
+
+\emph{Step 3: A $C^{1,\theta}$ example for Theorem~\ref{th:weakito}.} Consider $f(x) = \frac{2}{3}|x|^{3/2}$, whose first derivative $f'(x) = \mathrm{sgn}(x)|x|^{1/2}$ is globally $\frac{1}{2}$-H\"older, while $f''(x) = \frac{1}{2}|x|^{-1/2}$ blows up at $0$. Classical It\^o calculus cannot be applied directly, yet Theorem~\ref{th:weakito} (localized to $|x| \le n$) applies with $\theta = 1/2$ and sewing exponent $q = 3/4$:
+\[
+  \frac{2}{3}|W_t|^{3/2} = \int_0^t \mathrm{sgn}(W_s)|W_s|^{1/2}\,\dd W_s + \frac{1}{4}\int_0^t |W_s|^{-1/2}\,\dd s.
+\]
+\end{workedexample}
+
+\section{Regularization by Noise for H\"older Drifts}
+
+The deterministic ODE $\dot{y} = \sqrt{|y|}$, $y_0 = 0$, admits infinitely many solutions ($y \equiv 0$, $y(t) = t^2/4$, and delayed versions). Adding Brownian noise restores pathwise uniqueness.
+
+\begin{theorem}[Regularization by noise]\label{th:regul}
+Let $\bW$ be an $\R^d$-valued Brownian motion and let $\mathbf{f} : \R^d \to \R^d$ be bounded and $\theta$-H\"older ($\theta \in (0,1]$). For every $\cF_0$-measurable $\bY_0$, the SDE
+\[
+  \bY_t = \bY_0 + \int_0^t \mathbf{f}(\bY_s)\,\dd s + \bW_t - \bW_0, \qquad 0 \le t \le T,
+\]
+has at most one adapted solution.
+\end{theorem}
+
+\begin{proof}
+Let $\bY, \bm{Z}$ be two adapted solutions started at $\bY_0$; set $\bvarphi = \bY - \bW$, $\boldsymbol{\psi} = \bm{Z} - \bW$, and $\bm{D} = \bY - \bm{Z} = \bvarphi - \boldsymbol{\psi}$. Then $|\bvarphi_t - \bvarphi_s| \le \norm{\mathbf{f}}_\infty(t-s)$ and likewise for $\boldsymbol{\psi}$. Put $q = (1+\theta)/2$ and, on $[0,\tau]$, define
+\[
+  m \defeq \sup_{t \le \tau} \norm{\bm{D}_t}_2, \qquad
+  N \defeq \sup_{s < t \le \tau} \frac{\norm{\bm{D}_t - \bm{D}_s}_2}{(t-s)^q}, \qquad m \le N\tau^q.
+\]
+Heat-kernel estimates give $\norm{\nabla \cP_r \mathbf{f}}_\infty \le C r^{(\theta-1)/2}$ and $\norm{\nabla^2 \cP_r \mathbf{f}}_\infty \le C r^{(\theta-2)/2}$. Define the germ
+\[
+  A_{s,t} \defeq \int_0^{t-s} \bigl(\cP_r \mathbf{f}(\bY_s) - \cP_r \mathbf{f}(\bm{Z}_s)\bigr)\,\dd r
+  = \Ex[_s]<Bigg>{\int_s^t \bigl(\mathbf{f}(\bW_r + \bvarphi_s) - \mathbf{f}(\bW_r + \boldsymbol{\psi}_s)\bigr)\,\dd r}.
+\]
+\emph{Norm bound.} Using $\norm{\nabla \cP_r \mathbf{f}}_\infty \le C r^{(\theta-1)/2}$, we get $|A_{s,t}| \le C|\bm{D}_s|(t-s)^q$ and $\norm{\delta A_{s,u,t}}_2 \le C m (t-s)^q$.
+
+\emph{Conditional drift bound.} One has
+\[
+  \Ex[_s]{\delta A_{s,u,t}} = \Ex[_s]<Bigg>{\int_0^{t-u} \boldsymbol{\Theta}_r\,\dd r},
+\]
+where $\boldsymbol{\Theta}_r = \cP_r\mathbf{f}(\bW_u+\bvarphi_s) - \cP_r\mathbf{f}(\bW_u+\boldsymbol{\psi}_s) - \cP_r\mathbf{f}(\bW_u+\bvarphi_u) + \cP_r\mathbf{f}(\bW_u+\boldsymbol{\psi}_u)$. Using the elementary $C^2$ four-point bound $|F(a)-F(b)-F(a')+F(b')| \le \norm{\nabla F}_\infty|(a-b)-(a'-b')| + \norm{\nabla^2 F}_\infty |a'-b'|\max(|a-a'|,|b-b'|)$,
+\[
+  |\boldsymbol{\Theta}_r| \le C r^{(\theta-1)/2}|\bm{D}_u - \bm{D}_s| + C r^{(\theta-2)/2}|\bm{D}_u|(u-s).
+\]
+Integrating in $r$ (possible since $\theta > 0$) gives $\norm{\Ex[_s]{\delta A_{s,u,t}}}_2 \le C(N+m)(t-s)^{1+\theta/2}$.
+
+\emph{Identification and contraction.} Splitting $\bm{D}_t - \bm{D}_s - A_{s,t}$ into the freezing error $O((t-s)^{1+\theta})$ and a centered integral of norm $O(t-s)$ shows $\dd\bm{D} \doteq A$. Theorem~\ref{th:rate} with $p = 1 + \theta/2$, $C_1 = C(N+m)$, $C_2 = Cm$ yields
+\[
+  \norm{\bm{D}_t - \bm{D}_s}_2 \le Cm(t-s)^q + C(N+m)(t-s)^{1+\theta/2}.
+\]
+Dividing by $(t-s)^q$ and using $m \le N\tau^q$ yields $N \le C' N \tau^{1/2}$ for $\tau \le 1$. Choosing $\tau$ small enough forces $N = 0$, hence $\bm{D} = \bzero$ on $[0,\tau]$, and iterating across $[0,T]$ concludes.
+\end{proof}
+
+Figure~\ref{fig:reg-noise} contrasts the deterministic Peano branching funnel of the singular ODE $\dot{x} = 2\,\mathrm{sgn}(x)|x|^{1/2}$ with the restoration of pathwise uniqueness under additive Brownian noise via heat-kernel averaging $\cP_r \mathbf{f}$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig20_regularization_by_noise.pdf}
+\caption{Regularization by noise (Theorem~\ref{th:regul}): (a)~the deterministic singular ODE $\dot{x} = 2\,\mathrm{sgn}(x)|x|^{1/2}$ splits into infinitely many Peano solutions from $x_0 = 0$; (b)~adding Brownian noise smooths the effective drift through the heat semigroup $\cP_r$, restoring pathwise uniqueness.}
+\label{fig:reg-noise}
+\end{figure}
+
+\begin{perspective}{Stochastic Sewing vs.\ Zvonkin's PDE Transformation}
+The classical proof of \cite{zvonkin74} solves a parabolic PDE with right-hand side $\mathbf{f}$, proves via Schauder estimates that the solution defines an invertible coordinate change, and applies It\^o's formula to remove the drift. Changing the driving noise to an $\alpha$-stable L\'evy process requires a completely different non-local pseudo-differential PDE theory. In Theorem~\ref{th:regul}, the only analytical input is the semigroup gradient bound $\norm{\nabla^k \cP_r \mathbf{f}}_\infty \le C r^{(\theta-k)/\alpha}$. The same proof establishes pathwise uniqueness for symmetric $\alpha$-stable noise ($1 < \alpha < 2$) whenever $\theta > 2 - \alpha$. As a limitation, the PDE method reaches bounded measurable drifts \citep{veretennikov81} and $\theta > 1 - \alpha/2$ for stable noise \citep{priola12}, whereas $L^2$ sewing stops at H\"older regularity.
+\end{perspective}
+
+\begin{workedexample}{Computing Heat-Kernel Smoothing Explicitly on $f(x) = \mathrm{sgn}(x)|x|^\theta$}\label{wex:ch6-heat-smooth}
+The proof of Theorem~\ref{th:regul} hinges on the estimate $\norm{(\cP_r f)'}_\infty \le C r^{(\theta - 1)/2}$. Let us compute $(\cP_r f)'(0)$ in closed form for the singular power drift $f(x) = \mathrm{sgn}(x)|x|^\theta$ ($\theta \in (0, 1)$, matching Figure~\ref{fig:reg-noise} when $\theta = 1/2$).
+
+\emph{Step 1: Differentiate the convolution kernel.} Since $\cP_r f(x) = \int_\R f(y)\,p_r(y - x)\,\dd y$ with $p_r(z) = (2\pi r)^{-1/2} e^{-z^2/(2r)}$ and $-\partial_x p_r(y - x) = \frac{y-x}{r} p_r(y - x)$, evaluating at $x = 0$ gives
+\[
+  (\cP_r f)'(0) = \int_\R \mathrm{sgn}(y)|y|^\theta\,\frac{y}{r}\,\frac{e^{-y^2/(2r)}}{\sqrt{2\pi r}}\,\dd y
+  = \frac{2}{r\sqrt{2\pi r}}\int_0^\infty y^{\theta + 1} e^{-y^2/(2r)}\,\dd y.
+\]
+
+\emph{Step 2: Reduce to the Gamma function.} Substitute $z = y^2/(2r)$, so $y = (2rz)^{1/2}$ and $y\,\dd y = r\,\dd z$:
+\[
+  (\cP_r f)'(0) = \frac{2}{\sqrt{2\pi r}}\int_0^\infty (2rz)^{\theta/2} e^{-z}\,\dd z
+  = \frac{2^{\theta/2}}{\sqrt{\pi}}\,\Gamma\!\left(1 + \frac{\theta}{2}\right) r^{(\theta - 1)/2}.
+\]
+
+\emph{Step 3: Inspect the $\theta = 1/2$ case.} Deterministically, $f'(0) = +\infty$, causing the Peano non-uniqueness funnel in Figure~\ref{fig:reg-noise}(a). After Brownian averaging over horizon $r > 0$, however, $(\cP_r f)'(0) = \frac{2^{1/4}}{\sqrt{\pi}}\Gamma\bigl(\frac{5}{4}\bigr)\,r^{-1/4} \approx 0.6081\,r^{-1/4}$, whose time integral $\int_0^{t-s} r^{-1/4}\,\dd r = \frac{4}{3}(t-s)^{3/4}$ is finite with norm exponent $q = \frac{3}{4} > \frac{1}{2}$---precisely what Theorem~\ref{th:regul} needs to contract two solutions together.
+\end{workedexample}
+
+\paragraph{Bridge to Chapter~\ref{ch:volterra}.}
+Semigroup smoothing \eqref{eq:cond-germ} broke the smoothness barrier while still relying heavily on the Markov property of $\bX$ and two-parameter additivity of $A_{s,t}$. When the driving process is defined by a singular memory convolution $\int_0^t K(t-s)\,\dd W_s$ with $K(u) \propto u^{H-1/2}$ ($H \ne 1/2$), both Markovianity and two-parameter additivity fail simultaneously. Chapter~\ref{ch:volterra} overcomes this second obstruction by lifting stochastic sewing to three-parameter Volterra germs $A_{s,r}^t$.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol1-hints}; selected solution outlines appear in Appendix~\ref{app:vol1-solutions}.}
+
+\begin{exercise}[Occupation-time formula and singular negative moments of Brownian motion]\label{ex:ch6-1}
+Let $W$ be a standard real Brownian motion started at $W_0 = 0$ with local time $L^a_t$.
+\begin{enumerate}
+  \item For $f(x) = |x|^{-\beta}$ with $\beta \in (0, 1)$, apply the occupation-time formula $\int_0^T f(W_s)\,\dd s = \int_\R f(a) L^a_T\,\dd a$ and take expectations to write
+\[
+  \Ex<Bigg>{\int_0^T |W_s|^{-\beta}\,\dd s} = \int_\R |a|^{-\beta}\,\ell(a, T)\,\dd a.
+\]
+  \item Alternatively, apply Fubini's theorem directly to $\int_0^T \Ex{|W_s|^{-\beta}}\,\dd s$ (substituting $u = z^2/2$ in the Gaussian integral) to prove that
+  \[
+    \Ex<Bigg>{\int_0^T |W_s|^{-\beta}\,\dd s} = \frac{2^{-\beta/2}}{\sqrt{\pi}\,(1 - \beta/2)}\,\Gamma\!\left(\frac{1 - \beta}{2}\right) T^{1 - \beta/2}.
+  \]
+  \item Verify that the integral diverges as $\beta \uparrow 1$, and evaluate the closed-form expectation for $\beta = 1/2$ in terms of $\Gamma(1/4)$ and $T^{3/4}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Exact threshold for $\alpha$-stable local time: Cauchy ($\alpha = 1$) vs.\ $\alpha = 3/2$]\label{ex:ch6-2}
+Let $X$ be a real symmetric $\alpha$-stable L\'evy process ($\alpha \in (0, 2]$) with density $p_r(x) = r^{-1/\alpha} p_1(x r^{-1/\alpha})$.
+\begin{enumerate}
+  \item For the Cauchy process ($\alpha = 1$, $p_r(x) = \frac{r}{\pi(r^2 + x^2)}$), compute $\sup_x p_r(x)$ and identify $\gamma$ in \eqref{eq:gammadens}. Show directly that the formal second moment $2\iint_{0 \le s < t \le T} \rho_s(0)\,p_{t-s}(0)\,\dd s\,\dd t$ diverges logarithmically (assuming $\rho_s(0) \ge c > 0$).
+  \item Now take $\alpha = 3/2$. Determine $\gamma$ in Theorem~\ref{th:local}, the sewing norm exponent $q = 1 - \gamma/2$, and the $L^2$ convergence rate $|\cS|^{(1-\gamma)/2}$ of the Riemann sewing sums for $L^a_T$.
+  \item Compute how many uniform steps $n$ are required to halve the guaranteed worst-case $L^2$ sewing error bound when $\alpha = 3/2$ versus Brownian motion ($\alpha = 2$).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Skorokhod reflection lemma and $\Ex{L^0_t} = \sqrt{2t/\pi}$ from Tanaka's formula]\label{ex:ch6-3}
+Let $W$ be a standard real Brownian motion started at $W_0 = 0$ with local time $L^0_t$ at $0$.
+\begin{enumerate}
+  \item \emph{Skorokhod reflection lemma:} Given any continuous function $x : [0, T] \to \R$ with $x(0) \ge 0$, define $k(t) \defeq \sup_{0 \le s \le t} (-x(s))^+$ and $z(t) \defeq x(t) + k(t)$. Verify that $(z, k)$ satisfies: (i)~$z(t) \ge 0$ for all $t \in [0, T]$; (ii)~$k$ is continuous and non-decreasing with $k(0) = 0$; and (iii)~$k$ increases only on $\{t : z(t) = 0\}$ (i.e., $\int_0^T \one_{\{z(t) > 0\}}\,\dd k(t) = 0$). Show moreover that $(z, k)$ is the unique continuous pair with properties~(i)--(iii).
+  \item Apply Tanaka's formula (Proposition~\ref{prop:tanaka}) at $a = 0$ to write $|W_t| = \widetilde{W}_t + L^0_t$, where $\widetilde{W}_t \defeq \int_0^t \mathrm{sgn}(W_s)\,\dd W_s$. Using Paul L\'evy's characterization (Exercise~\ref{ex:ch3-1}), verify that $\widetilde{W}$ is a standard Brownian motion, and apply~(a) pathwise to deduce L\'evy's identity
+  \[
+    (|W_t|,\, L^0_t)_{t \ge 0}
+    = \Biggl(\widetilde{W}_t + \sup_{0 \le s \le t}(-\widetilde{W}_s),\; \sup_{0 \le s \le t}(-\widetilde{W}_s)\Biggr)_{t \ge 0}
+    \stackrel{d}{=} \bigl(\overline{W}_t - W_t,\, \overline{W}_t\bigr)_{t \ge 0},
+  \]
+  where $\overline{W}_t \defeq \sup_{0 \le s \le t} W_s$.
+  \item Taking expectations in Tanaka's formula (using $\Ex{\widetilde{W}_t} = 0$), prove that $\Ex{L^0_t} = \Ex{|W_t|} = \sqrt{2t/\pi}$ and confirm that this matches $\ell(0, t)$ from Worked Example~\ref{wex:ch6-lt-germ}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Heat-kernel gradient bounds and the $\alpha$-stable uniqueness threshold]\label{ex:ch6-4}
+Let $f : \R \to \R$ be bounded and $\theta$-H\"older ($\theta \in (0, 1]$) with seminorm $[f]_\theta = \sup_{x \ne y} |f(y) - f(x)|/|y - x|^\theta$, and let $\cP_r f(x) = \int_\R f(x + y)\,p_r(y)\,\dd y$ be the Brownian heat semigroup.
+\begin{enumerate}
+  \item Using $\int_\R p_r'(y)\,\dd y = 0$ to write $(\cP_r f)'(x) = -\int_\R (f(x+y) - f(x))\,p_r'(y)\,\dd y$, prove the sharp scaling bound
+  \[
+    \norm{(\cP_r f)'}_\infty \le [f]_\theta \int_\R |y|^\theta |p_r'(y)|\,\dd y = C_\theta [f]_\theta\,r^{(\theta - 1)/2},
+  \]
+  and compute the constant $C_\theta$ explicitly in terms of $\Gamma(1 + \theta/2)$.
+  \item Show similarly (using $\int_\R p_r''(y)\,\dd y = 0$) that $\norm{(\cP_r f)''}_\infty \le C'_\theta [f]_\theta\,r^{(\theta - 2)/2}$.
+  \item Now suppose $\bW$ in Theorem~\ref{th:regul} is replaced by a symmetric $\alpha$-stable process ($1 < \alpha < 2$), whose semigroup satisfies $\norm{\nabla^k \cP_r \mathbf{f}}_\infty \le C r^{(\theta - k)/\alpha}$. Repeat the two exponent checks in the proof of Theorem~\ref{th:regul} ($q = 1 + (\theta - 1)/\alpha > 1/2$ and integrability of $r^{(\theta - 2)/\alpha}$ at $r = 0$) to prove that the sewing contraction holds whenever $\theta > 2 - \alpha$.
+\end{enumerate}
+\end{exercise}
+
+\enlargethispage{2\baselineskip}
+\vspace{-4pt}
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+The results of this chapter are classical; the sewing proofs follow \cite{le20} (adapted to $L^2$), and \cite{butkovsky21} apply the same method to Euler convergence rates for H\"older drifts. Existence and continuity of $\alpha$-stable local times ($\alpha > 1$) go back to \cite{boylan64}; the 1D weak It\^o formula in \cite{fps95} holds under weaker assumptions than Theorem~\ref{th:weakito}. Regularization by Brownian noise was discovered by \cite{zvonkin74} and extended to bounded measurable drifts by \cite{veretennikov81} and to $\alpha$-stable noise by \cite{priola12}.\looseness=-1

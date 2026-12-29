@@ -1,0 +1,132 @@
+% =========================================================================
+% Unified Disambiguated Notation — Functional Methods in Stochastic Calculus
+% Five Visual Type Rules:
+%   1. French physics style:
+%      Scalars -> italic (x, r, \sigma, X_t, W_t)
+%      Vectors -> bold italic (\bm{x}, \bm{X}_t, \bm{W}_t, \bm{b}(\tau))
+%      Matrices -> upright bold (\mathbf{A}, \mathbf{C}, \mathbf{I}, \mathbf{\Sigma})
+%   2. Time dependence: subscript (_t) = stochastic; parentheses ((t), (\tau)) = deterministic
+%      Single market exception: P(t, T) denotes the zero-coupon bond price at t for maturity T
+%   3. Operators & functionals: calligraphic (\cL, \cP_t, \cR_q, \cH, \cE_q^\pm)
+%      or upright (\EE, \PP, \QQ); plain \cL when M \equiv 1, \cL^M with weighting M
+%   4. Standard dual variables: \zeta / \bz (space transform), q > 0 (resolvent Laplace,
+%      exponential clock e_q), \vartheta (additive functional); q_{ij} for Markov rates
+%   5. Standard sewing germ A_{s,t} (Lê / Friz-Hairer); Brownian motion W_t / \bW_t
+% =========================================================================
+
+% Probability operators (upright, never blackboard bold)
+\newcommand{\EE}{\mathrm{E}}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\QQ}{\mathrm{Q}}
+% Optional size in angle brackets sizes both delimiters: \Ex[_s]<bigg>{X}
+\NewDocumentCommand{\Ex}{O{} d<> m}{\EE#1\IfValueTF{#2}{\csname #2l\endcsname[#3\csname #2r\endcsname]}{[#3]}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Corr}{\operatorname{Corr}}
+
+% Number sets and standard calculus
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Cplus}{\mathbb{C}_+}
+\newcommand{\Cminus}{\mathbb{C}_-}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\one}{\chi}
+\NewDocumentCommand{\norm}{d<> m}{\IfValueTF{#1}{\csname #1l\endcsname\lVert #2\csname #1r\endcsname\rVert}{\lVert #2\rVert}}
+\newcommand{\bignorm}[1]{\bigl\lVert #1\bigr\rVert}
+\newcommand{\Bignorm}[1]{\Bigl\lVert #1\Bigr\rVert}
+\NewDocumentCommand{\abs}{d<> m}{\IfValueTF{#1}{\csname #1l\endcsname\lvert #2\csname #1r\endcsname\rvert}{\lvert #2\rvert}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\NC}{\mathrm{NC}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\boxplusfree}{\boxplus}
+\newcommand{\boxtimesfree}{\boxtimes}
+\newcommand{\Lp}{L^{\infty-}}
+\DeclareMathOperator*{\prodo}{\overrightarrow{\prod}}
+
+% Calligraphic operators, spaces, and reserved contours
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}   % Schrodinger operator (never plain H)
+\newcommand{\cL}{\mathcal{L}}   % Markov generator
+\newcommand{\cM}{\mathcal{M}}   % Tracial von Neumann algebra
+\newcommand{\cP}{\mathcal{P}}   % Transition semigroup ONLY
+\newcommand{\cR}{\mathcal{R}}   % Resolvent operator
+\newcommand{\cS}{\mathcal{S}}   % Partition
+\newcommand{\cX}{\mathcal{X}}   % Integrator process class
+
+% Disambiguated semantic macros
+\newcommand{\germ}{A}                        % Two-parameter sewing germ (standard Lê / Friz-Hairer)
+\newcommand{\Talbot}{\mathcal{C}_{\mathrm{T}}} % Fixed Talbot contour (frees Gamma)
+\newcommand{\VSprim}{\mathscr{P}}            % Voiculescu-Stieltjes primitives (distinct from filtration \cF)
+\newcommand{\Tper}{T_{\mathrm{per}}}        % Fourier aliasing period (frees \Lambda)
+\newcommand{\Texp}{T^{\mathrm{exp}}}        % Exponential clock (frees e_q)
+\newcommand{\bbar}{b_{\mathrm{bar}}}        % Barrier level (frees H)
+\newcommand{\Nsig}{N_{\mathrm{sig}}}        % Signature truncation level (frees L)
+\newcommand{\sigX}{\mathbb{X}}              % Stratonovich path signature
+\newcommand{\sigW}{\mathbb{W}}              % Augmented Brownian signature
+\newcommand{\shuf}{\mathbin{\sqcup\mkern-3.2mu\sqcup}}
+
+% French physics style:
+%   Vectors  -> bold italic (\bm)
+%   Matrices -> upright bold (\mathbf)
+\newcommand{\bX}{\bm{X}}
+\newcommand{\bY}{\bm{Y}}
+\newcommand{\bW}{\bm{W}}         % Multidimensional Brownian motion
+\newcommand{\bB}{\mathbf{B}}     % Matrix coefficient in Kronecker / Thiele systems
+\newcommand{\bM}{\mathbf{M}}     % Matrix process / multiplicative matrix
+\newcommand{\bU}{\mathbf{U}}
+\newcommand{\bV}{\mathbf{V}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bK}{\mathbf{K}}
+\newcommand{\bL}{\mathbf{L}}     % Matrix representation of generator \cL^M
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bT}{\mathbf{T}}     % Legacy alias kept for compatibility
+\newcommand{\bG}{\mathbf{G}}     % GUE random matrix
+\newcommand{\bSigma}{\mathbf{\Sigma}}
+\newcommand{\bLambda}{\mathbf{\Lambda}}
+\newcommand{\bx}{\bm{x}}
+\newcommand{\by}{\bm{y}}
+\newcommand{\bz}{\bm{z}}
+\newcommand{\ba}{\bm{a}}
+\newcommand{\bb}{\bm{b}}
+\newcommand{\bc}{\bm{c}}
+\newcommand{\bd}{\bm{d}}
+\newcommand{\be}{\bm{e}}
+\newcommand{\bg}{\bm{g}}
+\newcommand{\bh}{\bm{h}}
+\newcommand{\bl}{\boldsymbol{\ell}}
+\newcommand{\bu}{\bm{u}}
+\newcommand{\bv}{\bm{v}}
+\newcommand{\bw}{\bm{w}}
+\newcommand{\bzero}{\mathbf{0}}
+\newcommand{\bbeta}{\boldsymbol{\beta}}
+\newcommand{\bkappa}{\boldsymbol{\kappa}}
+\newcommand{\bvarphi}{\boldsymbol{\varphi}}
+\newcommand{\bphi}{\boldsymbol{\varphi}}
+\newcommand{\bpsi}{\boldsymbol{\psi}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
+\newcommand{\bzeta}{\boldsymbol{\zeta}}
+\newcommand{\bell}{\boldsymbol{\ell}}
+\newcommand{\btheta}{\boldsymbol{\theta}}
+\newcommand{\dX}{\dd\bX}
+
+% Shared title block helper
+\newcommand{\SeriesTitle}{Functional Methods in Stochastic Calculus}
+\newcommand{\AuthorName}{Adrien Portier}
+\newcommand{\AuthorEmail}{portier.adrien@outlook.com}
+\newcommand{\SeriesDate}{December 2026}

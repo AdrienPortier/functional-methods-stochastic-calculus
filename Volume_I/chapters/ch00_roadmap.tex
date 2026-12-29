@@ -1,0 +1,74 @@
+\chapter*{Conceptual Map and Classical Dictionary}
+\addcontentsline{toc}{chapter}{Conceptual Map and Classical Dictionary}
+\markboth{Conceptual Map and Classical Dictionary}{Conceptual Map and Classical Dictionary}
+
+This short orientation chapter serves two purposes: it places Volume~I inside the three-volume obstruction ladder of the series, and it translates every functional primitive into the standard vocabulary of classical It\^o, L\'evy, and Markov calculus.
+
+\section*{The Three-Volume Obstruction Ladder}
+
+Each stage of the trilogy retains the core machinery of the preceding stage and lifts exactly the hypothesis broken by a new mathematical obstruction (Figure~\ref{fig:obstruction-ladder}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  stage/.style={draw=covernavy, line width=0.75pt, sharp corners, fill=diagtint, text width=12.4cm, inner xsep=6pt, inner ysep=5pt, align=left},
+  obst/.style={font=\scriptsize\itshape, text=diagrust, text width=11.3cm, align=left}]
+
+  \node[stage, fill=covernavy!8] (s1) at (0, 0) {%
+    \textbf{Volume~I, Part~I (Ch.~\ref{ch:sewing}--\ref{ch:sdes}): Local-to-Global Smooth Markovian Calculus}\\
+    \scriptsize Primitives: two-parameter germs $A_{s,t}$, increment functional $\Lambda_s[g]$, nonlinear integral $\int g_s(\dX_s)$, multiplicative products $\prodo$, weighted generator $\cL^M$, nonlinear SDEs, and weighted Feynman--Kac.};
+
+  \node[stage, fill=diagteal!8, draw=diagteal] (s2) at (0, -2.35) {%
+    \textbf{Volume~I, Part~II (Ch.~\ref{ch:singular}--\ref{ch:signatures}): Beyond Smoothness and Markovianity}\\
+    \scriptsize Lifts: semigroup-smoothed germs $\int_0^{t-s}\cP_r f(\bX_s)\,\dd r$ (local times, regularization by noise), three-parameter Volterra germs $A_{s,r}^t$ (fractional memory), and tensor-algebra signatures $\sigX_{s,t} \in T((\R^{d+1}))$.};
+
+  \node[stage, fill=volIIgreen!7, draw=volIIgreen] (s3) at (0, -4.70) {%
+    \textbf{Volume~II: Operators, Duality, and Nonlinear Analysis}\\
+    \scriptsize Lifts: operator duality, resolvents $\cR_q$, Wiener--Hopf factorization, and Sturm--Liouville spectra; Malliavin calculus $(D,\delta)$, large deviations, HJB/QVI control, BSDEs, and McKean--Vlasov mean fields.};
+
+  \node[stage, fill=volIIIburg!7, draw=volIIIburg] (s4) at (0, -7.05) {%
+    \textbf{Volume~III: Noncommutative Calculus and Random Matrices}\\
+    \scriptsize Lifts: Hilbert sewing in $L^2(\cM,\tau)$, multilinear free increment functionals $\Lambda^n$, free It\^o calculus, Biane--Speicher integration, Cauchy transforms, and $N \to \infty$ spectral laws.};
+
+  \draw[->, thick, diagrust] ([xshift=6mm]s1.south west) -- node[midway, right=4pt, obst] {Obstruction 1: singular integrands ($f = \delta_a, C^\beta$), rough kernels $K(t-s)$, full path dependence} ([xshift=6mm]s2.north west);
+  \draw[->, thick, diagrust] ([xshift=6mm]s2.south west) -- node[midway, right=4pt, obst] {Obstruction 2: explicit boundary/spectral laws, pathwise sensitivities, nonlinear feedback \& control} ([xshift=6mm]s3.north west);
+  \draw[->, thick, diagrust] ([xshift=6mm]s3.south west) -- node[midway, right=4pt, obst] {Obstruction 3: noncommuting operator increments ($XY \ne YX$) and high-dimensional matrix spectra} ([xshift=6mm]s4.north west);
+\end{tikzpicture}
+\caption{The three-volume obstruction ladder. Every lift preserves the core Hilbert-space sewing mechanism of Chapter~\ref{ch:sewing} while generalizing the germ, the state space, or the underlying algebra.}
+\label{fig:obstruction-ladder}
+\end{figure}
+
+\section*{One-to-One Dictionary to Classical Stochastic Calculus}
+
+A reader familiar with Revuz--Yor, Protter, Le~Gall, Sato, or Friz--Hairer does not need to relearn stochastic calculus. Table~\ref{tab:ch0-dictionary} records the exact point-by-point correspondence between our functional objects and their classical expressions.
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{Exact correspondence between Volume~I functional primitives and classical stochastic calculus.}
+\label{tab:ch0-dictionary}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{5.1cm}@{}}
+\toprule
+Functional object & Classical counterpart & Exact reduction / identity \\
+\midrule
+Sewing germ $A_{s,t}$ and defect $\delta A_{s,u,t}$ & Riemann, It\^o, and Stratonovich approximating sums & $A_{s,t} = H_s(X_t - X_s)$ sews to $\int_0^t H_s\,\dd X_s$; $A_{s,t} = (X_t - X_s)^2$ sews to $[X,X]_t$ \\
+Increment functional $\Lambda_s[g]$ & Characteristics $(\bb_s, \bC_s, \nu_s)$ and L\'evy--Khintchine exponent & $\Lambda[e^{\mathrm{i}\bxi\cdot(\cdot)} - 1] = \psi(\bxi)$ for L\'evy processes; $\Lambda_s[g]$ gives the instantaneous drift rate \\
+Nonlinear integral $\int_0^T g_s(\dX_s)$ & It\^o integral, quadratic covariation, Poisson random measure & $g_s(\by) = \bm{H}_s\cdot\by \Rightarrow \int \bm{H}_s\cdot\dX_s$; $g(\by) = \by\by^\top \Rightarrow [\bX,\bX]_T$; $g = \one_B \Rightarrow \int_0^T\!\int_B N(\dd s,\dd\by)$ \\
+Increment choice $g_s(x)$ in Ch.~\ref{ch:calculus} & It\^o, Stratonovich, backward, and Marcus integrals & Left $f(X_s)x$, midpoint $\frac{1}{2}(f(X_s)+f(X_s+x))x$, right $f(X_s+x)x$, chord integral $F(X_s+x)-F(X_s)$ \\
+Ordered product $\prodo_{s\le t}(\bI + \bg_s(\dX_s))$ & Dol\'eans-Dade exponential $\cE(X)$ and linear matrix SDEs & $\prodo(1 + \dd X_s) = \cE(X)_t$; tensor powers $\bM_T^{\otimes p}$ close moment ODEs via $e^{T\Lambda[(\bI+\bg)^{\otimes p}-\bI^{\otimes p}]}$ \\
+Weighted generator $\cL^M$ & Classical generator $\cL$, killing potential $k$, and Girsanov theorem & $\cL^1 = \cL$ when $M \equiv 1$; $\cL^M f = \cL f - kf$ when $m \equiv 1$; $\dd\QQ/\dd\PP = M_T$ maps $\Lambda_s[g] \mapsto \Lambda_s[m_s g]$ \\
+Semigroup germ $\int_0^{t-s}\cP_r f(\bX_s)\,\dd r$ & Local time $L^a_t$, Tanaka's formula, Zvonkin/Krylov smoothing & $f = \delta_a$ yields $L^a_t$; $f = \Delta \varphi$ yields weak It\^o; $\cP_r \mathbf{f}$ restores uniqueness for $C^\theta$ drifts \\
+Volterra germ $A_{s,r}^t$ & Fractional stochastic convolution $\int_0^t K(t-s)\,Y_s\,\dd W_s$ & $K(t) = t^{H-1/2}/\Gamma(H+1/2)$ gives Riemann--Liouville fBM $W^H_t$ ($H = 1/2$ recovers $W_t$) \\
+Path signature $\sigX_{s,t}$ & Iterated Stratonovich / Marcus integrals in $T((\R^{d+1}))$ & Chen: $\sigX_{s,t} = \sigX_{s,u}\otimes\sigX_{u,t}$; shuffle linearizes polynomials; Fawcett: $\Ex{\sigX_{0,T}} = \exp_\otimes[T\Lambda[\exp_\otimes[\widehat{\by}]-\be_\emptyset]]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Guide to the Eight Chapters of Volume~I}
+
+\paragraph{Part~I: Local-to-Global Stochastic Calculus (Chapters~\ref{ch:sewing}--\ref{ch:sdes}).}
+Chapter~\ref{ch:sewing} establishes the Hilbert-space stochastic sewing theorem in $L^2$: any adapted two-parameter germ $A_{s,t}$ whose additive defect $\delta A_{s,u,t}$ has predictable size $O((t-s)^p)$ with $p > 1$ and norm $O((t-s)^q)$ with $q > 1/2$ assembles into a unique adapted process $\cA_t$, together with explicit Riemann-sum convergence rates, compensator extraction, and an abstract $L^2$-isometry. Chapter~\ref{ch:integral} applies this engine to germs $A_{s,t} = g_s(\bX_t - \bX_s)$: the L\'evy--Khintchine representation of the increment functional $\Lambda_s[g]$ constructs the nonlinear integral $\int_0^T g_s(\dX_s)$, computes its mean and variance from $\Lambda_s[g]$ and $\Lambda_s[g^2]$ alone, and proves its canonical decomposition into linear, diffusive, and jump parts. Chapter~\ref{ch:calculus} shows that the entire operational calculus---It\^o's formula with jumps, integration by parts, quadratic covariation, and the exact conversions between It\^o, Stratonovich, backward, and Marcus integrals---follows from one composition rule for increment functions. Chapter~\ref{ch:mult} replaces sums by time-ordered matrix products $\prodo_{s\le t}(\bI + \bg_s(\dX_s))$, yielding exact tensor-moment ODEs, Girsanov's theorem in one line ($\Lambda^m[g] = \Lambda[mg]$), and the weighted generator $\cL^M$. Chapter~\ref{ch:sdes} closes Part~I by constructing strong solutions to nonlinear SDEs $\dd\bY = \bg(\bY, \dX)$, interpreting changes of variables as flow conjugation, and establishing the weighted Feynman--Kac theorem together with the exact role of uniform integrability.
+
+\paragraph{Part~II: Beyond Smoothness and Markovianity (Chapters~\ref{ch:singular}--\ref{ch:signatures}).}
+Part~II relaxes the two structural assumptions of Part~I. First, Chapter~\ref{ch:singular} confronts non-smooth integrands and singular drifts: replacing $f(\bX_s)(t-s)$ by the semigroup-smoothed germ $A_{s,t} = \int_0^{t-s}\cP_r f(\bX_s)\,\dd r$ constructs occupation measures and $\alpha$-stable local times (recovering the sharp threshold $\alpha > 1$), proves Tanaka's formula and weak $C^{1,\theta}$ It\^o calculus, and establishes regularization by Brownian noise for H\"older drifts. Second, Chapter~\ref{ch:volterra} breaks Markovianity and two-parameter additivity: singular convolution kernels $K(t-s) \propto (t-s)^{H-1/2}$ require three-parameter Volterra germs $A_{s,r}^t$, yielding the Volterra stochastic sewing lemma, exact covariance and H\"older regularity of Riemann--Liouville fractional Brownian motion $W^H$, and its Laplace--Bernstein Markovian lift. Finally, Chapter~\ref{ch:signatures} addresses functionals depending on the entire trajectory by lifting Chapter~\ref{ch:mult}'s multiplicative sewing from finite matrices to the extended tensor algebra $T((\R^{d+1}))$, deriving Chen's identity, shuffle linearization, universal approximation on path space, and Fawcett's expected signature directly from $\Lambda$.

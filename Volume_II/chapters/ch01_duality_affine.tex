@@ -1,0 +1,389 @@
+\chapter{Operator Duality, Affine Invariance, and Regime Switching}\label{ch:v2-duality}
+\chaptermark{Operator Duality and Affine Invariance}
+
+\paragraph{Obstruction and guiding idea.}
+By the weighted Feynman--Kac theorem of Volume~I, computing a discounted or measure-changed expectation $\Ex[_{\bx}]{M_T f(\bX_T)}$ reduces to solving the backward evolution equation $\partial_\tau u = \cL^M u$ on $\R^d$ with initial datum $u(0, \bx) = f(\bx)$. Directly solving this partial integro-differential equation (PIDE) is an infinite-dimensional problem: at every time $\tau$, one must track the entire spatial function $u(\tau, \cdot)$. The guiding idea of \emph{operator duality} is algebraic invariance. Whenever $\cL^M$ maps a finite-parameter family of test functions $H(\bx, \ba)$ or a finite basis $\bm{p}(\bx) = (p_1(\bx), \dots, p_n(\bx))^\top$ into itself, the spatial action of $\cL^M$ transfers cleanly onto the parameters, collapsing the infinite-dimensional PIDE onto a low-dimensional ordinary differential equation $\dot{\bb} = \bbeta(\bb)$, a linear regime ODE $\dot{\bv} = \bA(\bb)\bv$, or a matrix exponential $\exp[T\bL]$.
+
+\section{Warm-Up: One-Dimensional OU Duality and Two-Regime Switching}\label{sec:v2-ch1-warmup}
+
+Before stating the general theorem, we inspect two elementary reductions where spatial differentiation vanishes into a scalar or $2\times 2$ ODE.
+
+\paragraph{One-dimensional Ornstein--Uhlenbeck exponential closure.}
+Let $X_t$ solve $\dd X_t = \kappa(\theta - X_t)\,\dd t + \sigma\,\dd W_t$ ($\kappa, \sigma > 0$, $M \equiv 1$), with unweighted generator $\cL f(x) = \kappa(\theta - x)f'(x) + \frac{1}{2}\sigma^2 f''(x)$. Acting on the exponential kernel $H(x, b) \defeq e^{b x}$ gives
+\[
+  \cL_x e^{b x}
+  = \biggl(\kappa(\theta - x)b + \frac{1}{2}\sigma^2 b^2\biggr)e^{b x}
+  = (-\kappa b)\,\partial_b e^{b x} + \biggl(\kappa\theta b + \frac{1}{2}\sigma^2 b^2\biggr)e^{b x}.
+\]
+Because the state variable $x$ enters only through $\partial_b H = x H$, setting $u(\tau, x) = e^{A(\tau) + b(\tau) x}$ converts $\partial_\tau u = \cL u$ into two scalar ODEs: $\dot{b} = -\kappa b$ (so $b(\tau) = a e^{-\kappa\tau}$) and $\dot{A} = \kappa\theta b + \frac{1}{2}\sigma^2 b^2$. Integrating from $0$ to $T$ yields the exact moment generating function $\Ex[_x]{e^{a X_T}} = \exp\!\left[a\bigl(\theta + (x - \theta)e^{-\kappa T}\bigr) + \frac{\sigma^2 a^2}{4\kappa}(1 - e^{-2\kappa T})\right]$ without solving any PDE.
+
+\paragraph{Two-regime exponential transform.}
+Now couple a continuous process to a two-state continuous-time Markov chain (CTMC) $Z_t \in \{1, 2\}$ switching $1 \to 2$ at rate $q_{12} > 0$ and $2 \to 1$ at rate $q_{21} > 0$. Let $X_t$ evolve with drift $-\frac{1}{2}\sigma_i^2$ and volatility $\sigma_i$ in regime $Z_t = i$ ($X_0 = 0$), and seek $\Phi_i(\zeta) \defeq \Ex[_{0,i}]{e^{\zeta X_T}}$ ($\zeta \in \C$). Over $\dd t$, either $Z$ stays in regime $i$ (multiplying $e^{\zeta X}$ on average by $1 + \frac{1}{2}\sigma_i^2(\zeta^2 - \zeta)\,\dd t$) or it switches to $j \ne i$ with probability $q_{ij}\,\dd t$. Therefore
+\begin{equation}\label{eq:v2-two-reg}
+  \begin{pmatrix} \Phi_1(\zeta) \\ \Phi_2(\zeta) \end{pmatrix}
+  = \exp\!\left[T \begin{pmatrix} \frac{1}{2}\sigma_1^2(\zeta^2 - \zeta) - q_{12} & q_{12} \\ q_{21} & \frac{1}{2}\sigma_2^2(\zeta^2 - \zeta) - q_{21} \end{pmatrix}\right]
+  \begin{pmatrix} 1 \\ 1 \end{pmatrix}.
+\end{equation}
+For any $2\times 2$ matrix $\bA$, setting $m_{\bA} \defeq \frac{1}{2}\tr\bA$ and $\delta_{\bA}^2 \defeq \frac{1}{4}(A_{11}-A_{22})^2 + A_{12}A_{21}$ gives the closed-form exponential
+\begin{equation}\label{eq:v2-exp2x2}
+  \exp[T\bA] = e^{m_{\bA}T}\biggl(\cosh(\delta_{\bA}T)\,\bI + \frac{\sinh(\delta_{\bA}T)}{\delta_{\bA}}(\bA - m_{\bA}\bI)\biggr).
+\end{equation}
+
+\begin{workedexample}{Evaluating the $2\times 2$ Regime Exponential Explicitly}\label{wex:v2ch1-2reg}
+Take $\sigma_1 = 0.15$, $\sigma_2 = 0.35$, $q_{12} = 0.5$, $q_{21} = 1.5$, $T = 1$, and $\zeta = 2$. Since $\frac{1}{2}\sigma_i^2(\zeta^2 - \zeta) = \sigma_i^2$, we have $\sigma_1^2 = 0.0225$, $\sigma_2^2 = 0.1225$, and
+\[
+  \bA = \begin{pmatrix} -0.4775 & 0.5000 \\ 1.5000 & -1.3775 \end{pmatrix},
+  \qquad m_{\bA} = -0.9275,
+  \qquad \delta_{\bA} = \sqrt{0.45^2 + 0.75} = 0.97596.
+\]
+Since $(\bA - m_{\bA}\bI)(1, 1)^\top = (0.95, 1.05)^\top$, formula \eqref{eq:v2-exp2x2} gives $\Phi_1(2) = 1.03768$ and $\Phi_2(2) = 1.08382$. Notice that $\Phi_1(2) = 1.03768 > e^{\sigma_1^2} = 1.02276$: switching into the higher-variance state inflates the second exponential moment even when starting in regime~$1$.
+\end{workedexample}
+
+\section{General Operator Duality: Parameter ODEs and Matrix Closure}\label{sec:v2-ch1-dual}
+
+We now formalize both reduction mechanisms for any locally regular weighted Markov triple $(\bX, k, m)$ on $\R^d$ with weighted generator $\cL^M f(\bx) = \Lambda_{\bx}[m(\bx, \cdot)f(\bx + \cdot) - f(\bx)] - k(\bx)f(\bx)$.
+
+\begin{theorem}[Operator duality: parameter ODE and matrix exponential]\label{th:v2-dual}
+Let $(\bX, k, m)$ be locally regular Markov data on $\R^d$ with weighted operator $\cL^M$.
+\begin{enumerate}
+  \item \emph{Parameter ODE.} Let $H(\bx, \ba)$ be $C^3$ in $\bx$ and analytic in $\ba$ on an open subset of $\C^p$. Suppose there exist functions $\bbeta : \C^p \to \C^p$ and $\gamma : \C^p \to \C$, independent of $\bx$, such that the intertwining identity
+  \begin{equation}\label{eq:v2-flow}
+    \cL^M_{\bx} H(\bx, \ba) = \bbeta(\ba) \cdot \nabla_{\ba} H(\bx, \ba) + \gamma(\ba)\,H(\bx, \ba)
+  \end{equation}
+  holds. Let $(\ba_t)_{0 \le t \le T}$ solve $\dot{\ba}_t = \bbeta(\ba_t)$ with $\ba_0 = \ba$. Then
+  \[
+    \Ex[_{\bx}]{M_T H(\bX_T, \ba)} = \exp\!\left[\int_0^T \gamma(\ba_t)\,\dd t\right]\,H(\bx, \ba_T).
+  \]
+  \item \emph{Matrix exponential.} Let $\bm{p} = (p_1, \dots, p_n)^\top$ be a vector of $C^3$ functions invariant under $\cL^M$, meaning there exists a constant $n\times n$ matrix $\bL$ such that $\cL^M \bm{p} = \bL \bm{p}$. Then
+  \[
+    \Ex[_{\bx}]{M_T \bm{p}(\bX_T)} = \exp[T\bL]\,\bm{p}(\bx).
+  \]
+\end{enumerate}
+In both assertions, we assume that the candidate $u(\tau, \bx)$ satisfies the uniform integrability hypothesis of weighted Feynman--Kac: the local martingale $s \mapsto M_s u(T - s, \bX_s)$ is a true martingale on $[0, T]$.
+\end{theorem}
+
+\begin{proof}
+In~(i), define $u(\tau, \bx) \defeq c(\tau) H(\bx, \ba_\tau)$ with $c(\tau) \defeq \exp\!\left[\int_0^\tau \gamma(\ba_s)\,\dd s\right]$. Differentiating in $\tau$ yields $\partial_\tau u = c(\tau)\bigl(\gamma(\ba_\tau) H + \bbeta(\ba_\tau)\cdot\nabla_{\ba} H\bigr)(\bx, \ba_\tau) = \cL^M_{\bx} u$ by \eqref{eq:v2-flow}, with $u(0, \bx) = H(\bx, \ba)$. In~(ii), $u(\tau, \bx) \defeq \exp[\tau\bL]\bm{p}(\bx)$ satisfies $\partial_\tau u = \bL u = \cL^M u$ with $u(0, \bx) = \bm{p}(\bx)$. Applying weighted Feynman--Kac (Volume~I, Chapter~5) to the true martingale $M_s u(T - s, \bX_s)$ finishes both proofs.
+\end{proof}
+
+\paragraph{Role of the hypotheses.}
+Two hypotheses in Theorem~\ref{th:v2-dual} are essential. First, $\bbeta(\ba)$ and $\gamma(\ba)$ must be strictly \emph{independent of $\bx$}: any residual spatial dependence prevents $\ba_t$ from closing autonomously. Second, uniform integrability (the true-martingale condition) cannot be dropped: Riccati ODEs can blow up in finite time, and even when $\ba_t$ exists on $[0, T]$, strict local martingales can produce strictly smaller expectations than $u(T, \bx)$; Proposition~\ref{prop:v2-nonexp} gives a verifiable entropy criterion ruling out explosion.
+
+\paragraph{Exponential and Gaussian kernels.}
+For the exponential kernel $H(\bx, \ba) = e^{\ba \cdot \bx}$, $\nabla_{\ba} H = \bx H$, so
+\begin{equation}\label{eq:v2-symbol}
+  \cL^M_{\bx} e^{\ba \cdot \bx} = \Bigl(\Lambda_{\bx}\bigl[m(\bx, \cdot)e^{\ba \cdot \by} - 1\bigr] - k(\bx)\Bigr) e^{\ba \cdot \bx}.
+\end{equation}
+Condition \eqref{eq:v2-flow} holds if and only if the \emph{weighted symbol} is affine in $\bx$:
+\begin{equation}\label{eq:v2-affine-symbol}
+  \Lambda_{\bx}\bigl[m(\bx, \cdot)e^{\ba \cdot \by} - 1\bigr] - k(\bx) = \bbeta(\ba) \cdot \bx + \gamma(\ba).
+\end{equation}
+Duality is not restricted to linear exponentials: quadratic killing potentials pair naturally with the Gaussian kernel $H(x, a) = e^{-a x^2}$.
+
+\begin{example}[Gaussian kernel and the Cameron--Martin formula]\label{ex:v2-cm}
+Let $W$ be a real Brownian motion started at $x$ with quadratic killing $M_T = \exp\!\left[-\frac{1}{2}q^2 \int_0^T W_s^2\,\dd s\right]$ ($q > 0$, $k(x) = \frac{1}{2}q^2 x^2$, $m \equiv 1$). On $H(x, a) = e^{-a x^2}$ we have $\partial_a H = -x^2 H$ and $\partial_{xx} H = (4a^2 x^2 - 2a)H$, hence
+\[
+  \cL^M_x H = \bigl(2a^2 x^2 - a - \tfrac{1}{2}q^2 x^2\bigr)H
+  = \bigl(\tfrac{1}{2}q^2 - 2a^2\bigr)\partial_a H - a H,
+\]
+matching \eqref{eq:v2-flow} with $\beta(a) = \frac{1}{2}q^2 - 2a^2$ and $\gamma(a) = -a$. Separating variables in $\dot{a}_t = \frac{1}{2}(q^2 - 4a_t^2)$ from $a_0 = 0$ gives $a_t = \frac{q}{2}\tanh(qt)$, and integrating $\gamma(a_t) = -\frac{q}{2}\tanh(qt)$ gives $-\frac{1}{2}\ln\cosh(qT)$. Because $0 < M_s e^{-a_{T-s} W_s^2} \le 1$, uniform integrability is automatic, yielding the Cameron--Martin formula \citep{cameron45}:
+\begin{equation}\label{eq:v2-CM}
+  \Ex[_x]<Bigg>{\exp\!\left[-\frac{1}{2}q^2\int_0^T W_s^2\,\dd s\right]}
+  = \frac{1}{\sqrt{\cosh(qT)}}\exp\!\left[-\frac{1}{2}q x^2 \tanh(qT)\right].
+\end{equation}
+Differentiating at $q = 0$ (for $x = 0$) yields the exact moments of $I_T = \int_0^T W_s^2\,\dd s$: $\Ex{I_T} = T^2/2$ and $\Var(I_T) = T^4/3$. Figure~\ref{fig:v2-duality-flow} illustrates the dual Riccati flow collapsing the spatial PDE onto the orbit $a_t = \frac{q}{2}\tanh(qt)$.
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig21_operator_duality_flow.pdf}
+\caption{Weighted operator duality (Theorem~\ref{th:v2-dual} and Example~\ref{ex:v2-cm}): (a)~the Gaussian family $H(x, a) = e^{-a x^2}$ remains invariant under quadratic killing $\frac{1}{2}q^2 x^2$; (b)~phase flow of the dual Riccati ODE $\dot{a}_t = \frac{1}{2}q^2 - 2a_t^2$ converging to $a^* = q/2$.}
+\label{fig:v2-duality-flow}
+\end{figure}
+
+\section{The Affine Regime-Switching System and Additive Functionals}\label{sec:v2-ch1-ars}
+
+Combining continuous affine factors $\bX_t \in D \defeq \R_+^p \times \R^{d-p}$ with a finite-state CTMC regime $Z_t \in \{1, \dots, n\}$ produces a single $(d+n)$-dimensional ODE system unifying exponential closure and matrix exponentials.
+
+\begin{definition}[Affine regime-switching Markov data]\label{def:v2-model}
+Fix $d \ge 1$, $n \ge 1$, and $D = \R_+^p \times \R^{d-p}$. The joint process $(\bX_t, Z_t)$ and weighting $M_t$ are specified by:
+\begin{enumerate}
+  \item \emph{Within-regime factor functionals:} L\'evy--Khintchine functionals $\Lambda^0_1, \dots, \Lambda^0_n$ and $\Lambda^1, \dots, \Lambda^d$ on $\R^d$ ($\Lambda^l$ pure drift for $l > p$), combining at $(\bx, i)$ into $\Lambda^0_i + \sum_{l=1}^d x_l \Lambda^l$.
+  \item \emph{Regime transitions with simultaneous jumps:} rates $q_{ij} \ge 0$ ($i \ne j$, $q_i \defeq \sum_{j \ne i} q_{ij}$) and transition jump laws $\Pi_{ij}(\dd\by)$ on $\R^d$.
+  \item \emph{Stochastic weighting $M$:} killing rate $k_i + \bkappa \cdot \bx$, within-regime weight $m(\by) > 0$ ($m(\bzero)=1$), and transition weights $m_{ij}(\by) > 0$.
+\end{enumerate}
+The combined increment functional at $(\bx, i)$ on test functions $g(\by, j)$ ($g(\bzero, i) = 0$) is
+\begin{equation}\label{eq:v2-formegen}
+  \Lambda_{\bx, i}[g] = \Lambda^0_i[g(\cdot, i)] + \sum_{l=1}^d x_l \Lambda^l[g(\cdot, i)]
+  + \sum_{j \ne i} q_{ij} \int_{\R^d} g(\by, j)\,\Pi_{ij}(\dd\by).
+\end{equation}
+\end{definition}
+
+Writing $e_{\ba}(\by) \defeq e^{\ba \cdot \by}$, Theorem~\ref{th:v2-dual}(i) immediately decouples the continuous factors from the discrete regimes.
+
+\begin{theorem}[Affine Regime-Switching System]\label{th:v2-master}
+Let $(\bX, Z)$ follow Definition~\ref{def:v2-model} with weighting $M$. For $\ba \in \C^d$ in the domain of convergence, define $\bbeta(\ba) \in \C^d$ and the $n\times n$ matrix $\bA(\ba)$ by
+\begin{equation}\label{eq:v2-betaA}
+\begin{aligned}
+  \beta_l(\ba) &= \Lambda^l\bigl[m\,e_{\ba} - 1\bigr] - \kappa_l \qquad (1 \le l \le d), \\
+  A_{ii}(\ba) &= \Lambda^0_i\bigl[m\,e_{\ba} - 1\bigr] - k_i - q_i, \qquad
+  A_{ij}(\ba) = q_{ij}\int_{\R^d} m_{ij}\,e_{\ba}\,\dd\Pi_{ij} \quad (i \ne j).
+\end{aligned}
+\end{equation}
+Given $\ba \in \C^d$ and $\bv = (v_1, \dots, v_n)^\top \in \C^n$, let $(\bb(\tau), \bv(\tau)) \in \C^d \times \C^n$ solve
+\begin{equation}\label{eq:v2-master}
+  \dot{\bb}(\tau) = \bbeta(\bb(\tau)), \qquad \dot{\bv}(\tau) = \bA(\bb(\tau))\,\bv(\tau), \qquad \bb(0) = \ba, \quad \bv(0) = \bv,
+\end{equation}
+on $[0,T]$. Subject to uniform integrability of $M_s e^{\bb(T-s)\cdot\bX_s} v_{Z_s}(T-s)$,
+\begin{equation}\label{eq:v2-mastersol}
+  \Ex[_{\bx, i}]{M_T\,e^{\ba \cdot \bX_T}\,v_{Z_T}} = e^{\bb(T) \cdot \bx}\,v_i(T).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{th:v2-dual}(i) to $H(\bx, i; \bb, \bv) = e^{\bb \cdot \bx} v_i$. By \eqref{eq:v2-formegen},
+\[
+  \cL^M H(\bx, i) = e^{\bb \cdot \bx}\Biggl\{v_i\Biggl(A_{ii}(\bb) + \sum_{l=1}^d x_l \beta_l(\bb)\Biggr) + \sum_{j \ne i} A_{ij}(\bb) v_j\Biggr\}
+  = \bbeta(\bb)\cdot\nabla_{\bb} H + (\bA(\bb)\bv)\cdot\nabla_{\bv} H.
+\]
+Hence $u(\tau, \bx, i) = e^{\bb(\tau)\cdot\bx} v_i(\tau)$ solves $\partial_\tau u = \cL^M u$, giving \eqref{eq:v2-mastersol}.
+\end{proof}
+
+Notice two numerical cautions when integrating \eqref{eq:v2-master}: (i)~for constant $\bA$, eigendecomposition loses digits near defective matrices, whereas scaling-and-squaring Pad\'e approximation \citep{moler03} retains full double precision; (ii)~when $\bb(\tau)$ varies with $\tau$, $\bA(\bb(\tau_1))$ and $\bA(\bb(\tau_2))$ generally do not commute, so $\bv(T) \ne \exp\!\left[\int_0^T \bA(\bb(\tau))\,\dd\tau\right]\bv$ and the linear ODE $\dot{\bv} = \bA(\bb(\tau))\bv$ must be integrated directly (e.g.\ by Runge--Kutta). Figure~\ref{fig:v2-master-pipe} summarizes the reduction pipeline.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.95, transform shape,
+  st/.style={draw=covernavy!75, sharp corners, fill=diagtint, minimum width=2.85cm, minimum height=12.5mm, inner xsep=5pt, align=center}]
+  \node[st, fill=white, draw=black!55] (m1) at (0, 0) {\textbf{1. Model data}\\$\Lambda^0_i, \Lambda^l, q_{ij}, \Pi_{ij}$\\weighting $(k_i,\bkappa,m)$};
+  \node[st] (m2) at (3.65, 0) {\textbf{2. Factor ODE}\\$\dot{\bb}(\tau) = \bbeta(\bb(\tau))$\\(autonomous Riccati)};
+  \node[st] (m3) at (7.30, 0) {\textbf{3. Regime ODE}\\$\dot{\bv}(\tau) = \bA(\bb(\tau))\bv(\tau)$\\($n\times n$ linear)};
+  \node[st, fill=diagteal!10, draw=diagteal] (m4) at (10.95, 0) {\textbf{4. Closed outputs}\\$\Phi(\zeta)$, bonds, reserves\\exact $\partial_{x_l} u = b_l u$};
+
+  \draw[->, thick, covernavy] (m1) -- (m2);
+  \draw[->, thick, covernavy] (m2) -- (m3);
+  \draw[->, thick, diagteal] (m3) -- (m4);
+
+  \node[draw=diagrust, fill=diagrust!8, sharp corners, font=\scriptsize, align=center, inner xsep=5pt, inner ysep=3.5pt] (add) at (3.65, -1.42)
+    {\textbf{Additive functional} $Q_T = \int g(\dX) + \dots$ (Thm.~\ref{th:v2-additive})\\replace $e_{\ba}(\by) \mapsto e_{\ba}(\by)e^{-\vartheta g(\by)}$, with zero extra ODEs};
+  \draw[->, diagrust, thick, dashed] (add.north) -- (m2.south);
+  \draw[->, diagrust, thick, dashed] (add.east) -| (m3.south);
+\end{tikzpicture}
+\caption{Pipeline of the Affine Regime-Switching System (Theorems~\ref{th:v2-master} and~\ref{th:v2-additive}).}
+\label{fig:v2-master-pipe}
+\end{figure}
+
+\begin{proposition}[Non-explosion entropy criterion]\label{prop:v2-nonexp}
+In Definition~\ref{def:v2-model}, let $\ba \in \R^d$ be such that $\dot{\bb}(\tau) = \bbeta(\bb(\tau))$, $\bb(0) = \ba$, exists on $[0,T]$. Put $\psi_{\mathrm{ent}}(u) \defeq u\ln u - u + 1$, and assume that for every L\'evy measure $\nu$ of $\Lambda^0_i, \Lambda^l$ and every $\Pi_{ij}$, the integrals
+\begin{gather*}
+  \int \bigl(|\by|^2 u_\tau(\by) + \psi_{\mathrm{ent}}(u_\tau(\by))\bigr)\,\nu(\dd\by) \quad (u_\tau = m e^{\bb(\tau)\cdot\by}), \\
+  \int \bigl(|\by|^2 \tilde{u}_\tau(\by) + |\psi_{\mathrm{ent}}(\tilde{u}_\tau(\by))|\bigr)\,\Pi_{ij}(\dd\by) \quad (\tilde{u}_\tau = m_{ij} e^{\bb(\tau) \cdot \by})
+\end{gather*}
+stay bounded on $[0,T]$. Then \eqref{eq:v2-mastersol} holds for $\ba$ and every $\bv \in \C^n$; if this holds on a convex open set $U \subset \R^d$, then \eqref{eq:v2-mastersol} extends analytically to every $\ba \in \C^d$ with $\Re\ba \in U$ along which $\bb(\tau)$ does not blow up.
+\end{proposition}
+
+\begin{proof}
+By linearity, reduce to $\bv \in (0,\infty)^n$, so $\bv(\tau) \in (0,\infty)^n$ because off-diagonal entries of $\bA$ are non-negative. Set $L_s \defeq M_s e^{\bb(T-s)\cdot\bX_s} v_{Z_s}(T-s) > 0$ and $\tau_R \defeq \inf\{s : |\bX_s| \ge R\}$. By Girsanov's theorem for semimartingales \cite[Thm.~III.3.24]{js}, the entropy integrals uniformly bound $\Ex{L_{\sigma \wedge \tau_R}\ln L_{\sigma \wedge \tau_R}}$, making $L_{\cdot \wedge \tau_R}$ a true martingale defining $\QQ_R$. Under $\QQ_R$, the characteristics of $\bX$ remain affine with coefficients bounded independently of $R$; applying the Lyapunov function $\phi(\bx) = \ln(1 + |\bx|^2)$ yields $\QQ_R(\tau_R \le T)\ln(1+R^2) \le \phi(\bx) + CT$, whence $\QQ_R(\tau_R > T) \to 1$ and $\Ex{L_T} = L_0$. Analytic continuation along $\Re\ba + z\,\mathrm{i}\Im\ba$ establishes the complex strip extension.
+\end{proof}
+
+\begin{theorem}[Additive path functionals at zero extra ODE dimension]\label{th:v2-additive}
+Under Definition~\ref{def:v2-model}, let $g : \R^d \to \R$ be locally admissible with $g(\bzero)=0$, let $G_{ij} : \R^d \to \R$ ($i \ne j$) be measurable, and let $\ell_1, \dots, \ell_n \in \R$ and $\bell \in \R^d$. Define
+\[
+  Q_t \defeq \int_0^t g(\dX_s) + \sum_{s \le t,\, Z_{s-} \ne Z_s} G_{Z_{s-} Z_s}(\Delta\bX_s) + \int_0^t (\ell_{Z_s} + \bell \cdot \bX_s)\,\dd s.
+\]
+For $\ba \in \C^d$, $\vartheta \in \C$, and $\bv \in \C^n$, let $(\bb(\tau), \bv(\tau))$ solve $\dot{\bb} = \bbeta(\bb, \vartheta)$, $\dot{\bv} = \bA(\bb, \vartheta)\bv$ from $(\ba, \bv)$, where
+\begin{equation}\label{eq:v2-betaY}
+\begin{aligned}
+  \beta_l(\ba, \vartheta) &= \Lambda^l\bigl[m\,e_{\ba}\,e^{-\vartheta g} - 1\bigr] - \kappa_l - \vartheta\ell_l, \\
+  A_{ii}(\ba, \vartheta) &= \Lambda^0_i\bigl[m\,e_{\ba}\,e^{-\vartheta g} - 1\bigr] - k_i - q_i - \vartheta\ell_i, \\
+  A_{ij}(\ba, \vartheta) &= q_{ij}\int_{\R^d} m_{ij}\,e_{\ba}\,e^{-\vartheta G_{ij}}\,\dd\Pi_{ij} \qquad (i \ne j).
+\end{aligned}
+\end{equation}
+Subject to uniform integrability,
+\begin{equation}\label{eq:v2-addsol}
+  \Ex[_{\bx, i}]{M_T\,e^{\ba \cdot \bX_T - \vartheta Q_T}\,v_{Z_T}} = e^{\bb(T) \cdot \bx}\,v_i(T).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By composition of increment functionals (Volume~I, Chapter~3), the generator of $(\bX, Q)$ acts on $f(\by, q)$ via $\Lambda[f(\by, g(\by))]$ plus drift $\ell_Z + \bell\cdot\bx$, independent of $Q$. Therefore the dual variable $-\vartheta$ conjugate to $Q$ has zero derivative ($\dot{\vartheta} = 0$) and enters \eqref{eq:v2-master} solely as a fixed parameter.
+\end{proof}
+
+\begin{corollary}[Continuous and transition payment streams]\label{cor:v2-flux}
+Under Definition~\ref{def:v2-model}, suppose a stream accumulates $c_i\,e^{\ba \cdot \bX_s}\,\dd s$ in regime $i$ plus a lump sum $C_{ij}\,e^{\ba \cdot \bX_s}$ at each transition $i \to j$ (evaluated post-jump). Set $w_i \defeq c_i + \sum_{j \ne i} C_{ij} A_{ij}(\ba)$, and let $(\bb(\tau), \bv(\tau))$ solve \eqref{eq:v2-master} from $\bb(0) = \ba$ and $\bv(0) = \bw$. Subject to uniform integrability, the expected weighted cumulative payment over $[0,T]$ is
+\begin{equation}\label{eq:v2-flux}
+  \int_0^T e^{\bb(\tau) \cdot \bx}\,v_i(\tau)\,\dd\tau.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By the compensation formula for $\Lambda$, the expected weighted payment over $[s, s+\dd s]$ equals $M_s e^{\ba \cdot \bX_s} w_{Z_s}\,\dd s$; integrating \eqref{eq:v2-mastersol} over $[0, T]$ with $\bv = \bw$ yields \eqref{eq:v2-flux}.
+\end{proof}
+
+When an operator departs slightly from affine closure (for example, when $\Lambda^l_i$ depends on the regime $i$ or volatility becomes non-constant), the difference of weighted generators yields an exact perturbation formula.
+
+\begin{proposition}[Operator misspecification gap]\label{prop:v2-gap}
+Let $(\bX, M)$ and $(\bX', M')$ be locally regular weighted Markov models with operators $\cL^M$ and $\cL'^{M'}$, and let $u(\tau, \bx)$ solve $\partial_\tau u = \cL^M u$, $u(0,\cdot) = f$. Assuming uniform integrability of $M'_s u(T-s, \bX'_s)$ and integrability of the residual,
+\begin{equation}\label{eq:v2-gap}
+  \Ex['_{\bx}]{M'_T f(\bX'_T)} - u(T, \bx)
+  = \Ex['_{\bx}]<Bigg>{\int_0^T M'_s\,\bigl(\cL'^{M'} - \cL^M\bigr)u(T-s, \cdot)(\bX'_s)\,\dd s}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Applying weighted It\^o differentiation under $(\bX', M')$ gives $\dd\bigl(M'_s u(T-s, \bX'_s)\bigr) = M'_s(-\partial_\tau u + \cL'^{M'} u)(T-s, \bX'_s)\,\dd s + \dd(\text{local mart.})$. Substituting $\partial_\tau u = \cL^M u$ and taking expectations over $[0, T]$ proves \eqref{eq:v2-gap}.
+\end{proof}
+
+\section{Polynomial Closure and Exponential L\'evy Moments}\label{sec:v2-ch1-poly}
+
+Theorem~\ref{th:v2-dual}(ii) applies whenever an unweighted Markov process $\bX$ on $\R^d$ has drift $\bb(\bx)$ of degree at most $1$ and diffusion covariance $\bC(\bx)$ (plus second jump moments) of degree at most $2$. Its generator $\cL$ preserves the finite-dimensional space $\mathrm{Pol}_m(\R^d)$ of polynomials of total degree at most $m$ (\emph{polynomial processes}, \citealp{cuchiero12}), reducing all moments up to order $m$ to $\exp[T\bL]\bm{p}(\bx)$.
+
+\begin{workedexample}{Exact Moments of CIR via a $3\times 3$ Triangular Matrix Exponential}\label{wex:v2ch1-poly-cir}
+Consider the Cox--Ingersoll--Ross (CIR) diffusion $\dd r_t = \alpha_r(\bar{r} - r_t)\,\dd t + \xi_r\sqrt{r_t}\,\dd W_t$ with $M \equiv 1$ and $\cL f(r) = \alpha_r(\bar{r} - r)f'(r) + \frac{1}{2}\xi_r^2 r f''(r)$. Acting on $\bm{p}(r) = (1, r, r^2)^\top$ gives $\cL(1) = 0$, $\cL(r) = \alpha_r\bar{r} - \alpha_r r$, and $\cL(r^2) = (2\alpha_r\bar{r} + \xi_r^2)r - 2\alpha_r r^2$, so $\cL \bm{p} = \bL \bm{p}$ with
+\[
+  \bL = \begin{pmatrix}
+    0 & 0 & 0 \\
+    \alpha_r\bar{r} & -\alpha_r & 0 \\
+    0 & 2\alpha_r\bar{r} + \xi_r^2 & -2\alpha_r
+  \end{pmatrix}.
+\]
+Because $\bL$ is lower-triangular with eigenvalues $0, -\alpha_r, -2\alpha_r$, solving $\dot{\bm{m}} = \bL\bm{m}$ row by row yields
+\[
+  \exp[t\bL] = \begin{pmatrix}
+    1 & 0 & 0 \\
+    \bar{r}(1 - e^{-\alpha_r t}) & e^{-\alpha_r t} & 0 \\
+    \bar{r}\bigl(\bar{r} + \frac{\xi_r^2}{2\alpha_r}\bigr)(1 - e^{-\alpha_r t})^2 & \bigl(2\bar{r} + \frac{\xi_r^2}{\alpha_r}\bigr)(e^{-\alpha_r t} - e^{-2\alpha_r t}) & e^{-2\alpha_r t}
+  \end{pmatrix}.
+\]
+Reading rows~$2$ and~$3$ of $\exp[t\bL]\bm{p}(r_0)$ delivers $\Ex{r_t}$ and $\Var(r_t)$ without touching the non-central $\chi^2$ density.
+\end{workedexample}
+
+The exact same matrix-exponential closure computes every integer moment of the exponential L\'evy functional $A_T \defeq \int_0^T e^{X_s}\,\dd s$ (central to arithmetic Asian averages and perpetual perpetuities).
+
+\begin{proposition}[Exact moments of exponential L\'evy functionals]\label{prop:v2-asian}
+Let $X$ be a real L\'evy process started at $0$ with constant-parameter weighting $(k, m)$ and exponent $\kappa_M(\zeta) \defeq \Lambda[m(y)e^{\zeta y} - 1] - k$. Put $A_T = \int_0^T e^{X_s}\,\dd s$, and assume $\sup_{t \le T} M_t A_t^j e^{(\zeta + n - j)X_t}$ is integrable for $0 \le j \le n$. Let $\bL$ be the $(n+1)\times(n+1)$ lower-bidiagonal matrix with $L_{j,j} = \kappa_M(\zeta + n - j)$ ($0 \le j \le n$) and $L_{j,j-1} = j$ ($1 \le j \le n$). Then
+\begin{equation}\label{eq:v2-asian}
+  \Ex{M_T e^{\zeta X_T} A_T^n} = \bigl(\exp[T\bL]\bigr)_{n,0}
+  = n!\,f_T\bigl[\kappa_M(\zeta), \kappa_M(\zeta+1), \dots, \kappa_M(\zeta+n)\bigr],
+\end{equation}
+where $f_T(s) = e^{Ts}$ and $f[s_0, \dots, s_n]$ is the $n$-th divided difference.
+\end{proposition}
+
+\begin{proof}
+On $(X, A)$, the $(n+1)$ functions $p_j(x, a) = a^j e^{(\zeta + n - j)x}$ ($0 \le j \le n$) satisfy $\cL^M p_j = \kappa_M(\zeta + n - j)p_j + j p_{j-1}$. Evaluating Theorem~\ref{th:v2-dual}(ii) at $(0, 0)$, where $p_0 = 1$ and $p_j = 0$ for $j \ge 1$, yields $(\exp[T\bL])_{n,0}$; the Cauchy integral formula for bidiagonal matrices identifies this entry with the divided difference.
+\end{proof}
+
+\section{Unified Illustrations: Term Structures, Credit Migrations, and Multi-State Reserves}\label{sec:v2-ch1-illust}
+
+Three classical problems across interest-rate theory, credit risk, and actuarial mathematics are instances of the exact same ODE system \eqref{eq:v2-master} and polynomial closure.
+
+\paragraph{1. Shifted affine term structures and Jamshidian's decomposition.}
+To match an observed initial discount curve $P_{\mathrm{mkt}}(0, T)$ identically while keeping the stochastic core time-homogeneous inside Theorem~\ref{th:v2-master}, decompose the short rate as $R_t = \varphi(t) + \bc\cdot\bX_t$, where $\varphi(t)$ is deterministic \citep{hull90,brigo06}. Then $P(t, T) = \exp\!\left[-\int_t^T \varphi(u)\,\dd u\right] P^{\bX}(t, T)$ with $\exp\!\left[-\int_0^T \varphi(u)\,\dd u\right] = P_{\mathrm{mkt}}(0, T) / P^{\bX}(0, T)$. For a one-factor Ornstein--Uhlenbeck core $\dd X_t = -a X_t\,\dd t + \sigma\,\dd W_t$ ($X_0 = 0$), Theorem~\ref{th:v2-master} yields $b(\tau) = -B(a, \tau) \defeq -(1 - e^{-a\tau})/a$ and $P(t, T) = A(t, T)e^{-B(a, T-t) X_t}$. Because every bond $P(T_0, T_i; x)$ is strictly decreasing in the single scalar $x$, a weighted sum of bonds inherits exact monotonicity.
+
+\begin{theorem}[Jamshidian's one-factor decomposition \citep{jamshidian89}]\label{th:v2-jamshidian}
+Suppose $P(T_0, T_i; x) = A_i e^{-B_i x}$ with $A_i, B_i > 0$ for $T_0 < T_1 < \dots < T_m$, and let $c_1, \dots, c_m > 0$. Then there exists a unique $x^* \in \R$ solving $\sum_{i=1}^m c_i P(T_0, T_i; x^*) = 1$, and setting $K_i \defeq P(T_0, T_i; x^*)$ decomposes the coupon-bond put identically into a portfolio of zero-coupon puts:
+\[
+  \Biggl(1 - \sum_{i=1}^m c_i P(T_0, T_i; X_{T_0})\Biggr)^+
+  = \sum_{i=1}^m c_i\bigl(K_i - P(T_0, T_i; X_{T_0})\bigr)^+.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $g(x) \defeq \sum_{i=1}^m c_i A_i e^{-B_i x}$ is continuous, strictly decreasing from $+\infty$ to $0$, it crosses $1$ at a unique $x^*$. Writing $1 = \sum_i c_i K_i$, every summand $K_i - P(T_0, T_i; x)$ is strictly increasing and changes sign simultaneously at $x^*$ (Figure~\ref{fig:v2-jamshidian}), so the positive part commutes with the sum.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig06_jamshidian_geom.pdf}
+\caption{Geometric mechanism of Theorem~\ref{th:v2-jamshidian}: (a)~the strictly decreasing coupon bond crosses $1$ at a unique root $x^*$; (b)~every individual bond difference switches sign simultaneously at $x^*$, so $(\cdot)^+$ commutes with the sum.}
+\label{fig:v2-jamshidian}
+\end{figure}
+
+\paragraph{2. Markov credit-rating migrations.}
+In reduced-form credit modeling \citep{jarrow97}, default occurs at the first jump $\tau$ of a Cox process with regime-driven intensity $\lambda_{Z_t}^{\mathrm{def}} \ge 0$ on ratings $\{1, \dots, n\}$ governed by generator $\bQ$. Conditioning on $(Z_s)_{s \le T}$ multiplies the discount factor $M_T$ by $\exp\!\left[-\int_0^T \lambda_{Z_s}^{\mathrm{def}}\,\dd s\right]$, which simply shifts the killing vector $k_i \mapsto k_i + \lambda_i^{\mathrm{def}}$ in Theorem~\ref{th:v2-master}. By Corollary~\ref{cor:v2-flux}, the risky annuity $a_i(T) = \int_0^T v_i(\tau)\,\dd\tau$ (started from $\bv(0) = \mathbf{1}$) and default leg $d_i(T) = \int_0^T v_i^{\mathrm{def}}(\tau)\,\dd\tau$ (started from $\bv^{\mathrm{def}}(0) = \boldsymbol{\lambda}^{\mathrm{def}}$) both satisfy the identical linear matrix ODE $\dot{\bv} = (\bQ - \mathrm{diag}(\bm{r} + \boldsymbol{\lambda}^{\mathrm{def}}))\bv$, giving the par credit-default swap spread $s_i^{\mathrm{CDS}}(T) = (1 - R_{\mathrm{rec}}) d_i(T) / a_i(T)$. For a 3-rating chain ($r = 3.2\%$, $R_{\mathrm{rec}} = 40\%$, $\boldsymbol{\lambda}^{\mathrm{def}} = (0.2\%, 1.5\%, 8.0\%)^\top$, $\bQ = \bigl(\begin{smallmatrix}-0.08 & 0.07 & 0.01 \\ 0.04 & -0.14 & 0.10 \\ 0 & 0.05 & -0.05\end{smallmatrix}\bigr)$), downgrade convexity lifts the 5-year par spread of an $A$-rated issuer from its instantaneous level $12.00\,\mathrm{bps}$ to $33.47\,\mathrm{bps}$ ($B$: $90.00 \to 143.31\,\mathrm{bps}$; $C$: $480.00 \to 455.10\,\mathrm{bps}$ via upgrade relief).
+
+\paragraph{3. Multi-state actuarial Thiele--Norberg reserve moments.}
+The exact same matrix-ODE structure yields all higher moments of present-value liabilities in multi-state life and disability insurance.
+
+\begin{proposition}[Thiele--Norberg reserve moment hierarchy \citep{norberg95}]\label{prop:v2-thiele}
+Let $Z_t \in \{1, \dots, n\}$ be a CTMC with generator $\bQ$, state-dependent discount rates $r_i$, continuous benefit rates $c_i$, and transition lump sums $C_{ij}$ ($i \ne j$). Let $L_T$ be the time-$0$ present value of all cash flows on $[0, T]$, and put $V_i^{(p)}(T) \defeq \Ex{L_T^p \mid Z_0 = i}$. Then $\bv^{(0)}(T) = \mathbf{1}$ and, for every integer $p \ge 1$ with $\bv^{(p)}(0) = \bzero$,
+\begin{equation}\label{eq:v2-thiele}
+  \frac{\dd}{\dd T}\bv^{(p)}(T)
+  = \bigl(\bQ - p\,\mathrm{diag}(\bm{r})\bigr)\bv^{(p)}(T)
+  + p\,\mathrm{diag}(\bm{c})\,\bv^{(p-1)}(T)
+  + \sum_{l=1}^p \binom{p}{l}\bB^{(l)}\,\bv^{(p-l)}(T),
+\end{equation}
+where $(\bB^{(l)})_{ij} = q_{ij} C_{ij}^l$ ($i \ne j$) and $(\bB^{(l)})_{ii} = 0$.
+\end{proposition}
+
+\begin{proof}
+Consider $u(T, l, \vartheta, i) \defeq \Ex{(l + \vartheta L_T)^p \mid Z_0 = i}$. By the binomial expansion, the Markov generator of the accumulated-value process leaves invariant the finite polynomial span $\{l^{p-k}\vartheta^k \one_{\{i=j\}} : 0 \le k \le p\}$. Applying Theorem~\ref{th:v2-dual}(ii) and evaluating at $(l, \vartheta) = (0, 1)$ gives \eqref{eq:v2-thiele}.
+\end{proof}
+
+Notice that $p = 1$ in \eqref{eq:v2-thiele} is Thiele's classical reserve ODE (recovering Corollary~\ref{cor:v2-flux}). For a $20$-year 3-state Active/Disabled/Dead policy ($r = 3\%$, $q_{12} = 0.015$, $q_{13} = 0.008$, $q_{21} = 0.05$, $q_{23} = 0.025$, $c_2 = 1$, $C_{13} = C_{23} = 10$), solving \eqref{eq:v2-thiele} for $p = 1, 2, 3$ reveals strong asymmetry: an Active policy has mean $2.4772$, standard deviation $3.9401$, and positive skewness $+1.391$ (rare lump-sum death), whereas a Disabled policy has mean $11.1266$, standard deviation $4.9690$, and negative skewness $-0.589$ (recovery cuts off the annuity).
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[Cameron--Martin duality for an Ornstein--Uhlenbeck process]\label{ex:v2ch1-1}
+Let $Y_t$ solve $\dd Y_t = -\kappa Y_t\,\dd t + \sigma\,\dd W_t$ ($Y_0 = x$, $\kappa, \sigma > 0$), with quadratic killing $M_T = \exp\!\left[-\frac{1}{2}q^2 \int_0^T Y_s^2\,\dd s\right]$ ($q > 0$).
+\begin{enumerate}
+  \item Apply $\cL^M_x f = -\kappa x f' + \frac{1}{2}\sigma^2 f'' - \frac{1}{2}q^2 x^2 f$ to $H(x, a) = e^{-a x^2}$ and verify \eqref{eq:v2-flow} with $\beta(a) = \frac{1}{2}q^2 - 2\kappa a - 2\sigma^2 a^2$ and $\gamma(a) = -\sigma^2 a$.
+  \item Set $\gamma_q \defeq \sqrt{\kappa^2 + q^2\sigma^2}$ and solve $\dot{a}_t = \beta(a_t)$ from $a_0 = 0$ to prove
+  \[
+    a_t = \frac{q^2 \sinh(\gamma_q t)}{2\bigl(\gamma_q \cosh(\gamma_q t) + \kappa\sinh(\gamma_q t)\bigr)}.
+  \]
+  \item Integrate $\gamma(a_t) = -\sigma^2 a_t$ from $0$ to $T$ to deduce
+  \[
+    \Ex[_x]<Bigg>{\exp\!\left[-\frac{1}{2}q^2\int_0^T Y_s^2\,\dd s\right]}
+    = \left(\frac{\gamma_q\,e^{\kappa T}}{\gamma_q \cosh(\gamma_q T) + \kappa\sinh(\gamma_q T)}\right)^{1/2} e^{-a_T x^2},
+  \]
+  and verify that $\kappa = 0, \sigma = 1$ recovers \eqref{eq:v2-CM}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Siegmund duality between absorbed and reflected Brownian motion]\label{ex:v2ch1-2}
+Let $X_t = W_{t \wedge \tau_0}$ ($\tau_0 = \inf\{t \ge 0 : W_t = 0\}$) be Brownian motion absorbed at $0$ (Dirichlet condition $f(0) = 0$) and $Y_t = |W_t|$ be Brownian motion reflected at $0$ (Neumann condition $g'(0^+) = 0$). Set $H(x, y) \defeq \one_{\{x \ge y\}}$ on $[0, \infty)^2$.
+\begin{enumerate}
+  \item For rapidly decaying $f, g \in C^2([0, \infty))$ with $f(0) = 0$ and $g'(0^+) = 0$, integrate by parts on $(0, \infty)^2$ to prove
+  \begin{align*}
+    \iint_{(0,\infty)^2} (\cL^X f)(x)\,H(x, y)\,g(y)\,\dd x\,\dd y
+    &= -\frac{1}{2}\int_0^\infty f'(y)\,g(y)\,\dd y \\
+    &= \iint_{(0,\infty)^2} f(x)\,H(x, y)\,(\cL^Y g)(y)\,\dd x\,\dd y.
+  \end{align*}
+  \item Using $p_t^{\mathrm{abs}}(x, z) = \phi_t(z - x) - \phi_t(z + x)$ and $p_t^{\mathrm{ref}}(y, w) = \phi_t(w - y) + \phi_t(w + y)$ ($\phi_t(u) = (2\pi t)^{-1/2} e^{-u^2/(2t)}$), verify directly that $\PP_x(X_t \ge y) = \PP_y(Y_t \le x)$ for all $x, y, t > 0$.
+  \item Let $y \downarrow 0$ to deduce $\PP_x(\tau_0 > t) = \mathrm{erf}\bigl(x / \sqrt{2t}\bigr)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Polynomial closure for a $2$-state Markov-modulated Brownian motion]\label{ex:v2ch1-3}
+Let $J_t \in \{1, 2\}$ be a CTMC with rates $q_{12} = \alpha > 0$, $q_{21} = \beta > 0$, independent of $W$, and define $X_t \defeq \int_0^t \sigma_{J_s}\,\dd W_s$ ($X_0 = 0$, $\sigma_1, \sigma_2 > 0$).
+\begin{enumerate}
+  \item Using the basis $\bm{p}(x, j) = \bigl(\one_{\{j=1\}},\, \one_{\{j=2\}},\, x^2\one_{\{j=1\}},\, x^2\one_{\{j=2\}}\bigr)^\top$, verify $\cL\bm{p} = \bL\bm{p}$ and write out the $4 \times 4$ block-triangular matrix $\bL$.
+  \item Put $\gamma \defeq \alpha + \beta$ and $\bar{\sigma}^2 \defeq \frac{\beta\sigma_1^2 + \alpha\sigma_2^2}{\gamma}$. Applying Theorem~\ref{th:v2-dual}(ii), prove
+  \[
+    \Ex[_{0,1}]{X_t^2} = \bar{\sigma}^2 t + \frac{\alpha(\sigma_1^2 - \sigma_2^2)}{\gamma^2}\bigl(1 - e^{-\gamma t}\bigr).
+  \]
+  \item Verify the limits $\lim_{t \downarrow 0} t^{-1}\Ex[_{0,1}]{X_t^2} = \sigma_1^2$ and $\lim_{t \to \infty} t^{-1}\Ex[_{0,1}]{X_t^2} = \bar{\sigma}^2$, and explain why $\Ex[_{0,j}]{X_t^{2k}}$ closes in dimension $2(k+1)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[El Karoui--Jeanblanc--Shreve robustness from the misspecification gap]\label{ex:v2ch1-4}
+Let $u(\tau, S)$ solve the constant-volatility Black--Scholes equation $\partial_\tau u = \cL^{\mathrm{BS}} u = r S u_S + \frac{1}{2}\sigma_0^2 S^2 u_{SS} - r u$ with terminal payoff $f(S_T)$, while the true process follows $\dd S'_t = r S'_t\,\dd t + \sigma_t S'_t\,\dd W_t$ with $M_t = e^{-rt}$.
+\begin{enumerate}
+  \item Compute $(\cL'^{M} - \cL^{\mathrm{BS}})u(\tau, S)$ in terms of $\sigma_t^2 - \sigma_0^2$ and $\Gamma_{\mathrm{BS}}(\tau, S) \defeq \partial_{SS} u(\tau, S)$.
+  \item Apply Proposition~\ref{prop:v2-gap} to prove
+  \[
+    \Ex{e^{-rT} f(S'_T)} - u(T, S_0) = \frac{1}{2}\,\Ex<Bigg>{\int_0^T e^{-rt}\bigl(\sigma_t^2 - \sigma_0^2\bigr)(S'_t)^2\,\Gamma_{\mathrm{BS}}(T - t, S'_t)\,\dd t}.
+  \]
+  \item Assuming $f$ is convex (so $\Gamma_{\mathrm{BS}} \ge 0$) and $\sigma_{\min} \le \sigma_t \le \sigma_{\max}$ a.s., deduce $u_{\sigma_{\min}}(T, S_0) \le \Ex{e^{-rT} f(S'_T)} \le u_{\sigma_{\max}}(T, S_0)$.
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Bridge to Chapter~\ref{ch:v2-transforms}.}
+Theorem~\ref{th:v2-master} and Theorem~\ref{th:v2-additive} evaluate exponential transforms $\Phi(\zeta) = \Ex{M_T S_T^\zeta}$ and joint additive transforms $\Psi(\zeta, \vartheta) = \Ex{M_T S_T^\zeta e^{-\vartheta Q_T}}$ in ODE time. To extract expectations of non-exponential functionals such as $(S_T - G)^+$ or $\sqrt{Q_T}$, we must invert $\Phi(\zeta)$ stably without triggering moment explosion or periodic quadrature aliasing. Chapter~\ref{ch:v2-transforms} resolves this on the universal Mellin strip $R \in (0, 1)$.
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Theorem~\ref{th:v2-dual} is a weighted Markov duality in the sense of \citet{jansen14}. Affine transforms originate in \citet{duffie00,duffie03}, regime-switching affine transforms in \citet{beek20}, exponential moment criteria in \citet{kallsen10,mayerhofer11,keller15}, polynomial processes in \citet{cuchiero12}, Cameron--Martin duality in \citet{cameron45}, exponential L\'evy moments in \citet{carmona97}, Jamshidian's theorem in \citet{jamshidian89}, Markov credit migrations in \citet{jarrow97}, and higher-moment actuarial ODEs in \citet{norberg95}.

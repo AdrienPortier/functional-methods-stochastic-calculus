@@ -1,0 +1,190 @@
+\chapter{Selected Solutions}\label{app:vol1-solutions}
+
+This appendix provides concise, self-contained solution outlines and numerical checks for all thirty-two guided exercises of Volume~I.
+
+\section*{Chapter~\ref{ch:sewing}: Two-Parameter Germs and Stochastic Sewing in \texorpdfstring{$L^2$}{L2}}
+
+\noindent\textbf{Exercise~\ref{ex:ch1-1}.}
+(a)~With $x = W_u - W_s$ and $y = W_t - W_u$, $\delta A_{s,u,t} = (x+y)^3 - x^3 - y^3 = 3x^2 y + 3xy^2$.
+(b)~Since $x \perp y$ with $\Ex{x} = \Ex{y} = 0$, $\Ex[_s]{\delta A_{s,u,t}} = 0$ ($p = \infty$). Letting $a = u - s$ and $b = t - u$ ($a+b = t-s$), $\Ex{(\delta A_{s,u,t})^2} = 9(3a^2 b + 0 + 3ab^2) = 27 ab(a+b) \le \frac{27}{4}(t-s)^3$, whence $\norm{\delta A_{s,u,t}}_2 \le \frac{3\sqrt{3}}{2}(t-s)^{3/2}$ ($q = 3/2$).
+(c)~Direct evaluation gives $\Ex[_s]{A_{s,t}} = 0$ and $\norm{A_{s,t}}_2 = \sqrt{15}(t-s)^{3/2}$, so $A \doteq 0$ and $\int_0^T A = 0$ by Proposition~\ref{prop:equiv}.
+(d)~Independence of increments gives $\Ex{S_n^2} = n \cdot 15 h^3 = 15 T h^2$, so $\norm{S_n}_2 = \sqrt{15 T}\,h = O(h)$ (at $T = 1$, $n = 100$: $0.03873$).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch1-2}.}
+(a)~$A^{\mathrm{S}}_{s,t} - W_s(W_t - W_s) = \frac{1}{2}(W_t - W_s)^2$.
+(b)--(c)~By Example~\ref{ex:brown}, $(W_t - W_s)^2 \doteq t - s$, so $A^{\mathrm{S}}_{s,t} \doteq W_s(W_t - W_s) + \frac{1}{2}(t-s)$; Proposition~\ref{prop:equiv} and Example~\ref{ex:ito} yield $\int_0^t A^{\mathrm{S}} = \frac{1}{2}(W_t^2 - t) + \frac{1}{2}t = \frac{1}{2}W_t^2$.
+(d)~Directly, $A^{\mathrm{S}}_{s,t} = \frac{1}{2}(W_t^2 - W_s^2)$ telescopes identically, so $\delta A^{\mathrm{S}}_{s,u,t} \equiv 0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch1-3}.}
+(a)~$\delta A_{s,u,t} = 2(\tilde{N}_u - \tilde{N}_s)(\tilde{N}_t - \tilde{N}_u)$ has zero conditional expectation given $\cF_s$ ($p = \infty$) because $\tilde{N}$ has centered independent increments.
+(b)~$\Ex{(\delta A_{s,u,t})^2} = 4\lambda^2(u-s)(t-u) \le \lambda^2(t-s)^2$, so $q = 1$.
+(c)~Set $K = N_t - N_s \sim \mathrm{Poisson}(\mu)$ with $\mu = \lambda(t-s)$. Then $D_{s,t} \defeq A_{s,t} - K = K(K-1) - 2\mu K + \mu^2$ satisfies $\Ex[_s]{D_{s,t}} = \mu^2 - 2\mu^2 + \mu^2 = 0$ and $\Ex[_s]{D_{s,t}^2} = 2\mu^2 + O(\mu^3) = O((t-s)^2)$, proving $A \doteq \dd N$.
+(d)~Hence $\int_0^t A = N_t$; testing $\Ex[_s]{N_t - N_s - \lambda(t-s)} = 0$ and $\Ex{(N_t - N_s)^2} = \lambda(t-s) + \lambda^2(t-s)^2$ in Propositions~\ref{prop:comp}--\ref{prop:iso} identifies compensator $B_t = \lambda t$ and $\Var(\tilde{N}_t - \tilde{N}_s) = \lambda(t-s)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch1-4}.}
+(a)~At $u = (s+t)/2$ ($r = t-s$), $\delta A^{(1)}_{s,u,t} = r\ln\frac{1}{r} - 2\frac{r}{2}\ln\frac{2}{r} = -r\ln 2$, so $|\delta A^{(1)}| = r\ln 2$ ($p=1$). On $[0, 1/e]$ with $r = (en)^{-1}$, $\Sigma_n = \frac{1}{e}\ln(en) \to \infty$.
+(b)~Similarly, $\delta A^{(2)}_{s,u,t} = -(W_t - W_s)\ln 2$, centered with $L^2$ norm $(\ln 2)r^{1/2}$ ($q=1/2$), while $\Sigma_n = W_{1/e}\ln(en)$ has $L^2$ norm $e^{-1/2}\ln(en) \to \infty$.
+(c)~The largest interval is $[t_{n-1}, t_n]$ of length $|\cS_n| = 1 - (1 - 1/n)^2 = (2n-1)/n^2 \le 2/n$. By \eqref{eq:pqglob}, $\min(p-1, q-1/2) = \min(1/2, 1/4) = 1/4$, giving global $L^2$ error $O(n^{-1/4})$.
+
+\section*{Chapter~\ref{ch:integral}: The Increment Functional \texorpdfstring{$\Lambda$}{Lambda} and Nonlinear Integration}
+
+\noindent\textbf{Exercise~\ref{ex:ch2-1}.}
+(a)~$\Lambda[g] = \mu g'(0) + \frac{1}{2}\sigma^2 g''(0) + \frac{\lambda}{2}(g(a) + g(-a))$; $\psi(\zeta) = \mu\zeta + \frac{1}{2}\sigma^2\zeta^2 + \lambda(\cosh(\zeta a) - 1)$ on $\R$; $\Ex{X_T} = \mu T$, $\Var(X_T) = (\sigma^2 + \lambda a^2)T$.
+(b)~$\Lambda[g] = \mu g'(0) + \frac{1}{2}\sigma^2 g''(0) + \lambda\int_0^\infty g(-u)\eta e^{-\eta u}\,\dd u$; $\psi(\zeta) = \mu\zeta + \frac{1}{2}\sigma^2\zeta^2 - \frac{\lambda\zeta}{\eta + \zeta}$ on $\zeta > -\eta$; $\Ex{X_T} = (\mu - \lambda/\eta)T$, $\Var(X_T) = (\sigma^2 + 2\lambda/\eta^2)T$.
+(c)~By Taylor's formula around $0$ (using $g(0) = 0$), $\frac{\lambda}{2}(g(a) + g(-a)) = \frac{\lambda}{2}(a^2 g''(0) + o(a^2)) \to \frac{1}{2}v^2 g''(0)$ as $a \to 0$ with $\lambda a^2 = v^2$, and $\lambda(\cosh(\zeta a) - 1) = \frac{1}{2}\lambda a^2 \zeta^2 + O(\lambda a^4) \to \frac{1}{2}v^2 \zeta^2$, yielding the drifted Brownian functional $\mu g'(0) + \frac{1}{2}(\sigma^2 + v^2) g''(0)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch2-2}.}
+(a)~Since $\tilde{\bh} - \bh = \bzero$ on a ball $\{|\by| \le \delta\}$ and is bounded globally, $|\tilde{\bh}(\by) - \bh(\by)| \le C(1 \wedge |\by|^2) \in L^1(\nu)$.
+(b)~Adding and subtracting $\nabla g(\bzero)\cdot\tilde{\bh}(\by)$ inside the jump integral shifts $\bb \mapsto \tilde{\bb} = \bb + \int(\tilde{\bh} - \bh)\,\dd\nu$ without touching $\bC$ or $\nu$.
+(c)~For $\nu = 2\delta_{3/2}$: $h_1(3/2) = 0 \implies b_1 = 0$, whereas $h_2(3/2) = 3/2 \implies b_2 = 2(3/2) = 3$. In both cases $\Lambda[g] = b_i g'(0) + 2(g(3/2) - g'(0)h_i(3/2)) = 2 g(3/2)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch2-3}.}
+(a)~For any $g \in C^\infty_c(\R^d \setminus \{\bzero\})$, $g(\bzero) = 0$, $\nabla g(\bzero) = \bzero$, and $\nabla^2 g(\bzero) = \bzero$, so $\int g\,\dd\nu = \Lambda[g] = \int g\,\dd\tilde{\nu}$; by uniqueness in the Riesz representation theorem, $\nu = \tilde{\nu}$.
+(b)~Since $h_i(\by) = y_i$ near $\bzero$, $\nabla h_i(\bzero) = \be_i$ and $\nabla^2 h_i(\bzero) = \bzero$, so $\Lambda[h_i] = b_i$ forces $\bb = \tilde{\bb}$. Likewise, for $g(\by) = h_i(\by) h_j(\by)$, $\nabla g(\bzero) = \bzero$ and $\partial_{kl} g(\bzero) = \delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}$, giving $\Lambda[h_i h_j] = C_{ij} + \int h_i h_j\,\dd\nu$, which forces $\bC = \tilde{\bC}$.
+(c)~Because $g_a \ge 0$ vanishes outside $\{|\by| \le 2a\}$ and equals $(\bu\cdot\by)^2$ near $\bzero$, positivity gives $0 \le \Lambda[g_a] = \bu^\top \bC \bu + \int g_a\,\dd\nu$; dominated convergence sends $\int g_a\,\dd\nu \to 0$ as $a \downarrow 0$, proving $\bu^\top \bC \bu \ge 0$. For independent $\bX^{(1)}, \bX^{(2)}$, multiplying characteristic functions adds their L\'evy exponents $\psi(\bz) = \psi^{(1)}(\bz) + \psi^{(2)}(\bz)$, so $\Lambda = \Lambda^{(1)} + \Lambda^{(2)}$ and uniqueness gives $(\bb^{(1)}+\bb^{(2)}, \bC^{(1)}+\bC^{(2)}, \nu^{(1)}+\nu^{(2)})$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch2-4}.}
+(a)~Since $X$ is pure jump with $\Delta X_s \in \{-1, +1\}$, Theorem~\ref{th:decomp} gives $I^g_T = \sum_{s \le T} g(\Delta X_s) = g(1) N_T^+ + g(-1) N_T^-$, compensator $B^g_T = T\,\Lambda[g] = \frac{\lambda T}{2}(g(1) + g(-1))$, and martingale $M^g_T = g(1)\bigl(N_T^+ - \frac{\lambda T}{2}\bigr) + g(-1)\bigl(N_T^- - \frac{\lambda T}{2}\bigr)$.
+(b)~Theorem~\ref{th:iso} gives $\Var(I^g_T) = T\,\Lambda[g^2] = \frac{\lambda T}{2}(g(1)^2 + g(-1)^2)$, matching $\Var(g(1) N_T^+ + g(-1) N_T^-) = g(1)^2\frac{\lambda T}{2} + g(-1)^2\frac{\lambda T}{2}$ directly by Poisson thinning.
+(c)~$I^{g_1}_T = N_T^+ - N_T^- = X_T$ and $I^{g_2}_T = N_T^+ + N_T^- = N_T$; polarization of Theorem~\ref{th:iso} gives $\Cov(X_T, N_T) = T\,\Lambda[y^3] = \frac{\lambda T}{2}(1 - 1) = 0$. Yet $X_T$ and $N_T$ are dependent since $|X_T| \le N_T$ and $X_T \equiv N_T \pmod 2$.
+
+\section*{Chapter~\ref{ch:calculus}: Unified Calculus Rules}
+
+\noindent\textbf{Exercise~\ref{ex:ch3-1}.}
+(a)~Applying Theorem~\ref{th:ito} to $f(x) = e^{\mathrm{i}\xi x}$ gives $e^{\mathrm{i}\xi X_t} - 1 = \mathrm{i}\xi\int_0^t e^{\mathrm{i}\xi X_s}\,\dd X_s - \frac{1}{2}\xi^2\int_0^t e^{\mathrm{i}\xi X_s}\,\dd s$. Multiplying by $e^{\frac{1}{2}\xi^2 t}$ via Corollary~\ref{cor:prod} cancels the drift identically, leaving $Z_t^\xi - 1 = \mathrm{i}\xi\int_0^t Z_s^\xi\,\dd X_s$; since $|Z_t^\xi| = e^{\frac{1}{2}\xi^2 t} \le e^{\frac{1}{2}\xi^2 T}$, $Z^\xi$ is a bounded martingale.
+(b)~Dividing $\Ex[_s]{Z_t^\xi} = Z_s^\xi$ by $Z_s^\xi$ yields $\Ex[_s]{e^{\mathrm{i}\xi(X_t - X_s)}} = e^{-\frac{1}{2}\xi^2(t - s)}$.
+(c)~Because the conditional characteristic function is deterministic and equals that of $\mathcal{N}(0, t - s)$, $X_t - X_s$ is independent of $\cF_s$ and Gaussian $\mathcal{N}(0, t - s)$; with $X_0 = 0$ and continuous paths, $X$ is standard Brownian motion. Counterexample without continuity: $X_t = \lambda^{-1/2}(N_t - \lambda t)$ (or the $\pm 1$ compound Poisson process of Exercise~\ref{ex:ch2-4} with $\lambda = 1$) has $X_t$ and $X_t^2 - t$ martingales but jump paths.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch3-2}.}
+(a)~$[X^1, X^2]_t = \rho\sigma_1\sigma_2 t + a_1 a_2 N_t$.
+(b)~Taking expectations in \eqref{eq:produit} gives $\Ex{X^1_t X^2_t} = \int_0^t (\lambda a_1 s)(\lambda a_2) + (\lambda a_2 s)(\lambda a_1)\,\dd s + (\rho\sigma_1\sigma_2 + \lambda a_1 a_2)t = (\rho\sigma_1\sigma_2 + \lambda a_1 a_2)t + \lambda^2 a_1 a_2 t^2$.
+(c)~$g^\Pi_s(\by) = (X^1_s + y_1)(X^2_s + y_2)(X^3_s + y_3) - X^1_s X^2_s X^3_s$.
+(d)~$\Ex{\Lambda[g^\Pi_s]} = \lambda a_1 a_2 a_3 + 2\lambda a_3(\rho\sigma_1\sigma_2 + 3\lambda a_1 a_2)s + 3\lambda^3 a_1 a_2 a_3 s^2$; integrating from $0$ to $t$ yields the stated formula.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch3-3}.}
+(a)~$g^{\mathrm{S}}_s(x) - g^{\mathrm{M}}_s(x) = \bigl(X_s^3 x + \frac{3}{2}X_s^2 x^2 + \frac{3}{2}X_s x^3 + \frac{1}{2}x^4\bigr) - \bigl(X_s^3 x + \frac{3}{2}X_s^2 x^2 + X_s x^3 + \frac{1}{4}x^4\bigr) = \frac{1}{4}(2X_s + x)x^3$.
+(b)~Both $x$ and $x^2$ terms cancel, so by Theorem~\ref{th:decomp} the continuous integral vanishes identically.
+(c)--(d)~On $X = W + N$, $\Delta X_s = \Delta N_s \in \{0, 1\}$, giving $I^{\mathrm{Strat}}_t - \frac{1}{4}X_t^4 = \frac{1}{4}\sum_{s\le t}(2X_{s-} + 1)\Delta N_s$, with expectation $\int_0^t \frac{\lambda}{4}(2\lambda s + 1)\,\dd s = \frac{1}{4}(\lambda t + \lambda^2 t^2)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch3-4}.}
+(a)~For $X^{(1)}_t = e^{Y_t}$ with $Y_t = \sigma W_t - \frac{1}{2}\sigma^2 t$, $\dd X^{(1)}_t = X^{(1)}_t\bigl(\sigma\,\dd W_t - \frac{1}{2}\sigma^2\,\dd t + \frac{1}{2}\sigma^2\,\dd t\bigr) = \sigma X^{(1)}_t\,\dd W_t$. For $X^{(2)}_t = e^{N_t\ln(1+a) - \lambda a t}$, $\Delta X^{(2)}_s = X^{(2)}_{s-}((1+a) - 1)\Delta N_s = a X^{(2)}_{s-}\,\Delta N_s$, while the continuous drift is $-\lambda a X^{(2)}_t\,\dd t$, giving $\dd X^{(2)}_t = a X^{(2)}_{t-}\,\dd\tilde{N}_t$.
+(b)~Applying Theorem~\ref{th:ito} to $f(x) = \ln x$ yields $\ln X^{(1)}_t = \sigma W_t - \frac{1}{2}\sigma^2 t$ and $\ln X^{(2)}_t = \ln(1+a)\,\tilde{N}_t + \lambda(\ln(1+a) - a)t$; taking expectations gives $\Ex{\ln X^{(1)}_T} = -\frac{1}{2}\sigma^2 T$ and $\Ex{\ln X^{(2)}_T} = \lambda T(\ln(1+a) - a)$.
+(c)~Strict concavity of $\ln$ gives $\Ex{\ln X^{(j)}_T} < \ln\Ex{X^{(j)}_T} = 0$ (and $\ln(1+a) - a < 0$ for $a > -1, a \ne 0$). As $a \to 0$ with $\lambda a^2 = \sigma^2$, $\lambda(\ln(1+a) - a) = \lambda\bigl(-\frac{1}{2}a^2 + O(a^3)\bigr) \to -\frac{1}{2}\sigma^2$.
+
+\section*{Chapter~\ref{ch:mult}: Multiplicative Sewing, Weightings, and Girsanov's Theorem}
+
+\noindent\textbf{Exercise~\ref{ex:ch4-1}.}
+(a)~$\delta^\times U_{s,u,t} = -\sigma^2(W_u - W_s)(W_t - W_u)$, centered with $\Ex[_s]{(\delta^\times U_{s,u,t})^2} = \sigma^4(u-s)(t-u) \le \frac{1}{4}\sigma^4(t-s)^2$.
+(b)~Proposition~\ref{prop:regmult}(i) gives $M_t = \exp\bigl[\sigma W_t - \frac{1}{2}\sigma^2 t\bigr]$.
+(c)~By Yor's formula, $M_t^2 = \prodo(1 + 2\sigma\,\dd W_s + \sigma^2\,\dd s)$, so $\Ex{M_T^2} = e^{\sigma^2 T}$ and $\Var(M_T) = e^{\sigma^2 T} - 1$.
+(d)~For $g(y, \tau) = a(y - \lambda\tau)$, $\Lambda[g] = 0$ ($\Ex{M_T} = 1$) and $\Lambda[(1+g)^2 - 1] = \Lambda[2g + g^2] = \lambda a^2$, so $\Ex{M_T^2} = e^{\lambda a^2 T}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch4-2}.}
+(a)--(b)~For $\bg(\tau, n) = (\bA^\top - \lambda\bB^\top)\tau + \bB^\top n$, applying $\Lambda$ to $(\bI + \bg)^{\otimes 2} - \bI^{\otimes 2}$ yields $(\bA^\top - \lambda\bB^\top)\otimes\bI + \bI\otimes(\bA^\top - \lambda\bB^\top) + \lambda\bigl((\bI + \bB^\top)^{\otimes 2} - \bI^{\otimes 2}\bigr) = \bA^\top\otimes\bI + \bI\otimes\bA^\top + \lambda\bB^\top\otimes\bB^\top$.
+(c)~This matches Worked Example~\ref{wex:ch4-tensor-hand} with $\sigma^2 \mapsto \lambda\gamma^2$, giving $\lambda\gamma^2 < 4\gamma_0\omega^2$.
+(d)~For $p = 3$, $(\bI + \bB^\top)^{\otimes 3}$ generates a non-zero $\lambda\bB^\top\otimes\bB^\top\otimes\bB^\top$ jump term absent in Brownian motion.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch4-3}.}
+(a)~$\cL^M f(x) = \frac{1}{2}\sigma^2 f''(x) + (\mu + \theta\sigma^2)f'(x) + \bigl(\mu\theta + \frac{1}{2}\sigma^2\theta^2 - r\bigr)f(x)$.
+(b)~Here $\Lambda[m - 1] = \mu\theta + \frac{1}{2}\sigma^2\theta^2$, leaving effective killing rate $r - \Lambda[m - 1]$ and Girsanov drift $\mu + \theta\sigma^2$.
+(c)~$\cL^M e^{\zeta x} = \bigl(\mu(\theta+\zeta) + \frac{1}{2}\sigma^2(\theta+\zeta)^2 - r\bigr)e^{\zeta x}$, giving \eqref{eq:momexp} immediately.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch4-4}.}
+(a)~For any partition $\cS = \cS_1 \cup \cS_2$ of $[s, t]$ containing $u$,
+\[
+  \prod_{\cS}(\bI + \bg) = \Biggl(\prod_{\cS_1}(\bI + \bg)\Biggr)\Biggl(\prod_{\cS_2}(\bI + \bg)\Biggr);
+\]
+passing to the $L^2$ limit as $|\cS| \to 0$ (using $L^2$-boundedness and conditioning in Theorem~\ref{th:mult}) yields $\bM_{s,t} = \bM_{s,u}\bM_{u,t}$. For two jumps with $\bA = \begin{psmallmatrix} 0 & 1 \\ 0 & 0 \end{psmallmatrix}$ and $\bB = \begin{psmallmatrix} 0 & 0 \\ 1 & 0 \end{psmallmatrix}$, $(\bI + \bA)(\bI + \bB) = \begin{psmallmatrix} 2 & 1 \\ 1 & 1 \end{psmallmatrix} \ne \begin{psmallmatrix} 1 & 1 \\ 1 & 2 \end{psmallmatrix} = (\bI + \bB)(\bI + \bA)$.
+(b)~At $a = -1$, $(1 + a)^{N_t} = 0^{N_t} = \one_{\{N_t = 0\}}$, so $M_t = e^{\lambda t}\one_{\{N_t = 0\}} \ge 0$ satisfies $\Ex[_s]{M_t} = e^{\lambda t}\one_{\{N_s = 0\}} e^{-\lambda(t-s)} = M_s$ and $\Ex{M_t} = 1$. Since $M_T = 0$ on $\{N_T \ge 1\}$ (which has $\PP$-probability $1 - e^{-\lambda T} > 0$), $\QQ$ puts unit mass on $\{N_T = 0\}$ and is not equivalent to $\PP$.
+(c)~For $a < -1$, Proposition~\ref{prop:regmult}(iii) and Yor's formula still give $\Ex{M_t} = 1$ and $\Ex{M_t^2} = e^{\lambda a^2 t}$, yet $M_t = (-1)^{N_t}|1+a|^{N_t} e^{-\lambda a t} < 0$ whenever $N_t$ is odd, violating positivity of a Radon--Nikodym density.
+
+\section*{Chapter~\ref{ch:sdes}: Nonlinear SDEs and the Weighted Feynman--Kac Formula}
+
+\noindent\textbf{Exercise~\ref{ex:ch5-1}.}
+(a)~For $K \in \{0, 1\}$, $(1+a)^K = 1 + aK$; disagreement requires $K = \Delta N_i \ge 2$.
+(b)--(c)~On each step, $\Ex{(1+a\Delta N_i)^2} = 1 + 2a\lambda h + a^2(\lambda h + \lambda^2 h^2)$ and $\Ex{(1+a)^{\Delta N_i}(1+a\Delta N_i)} = e^{\lambda a h}(1 + a(1+a)\lambda h)$; raising to the $n$-th power by independence yields both formulas.
+(d)~Set $A \defeq \lambda(a^2 + 2a)$. Expanding the logarithms to $O(h)$ gives $\Ex{(Y^h_T)^2} = e^{AT}\bigl(1 + \lambda^2\bigl(-\frac{1}{2}a^4 - 2a^3 - a^2\bigr)T h + O(h^2)\bigr)$ and $\Ex{Y_T Y^h_T} = e^{AT}\bigl(1 - \frac{1}{2}\lambda^2(a^4 + 2a^3 + a^2)T h + O(h^2)\bigr)$. Combining $\Ex{Y_T^2} + \Ex{(Y^h_T)^2} - 2\Ex{Y_T Y^h_T}$ cancels $a^2$ and $a^3$ identically, leaving $\frac{1}{2}\lambda^2 a^4 T h\,e^{AT} + O(h^2)$, so $n\,\Ex{(Y_T - Y^h_T)^2} \to \frac{1}{2}\lambda^2 a^4 T^2 e^{AT}$. This reflects $n$ steps of squared double-jump discrepancy $((1+a)^2 - (1+2a))^2 = a^4$ occurring with probability $\frac{1}{2}(\lambda h)^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch5-2}.}
+(a)~For fixed $s \ge 0$, $v(t, \bx) \defeq u(t + s, \bx) = (\cP_{t+s}^M f)(\bx)$ satisfies $\partial_t v = \cL^M v$ with initial condition $v(0, \bx) = u(s, \bx) = (\cP_s^M f)(\bx) \eqqcolon g(\bx)$. By Theorem~\ref{th:FK}, $v(t, \bx) = \Ex[_{\bx}]{M_t g(\bX_t)} = (\cP_t^M \cP_s^M f)(\bx)$.
+(b)~Setting $z \defeq y - y_0 e^{-\kappa t}$ and using $\dot{v}(t) = \sigma^2 - 2\kappa v(t)$, direct differentiation gives $\partial_t p_t = \bigl[-\frac{\dot{v}}{2v} + \frac{z^2 \dot{v}}{2v^2} - \frac{\kappa y_0 e^{-\kappa t} z}{v}\bigr] p_t$, $\partial_{y_0} p_t = \frac{z e^{-\kappa t}}{v} p_t$, and $\partial_{y_0 y_0} p_t = \bigl[\frac{z^2 e^{-2\kappa t}}{v^2} - \frac{e^{-2\kappa t}}{v}\bigr] p_t$. Substituting $\sigma^2 e^{-2\kappa t} = \sigma^2 - 2\kappa v(t) = \dot{v}(t)$ confirms $\partial_t p_t = -\kappa y_0 \partial_{y_0} p_t + \frac{1}{2}\sigma^2 \partial_{y_0 y_0} p_t$.
+(c)~By Gaussian convolution, $Y_t \sim \mathcal{N}(y_0 e^{-\kappa t}, v(t))$ followed by $Y_{t+s} \mid Y_t = z \sim \mathcal{N}(z e^{-\kappa s}, v(s))$ has mean $y_0 e^{-\kappa(t+s)}$ and variance $e^{-2\kappa s} v(t) + v(s) = \frac{\sigma^2}{2\kappa}(e^{-2\kappa s} - e^{-2\kappa(t+s)} + 1 - e^{-2\kappa s}) = v(t+s)$. As $t \to \infty$, $p_t(y_0, \cdot) \to \mathcal{N}(0, \sigma^2/(2\kappa))$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch5-3}.}
+(a)~Expanding $\varphi(y + g) - \varphi(y) = -y^{-2} g + y^{-3} g^2 + O(g^3)$ at $y = z^{-1}$ with $g = (\mu y - \gamma y^2)\tau + \sigma y w$ and $w^2 \doteq \tau$ gives $\dd Z_t = (\gamma + (\sigma^2 - \mu)Z_t)\,\dd t - \sigma Z_t\,\dd W_t$.
+(b)--(c)~$\dd(E_t Z_t) = \gamma E_t\,\dd t$ (all $\dd W_t$ and $Z_t\,\dd t$ terms cancel), so
+\[
+  Z_t = E_t^{-1}\Biggl(Z_0 + \gamma\int_0^t E_s\,\dd s\Biggr) > 0,
+\]
+yielding $Y_t = 1/Z_t$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch5-4}.}
+(a)~$\nabla|\bx| = \bx/|\bx|$ and $\Delta|\bx| = 2/|\bx|$ on $\R^3\setminus\{\bzero\}$, giving $\cL u(r) = \frac{1}{r}u'(r) + \frac{1}{2}u''(r)$.
+(b)~For $u(r) = r^{-1}$, $\cL u = r^{-1}(-r^{-2}) + \frac{1}{2}(2r^{-3}) = 0$.
+(c)--(d)~In spherical coordinates, $\Ex[_{r_0}]{R_T^{-1}} = (2\pi T)^{-3/2}\int_0^\infty 2\pi r e^{-(r^2 + r_0^2)/(2T)} \frac{T}{r_0 r}(e^{r_0 r/T} - e^{-r_0 r/T})\,\dd r = \frac{1}{r_0}\mathrm{erf}\bigl(\frac{r_0}{\sqrt{2T}}\bigr) < \frac{1}{r_0}$, showing that $L_s = 1/R_s$ is a strict local martingale violating \eqref{eq:ui}. As $T \downarrow 0$, $\mathrm{erf}(r_0/\sqrt{2T}) \to 1$ so $\Ex[_{r_0}]{1/R_T} \to 1/r_0$; as $T \to \infty$, $\mathrm{erf}(u) = \frac{2}{\sqrt{\pi}}u + O(u^3)$ gives $\Ex[_{r_0}]{1/R_T} \sim \sqrt{2/(\pi T)} \to 0$.
+
+\section*{Chapter~\ref{ch:singular}: Singular Integrands, Local Times, and Regularization by Noise}
+
+\noindent\textbf{Exercise~\ref{ex:ch6-1}.}
+(b)~$\Ex{|W_s|^{-\beta}} = s^{-\beta/2}\cdot 2\int_0^\infty z^{-\beta}(2\pi)^{-1/2}e^{-z^2/2}\,\dd z = s^{-\beta/2}\frac{2^{-\beta/2}}{\sqrt{\pi}}\Gamma\bigl(\frac{1-\beta}{2}\bigr)$; integrating $s^{-\beta/2}$ over $[0, T]$ divides by $1 - \beta/2$.
+(c)~$\Gamma\bigl(\frac{1-\beta}{2}\bigr) \to \infty$ as $\beta \uparrow 1$. At $\beta = 1/2$,
+\[
+  \Ex<Bigg>{\int_0^T |W_s|^{-1/2}\,\dd s} = \frac{4}{3}\cdot\frac{2^{-1/4}}{\sqrt{\pi}}\Gamma\biggl(\frac{1}{4}\biggr)\,T^{3/4}.
+\]
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch6-2}.}
+(a)~For Cauchy ($\alpha = 1$), $\sup_x p_r(x) = (\pi r)^{-1}$ ($\gamma = 1$), and $\int_0^t r^{-1}\,\dd r = +\infty$.
+(b)--(c)~For $\alpha = 3/2$: $\gamma = 2/3$, $q = 1 - \gamma/2 = 2/3$, rate $|\cS|^{(1-\gamma)/2} = |\cS|^{1/6}$. Halving the error requires $2^6 = 64\times$ more steps (vs.\ $16\times$ for Brownian motion).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch6-3}.}
+(a)~Clearly $k(t) \ge -x(t)$ so $z(t) \ge 0$, $k$ is continuous and non-decreasing with $k(0) = (-x(0))^+ = 0$, and whenever $z(t) > 0$, $-x(t) < k(t)$ persists on a neighborhood of $t$ so $k$ is locally constant ($\dd k(t) = 0$). For uniqueness, if $(z_1, k_1)$ and $(z_2, k_2)$ both satisfy~(i)--(iii), then $z_1 - z_2 = k_1 - k_2$ gives $(k_1(t) - k_2(t))^2 = 2\int_0^t (z_1(s) - z_2(s))\,\dd(k_1 - k_2)(s) = -2\int_0^t z_2\,\dd k_1 - 2\int_0^t z_1\,\dd k_2 \le 0$, so $k_1 \equiv k_2$.
+(b)~Since $\langle \widetilde{W}, \widetilde{W} \rangle_t = \int_0^t \mathrm{sgn}(W_s)^2\,\dd s = t$, $\widetilde{W}$ is a standard Brownian motion by Exercise~\ref{ex:ch3-1}. Since $|W_t| = \widetilde{W}_t + L^0_t \ge 0$ and $L^0$ increases only on $\{W_t = 0\}$, part~(a) forces $L^0_t = \sup_{0 \le s \le t}(-\widetilde{W}_s)$ and hence $(|W_t|, L^0_t) \stackrel{d}{=} (\overline{W}_t - W_t, \overline{W}_t)$ by symmetry $-\widetilde{W} \stackrel{d}{=} W$.
+(c)~$\Ex{L^0_t} = \Ex{|W_t|} = \sqrt{2t/\pi} = \ell(0, t)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch6-4}.}
+(a)~Inserting $-f(x)$ via $\int p_r'(y)\,\dd y = 0$ and applying $|f(x+y)-f(x)| \le [f]_\theta |y|^\theta$ yields $C_\theta = \frac{2^{\theta/2}}{\sqrt{\pi}}\Gamma\bigl(1 + \frac{\theta}{2}\bigr)$.
+(b)~Same trick with $\int p_r''(y)\,\dd y = 0$ and scaling $y = \sqrt{r}\,z$.
+(c)~In Theorem~\ref{th:regul}'s proof, the second-derivative term integrates $r^{(\theta - 2)/\alpha}\,\dd r$, which converges at $0$ iff $\frac{\theta - 2}{\alpha} > -1 \iff \theta > 2 - \alpha$; this automatically implies $q = 1 + \frac{\theta - 1}{\alpha} > \frac{1}{\alpha} > \frac{1}{2}$ for $\alpha < 2$.
+
+\section*{Chapter~\ref{ch:volterra}: Volterra Stochastic Sewing and Fractional Processes}
+
+\noindent\textbf{Exercise~\ref{ex:ch7-1}.}
+(a)~$D^\alpha(t^\gamma) = \frac{\dd}{\dd t}\bigl(\frac{\Gamma(\gamma+1)}{\Gamma(\gamma+2-\alpha)} t^{\gamma+1-\alpha}\bigr) = \frac{\Gamma(\gamma+1)}{\Gamma(\gamma+1-\alpha)} t^{\gamma-\alpha}$, which cancels $I^\alpha$ identically.
+(b)~$D^\alpha(1) = \frac{t^{-\alpha}}{\Gamma(1-\alpha)} \ne 0$, whereas $I^{1-\alpha}(t^{\alpha-1}) = \Gamma(\alpha)$ is constant, so $D^\alpha(t^{\alpha-1}) = 0$.
+(c)~$I^\alpha\Bigl(\frac{(-\lambda)^k t^{\alpha k}}{\Gamma(1+\alpha k)}\Bigr) = \frac{(-\lambda)^k t^{\alpha(k+1)}}{\Gamma(1+\alpha(k+1))}$; multiplying by $-\lambda$ and adding $1$ shifts $k \mapsto k+1$ to recover $E_\alpha(-\lambda t^\alpha)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch7-2}.}
+(a)--(b)~Setting $s = 1, t = 2$ in the variance identity of Proposition~\ref{prop:rl-fbm-law}'s proof isolates the strictly positive integral $\int_0^1 ((1+w)^{H-1/2} - w^{H-1/2})^2\,\dd w > 0$ for all $H \ne 1/2$.
+(c)~As $s \to \infty$, the upper limit $s/\Delta \to +\infty$, converging to $C_H \Delta^{2H}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch7-3}.}
+(a)--(c)~Summing $n$ increment variances bounded by $c_1 h^{2H}$ and $c_2 h^{2H}$ gives $c_1 T^{2H} n^{1-2H} \le \Ex{Q_n^{(2)}} \le c_2 T^{2H} n^{1-2H}$, diverging for $H < 1/2$ and vanishing for $H > 1/2$ (while total variation still diverges for $H \in (1/2, 1)$), ruling out semimartingale status for all $H \ne 1/2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch7-4}.}
+(a)--(b)~Setting $u = xt$ gives $\int_0^\infty e^{-xt} x^{-H-1/2}\,\dd x = \Gamma\bigl(\frac{1}{2} - H\bigr) t^{H - 1/2}$; Euler's reflection formula simplifies $(\Gamma(H+1/2)\Gamma(1/2-H))^{-1} = \frac{\cos(\pi H)}{\pi}$ ($\approx 0.3027$ at $H = 0.1$).
+(c)~Exchanging $\int_0^t$ and $\int_0^\infty$ expresses
+\[
+  W_t^H = \int_0^\infty \Biggl(\int_0^t e^{-x(t-s)}\,\dd W_s\Biggr)\,\mu_H(\dd x) = \int_0^\infty Y_t^x\,\mu_H(\dd x).
+\]
+
+\section*{Chapter~\ref{ch:signatures}: Path Signatures in the Tensor Algebra}
+
+\noindent\textbf{Exercise~\ref{ex:ch8-1}.}
+(a)~$\be_0 \shuf \be_{11} = \be_{011} + \be_{101} + \be_{110}$ ($\binom{3}{1} = 3$); $\be_{01} \shuf \be_{10} = 2\be_{0110} + \be_{0101} + \be_{1010} + 2\be_{1001}$ ($\binom{4}{2} = 6$); $\be_{10} \shuf \be_{10} = 2\be_{1010} + 4\be_{1100}$ ($\binom{4}{2} = 6$).
+(b)~For any word $w = i_1\cdots i_k$, substituting $s_m = \tau(u_m)$ on $0 < u_1 < \dots < u_k < \tilde{T}$ maps the simplex onto $0 < s_1 < \dots < s_k < T$ with $\dd\widetilde{X}_{u_m}^{i_m} = \dd X_{s_m}^{i_m}$, proving $\widetilde{\sigX}_{0,\tilde{T}}^w = \sigX_{0,T}^w$. Augmenting with time replaces $(t, \bX_t)$ by $(u, \bX_{\tau(u)})$, whose $0$-coordinate increments $\dd u$ differ from $\dd\tau(u)$, breaking invariance.
+(c)~Expanding
+\[
+  \Biggl(\be_\emptyset + \sum_i \sigX_{0,u}^i\be_i + \sum_{i,j}\sigX_{0,u}^{ij}\be_{ij}\Biggr)\otimes\Biggl(\be_\emptyset + \sum_j \sigX_{u,T}^j\be_j + \sum_{i,j}\sigX_{u,T}^{ij}\be_{ij}\Biggr)
+\]
+at level~$2$ gives $\sigX_{0,T}^{ij} = \sigX_{0,u}^{ij} + \sigX_{0,u}^i\sigX_{u,T}^j + \sigX_{u,T}^{ij}$. Adding the transposed equation and using $\sigX_{a,b}^{ij} + \sigX_{a,b}^{ji} = \sigX_{a,b}^i\sigX_{a,b}^j$ on $[0, u]$ and $[u, T]$ gives $(\sigX_{0,u}^i + \sigX_{u,T}^i)(\sigX_{0,u}^j + \sigX_{u,T}^j) = \sigX_{0,T}^i\sigX_{0,T}^j$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch8-2}.}
+(a)--(c)~The first two segments multiply (up to level $2$) to $\be_\emptyset + \be_1 + \be_2 + \frac{1}{2}\be_{11} + \be_{12} + \frac{1}{2}\be_{22}$ and the last two to $\be_\emptyset - \be_1 - \be_2 + \frac{1}{2}\be_{11} + \be_{12} + \frac{1}{2}\be_{22}$; multiplying them cancels level $1$ and symmetric level $2$, leaving $\be_\emptyset + \be_{12} - \be_{21}$ (L\'evy area $+1$).
+(d)~Clockwise traversal reverses the sign to $\be_\emptyset - \be_{12} + \be_{21}$ (area $-1$); retracing gives $\exp_\otimes[\be_1]\otimes\exp_\otimes[-\be_1] = \be_\emptyset$ identically.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch8-3}.}
+(a)--(b)~From $\exp_\otimes\bigl[T\bigl(\be_0 + \frac{1}{2}\be_{11}\bigr)\bigr]$: $\Ex{\sigW_{0,T}^{011}} = \Ex{\sigW_{0,T}^{110}} = \frac{1}{4}T^2$, $\Ex{\sigW_{0,T}^{1100}} = \frac{1}{12}T^3$, while $\Ex{\sigW_{0,T}^{101}} = \Ex{\sigW_{0,T}^{1010}} = 0$ because concatenations of $\be_0$ and $\be_{11}$ always keep adjacent pairs of $1$'s together.
+(c)~$\Ex{(\sigW_{0,T}^{10})^2} = \Ex{\langle 2\be_{1010} + 4\be_{1100}, \sigW_{0,T}\rangle} = 2(0) + 4\bigl(\frac{1}{12}T^3\bigr) = \frac{1}{3}T^3$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch8-4}.}
+(a)--(c)~Expanding $\be_\emptyset + T\mathbf{G} + \frac{1}{2}T^2\mathbf{G}^{\otimes 2}$ up to length $2$ yields $\Ex{\sigX_{0,T}^1} = \lambda a T$, $\Ex{\sigX_{0,T}^{11}} = \frac{1}{2}\lambda a^2 T + \frac{1}{2}\lambda^2 a^2 T^2 = \frac{1}{2}a^2\Ex{N_T^2}$, and $\Ex{\sigX_{0,T}^{01}} = \Ex{\sigX_{0,T}^{10}} = \frac{1}{2}\lambda a T^2$ (summing to $\lambda a T^2 = \Ex{T X_T}$).

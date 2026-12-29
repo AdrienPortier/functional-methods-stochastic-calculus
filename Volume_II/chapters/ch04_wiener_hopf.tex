@@ -1,0 +1,237 @@
+\chapter{Operator Wiener--Hopf Factorization for Two-Sided Jumps}\label{ch:v2-wh}
+\chaptermark{Operator Wiener--Hopf Factorization}
+
+\paragraph{Obstruction and guiding idea.}
+For continuous diffusions or spectrally one-sided L\'evy processes, paths cross a barrier continuously in at least one direction, suffering zero overshoot and admitting direct martingale or reflection formulas. When a L\'evy process exhibits \emph{two-sided jumps}, two obstructions arise simultaneously: paths jump strictly across a threshold by a random overshoot, and a fixed maturity $T$ couples the running extrema $(\overline{X}_T, \underline{X}_T)$ tightly with the terminal value $X_T$. The guiding idea is to work at the independent exponential clock $e_q \sim \mathrm{Exp}(q)$ of Chapter~\ref{ch:v2-resolvent}. By the memoryless property of $e_q$ and time reversal of stationary independent increments, the pre-maximum and post-maximum excursions decouple completely, splitting the normalized resolvent into the operator Wiener--Hopf factorization $q\cR_q = \cE_q^+ \cE_q^-$. For double-exponential jumps, $\cE_q^\pm$ reduce to explicit two-term exponential convolutions determined by four algebraic roots.
+
+\section{Warm-Up: Drifted Brownian Factorization}\label{sec:v2-ch4-warmup}
+
+Before proving the general L\'evy factorization, we inspect how the resolvent of drifted Brownian motion $X_t = \mu t + \sigma W_t$ ($\sigma > 0$, $M \equiv 1$) splits algebraically into supremum and infimum laws.
+
+\begin{workedexample}{Wiener--Hopf Splitting of Drifted Brownian Motion}\label{wex:v2ch4-bm-wh}
+The Laplace exponent of $X_t = \mu t + \sigma W_t$ is $\Psi(\beta) = \mu\beta + \frac{1}{2}\sigma^2\beta^2$. For $q > 0$, the quadratic $\Psi(\beta) = q$ has two real roots $\beta_+ > 0$ and $-\gamma_- < 0$:
+\[
+  \beta_+ = \frac{-\mu + \sqrt{\mu^2 + 2\sigma^2 q}}{\sigma^2}, \qquad
+  \gamma_- = \frac{\mu + \sqrt{\mu^2 + 2\sigma^2 q}}{\sigma^2}.
+\]
+Because $\beta_+\gamma_- = 2q/\sigma^2$, the resolvent symbol factors immediately into two Laplace transforms:
+\[
+  \frac{q}{q - \Psi(\beta)} = \frac{\beta_+}{\beta_+ - \beta}\cdot\frac{\gamma_-}{\gamma_- + \beta}.
+\]
+Identifying each factor with the Laplace transform of an exponential law yields $\overline{X}_{e_q} \sim \mathrm{Exp}(\beta_+)$ and $-\underline{X}_{e_q} \sim \mathrm{Exp}(\gamma_-)$ independently of one another. For survival above $0$ started at $x > 0$, $\int_0^\infty e^{-qt}\,\PP_x(\underline{X}_t > 0)\,\dd t = q^{-1}\PP(-\underline{X}_{e_q} < x) = (1 - e^{-\gamma_- x})/q$, recovering \eqref{eq:v2-bm-surv-laplace} at $\mu = 0$ without invoking the reflection principle.
+\end{workedexample}
+
+\section{Probabilistic and Operator Wiener--Hopf Factorization}\label{sec:v2-ch4-theory}
+
+Let $X = (X_t)_{t \ge 0}$ be a real L\'evy process ($X_0 = 0$) with characteristic exponent $\psi(\xi) \defeq \Lambda[e^{\mathrm{i}\xi\cdot} - 1]$ ($\Ex{e^{\mathrm{i}\xi X_t}} = e^{t\psi(\xi)}$), running supremum $\overline{X}_t \defeq \sup_{0 \le s \le t} X_s \ge 0$, running infimum $\underline{X}_t \defeq \inf_{0 \le s \le t} X_s \le 0$, and independent exponential clock $e_q \sim \mathrm{Exp}(q)$ ($q > 0$).
+
+\begin{theorem}[Wiener--Hopf factorization for general L\'evy processes]\label{thm:v2-wh-prob}
+For every $q > 0$, the random variables $\overline{X}_{e_q}$ and $X_{e_q} - \overline{X}_{e_q}$ are independent, and $X_{e_q} - \overline{X}_{e_q} \stackrel{d}{=} \underline{X}_{e_q}$. Consequently,
+\begin{equation}\label{eq:v2-wh-char}
+  \frac{q}{q - \psi(\xi)} = \Ex{e^{\mathrm{i}\xi X_{e_q}}}
+  = \phi_q^+(\xi)\,\phi_q^-(\xi) \qquad (\xi \in \R),
+\end{equation}
+where $\phi_q^+(\xi) \defeq \Ex{e^{\mathrm{i}\xi \overline{X}_{e_q}}}$ extends analytically and is bounded by $1$ on $\{\Im\xi > 0\}$, while $\phi_q^-(\xi) \defeq \Ex{e^{\mathrm{i}\xi \underline{X}_{e_q}}}$ extends analytically and is bounded by $1$ on $\{\Im\xi < 0\}$.
+\end{theorem}
+
+\begin{proof}
+Fix $h > 0$, set $S_k \defeq X_{kh}$, and let $G_p$ be an independent geometric variable on $\N_0$ with $\PP(G_p = k) = (1-p)p^k$, $p \defeq e^{-qh}$. Let $\tau_n \defeq \min\{0 \le k \le n : S_k = \overline{S}_n\}$ be the first time $S$ reaches its maximum on $\{0, \dots, n\}$. On $\{G_p = n, \tau_n = j\}$, the pre-maximum increments satisfy $S_j - S_i > 0$ ($i < j$) while the post-maximum increments $(S_{j+1}-S_j, \dots, S_n-S_j)$ remain non-positive and independent of the pre-maximum path. Factoring the geometric weight $(1-p)p^n = (1-p)p^j\cdot p^{n-j}$ decouples $j$ and $m = n - j$:
+\[
+  \Ex{e^{\mathrm{i}\xi \overline{S}_{G_p} + \mathrm{i}\eta (S_{G_p} - \overline{S}_{G_p})}}
+  = (1-p)\Biggl(\sum_{j=0}^\infty p^j \Ex{e^{\mathrm{i}\xi S_j}\one_{\{\tau_j = j\}}}\Biggr)
+         \Biggl(\sum_{m=0}^\infty p^m \Ex{e^{\mathrm{i}\eta S_m}\one_{\{\overline{S}_m \le 0\}}}\Biggr),
+\]
+proving independence of $\overline{S}_{G_p}$ and $S_{G_p} - \overline{S}_{G_p}$. Time-reversing the increments $(S_1 - S_0, \dots, S_m - S_{m-1})$ preserves their joint law and maps $\{\overline{S}_m \le 0\}$ to $\{S_m = \underline{S}_m\}$, yielding $S_{G_p} - \overline{S}_{G_p} \stackrel{d}{=} \underline{S}_{G_p}$. Letting $h \downarrow 0$ sends $h G_{e^{-qh}} \Rightarrow e_q$ and, by right-continuity of $X$, establishes independence and \eqref{eq:v2-wh-char}. Analyticity and boundedness of $\phi_q^\pm$ follow from $|e^{\mathrm{i}\xi \overline{X}_{e_q}}| = e^{-\Im(\xi)\overline{X}_{e_q}} \le 1$ on $\{\Im\xi > 0\}$ and symmetrically for $\underline{X}_{e_q} \le 0$.
+\end{proof}
+
+\paragraph{Role of the hypotheses and operator lift.}
+Spatial homogeneity (stationary independent increments) is essential so that time reversal preserves the increment law, while memorylessness of $e_q$ is essential to decouple the pre- and post-maximum times (Figure~\ref{fig:v2-wh-excursion}). Lifting \eqref{eq:v2-wh-char} to bounded measurable functions $f : \R \to \R$ via the \emph{expected supremum} and \emph{expected infimum} operators \citep{boyarchenko02}
+\begin{equation}\label{eq:v2-wh-ops}
+  (\cE_q^+ f)(x) \defeq \Ex{f(x + \overline{X}_{e_q})}, \qquad
+  (\cE_q^- f)(x) \defeq \Ex{f(x + \underline{X}_{e_q})}
+\end{equation}
+turns \eqref{eq:v2-wh-char} into the \emph{operator Wiener--Hopf factorization}:
+\begin{equation}\label{eq:v2-op-wh}
+  q\,\cR_q = \cE_q^+ \cE_q^- = \cE_q^- \cE_q^+.
+\end{equation}
+Here $\cE_q^+$ is causal (sampling $f$ only on $[x, \infty)$) and $\cE_q^-$ is anticausal (sampling $f$ only on $(-\infty, x]$).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig23_wiener_hopf_excursion.pdf}
+\caption{Probabilistic Wiener--Hopf splitting at $e_q \sim \mathrm{Exp}(q)$ (Theorem~\ref{thm:v2-wh-prob}): the path splits at the running-supremum time $\tau^*$ into independent excursions $\overline{X}_{e_q}$ ($\cE_q^+$) and $X_{e_q} - \overline{X}_{e_q} \stackrel{d}{=} \underline{X}_{e_q}$ ($\cE_q^-$), while jumps produce strict barrier overshoot.}
+\label{fig:v2-wh-excursion}
+\end{figure}
+
+\section{Explicit Rational Factors: Double-Exponential Jump-Diffusions}\label{sec:v2-ch4-kou}
+
+To evaluate $\cE_q^\pm$ in closed algebraic form, consider the two-sided double-exponential jump-diffusion \citep{kou02,kou03}:
+\begin{equation}\label{eq:v2-kou-process}
+  X_t = \mu t + \sigma W_t + \sum_{j=1}^{N_t} J_j, \qquad
+  f_J(y) = p_+\eta_+ e^{-\eta_+ y}\one_{\{y>0\}} + p_-\eta_- e^{\eta_- y}\one_{\{y<0\}},
+\end{equation}
+with $\sigma > 0$, Poisson intensity $\lambda > 0$, $p_+ + p_- = 1$, $\eta_+ > 1$, $\eta_- > 0$, and total annual variance $\sigma_{\mathrm{tot}}^2 \defeq \Var(X_1) = \sigma^2 + 2\lambda(p_+/\eta_+^2 + p_-/\eta_-^2)$. Its Laplace exponent $\Psi(\beta) \defeq \ln\Ex{e^{\beta X_1}}$ is rational on $(-\eta_-, \eta_+)$:
+\begin{equation}\label{eq:v2-kou-psi}
+  \Psi(\beta) = \mu\beta + \frac{1}{2}\sigma^2\beta^2 + \lambda\biggl(\frac{p_+ \eta_+}{\eta_+ - \beta} + \frac{p_- \eta_-}{\eta_- + \beta} - 1\biggr).
+\end{equation}
+
+\begin{proposition}[Four-root rational Wiener--Hopf factorization]\label{prop:v2-kou-wh}
+For every $q > 0$, the Cram\'er--Lundberg equation $\Psi(\beta) = q$ has four strictly interlaced real roots
+\begin{equation}\label{eq:v2-kou-roots}
+  -\gamma_2 < -\eta_- < -\gamma_1 < 0 < \beta_1 < \eta_+ < \beta_2.
+\end{equation}
+The Wiener--Hopf factors are rational functions of $\beta$:
+\begin{equation}\label{eq:v2-kou-factors}
+  \Ex{e^{\beta \overline{X}_{e_q}}} = \frac{\eta_+ - \beta}{\eta_+}\,\frac{\beta_1 \beta_2}{(\beta_1 - \beta)(\beta_2 - \beta)}, \qquad
+  \Ex{e^{\beta \underline{X}_{e_q}}} = \frac{\eta_- + \beta}{\eta_-}\,\frac{\gamma_1 \gamma_2}{(\gamma_1 + \beta)(\gamma_2 + \beta)}.
+\end{equation}
+Equivalently, $\overline{X}_{e_q}$ and $-\underline{X}_{e_q}$ are convex two-exponential mixtures on $(0, \infty)$:
+\begin{align}
+  f_{\overline{X}_{e_q}}(y) &= w_1^+ \beta_1 e^{-\beta_1 y} + w_2^+ \beta_2 e^{-\beta_2 y}, &
+  w_1^+ &= \frac{\beta_2(\eta_+ - \beta_1)}{\eta_+(\beta_2 - \beta_1)},\quad w_2^+ = 1 - w_1^+, \label{eq:v2-kou-sup} \\
+  f_{-\underline{X}_{e_q}}(y) &= w_1^- \gamma_1 e^{-\gamma_1 y} + w_2^- \gamma_2 e^{-\gamma_2 y}, &
+  w_1^- &= \frac{\gamma_2(\eta_- - \gamma_1)}{\eta_-(\gamma_2 - \gamma_1)},\quad w_2^- = 1 - w_1^-. \label{eq:v2-kou-inf}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Clearing denominators in $\Psi(\beta) - q = 0$ produces a quartic $P_q(\beta) \defeq (\eta_+ - \beta)(\eta_- + \beta)(\Psi(\beta) - q)$. Since $\Psi(0) - q = -q < 0$, while $\Psi(\beta) - q \to +\infty$ as $\beta \uparrow \eta_+$, $\beta \downarrow -\eta_-$, and $|\beta| \to \infty$, and $\Psi(\beta) - q \to -\infty$ as $\beta \downarrow \eta_+$ and $\beta \uparrow -\eta_-$, the intermediate value theorem places exactly one root in each of $(-\infty, -\eta_-)$, $(-\eta_-, 0)$, $(0, \eta_+)$, and $(\eta_+, \infty)$, proving \eqref{eq:v2-kou-roots}. Factoring $q / (q - \Psi(\beta))$ by these four roots separates poles/zeros in the lower and upper complex $\xi$-half-planes ($\beta = \mathrm{i}\xi$); Liouville uniqueness of \eqref{eq:v2-wh-char} identifies the two factors in \eqref{eq:v2-kou-factors}. Partial fractions yield \eqref{eq:v2-kou-sup}--\eqref{eq:v2-kou-inf} with strictly positive weights by interlacing.
+\end{proof}
+
+\begin{workedexample}{Verifying the Four Roots and Wiener--Hopf Mean Identity}\label{wex:v2ch4-kou-roots}
+Take $\sigma = 0.16$, $\lambda = 2.0$, $p_+ = 0.30$, $p_- = 0.70$, $\eta_+ = 10$, $\eta_- = 8$, $r = 0.05$, and risk-neutral drift $\mu = 0.126089$ (so $\Ex{X_1} = +0.011089$). At $Q = q + r = 1.05$, the four roots of $\Psi(\beta) = 1.05$ are $-\gamma_2 = -22.4895$, $-\gamma_1 = -4.1777$, $\beta_1 = 5.0877$, and $\beta_2 = 13.7289$, yielding weights $w_1^+ = 0.7805$, $w_2^+ = 0.2195$, $w_1^- = 0.5868$, $w_2^- = 0.4132$. Computing $\Ex{\overline{X}_{e_Q}} = 0.169393$ and $\Ex{\underline{X}_{e_Q}} = -0.158832$ confirms $\Ex{\overline{X}_{e_Q}} + \Ex{\underline{X}_{e_Q}} = +0.010561 = \Ex{X_1}/Q$ to six digits.
+\end{workedexample}
+
+The same algebra extends immediately to any hyperexponential jump density ($m_+$ upward and $m_-$ downward exponentials), approximating completely monotone L\'evy measures to arbitrary accuracy \citep{asmussen04,kuznetsov12}.
+
+\section{Illustrations: Ruin, Two-Sided Barriers, and Operator Canadization}\label{sec:v2-ch4-illust}
+
+Three classical problems demonstrate the full reach of the factorization $q\cR_q = \cE_q^+ \cE_q^-$.
+
+\paragraph{1. Cram\'er--Lundberg ultimate ruin probability.}
+Consider a classical insurance surplus $U_t = u + ct - \sum_{k=1}^{N_t} \xi_k$ with Poisson intensity $\lambda > 0$, exponential claims $\xi_k \sim \mathrm{Exp}(\eta)$, and premium rate $c = (1 + \theta)\lambda/\eta$ ($\theta > 0$). Put $X_t \defeq U_t - u$, whose Laplace exponent is $\Psi(\beta) = c\beta - \lambda\beta / (\eta + \beta)$. In the limit $q \downarrow 0$, the non-zero root of $\Psi(\beta) = 0$ is $-\gamma_1 = -R$ where $R \defeq \frac{\theta\eta}{1+\theta} \in (0, \eta)$ is the Lundberg adjustment coefficient, while $-\gamma_2 \to -\infty$ disappears when $\sigma = 0$. From \eqref{eq:v2-kou-factors}, $\Ex{e^{\beta\underline{X}_\infty}} = \frac{\eta + \beta}{\eta}\frac{R}{R + \beta} = \frac{R}{\eta} + \bigl(1 - \frac{R}{\eta}\bigr)\frac{R}{R + \beta}$, revealing that $-\underline{X}_\infty$ has an atom of mass $1 - \frac{1}{1+\theta}$ at $0$ (no ruin) and an $\mathrm{Exp}(R)$ tail of weight $\frac{1}{1+\theta}$. Hence the ultimate ruin probability $\psi(u) \defeq \PP(\inf_{t \ge 0} U_t < 0) = \PP(-\underline{X}_\infty > u)$ evaluates in one line to
+\[
+  \psi(u) = \frac{1}{1 + \theta}\,\exp\!\left[-\frac{\theta\eta}{1 + \theta}\,u\right].
+\]
+
+\paragraph{2. Finite-horizon two-sided knock-out barriers.}
+For $S_t = S_0 e^{X_t}$ with lower knock-out barrier $H < S_0$, log-distance $x \defeq \ln(S_0 / H) > 0$, payoff $f(y) \defeq G(H e^y)$, and discount rate $r \ge 0$, set $V_{\mathrm{DO}}(T, x) \defeq \Ex{e^{-rT} f(x + X_T)\one_{\{x + \underline{X}_T > 0\}}}$.
+
+\begin{theorem}[Operator Wiener--Hopf barrier formula \citep{boyarchenko02}]\label{thm:v2-doc-wh}
+For every $\Re q > 0$, the Laplace transform of $V_{\mathrm{DO}}(T, x)$ in $T$ is exact:
+\begin{equation}\label{eq:v2-doc-laplace}
+  \widehat{V}_{\mathrm{DO}}(q, x) \defeq \int_0^\infty e^{-qT}\,V_{\mathrm{DO}}(T, x)\,\dd T
+  = \frac{1}{q + r}\,\cE_{q+r}^-\Bigl[\one_{(0, \infty)}\bigl(\cE_{q+r}^+ f\bigr)\Bigr](x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $Q \defeq q + r$. Then $Q\widehat{V}_{\mathrm{DO}}(q, x) = \Ex<big>{f(x + X_{e_Q})\one_{\{x + \underline{X}_{e_Q} > 0\}}}$. Writing $X_{e_Q} = \underline{X}_{e_Q} + (X_{e_Q} - \underline{X}_{e_Q})$ and applying Theorem~\ref{thm:v2-wh-prob} to $-X$, $\underline{X}_{e_Q}$ and $X_{e_Q} - \underline{X}_{e_Q} \stackrel{d}{=} \overline{X}_{e_Q}$ are independent. Conditioning first on $\underline{X}_{e_Q}$ applies $\cE_Q^+ f$, multiplies by $\one_{(0, \infty)}$, and integrates over $\underline{X}_{e_Q}$ via $\cE_Q^-$, giving \eqref{eq:v2-doc-laplace}.
+\end{proof}
+
+Figure~\ref{fig:v2-wh-factor} illustrates this three-step pipeline. For the Kou model \eqref{eq:v2-kou-process} and call payoff $f(y) = (H e^y - K)^+$ ($k_H \defeq \ln(K/H) \ge 0$), integrating against the two-exponential mixtures \eqref{eq:v2-kou-sup}--\eqref{eq:v2-kou-inf} reduces $\widehat{V}_{\mathrm{DO}}(q, x)$ to elementary exponentials, which $N = 20$ Fixed Talbot nodes (Chapter~\ref{ch:v2-resolvent}) invert to machine precision in $1.65\,\mathrm{ms}$ (versus $2\,133\,\mathrm{ms}$ for $80\,000$-path Monte Carlo). Table~\ref{tab:v2-ch4-barrier} and Figure~\ref{fig:v2-barriers}(a) show a striking sign reversal against variance-matched Brownian reflection ($\sigma_{\mathrm{tot}} = 28.52\%$): at a deep barrier ($H = 75$), rare downward jumps knock out directly, so diffusion overprices by $+4.04\%$; near spot ($H = 95$), smaller diffusive volatility ($\sigma = 16\%$) lets paths survive longer between jumps, so diffusion underprices by $-31.92\%$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.95, transform shape,
+  box/.style={draw, sharp corners, minimum height=10mm, inner xsep=6pt, align=center}]
+  \node[box, draw=covernavy, fill=covernavy!7] (f) at (0, 0) {Payoff $f(x)$};
+  \node[box, draw=diagblue, fill=diagblue!8] (ep) at (3.3, 0) {$\cE_{q+r}^+$\\(supremum $\overline{X}_{e_{q+r}}$)};
+  \node[box, draw=diagrust, fill=diagrust!8] (cut) at (6.7, 0) {Barrier cut\\$\one_{(0, \infty)}(x)$};
+  \node[box, draw=diagteal, fill=diagteal!8] (em) at (10.1, 0) {$\frac{1}{q+r}\cE_{q+r}^-$\\(infimum $\underline{X}_{e_{q+r}}$)};
+  \draw[->, thick, black!70] (f) -- (ep);
+  \draw[->, thick, black!70] (ep) -- (cut);
+  \draw[->, thick, black!70] (cut) -- (em);
+\end{tikzpicture}
+\caption{Operator Wiener--Hopf pipeline for a down-and-out barrier in Laplace space (Theorem~\ref{thm:v2-doc-wh}).}
+\label{fig:v2-wh-factor}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{1Y down-and-out call ($S_0 = K = 100$, $r = 5\%$, $\sigma_{\mathrm{tot}} = 28.52\%$): exact Kou Wiener--Hopf + Fixed Talbot ($N = 20$) vs.\ variance-matched Brownian reflection (80k MC at $H = 85$: $12.239 \pm 0.069$).}
+\label{tab:v2-ch4-barrier}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Lower barrier $H$ & Kou WH (exact) & BM matched & BM $-$ Kou & Relative error \\
+\midrule
+$75$ & $12.901$ & $13.422$ & $+0.521$ & $+4.04\%$ \\
+$80$ & $12.735$ & $12.883$ & $+0.148$ & $+1.16\%$ \\
+$85$ & $12.305$ & $11.653$ & $-0.652$ & $-5.30\%$ \\
+$90$ & $11.163$ & $9.322$  & $-1.842$ & $-16.50\%$ \\
+$95$ & $8.102$  & $5.516$  & $-2.586$ & $-31.92\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{3. Operator Canadization for finite-horizon optimal stopping.}
+Combining the Erlang-$n$ clock $E_n(T)$ of Chapter~\ref{ch:v2-resolvent} with $q\cR_q = \cE_q^- \cE_q^+$ turns the moving free boundary of a finite-horizon optimal stopping problem $V_{\mathrm{Am}}(T, S) = \sup_{\tau \le T} \Ex[_S]{e^{-r\tau}(K - S_\tau)^+}$ into $n$ stationary Wiener--Hopf steps \citep{carr98,boyarchenko02}.
+
+\begin{theorem}[Operator Wiener--Hopf Canadization]\label{thm:v2-canadization}
+Let $X_t$ be a 1D L\'evy process, set $q \defeq n/T$, $Q \defeq r + q$, and let $u_k(x)$ ($x = \ln S$) be the optimal stopping value with $k \in \{0, \dots, n\}$ exponential stages remaining ($u_0(x) = g(x) \defeq (K - e^x)^+$). Define $\widetilde{g}_Q(x) \defeq ((\cE_Q^-)^{-1}g)(x) = K - e^x / \phi_Q^-(-\mathrm{i})$ on $\{x < \ln K\}$ and $w_k(x) \defeq \widetilde{g}_Q(x) - \frac{q}{Q}(\cE_Q^+ u_{k-1})(x)$. If $w_k$ crosses zero once from positive to negative at $x_k^* = \ln b_k$, then
+\begin{equation}\label{eq:v2-wh-am}
+  u_k(x) = \frac{q}{Q}(\cE_Q^-\cE_Q^+ u_{k-1})(x) + \cE_Q^-\bigl[w_k^+\bigr](x),
+\end{equation}
+and the stage-$k$ optimal stopping threshold $b_k = e^{x_k^*}$ solves $w_k(\ln b_k) = 0$.
+\end{theorem}
+
+\begin{proof}
+By memorylessness of $\tau_k \sim \mathrm{Exp}(q)$, $u_k(x) = \sup_{\tau \ge 0}\Ex[_x]{e^{-Q\tau} g(X_\tau) + q\int_0^\tau e^{-Qs} u_{k-1}(X_s)\,\dd s}$. Put $p_k \defeq q\cR_Q u_{k-1} = \frac{q}{Q}\cE_Q^-\cE_Q^+ u_{k-1}$ so $(Q - \cL)p_k = q u_{k-1}$; Dynkin's formula removes the running integral, giving $u_k - p_k = \sup_{\tau \ge 0}\Ex[_x]{e^{-Q\tau}(g - p_k)(X_\tau)}$. Putting $V \defeq \cE_Q^-[w_k^+]$ where $w_k = (\cE_Q^-)^{-1}(g - p_k)$, we verify: (i)~$V \ge \cE_Q^- w_k = g - p_k$ everywhere; (ii)~on $(-\infty, x_k^*]$, $x + \underline{X}_{e_Q} \le x_k^*$ a.s.\ gives $V = g - p_k$; and (iii)~on $(x_k^*, \infty)$, $(Q - \cL)V = Q(\cE_Q^+)^{-1}(w_k^+) = 0$ by causality of $(\cE_Q^+)^{-1}$. Hence $e^{-Qt}V(X_t)$ is the Snell envelope of $e^{-Qt}(g - p_k)(X_t)$, proving \eqref{eq:v2-wh-am}.
+\end{proof}
+
+For exponential mixtures \eqref{eq:v2-kou-sup}--\eqref{eq:v2-kou-inf}, each operator $\cE_Q^\pm$ evaluates on an $M$-point spatial grid in one $O(M)$ linear sweep with zero matrix inversions. Applying $\mathrm{Rich}_3(4, 8, 16)$ on a 1Y ATM American put ($S_0 = K = 100$, $r = 5\%$, $\sigma_{\mathrm{tot}} = 25\%$) hits the exact Brownian benchmark $7.9741$ within $0.0008$ ($0.01\%$), while separating the variance-matched Kou price ($7.4913$, stopping boundary $78.75$ vs.\ Brownian $75.06$; Figure~\ref{fig:v2-barriers}(b)).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_barriers_americans.pdf}
+\caption{(a)~1Y down-and-out call across $H \in [75, 95]$: exact Kou Wiener--Hopf vs.\ variance-matched Brownian reflection (Table~\ref{tab:v2-ch4-barrier}). (b)~Operator Canadization convergence ($n = 1 \dots 16$) and Richardson extrapolation for Brownian vs.\ Kou optimal stopping.}
+\label{fig:v2-barriers}
+\end{figure}
+
+\section{Guided Exercises}
+\enlargethispage{2\baselineskip}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[Perpetual survival and digital barrier for drifted Brownian motion]\label{ex:v2ch4-1}
+For $X_t = \mu t + \sigma W_t$ ($\sigma > 0$) started at $x > 0$ above $0$, recall $\widehat{V}_{\mathrm{DO}}(q, x) = (1 - e^{-\gamma_-(q)x})/q$ ($f \equiv 1$, $r = 0$).
+\begin{enumerate}[itemsep=0.5pt, parsep=0pt, topsep=2pt]
+  \item Evaluate $\lim_{q \downarrow 0} \gamma_-(q)$ separately for $\mu > 0$ and $\mu \le 0$ and deduce $\PP(\underline{X}_\infty > -x) = (1 - e^{-2\mu x/\sigma^2})\one_{\{\mu > 0\}}$.
+  \item For $r > 0$ and $f(y) = \one_{\{y > k_H\}}$ ($k_H \ge 0$), compute $\cE_{q+r}^+ f(y)$ and $\widehat{V}_{\mathrm{DO}}(q, x)$ explicitly for $0 < x \le k_H$ from Theorem~\ref{thm:v2-doc-wh}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Spectrally negative exponential jumps: cubic roots and ruin]\label{ex:v2ch4-2}
+Set $p_+ = 0, p_- = 1$ in \eqref{eq:v2-kou-process} (downward $\mathrm{Exp}(\eta_-)$ jumps only, $\sigma > 0, \lambda > 0$).
+\begin{enumerate}[itemsep=0.5pt, parsep=0pt, topsep=2pt]
+  \item Show that $\Psi(\beta) = q$ ($q > 0$) reduces to a cubic equation with three real roots $-\gamma_2 < -\eta_- < -\gamma_1 < 0 < \beta_1$.
+  \item Adapt Proposition~\ref{prop:v2-kou-wh} to prove $\Ex{e^{\beta\overline{X}_{e_q}}} = \frac{\beta_1}{\beta_1 - \beta}$ and $\Ex{e^{\beta\underline{X}_{e_q}}} = \frac{\eta_- + \beta}{\eta_-}\frac{\gamma_1\gamma_2}{(\gamma_1 + \beta)(\gamma_2 + \beta)}$.
+  \item Explain probabilistically why $\overline{X}_{e_q}$ is a single exponential law while $-\underline{X}_{e_q}$ remains a two-exponential mixture, and check the Cram\'er--Lundberg limit $\sigma \downarrow 0, q \downarrow 0$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Memoryless overshoot of exponential jumps vs.\ Gaussian jumps]\label{ex:v2ch4-3}
+Let $-J \sim \mathrm{Exp}(\eta_-)$ ($\eta_- > 0$). Suppose just before a jump at time $\tau$, a process sits at $y > 0$ and jumps strictly below $0$ ($y + J < 0$), with downward overshoot $O \defeq -(y + J) > 0$.
+\begin{enumerate}[itemsep=0.5pt, parsep=0pt, topsep=2pt]
+  \item Compute $\PP(O > u \mid y + J < 0) = \PP(-J > y + u)/\PP(-J > y)$ ($u \ge 0$) and deduce $O \mid \{y + J < 0\} \sim \mathrm{Exp}(\eta_-)$ independently of $y > 0$.
+  \item Explain why this memoryless overshoot fails for Gaussian jumps $J \sim \mathcal{N}(m_J, s_J^2)$, obstructing a finite-root rational Wiener--Hopf factorization.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Commutativity, sign duality, and the Spitzer--Baxter mean formula]\label{ex:v2ch4-4}
+Let $X$ be a real L\'evy process ($X_0 = 0$) with characteristic exponent $\psi(\xi)$ and clock $e_q \sim \mathrm{Exp}(q)$.
+\begin{enumerate}[itemsep=0.5pt, parsep=0pt, topsep=2pt]
+  \item Prove directly from \eqref{eq:v2-wh-ops} and Theorem~\ref{thm:v2-wh-prob} that $\cE_q^+ \cE_q^- f = \cE_q^- \cE_q^+ f = q\cR_q f$ for every bounded measurable $f$.
+  \item For $\widehat{X}_t \defeq -X_t$, prove $\underline{X}_{e_q} = -\overline{\widehat{X}}_{e_q}$ and $\phi_q^-(\xi) = \widehat{\phi}_q^+(-\xi)$, checking drifted Brownian motion explicitly.
+  \item Starting from Frullani's identity $\ln\frac{q}{q - \psi(\xi)} = \int_0^\infty t^{-1} e^{-qt}\,\Ex{e^{\mathrm{i}\xi X_t} - 1}\,\dd t$ and splitting over $\{X_t > 0\}$ and $\{X_t \le 0\}$, differentiate at $\xi = 0$ (assuming $\Ex{|X_t|} < \infty$) to derive $\Ex{\overline{X}_{e_q}} = \int_0^\infty t^{-1} e^{-qt}\,\Ex{X_t^+}\,\dd t$, and evaluate it for $X_t = W_t$.\looseness=-1
+\end{enumerate}
+\end{exercise}
+\enlargethispage{2\baselineskip}
+\vspace{-4pt}
+\paragraph{Bridge to Chapter~\ref{ch:v2-spectral}.}
+Operator Wiener--Hopf factorization resolves arbitrary two-sided jumps because spatial homogeneity makes $\cL$ commute with translations. When a one-dimensional diffusion has nonlinear state-dependent volatility $a(x)$ or non-affine killing $k(x)$, translation invariance disappears; Chapter~\ref{ch:v2-spectral} instead diagonalizes $\cL^M$ in its own Sturm--Liouville eigenbasis.\looseness=-1
+
+\vspace{-3pt}
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Operator Wiener--Hopf factorization for L\'evy barrier and optimal stopping problems is developed in \citet{boyarchenko02}, \citet{mordecki02}, and \citet{asmussen04}; double-exponential jump-diffusions in \citet{kou02,kou03}; meromorphic extensions in \citet{kuznetsov12}; and Canadization in \citet{carr98}.\looseness=-1

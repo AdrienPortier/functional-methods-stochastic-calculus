@@ -1,0 +1,73 @@
+\chapter{Hints and Check Values}\label{app:vol3-hints}
+
+This appendix collects concise hints and numerical check values for all twenty guided exercises of Volume~III, kept separate from the problem statements so readers can attempt each exercise before consulting an indication. Full solution outlines appear in Appendix~\ref{app:vol3-solutions}.
+
+\section*{Chapter~\ref{ch:noncom}: Noncommutative Increments and Free Stochastic Calculus}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch1-1}.}
+In~(a), $\sum_{j, k} A_{jk}\frac{t}{N}\delta_{il}\delta_{jk} = \frac{t}{N}\delta_{il}\sum_j A_{jj} = t\,\tr_N(\bA)\,\delta_{il}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch1-2}.}
+In~(a), the five non-crossing pairings of $\{1..6\}$ are $\{12\}\{34\}\{56\}$, $\{12\}\{36\}\{45\}$, $\{14\}\{23\}\{56\}$, $\{16\}\{23\}\{45\}$, and $\{16\}\{25\}\{34\}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch1-3}.}
+In~(a) for $p = 4$, the six triples $(p_0, p_1, p_2)$ with sum $2$ are $(2,0,0), (0,0,2), (1,0,1)$ (giving $3 X^2$), $(1,1,0), (0,1,1)$ (giving $2\tau(X)X$), and $(0,2,0)$ (giving $\tau(X^2)1$).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch1-4}.}
+In~(c), $w_c = \sqrt{c}\bigl(z G_{\mu_t}(z) - 1\bigr) = (1 + \sqrt{c}\,\zeta)G_{Y_c}(\zeta) - \sqrt{c} = G_{Y_c}(\zeta) + O(\sqrt{c})$, so expanding $1 + \sqrt{c}\,\zeta = (1 + \sqrt{c}/w_c)\exp[\sqrt{c}\,w_c]$ to order $\sqrt{c}$ isolates $\zeta = w_c + w_c^{-1} + O(\sqrt{c})$.
+
+\section*{Chapter~\ref{ch:largeN}: Large-$N$ Limits, Free Burgers PDE, and the BBP Phase Transition}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch2-1}.}
+In~(c), use $\sqrt{1 - u} = 1 - \sum_{k=0}^\infty \frac{2}{k+1}\binom{2k}{k}\bigl(\frac{u}{4}\bigr)^{k+1}$ with $u = 4/z^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch2-2}.}
+In~(a) for $p = 3$: $n = 1$ gives $3 m_2$ ($p_0 + p_1 = 2$); $n = 2$ gives $3 m_1$ ($p_0+p_1+p_2 = 1$); $n = 3$ gives $1$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch2-3}.}
+In~(a)--(b), $\det\bigl(z\bI_p - \mathbf{S}_0 - z\frac{\theta}{1+\theta}\bv_1\bv_1^\top\bigr) = 0$ gives $z G_{\mathrm{MP}(q)}(z) = 1 + \theta^{-1}$; multiplying $z = w^{-1} + (1 - qw)^{-1}$ by $w$ turns this into $\frac{w}{1 - qw} = \frac{1}{\theta} \iff w = (\theta + q)^{-1}$, which lies in $(0, w_+)$ iff $\theta > \sqrt{q}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch2-4}.}
+In~(a)--(b), GUE has $\mathrm{SD} = 0.01$ ($M = 100$ draws), while rank-1 jumps have $\mathrm{SD} = 0.10$ ($M = 10\,000$ draws, $100\times$ more work).
+
+\section*{Chapter~\ref{ch:dualint}: The Voiculescu--Stieltjes Dual Integral}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch3-1}.}
+In~(a), $\frac{1}{w(1 - qw)} = \frac{1}{w} + \frac{q}{1 - qw}$ integrates immediately to $\ln w - \ln(1 - qw)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch3-2}.}
+In~(a)--(b), both give $\frac{4}{3\pi} = 0.42441$; in~(c), $e_{50\%} = 2\int_0^2 x\rho_{\mathrm{sc}}(x)\,\dd x$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch3-3}.}
+In~(b), $\Im\ln w = \phi$ while $\Im(c_\alpha w^\alpha) = r^\alpha\sin\bigl(\frac{2-\alpha}{2}\pi + \alpha\phi\bigr) \sim \phi$, giving $\mu_\alpha((K,\infty)) \sim \frac{\phi}{\alpha\pi} \propto K^{-\alpha}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch3-4}.}
+In~(c), the cubic factors numerically with real root $-2.3247$ and complex conjugate pair $u(1) = -0.33764 + 0.56228\mathrm{i}$ ($\arg u = 2.1116\,\mathrm{rad}$).
+
+\section*{Chapter~\ref{ch:free-sub}: Analytic Subordination for Free Convolution}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch4-1}.}
+In~(c), use $\omega^2 - 1 = \omega(\omega - \omega^{-1}) = \omega\sqrt{z^2 - 4}$, and check numerically at $z = 2 + 0.5\mathrm{i}$: $\omega^* = 1.4698 + 0.7822\mathrm{i}$, $G = 0.46615 - 0.52805\mathrm{i}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch4-2}.}
+In~(b), simply rewrite $3g^2 - zg + 1 = 0$ as $g^2 - (z - 2g)g + 1 = 0$ and $2g^2 - (z - g)g + 1 = 0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch4-3}.}
+In~(b), collecting terms multiplying $w$ in $q w u^2 + (q + 1)w u - u + w = 0$ gives $w\bigl(1 + (q+1)u + q u^2\bigr) = u \iff w(1+u)(1+qu) = u$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch4-4}.}
+In~(a)--(b), $\omega_1 + \omega_2 - z = F_{\mathrm{obs}}(z)$ paired with $\omega_1 = z + h_{\mathrm{noise}}(\omega_2)$ gives $\omega_2 = F_{\mathrm{obs}}(z) - h_{\mathrm{noise}}(\omega_2)$; for $\mathrm{SC}(\sigma^2)$, $h_{\mathrm{noise}}(\omega_2) = -\sigma^2 G_{\mathrm{noise}}(\omega_2) = -\sigma^2 G_{\mathrm{obs}}(z)$ removes the fixed-point loop completely.
+
+\section*{Chapter~\ref{ch:rie}: Optimal Spectral Cleaning of Large Covariance Matrices (RIE)}
+
+\noindent\textbf{Exercise~\ref{ex:v3ch5-1}.}
+In~(a)--(b), $w_1^* = \frac{\sigma_2^2 - \rho\sigma_1\sigma_2}{\sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2}$; substituting $\hat{\sigma}_1 = \sigma(1 - \varepsilon)$ and $\hat{\sigma}_2 = \sigma(1 + \varepsilon)$ factors the denominator as $2\sigma^2\bigl[(1 - \rho) + (1 + \rho)\varepsilon^2\bigr]$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch5-2}.}
+In~(b), apply Jensen's inequality to $f(x) = (x - \bar{\lambda})^2$ using $\sum_k p_{ik} = \sum_i p_{ik} = 1$, and use $\hat{\lambda}_p = \max_{\norm{\bu}=1}\bu^\top \mathbf{S}\bu \ge \bv_p^\top \mathbf{S}\bv_p$; in~(c), use $\sum_i \hat{\lambda}_i \xi_i^* = \Tr(\mathbf{S}\bSigma)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch5-3}.}
+In~(a), $\breve{m}_F(\lambda) = \frac{1 - c - \lambda + \mathrm{i}\sqrt{(\lambda_+ - \lambda)(\lambda - \lambda_-)}}{2 c \lambda}$, so $1 - c - c\lambda\breve{m}_F(\lambda) = \frac{1 - c + \lambda - \mathrm{i}\sqrt{4c\lambda - (\lambda - 1 - c)^2}}{2}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:v3ch5-4}.}
+In~(c), $\hat{\lambda}_1 = 3.600$, $|\langle \bu_1, \bv_1\rangle|^2 = 0.750$, and $\xi_1^* = 1 + 2(0.75) = 2.500$.

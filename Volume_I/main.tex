@@ -1,0 +1,65 @@
+\documentclass[10pt,twoside,openany]{book}
+\input{../common/book_style.tex}
+\input{../common/macros_notation.tex}
+
+\hypersetup{
+  pdfauthor={\AuthorName},
+  pdftitle={\SeriesTitle, Volume I: Foundations --- Sewing, Increments, Regularity, and Memory},
+  bookmarksopen=true,
+  bookmarksnumbered=true
+}
+\externaldocument{../Volume_II/main}
+\externaldocument{../Volume_III/main}
+
+\begin{document}
+\frontmatter
+
+\MakeEditorialCover{volIblue}{Volume I}{%
+  Foundations}{%
+  Sewing, Increments, Regularity, and Memory}{%
+  Local-to-Global Stochastic Calculus, Singular Integrands, Volterra Memory, and Path Signatures}{%
+  figures/cover_art_vol1.pdf}
+
+\clearpage\thispagestyle{empty}\vspace*{\fill}
+\begin{flushleft}\footnotesize\color{black!70}
+\textbf{\AuthorName}\\
+\texttt{\AuthorEmail}\\[1.1em]
+\textit{\SeriesTitle, Volume~I: Foundations --- Sewing, Increments, Regularity, and Memory}\\
+The three-volume series: Volume~I (\textit{Foundations: Sewing, Increments, Regularity, and Memory}), Volume~II (\textit{Operators, Duality, and Nonlinear Analysis}), Volume~III (\textit{Noncommutative Calculus and Random Matrices}).\\
+Preliminary edition, \SeriesDate.
+\end{flushleft}\clearpage
+
+\phantomsection\pdfbookmark[0]{Contents}{toc}\tableofcontents
+\include{chapters/preface}
+\include{chapters/ch00_roadmap}
+
+\mainmatter
+\part{Local-to-Global Stochastic Calculus}
+\include{chapters/ch01_sewing}
+\include{chapters/ch02_integral}
+\include{chapters/ch03_calculus}
+\include{chapters/ch04_multiplicative}
+\include{chapters/ch05_sdes}
+
+\part{Beyond Smoothness and Markovianity}
+\include{chapters/ch06_singular}
+\include{chapters/ch07_volterra}
+\include{chapters/ch08_signatures}
+
+\appendix
+\renewcommand{\chaptername}{\appendixname}
+\input{../common/appB_notation_core.tex}
+\include{chapters/appB_hints}
+\include{chapters/appC_solutions}
+
+\backmatter
+\input{../common/bibliography_master.tex}
+
+\MakeBackCover{volIblue}{Volume I}{Foundations: Sewing, Increments, Regularity, and Memory}{%
+  This first volume builds the unified analytical and probabilistic foundation of \emph{Functional Methods in Stochastic Calculus}. Starting from Hilbert-space stochastic sewing of two-parameter germs $A_{s,t}$ and the infinitesimal increment functional $\Lambda_s[g]$, it develops nonlinear stochastic integration, unifies It\^o, Stratonovich, backward, and Marcus rules, constructs multiplicative integrals and weighted generators $\cL^M$, and establishes nonlinear SDEs and weighted Feynman--Kac transport. Part~II then breaks the smoothness and Markovian barriers via semigroup-smoothed local times and regularization by noise, three-parameter Volterra sewing for fractional processes, and path signatures in the extended tensor algebra. Each chapter includes worked examples, conceptual guided exercises, and hints and solutions.}{%
+  \BackTopicGrid
+    {Part I (Ch.\ 1--3). Sewing \& Calculus}{Hilbert-space stochastic sewing for germs $A_{s,t}$, the increment functional $\Lambda$, nonlinear integration $\int g(\dX)$, and unified It\^o, Stratonovich, backward, and Marcus rules.}
+    {Part I (Ch.\ 4--5). Products \& Equations}{Multiplicative sewing, matrix tensor moments, stochastic weightings and Girsanov's theorem via $\cL^M$, nonlinear SDEs, flow conjugation, and weighted Feynman--Kac.}
+    {Part II (Ch.\ 6--7). Regularity \& Memory}{Semigroup-smoothed germs, occupation times and $\alpha$-stable local times, Tanaka and weak It\^o calculus, regularization by noise, Volterra sewing, and fractional Brownian motion.}
+    {Part II (Ch.\ 8). Tensor-Algebra Signatures}{Lifting multiplicative sewing into $T((\R^{d+1}))$, Chen's identity, shuffle linearization, universal approximation on path space, and Fawcett's expected signature via $\Lambda$.}}
+\end{document}

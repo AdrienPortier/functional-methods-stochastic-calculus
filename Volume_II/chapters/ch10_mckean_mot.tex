@@ -1,0 +1,223 @@
+\chapter{McKean--Vlasov Dynamics, Gy\"ongy Projection, and Martingale Optimal Transport}\label{ch:v2-mckean}
+\chaptermark{McKean--Vlasov, Gy\"ongy, and Martingale OT}
+
+\paragraph{Obstruction and guiding idea.}
+Every forward evolution studied in Chapters~\ref{ch:v2-duality}--\ref{ch:v2-bsde} had coefficients depending only on the state $\bX_t$, so the transition law $\mu_t = \mathrm{Law}(\bX_t)$ obeyed a linear Fokker--Planck equation. The third fundamental breakdown of linearity arises when the generator $\cL^{\mu_t}$ depends directly on the probability distribution $\mu_t$ itself (mean-field interaction or marginal-matching calibration), or when one abandons parametric dynamics altogether to optimize an expectation $\sup_{\pi \in \mathcal{M}(\mu_1, \mu_2)} \Ex[_\pi]{c(X, Y)}$ over all martingale couplings linking two fixed marginals. The guiding idea combines three analytical pillars: Wasserstein contraction and $O(N^{-1/2})$ propagation of chaos for McKean--Vlasov SDEs, conditional-expectation projection via Gy\"ongy's mimicking theorem and $\Lambda$-minimum-variance projection, and convex-order duality in Martingale Optimal Transport with entropic Sinkhorn regularization.
+
+\section{Warm-Up: Exact Mean-Field Ornstein--Uhlenbeck System}\label{sec:v2-ch10-warmup}
+
+Before general Wasserstein theory, we solve a linear scalar McKean--Vlasov SDE and its $N$-particle approximation in closed form \citep{carmona15}.
+
+\begin{workedexample}{Exact Propagation of Chaos for Mean-Field Ornstein--Uhlenbeck}\label{wex:v2ch10-ou-chaos}
+Consider the law-dependent SDE $\dd X_t = \kappa(\Ex{X_t} - X_t)\,\dd t + \sigma\,\dd W_t$ ($X_0 = x_0$, $\kappa, \sigma > 0$). Taking expectations gives $\frac{\dd}{\dd t}\Ex{X_t} = 0$, so $\Ex{X_t} \equiv x_0$ and $X_t$ reduces to an Ornstein--Uhlenbeck process reverting to $x_0$ with $\Var(X_T) = \frac{\sigma^2}{2\kappa}(1 - e^{-2\kappa T})$ (for $\kappa = 1.5, \sigma = 0.4, T = 1$: $\Var(X_1) = 0.050678$).
+
+Now consider the interacting $N$-particle system $\dd X_t^{i,N} = \kappa(\bar{X}_t^N - X_t^{i,N})\,\dd t + \sigma\,\dd W_t^i$ ($X_0^{i,N} = x_0$, $\bar{X}_t^N \defeq \frac{1}{N}\sum_{j=1}^N X_t^{j,N}$, independent $W^i$). Averaging over $i$ cancels the drift identically: $\bar{X}_t^N = x_0 + \frac{\sigma}{N}\sum_{j=1}^N W_t^j$, so $\Ex{(\bar{X}_t^N - x_0)^2} = \sigma^2 t / N$. Subtracting the synchronous limit $\dd\bar{X}_t^i = \kappa(x_0 - \bar{X}_t^i)\,\dd t + \sigma\,\dd W_t^i$ cancels $\sigma\,\dd W_t^i$: $\Delta_t^i \defeq X_t^{i,N} - \bar{X}_t^i$ obeys the random ODE $\dot{\Delta}_t^i = -\kappa\Delta_t^i + \kappa(\bar{X}_t^N - x_0)$, yielding $\Delta_t^i = \kappa\int_0^t e^{-\kappa(t-s)}(\bar{X}_s^N - x_0)\,\dd s$ and $\Ex{(\Delta_t^i)^2} = O(N^{-1})$ directly.
+\end{workedexample}
+
+\section{McKean--Vlasov SDEs and $O(N^{-1/2})$ Propagation of Chaos}\label{sec:v2-ch10-mv}
+
+Let $\mathcal{P}_2(\R^d)$ denote probability measures on $\R^d$ with finite second moment, equipped with the $2$-Wasserstein metric
+\[
+  W_2(\mu, \nu) \defeq \inf_{\pi \in \Pi(\mu, \nu)} \biggl(\int_{\R^d \times \R^d} |\bx - \by|^2\,\pi(\dd\bx, \dd\by)\biggr)^{1/2}.
+\]
+A \emph{McKean--Vlasov SDE} couples the dynamics to its own marginal law $\mu_t \defeq \mathrm{Law}(\bX_t)$:
+\begin{equation}\label{eq:v2-mv-sde}
+  \dd\bX_t = \bb(\bX_t, \mu_t)\,\dd t + \bSigma(\bX_t, \mu_t)\,\dd\bW_t, \qquad \bX_0 \sim \mu_0 \in \mathcal{P}_2(\R^d),
+\end{equation}
+with globally Lipschitz coefficients: $|\bb(\bx, \mu) - \bb(\by, \nu)| + |\bSigma(\bx, \mu) - \bSigma(\by, \nu)| \le L(|\bx - \by| + W_2(\mu, \nu))$.
+
+\begin{theorem}[Existence, uniqueness, and propagation of chaos]\label{th:v2-mv-chaos}
+Under the global Lipschitz condition above:
+\begin{enumerate}
+  \item \eqref{eq:v2-mv-sde} admits a unique strong solution $(\bX_t)_{t \in [0, T]}$ with $\sup_{t \le T}\Ex{|\bX_t|^2} < \infty$.
+  \item Let $(\bX^{1,N}, \dots, \bX^{N,N})$ solve the interacting $N$-particle system driven by i.i.d.\ Brownian motions $\bW^1, \dots, \bW^N$ and empirical measure $\mu_t^N \defeq \frac{1}{N}\sum_{j=1}^N \delta_{\bX_t^{j,N}}$, started from $\bX_0^i \stackrel{\mathrm{i.i.d.}}{\sim} \mu_0$, and let $\bar{\bX}^i$ solve the independent limit SDE \eqref{eq:v2-mv-sde} driven by $(\bX_0^i, \bW^i)$. If $\bb(\bx, \mu) = \int \tilde{\bb}(\bx, \by)\,\mu(\dd\by)$ and $\bSigma(\bx, \mu) = \int \tilde{\bSigma}(\bx, \by)\,\mu(\dd\by)$ with bounded Lipschitz kernels, then there exists $C = C(L, T)$ independent of $N$ such that
+  \begin{equation}\label{eq:v2-chaos-rate}
+    \max_{1 \le i \le N} \sup_{t \in [0, T]} \Ex<big>{\bigl|\bX_t^{i,N} - \bar{\bX}_t^i\bigr|^2} \le \frac{C}{N}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(i), for any $\boldsymbol{\mu} \in C([0, T]; \mathcal{P}_2(\R^d))$, let $\bX^{\boldsymbol{\mu}}$ solve \eqref{eq:v2-mv-sde} with frozen flow $\boldsymbol{\mu}$ and put $\Psi(\boldsymbol{\mu})_t \defeq \mathrm{Law}(\bX_t^{\boldsymbol{\mu}})$. Standard It\^o--Gr\"onwall estimates give $W_2^2(\Psi(\boldsymbol{\mu})_t, \Psi(\boldsymbol{\nu})_t) \le \Ex{|\bX_t^{\boldsymbol{\mu}} - \bX_t^{\boldsymbol{\nu}}|^2} \le C_L \int_0^t W_2^2(\mu_s, \nu_s)\,\dd s$, so $\Psi$ is a strict contraction under a weighted supremum norm $\sup_t e^{-\beta t} W_2(\mu_t, \nu_t)$.
+
+In~(ii), set $\Delta_t^i \defeq \bX_t^{i,N} - \bar{\bX}_t^i$ and $\bar{\mu}_t^N \defeq \frac{1}{N}\sum_{j=1}^N \delta_{\bar{\bX}_t^j}$. Splitting $\bb(\bX_t^{i,N}, \mu_t^N) - \bb(\bar{\bX}_t^i, \mu_t) = [\bb(\bX_t^{i,N}, \mu_t^N) - \bb(\bar{\bX}_t^i, \bar{\mu}_t^N)] + [\bb(\bar{\bX}_t^i, \bar{\mu}_t^N) - \bb(\bar{\bX}_t^i, \mu_t)]$ (and similarly for $\bSigma$), It\^o's isometry and exchangeability yield
+\[
+  \Ex{|\Delta_t^i|^2}
+  \le C_1\int_0^t \Bigl(\Ex{|\Delta_s^i|^2} + \Ex{W_2^2(\mu_s^N, \bar{\mu}_s^N)}
+    + \Ex<big>{\bigl|\bb(\bar{\bX}_s^i, \bar{\mu}_s^N) - \bb(\bar{\bX}_s^i, \mu_s)\bigr|^2} + \text{diff.}\Bigr)\dd s.
+\]
+Synchronous coupling bounds $\Ex{W_2^2(\mu_s^N, \bar{\mu}_s^N)} \le \frac{1}{N}\sum_{j=1}^N \Ex{|\Delta_s^j|^2} = \Ex{|\Delta_s^i|^2}$, while independence of $\{\bar{\bX}_s^j\}$ gives $\Ex{|\frac{1}{N}\sum_j \tilde{\bb}(\bar{\bX}_s^i, \bar{\bX}_s^j) - \int \tilde{\bb}(\bar{\bX}_s^i, \by)\,\mu_s(\dd\by)|^2} \le C_2 / N$. Gr\"onwall's lemma yields \eqref{eq:v2-chaos-rate}.
+\end{proof}
+
+\section{Gy\"ongy Projection and $\Lambda$-Minimum-Variance Projection}\label{sec:v2-ch10-proj}
+
+Two Hilbert-space projections reduce high-dimensional or incomplete dynamics onto lower-dimensional Markovian or tradeable coordinates.
+
+\begin{theorem}[Gy\"ongy mimicking and McKean--Vlasov leverage \citep{gyongy86,guyon12}]\label{thm:v2-gyongy}
+Let $\dd S_t = r S_t\,\dd t + \sigma_t S_t\,\dd W_t$ be a square-integrable It\^o process with adapted volatility $\sigma_t \ge 0$. Then the one-dimensional Markovian diffusion $\dd\widehat{S}_t = r\widehat{S}_t\,\dd t + \sigma_{\mathrm{loc}}(t, \widehat{S}_t)\widehat{S}_t\,\dd\widehat{W}_t$ has identical one-dimensional marginals $\mathrm{Law}(\widehat{S}_t) = \mathrm{Law}(S_t)$ for every $t \ge 0$ iff
+\begin{equation}\label{eq:v2-gyongy}
+  \sigma_{\mathrm{loc}}^2(t, K) = \Ex{\sigma_t^2 \mid S_t = K} \qquad \text{for a.e.\ } (t, K).
+\end{equation}
+In particular, a stochastic-local volatility diffusion $\dd S_t = r S_t\,\dd t + L(t, S_t)\sqrt{V_t}\,S_t\,\dd W_t^1$ matches a prescribed Dupire local volatility $\sigma_{\mathrm{Dup}}(t, K)$ iff $L(t, K)^2 = \sigma_{\mathrm{Dup}}^2(t, K) / \Ex{V_t \mid S_t = K}$, turning the calibrated system into the McKean--Vlasov SDE
+\begin{equation}\label{eq:v2-mv-slv}
+  \frac{\dd S_t}{S_t} = r\,\dd t + \frac{\sigma_{\mathrm{Dup}}(t, S_t)}{\sqrt{\Ex{V_t \mid S_t}}}\,\sqrt{V_t}\,\dd W_t^1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Applying It\^o--Tanaka (Volume~I, Chapter~6) to $C(t, K) = e^{-rt}\Ex{(S_t - K)^+}$ yields $\partial_t C + rK\partial_K C = \frac{1}{2} K^2\,\Ex{\sigma_t^2 \mid S_t = K}\,e^{-rt} p_{S_t}(K)$, where $e^{-rt} p_{S_t}(K) = \partial_{KK} C$. Comparing with Dupire's forward PDE $\partial_t C + rK\partial_K C = \frac{1}{2} K^2 \sigma_{\mathrm{loc}}^2(t, K)\partial_{KK} C$ shows both processes share identical marginal laws iff \eqref{eq:v2-gyongy} holds. Setting $\sigma_t = L(t, S_t)\sqrt{V_t}$ yields \eqref{eq:v2-mv-slv}.
+\end{proof}
+
+\begin{workedexample}{Gy\"ongy Mimicking Local Variance in a 2-State Mixture}\label{wex:v2ch10-gyongy-2state}
+Draw $\sigma \in \{\sigma_1, \sigma_2\} = \{15\%, 35\%\}$ at $t = 0$ with probabilities $(p_1, p_2) = (0.60, 0.40)$ and run $\dd S_t / S_t = \sigma\,\dd W_t$ ($S_0 = 100, r = 0, T = 1$). By Bayes' rule, the posterior weight of regime~$2$ given $S_1 = K$ is $w_2(K) = \frac{p_2 p_{\mathrm{LN}}(K; \sigma_2)}{p_1 p_{\mathrm{LN}}(K; \sigma_1) + p_2 p_{\mathrm{LN}}(K; \sigma_2)}$. Evaluating $\sigma_{\mathrm{loc}}(1, K) = \sqrt{\Ex{\sigma^2 \mid S_1 = K}}$ yields $21.10\%$ at $K = 100$ ($w_2 = 0.2201$), rising sharply to $31.05\%$ at $K = 70$ ($w_2 = 0.7393$) and $30.21\%$ at $K = 140$ ($w_2 = 0.6875$): extreme terminal realizations reveal the high-volatility regime, creating a symmetric local-volatility smile.
+\end{workedexample}
+
+In an incomplete jump-diffusion model, the exact $L^2$-isometry of Volume~I's increment functional $\Lambda_t$ provides an analogous pointwise Hilbert projection for variance-optimal hedging.
+
+\begin{theorem}[$\Lambda$-minimum-variance projection \citep{hubalek06,kallsen09}]\label{th:v2-hedging}
+Let $(\bX, Z)$ have increment functional $\Lambda_t$ and continuous discount factor $M_t$, and let $M_t u_t, M_t S_t$ be square-integrable martingales with increment responses $f_t(\by) \defeq u(t, \bX_{t-} + \by) - u(t, \bX_{t-})$ and $s_t(\by) \defeq S(t, \bX_{t-} + \by) - S(t, \bX_{t-})$. Over all predictable $\phi$ with $\int \phi\,\dd(MS) \in L^2$, the terminal squared error $\Ex<big>{(M_T u_T - u_0 - \int_0^T \phi_t\,\dd(M_t S_t))^2}$ is minimized uniquely by
+\begin{equation}\label{eq:v2-mv-ratio}
+  \phi_t^{\mathrm{mv}} = \frac{\Lambda_t[f_t s_t]}{\Lambda_t[s_t^2]}
+  \qquad (= 0 \text{ if } \Lambda_t[s_t^2] = 0),
+\end{equation}
+with irreducible residual variance $\Ex{\int_0^T M_t^2(\Lambda_t[f_t^2] - \Lambda_t[f_t s_t]^2/\Lambda_t[s_t^2])\,\dd t}$.
+\end{theorem}
+
+\begin{proof}
+By the $L^2$-isometry of $\Lambda_t$ (Volume~I, Chapter~2), the squared hedging error equals $\Ex{\int_0^T M_t^2 \Lambda_t[(f_t - \phi_t s_t)^2]\,\dd t}$. Minimizing the non-negative quadratic $\Lambda_t[f_t^2] - 2\phi\Lambda_t[f_t s_t] + \phi^2\Lambda_t[s_t^2]$ pointwise gives \eqref{eq:v2-mv-ratio}.
+\end{proof}
+
+For a jump-diffusion with volatility $\sigma$ and deterministic crash jump $J < 0$ (intensity $\lambda$), \eqref{eq:v2-mv-ratio} evaluates to the variance-weighted blend $\phi^{\mathrm{mv}} = \frac{\sigma^2 \partial_S u + \lambda(e^J - 1)^2 \Delta_{\mathrm{jump}}}{\sigma^2 + \lambda(e^J - 1)^2}$ of tangent slope $\partial_S u$ and crash secant slope $\Delta_{\mathrm{jump}} = \frac{u(S e^J) - u(S)}{S(e^J - 1)} < \partial_S u$, explaining why optimal jump hedging sits strictly below naive partial derivative $\partial_S u$.
+
+\section{Strassen Convex Order, MOT Duality, and Martingale Sinkhorn}\label{sec:v2-ch10-mot}
+
+Let $\mu_1, \mu_2 \in \mathcal{P}_1(\R)$ be two marginal laws with finite first moments, and let $\mathcal{M}(\mu_1, \mu_2)$ be the set of all \emph{martingale couplings} $\pi$ on $\R^2$ having marginals $\mu_1, \mu_2$ and satisfying $\int_{\R} y\,\pi(\dd y \mid x) = x$ for $\mu_1$-a.e.\ $x$. By \citet{strassen65}, $\mathcal{M}(\mu_1, \mu_2) \ne \emptyset$ iff $\mu_1$ precedes $\mu_2$ in \emph{convex order} ($\mu_1 \preceq_{\mathrm{cx}} \mu_2$: $\int \phi\,\dd\mu_1 \le \int \phi\,\dd\mu_2$ for every convex $\phi$).
+
+\begin{theorem}[Martingale Optimal Transport duality \citep{beiglbock13}]\label{thm:v2-mot}
+Let $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ in $\mathcal{P}_1(\R)$ and let $c : \R^2 \to \R$ be upper semicontinuous with linear growth $|c(x, y)| \le C(1 + |x| + |y|)$. Let $\mathcal{D}(c)$ be the set of triplets $(\varphi, \psi, h)$ ($\varphi \in L^1(\mu_1)$, $\psi \in L^1(\mu_2)$, $h$ bounded measurable) satisfying
+\begin{equation}\label{eq:v2-superhedge}
+  \varphi(x) + \psi(y) + h(x)(y - x) \;\ge\; c(x, y) \qquad \forall (x, y) \in \R^2.
+\end{equation}
+Then weak duality holds unconditionally and strong duality holds with zero gap:
+\begin{equation}\label{eq:v2-mot-dual}
+  \sup_{\pi \in \mathcal{M}(\mu_1, \mu_2)} \int_{\R^2} c(x, y)\,\pi(\dd x, \dd y)
+  = \inf_{(\varphi, \psi, h) \in \mathcal{D}(c)} \left(\int_{\R} \varphi\,\dd\mu_1 + \int_{\R} \psi\,\dd\mu_2\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any $\pi \in \mathcal{M}(\mu_1, \mu_2)$ and $(\varphi, \psi, h) \in \mathcal{D}(c)$, integrating \eqref{eq:v2-superhedge} against $\pi$ eliminates $h(x)(y - x)$ via $\int (y - x)\,\pi(\dd y \mid x) = 0$, proving $\int c\,\dd\pi \le \int \varphi\,\dd\mu_1 + \int \psi\,\dd\mu_2$ (weak duality). Strong duality follows from weak compactness of $\mathcal{M}(\mu_1, \mu_2)$ and Hahn--Banach / Fenchel--Rockafellar separation \cite[Thm.~1.1]{beiglbock13}.
+\end{proof}
+
+\begin{workedexample}{Discrete Martingale Optimal Transport LP and Exact Dual Hedge}\label{wex:v2ch10-discrete-mot}
+Take $\mu_1 = \frac{1}{2}\delta_1 + \frac{1}{2}\delta_3$ and $\mu_2 = \frac{3}{8}\delta_0 + \frac{1}{4}\delta_2 + \frac{3}{8}\delta_4$ ($\mu_1 \preceq_{\mathrm{cx}} \mu_2$, both mean $2$) and payoff $c(x, y) = (y/x - 1)^+$. Enforcing the row sums, column sums, and martingale constraint $0\pi_{11} + 2\pi_{12} + 4\pi_{13} = \frac{1}{2}$ leaves one free parameter $p \defeq \pi_{13} \in [0, \frac{1}{8}]$:
+\begin{gather*}
+  \boldsymbol{\pi}(p) = \begin{pmatrix}
+    \frac{1}{4} + p & \frac{1}{4} - 2p & p \\[2pt]
+    \frac{1}{8} - p & 2p & \frac{3}{8} - p
+  \end{pmatrix}, \\
+  V(p) = \sum_{i,j} \pi_{ij}(p)\,c(x_i, y_j) = \frac{3}{8} + \frac{2}{3}p \in \left[\frac{3}{8},\, \frac{11}{24}\right].
+\end{gather*}
+The semi-static super-hedge $\varphi = (0, -\frac{11}{6})$, $\psi = (0, 1, 3)$, $h = (0, -\frac{5}{6})$ satisfies \eqref{eq:v2-superhedge} at all six points with dual cost $\frac{1}{2}(-\frac{11}{6}) + \frac{1}{4}(1) + \frac{3}{8}(3) = \frac{11}{24}$, certifying zero duality gap.
+\end{workedexample}
+
+Adding entropic regularization $-\varepsilon\sum_{i,j} \pi_{ij}(\ln\pi_{ij} - 1)$ ($\varepsilon > 0$) on a finite grid $\{x_1, \dots, x_n\}$ yields a strictly concave \emph{Martingale Schr\"odinger Bridge} solvable by alternating Sinkhorn projections and a globally convex Newton step.
+
+\begin{proposition}[Entropic Martingale Sinkhorn optimality]\label{prop:v2-msink}
+Let $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ lie in the interior of the discrete martingale polytope on $\{x_1, \dots, x_n\}$. For any payoff $c_{ij}$ and $\varepsilon > 0$, maximizing $\sum_{i,j} c_{ij}\pi_{ij} - \varepsilon\sum_{i,j}\pi_{ij}(\ln\pi_{ij} - 1)$ subject to $\sum_j \pi_{ij} = \mu_{1, i}$, $\sum_i \pi_{ij} = \mu_{2, j}$, and $\sum_j \pi_{ij}(x_j - x_i) = 0$ has a unique Gibbs optimizer
+\begin{equation}\label{eq:v2-msink-gibbs}
+  \pi_{ij} = \exp\!\left[\frac{c_{ij}}{\varepsilon} + a_i + b_j + h_i(x_j - x_i)\right].
+\end{equation}
+Holding $(a, b)$ fixed, the conditional drift $m_i(h_i) \defeq \frac{\sum_j \pi_{ij}(h_i)(x_j - x_i)}{\sum_j \pi_{ij}(h_i)}$ is strictly increasing with $\partial m_i / \partial h_i = \Var_{\pi(\cdot \mid x_i)}(X_2 - x_i) > 0$.
+\end{proposition}
+
+\begin{proof}
+Setting $\partial_{\pi_{ij}}\mathcal{L} = 0$ in the Lagrangian yields \eqref{eq:v2-msink-gibbs}; strict concavity of $-\pi(\ln\pi - 1)$ gives uniqueness. Differentiating the log-partition function $\Lambda_i(h_i) \defeq \ln\sum_j \exp[c_{ij}/\varepsilon + b_j + h_i(x_j - x_i)]$ yields $\Lambda_i'(h_i) = m_i(h_i)$ and $\Lambda_i''(h_i) = \Var_{\pi(\cdot \mid x_i)}(X_2 - x_i) > 0$.
+\end{proof}
+
+\section{Illustrations: Particle SLV Mimicking and Semi-Static MOT Bounds}\label{sec:v2-ch10-illust}
+
+\paragraph{1. Particle McKean--Vlasov calibration.}
+Approximating the McKean--Vlasov SDE \eqref{eq:v2-mv-slv} by $N = 30\,000$ interacting particles estimating $\Ex{V_{t_k} \mid S_{t_k} = s}$ via kernel regression or adaptive quantile bins recovers a skewed CEV local-volatility smile $\sigma_{\mathrm{Dup}}(S) = 0.22(S/100)^{-0.45}$ ($T = 0.5$, $S_0 = 100$) within $-2.2$ to $+5.0\,\mathrm{bps}$ across $K \in [85, 115]$ (Figure~\ref{fig:v2-slv-mot}(a)), while empirical trials on Worked Example~\ref{wex:v2ch10-ou-chaos} confirm the exact $O(N^{-1/2})$ chaos slope (Table~\ref{tab:v2-chaos-mot}, left).
+
+\paragraph{2. Model-free MOT bounds and convex-order inversion.}
+On a $45$-point grid with $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ ($\Var(\mu_1) = 0.4899 < \Var(\mu_2) = 1.4367$), Martingale Sinkhorn ($\varepsilon = 0.25$, $120$ iterations; Table~\ref{tab:v2-chaos-mot}, right, and Figure~\ref{fig:v2-slv-mot}(b)) drives marginal error to $6.56\times 10^{-11}$ and conditional drift below $1.11\times 10^{-5}$, valuing $\Ex{(X_2 - X_1)^+}$ at $0.4008$ versus $0.2577$ for standard non-martingale OT ($+55.5\%$ drift bias). Geometrically, whereas classical Brenier OT shifts each $x$ deterministically (creating drift arbitrage), a martingale coupling splits mass around $x$ with conditional barycenter $x$ (Figure~\ref{fig:v2-mot-geom}(a)). Furthermore, convex order explains why matching fixed marginals does not pin down forward variance dispersion: under steep negative equity skew, Dupire local volatility induces excess variance dispersion across spot levels and pushes the concave expectation $\Ex{\mathrm{VIX}_{T_1}} \le \sqrt{\Ex{\mathrm{VIX}_{T_1}^2}}$ \emph{below} market quotes---the \emph{inversion of convex ordering} \citep{acciaio20,guyon20a} illustrated in Figure~\ref{fig:v2-mot-geom}(b).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{(Left) $O(N^{-1/2})$ propagation-of-chaos RMSE on mean-field OU ($\kappa=1.5, \sigma=0.4, T=1$, exact $\Var = 0.05068$). (Right) Standard OT vs.\ Martingale Sinkhorn on $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ ($n = 45$).}
+\label{tab:v2-chaos-mot}
+\begin{tabular}{@{}cc@{\qquad}lccc@{}}
+\toprule
+Particles $N$ & $\Var$ RMSE & Algorithm & $\varepsilon$ & Marg.\ $L^1$ err & $\Ex{(X_2 - X_1)^+}$ \\
+\midrule
+$20$     & $0.01767$ & Std.\ Sinkhorn ($60$ it.) & $0.50$ & $3.68\times 10^{-16}$ & --- \\
+$80$     & $0.00954$ & Std.\ Sinkhorn ($60$ it.) & $0.20$ & $9.83\times 10^{-11}$ & --- \\
+$320$    & $0.00490$ & Std.\ Sinkhorn ($150$ it.) & $0.08$ & $< 10^{-10}$ & $0.2577$ (biased) \\
+$1\,280$ & $0.00224$ & Mart.\ Sinkhorn ($120$ it.) & $0.25$ & $6.56\times 10^{-11}$ & $0.4008$ ($+55.5\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_slv_mot.pdf}
+\caption{(a)~McKean--Vlasov particle mimicking matching a skewed target local-volatility smile within $\le 5\,\mathrm{bps}$. (b)~Entropic Sinkhorn $L^1$ marginal convergence across $\varepsilon \in \{0.50, 0.20, 0.08\}$.}
+\label{fig:v2-slv-mot}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig07_mot_convex_order_geom.pdf}
+\caption{(a)~Martingale Optimal Transport splits mass around $x$ with barycenter $x$, whereas Brenier OT shifts $x$ deterministically. (b)~Convex-order inversion \citep{acciaio20,guyon20a}: steep skew raises Dupire local-volatility dispersion, pushing $\Ex{\mathrm{VIX}}$ below observed quotes.}
+\label{fig:v2-mot-geom}
+\end{figure}
+
+\section{Guided Exercises}
+\enlargethispage{1.2\baselineskip}
+\vspace{-4pt}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[2-Wasserstein distance between Gaussians]\label{ex:v2ch10-1}
+Let $\mu = \mathcal{N}(m_1, \sigma_1^2)$ and $\nu = \mathcal{N}(m_2, \sigma_2^2)$ ($\sigma_1, \sigma_2 \ge 0$).
+\begin{enumerate}[itemsep=0pt, parsep=0pt, topsep=1.5pt]
+  \item For any coupling $(X, Y)$ of $(\mu, \nu)$, expand $\Ex{(X - Y)^2}$ and apply Cauchy--Schwarz to prove $W_2^2(\mu, \nu) \ge (m_1 - m_2)^2 + (\sigma_1 - \sigma_2)^2$.
+  \item Exhibit the comonotonic coupling attaining equality, and compute the distance $W_2\bigl(\mathrm{Law}(\bar{X}_T^N), \delta_{x_0}\bigr) = \sigma\sqrt{T/N}$ in Worked Example~\ref{wex:v2ch10-ou-chaos}.
+\end{enumerate}
+\end{exercise}
+\vspace{-6pt}
+\begin{exercise}[Exact $O(1/N)$ propagation of chaos for mean-field OU]\label{ex:v2ch10-2}
+In Worked Example~\ref{wex:v2ch10-ou-chaos}, put $\bar{W}_t^N \defeq \frac{1}{N}\sum_{j=1}^N W_t^j$ and $\Delta_t^i \defeq X_t^{i,N} - \bar{X}_t^i$.
+\begin{enumerate}[itemsep=0pt, parsep=0pt, topsep=1.5pt]
+  \item Solve $\dot{\Delta}_t^i = -\kappa\Delta_t^i + \kappa\sigma\bar{W}_t^N$ and apply stochastic Fubini to prove $\Delta_t^i = \sigma\int_0^t (1 - e^{-\kappa(t-s)})\,\dd\bar{W}_s^N$.
+  \item By It\^o's isometry, prove $\Ex{(\Delta_t^i)^2} = \frac{\sigma^2}{N}\bigl(t - \frac{3 - 4e^{-\kappa t} + e^{-2\kappa t}}{2\kappa}\bigr)$ and check $\Ex{(\Delta_t^i)^2} \sim \frac{\sigma^2\kappa^2 t^3}{3N}$ as $t \downarrow 0$.
+  \item Prove that for $i \ne j$, $\Cov(X_t^{i,N}, X_t^{j,N}) = \frac{\sigma^2}{N}\bigl(t - \frac{1 - e^{-2\kappa t}}{2\kappa}\bigr) \to 0$ as $N \to \infty$, demonstrating asymptotic independence.
+\end{enumerate}
+\end{exercise}
+\vspace{-6pt}
+\begin{exercise}[Gy\"ongy variance conservation and 2-state mixture smile]\label{ex:v2ch10-3}
+Let $(S_t, V_t)$ solve \eqref{eq:v2-mv-slv} with $L(t, K)^2 = \sigma_{\mathrm{Dup}}^2(t, K)/\Ex{V_t \mid S_t = K}$.
+\begin{enumerate}[itemsep=0pt, parsep=0pt, topsep=1.5pt]
+  \item By the tower property, prove $\Ex{\sigma_{\mathrm{Dup}}^2(t, S_t)} = \Ex{L(t, S_t)^2 V_t}$ for every $t > 0$.
+  \item Identify $L(t, K)$ in the two limits (i)~deterministic variance ($V_t \equiv V_0$), and (ii)~pure stochastic volatility matching the market surface ($L \equiv 1$).
+  \item For Worked Example~\ref{wex:v2ch10-gyongy-2state}, verify $\Ex{\sigma_{\mathrm{loc}}^2(1, S_1)} = p_1\sigma_1^2 + p_2\sigma_2^2$ directly from Bayes' rule.
+\end{enumerate}
+\end{exercise}
+\vspace{-6pt}
+\begin{exercise}[Strassen convex order for Gaussians vs.\ Brenier OT arbitrage]\label{ex:v2ch10-4}
+Let $\mu_1 = \mathcal{N}(m_1, \sigma_1^2)$ and $\mu_2 = \mathcal{N}(m_2, \sigma_2^2)$ with $\sigma_1, \sigma_2 > 0$.
+\begin{enumerate}[itemsep=0pt, parsep=0pt, topsep=1.5pt]
+  \item Testing $\phi(x) = \pm x$ and $\phi(x) = x^2$, prove $\mu_1 \preceq_{\mathrm{cx}} \mu_2 \implies m_1 = m_2$ and $\sigma_1 \le \sigma_2$.
+  \item Conversely, construct an explicit Gaussian martingale coupling when $m_1 = m_2$ and $\sigma_1 \le \sigma_2$.
+  \item Show that the Brenier transport map $T(x) = m_1 + \frac{\sigma_2}{\sigma_1}(x - m_1)$ satisfies $\Ex{T(X) - X \mid X = x} = (\frac{\sigma_2}{\sigma_1} - 1)(x - m_1) \ne 0$ when $\sigma_2 > \sigma_1$, and exhibit a trading strategy $h(x)(Y - x)$ earning strictly positive expectation under Brenier OT.\looseness=-1
+\end{enumerate}
+\end{exercise}
+\vspace{-6pt}
+\paragraph{Bridge to Volume~III.}
+Throughout Volumes~I--II, observables commuted ($X_t Y_t = Y_t X_t$); Volume~III lifts sewing, $\Lambda$, and resolvents to noncommutative von Neumann algebras, free Brownian motion, and large random matrices.\looseness=-1
+
+\vspace{-8pt}
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Mean-field dynamics follow \citet{carmona15}, mimicking \citet{gyongy86,guyon12}, $\Lambda$-hedging \citet{hubalek06,kallsen09}, convex order \citet{strassen65}, MOT duality \citet{beiglbock13}, and inversion \citet{acciaio20,guyon20a,guyon20b}.\looseness=-1

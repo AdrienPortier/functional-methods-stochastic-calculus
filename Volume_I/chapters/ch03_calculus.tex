@@ -1,0 +1,370 @@
+\chapter{Unified Calculus Rules: It\^o, Stratonovich, Backward, and Marcus}\label{ch:calculus}\label{ch:calc}
+\chaptermark{Unified Calculus Rules}
+
+The nonlinear integral $\int g(\dX)$ obeys one operational rule: composition of increment functions. It\^o's formula with jumps, integration by parts, quadratic covariation, and the conversion formulas linking It\^o, Stratonovich, backward, and Marcus integrals all follow as corollaries. Throughout this chapter, $\bX \in \cX$ has increment functional $\Lambda = (\Lambda_s)$.
+
+\section{The Master Composition Rule}
+
+Before stating the general theorem, let us observe how composition operates on an elementary scalar jump-diffusion.
+
+\begin{example}[Composing increments on an exponential jump-diffusion]\label{ex:ch3-motivating}
+Let $X_t = \mu t + \sigma W_t + a N_t$ ($W \perp N$, intensity $\lambda > 0$) and set $Y_t = e^{X_t}$. Over any interval $[s,t]$, the increment of $Y$ is an exact function of the increment of $X$:
+\[
+  Y_t - Y_s = Y_s\bigl(e^{X_t - X_s} - 1\bigr) = g_s(X_t - X_s), \qquad g_s(x) \defeq Y_s(e^x - 1).
+\]
+Consequently, evaluating any smooth test function $\varphi$ on the increment $Y_t - Y_s$ is literally the same as evaluating the composite function $\varphi \circ g_s$ on $X_t - X_s$:
+\[
+  \varphi(Y_t - Y_s) = (\varphi \circ g_s)(X_t - X_s).
+\]
+Taking $\varphi(y) = y^2$ immediately gives the quadratic variation of $Y$ as $\int_0^T g_s(\dd X_s)^2 = \int_0^T Y_{s-}^2 (e^{\dd X_s} - 1)^2 = \sigma^2 \int_0^T Y_s^2\,\dd s + (e^a - 1)^2 \sum_{s\le T} Y_{s-}^2\,\Delta N_s$, while applying $\Lambda$ to $\varphi \circ g_s$ gives the instantaneous characteristics of $Y$ without a separate Taylor expansion for each functional.
+\end{example}
+
+More generally, let $\bY_t = \bY_0 + \int_0^t \bg_s(\dX_s)$, where $\bg$ is an admissible $\R^m$-valued family. To first order, $\bY_t - \bY_s \doteq \bg_s(\bX_t - \bX_s)$; consequently, any smooth function $\varphi_s$ evaluated on the increment of $\bY$ should agree to first order with $\varphi_s \circ \bg_s$ evaluated on the increment of $\bX$.
+
+\begin{theorem}[Composition rule]\label{th:comp}
+Let $\bX \in \cX$ have increment functional $\Lambda = (\Lambda_s)$, let $\bg = (\bg_s)$ be an admissible $\R^m$-valued family with $\bg_s(\bzero) = \bzero$, and set $\bY_t = \bY_0 + \int_0^t \bg_s(\dX_s)$ with $\bY_0$ $\cF_0$-measurable.
+\begin{enumerate}
+  \item The process $\bY$ belongs to $\cX$, and its increment functional is
+  \begin{equation}\label{eq:image}
+    \Lambda^{\bY}_s[f] = \Lambda_s[f \circ \bg_s] \qquad (f \in \cC_\infty(\R^m)).
+  \end{equation}
+  \item For every admissible family $\varphi = (\varphi_s)$ on $\R^m$ and every $t \in [0,T]$,
+  \begin{equation}\label{eq:comp}
+    \int_0^t \varphi_s(\dd\bY_s) = \int_0^t (\varphi_s \circ \bg_s)(\dX_s).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $\by = \bg_s(\bX_t - \bX_s)$ and $\bm{R} = \bY_t - \bY_s - \by$. By Theorem~\ref{th:int}, $|\Ex[_s]{\bm{R}}| \le C(t-s)^{1+\varepsilon}$ and $\Ex[_s]{|\bm{R}|^2} \le C(t-s)^{1+\varepsilon}$, while \eqref{eq:small} yields $\Ex[_s]{|\by|^2} \le C(t-s)$. For any $\cF_s$-measurable $f \in \cC_\alpha(\R^m)$, Taylor's expansion gives
+\[
+  f(\by + \bm{R}) - f(\by) = \nabla f(\bzero) \cdot \bm{R} + \zeta, \qquad
+  |\zeta| \le C\norm{f}_2 \bigl(|\by||\bm{R}| + |\bm{R}|^2\bigr).
+\]
+By Cauchy--Schwarz, $\Ex[_s]{|\zeta|} \le C\norm{f}_2 (t-s)^{1+\varepsilon/2}$, whence
+\begin{equation}\label{eq:taylor-comp}
+\begin{gathered}
+  \bigl|\Ex[_s]{f(\bY_t - \bY_s) - f(\bg_s(\bX_t - \bX_s))}\bigr| \le C\norm{f}_2 (t-s)^{1+\varepsilon/2}, \\
+  \Ex[_s]<big>{\bigl|f(\bY_t - \bY_s) - f(\bg_s(\bX_t - \bX_s))\bigr|^2} \le C\norm{f}_2^2 (t-s)^{1+\varepsilon}.
+\end{gathered}
+\end{equation}
+\emph{(ii)} The chain rule shows that $\varphi \circ \bg$ is admissible, and \eqref{eq:taylor-comp} with $f = \varphi_s$ implies $\varphi_s(\bY_t - \bY_s) \doteq (\varphi_s \circ \bg_s)(\bX_t - \bX_s)$. Proposition~\ref{prop:equiv} gives \eqref{eq:comp}.
+
+\emph{(i)} Combining \eqref{eq:taylor-comp} with \eqref{eq:H} gives
+\[
+  \Ex[_s]{f(\bY_t - \bY_s)} = \Ex[_s]<Bigg>{\int_s^t \Lambda_r[f \circ \bg_s]\,\dd r} + O(\norm{f}_{2,\alpha}(t-s)^{1+\varepsilon/2}),
+\]
+and replacing $\bg_s$ by $\bg_r$ adds $O((t-s)^{1+\alpha\rho})$. Expanding $f \circ \bg_s$ at $\bzero$ shows that $\Lambda^{\bY}$ has the L\'evy--Khintchine form \eqref{eq:LK} with bounded triplet
+\begin{equation}\label{eq:carY}
+  \bb^{\bY} = \Lambda[\bh \circ \bg], \qquad
+  \bC^{\bY} = D\bg(\bzero)\,\bC\,D\bg(\bzero)^\top, \qquad
+  \nu^{\bY} = (\bg_\# \nu)|_{\R^m \setminus \{\bzero\}},
+\end{equation}
+where $D\bg(\bzero)$ is the Jacobian matrix of $\bg$ at $\bzero$ and $\bg_\# \nu$ is the pushforward measure. Since $|\bg_s(\bx)| \le C(1 \wedge |\bx|)$, $\int (1 \wedge |\by|^2)\,\nu^{\bY}(\dd\by) \le C$.
+\end{proof}
+
+Thus an increment $\bx$ of $\bX$ produces an increment $\bg_s(\bx)$ of $\bY$, so the class $\cX$ is closed under nonlinear integration and \eqref{eq:carY} gives the exact triplet of $\bY$. Proposition~\ref{prop:loc} extends \eqref{eq:comp} immediately to locally admissible families.
+
+\begin{workedexample}{Exponential Martingale Condition for a Double-Exponential L\'evy Process}\label{wex:ch3-comp-kou}
+Let $X$ be the double-exponential L\'evy process of Example~\ref{ex:four-models}(iii) (parameters $\mu, \sigma, \lambda, p_+, \eta_+ > 1, \eta_- > 0$) and set $Y_t = Y_0 e^{X_t}$ ($Y_0 > 0$). Let us compute the exact characteristics of $Y$ and determine the drift $\mu$ for which $e^{-rt} Y_t$ is a martingale for a prescribed growth rate $r \in \R$, using Theorem~\ref{th:comp} alone.
+
+\emph{Step 1: Write $Y$ as a nonlinear integral of $X$.} Because $Y_t - Y_s = Y_s(e^{X_t - X_s} - 1)$ identically, $Y_t = Y_0 + \int_0^t g_s(\dd X_s)$ with $g_s(x) = Y_s(e^x - 1)$ (locally admissible by Proposition~\ref{prop:loc}).
+
+\emph{Step 2: Read off the triplet of $Y$ from \eqref{eq:carY}.} Since $g_s'(0) = Y_s$, we immediately obtain:
+\begin{itemize}
+  \item diffusive variance rate $C^Y_s = (g_s'(0))^2 \sigma^2 = Y_s^2 \sigma^2$;
+  \item jump measure $\nu^Y_s$, the pushforward of $\nu$ under $x \mapsto Y_s(e^x - 1)$ (supported on $(-Y_s, \infty)$ so $Y$ stays strictly positive);
+  \item instantaneous drift rate $\Lambda^Y_s[y] = \Lambda[g_s] = Y_s\,\Lambda[e^x - 1]$.
+\end{itemize}
+
+\emph{Step 3: Enforce the exponential martingale condition.} The rescaled process $e^{-rt} Y_t$ is a martingale if and only if $\Lambda^Y_s[y] = r Y_s$, i.e., $\Lambda[e^x - 1] = r$. Inserting Example~\ref{ex:four-models}(iii) at $\zeta = 1$ gives
+\[
+  \mu + \frac{1}{2}\sigma^2 + \lambda\!\left(\frac{p_+\eta_+}{\eta_+ - 1} + \frac{(1-p_+)\eta_-}{\eta_- + 1} - 1\right) = r.
+\]
+For $r = 0.03$, $\sigma = 0.20$, $\lambda = 1.5$, $p_+ = 0.4$, $\eta_+ = 10$, $\eta_- = 5$, the jump contribution per unit time is
+\[
+  1.5\!\left(\frac{4}{9} + \frac{3}{6} - 1\right) = 1.5\!\left(-\frac{1}{18}\right) = -\frac{1}{12} \approx -0.08333.
+\]
+Solving for $\mu$ yields $\mu = 0.03 - 0.02 + 0.08333 = +0.09333$: the continuous drift must increase by $0.08333$ to compensate for the negative mean jump of $e^x - 1$.
+\end{workedexample}
+
+\section{It\^o's Formula and Integration by Parts}
+
+\begin{theorem}[It\^o's formula with jumps]\label{th:ito}
+Let $\bX \in \cX$ have covariance density $\bC_s$, and let $f : \R^d \to \R$ be of class $C^3$, or of class $C^2$ bounded with bounded derivatives and H\"older second derivative. Then, for every $t \in [0,T]$,
+\begin{equation}\label{eq:ito}
+  f(\bX_t) - f(\bX_0) = \int_0^t g_s(\dX_s), \qquad g_s(\bx) \defeq f(\bX_s + \bx) - f(\bX_s).
+\end{equation}
+In expanded classical form,
+\begin{equation}\label{eq:itoexp}
+\begin{aligned}
+  f(\bX_t) - f(\bX_0) ={}& \int_0^t \nabla f(\bX_{s-}) \cdot \dX_s
+  + \frac{1}{2}\int_0^t \tr\bigl(\bC_s \nabla^2 f(\bX_s)\bigr)\,\dd s \\
+  &+ \sum_{s \le t}\bigl(f(\bX_s) - f(\bX_{s-}) - \nabla f(\bX_{s-}) \cdot \Delta \bX_s\bigr).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The germ $A_{s,t} = g_s(\bX_t - \bX_s) = f(\bX_t) - f(\bX_s)$ is \emph{identically additive} ($\delta A \equiv 0$), so its sewing is trivially $f(\bX_t) - f(\bX_0)$. Since $g$ is (locally) admissible with $\nabla g_s(\bzero) = \nabla f(\bX_s)$ and $\nabla^2 g_s(\bzero) = \nabla^2 f(\bX_s)$, applying the canonical decomposition \eqref{eq:decomp} (with $\bh$ replaced by the identity via Proposition~\ref{prop:loc}) produces \eqref{eq:itoexp}.
+\end{proof}
+
+It\^o's formula therefore separates into a two-line telescoping identity \eqref{eq:ito} and a decomposition theorem that does not depend on $f$.
+
+\begin{example}[L\'evy--Khintchine characteristic function]\label{ex:lk-cf}
+Let $\bX$ be a L\'evy process started at $\bzero$ with triplet $(\bb, \bC, \nu)$, and let $\bu \in \R^d$. Applying \eqref{eq:ito} to $f(\bx) = e^{\mathrm{i}\bu \cdot \bx}$ gives $g_s(\bx) = e^{\mathrm{i}\bu \cdot \bX_s}(e^{\mathrm{i}\bu \cdot \bx} - 1)$. Taking expectations via Theorem~\ref{th:iso} yields
+\[
+  \Ex{e^{\mathrm{i}\bu \cdot \bX_t}} = 1 + \Lambda[e^{\mathrm{i}\bu \cdot \by} - 1]\int_0^t \Ex{e^{\mathrm{i}\bu \cdot \bX_s}}\,\dd s
+  \implies \Ex{e^{\mathrm{i}\bu \cdot \bX_t}} = \exp\!\left[t\,\Lambda\bigl[e^{\mathrm{i}\bu \cdot \by} - 1\bigr]\right],
+\]
+where $\Lambda[e^{\mathrm{i}\bu\cdot\by}-1] = \mathrm{i}\bu\cdot\bb - \frac{1}{2}\bu^\top \bC \bu + \int(e^{\mathrm{i}\bu\cdot\by} - 1 - \mathrm{i}\bu\cdot\bh(\by))\,\nu(\dd\by)$.
+\end{example}
+
+For two real integrals $Y^1 = \int g^1(\dX)$ and $Y^2 = \int g^2(\dX)$, define their \emph{quadratic covariation} as the limit in probability of $\sum_i (Y^1_{t_{i+1}} - Y^1_{t_i})(Y^2_{t_{i+1}} - Y^2_{t_i})$, i.e., $[Y^1, Y^2]_t \defeq \int_0^t (y_1 y_2)(\dd Y^1_s, \dd Y^2_s)$.
+
+\begin{corollary}[Quadratic covariation and integration by parts]\label{cor:prod}
+For admissible real families $g^1, g^2$ and $Y^i_t = \int_0^t g^i_s(\dX_s)$ ($i=1,2$),
+\begin{align}
+  [Y^1, Y^2]_t &= \int_0^t (g^1_s g^2_s)(\dX_s), \label{eq:crochet} \\
+  Y^1_t Y^2_t &= \int_0^t Y^1_{s-}\,\dd Y^2_s + \int_0^t Y^2_{s-}\,\dd Y^1_s + [Y^1, Y^2]_t. \label{eq:produit}
+\end{align}
+\end{corollary}
+
+\begin{proof}
+Equation \eqref{eq:crochet} is Theorem~\ref{th:comp}(ii) applied to $\varphi(y_1, y_2) = y_1 y_2$. Equation \eqref{eq:produit} follows from the exact product germ $(Y^1_s + y_1)(Y^2_s + y_2) - Y^1_s Y^2_s = Y^1_s y_2 + Y^2_s y_1 + y_1 y_2$.
+\end{proof}
+
+\begin{perspective}{Product of $n$ Jump Processes}
+In classical It\^o--L\'evy calculus, expanding the product $Y^1 \cdots Y^n$ requires $n$ stochastic integrals, $\binom{n}{2}$ pairwise continuous brackets, and, whenever jumps occur simultaneously, one separate jump-product term for each of the $2^n - 1$ non-empty subsets of $\{1, \dots, n\}$, each requiring individual compensation to read the drift. Using Theorem~\ref{th:comp}, the $n$-fold product has a single increment function,
+\[
+  g^{\Pi}_s(\bx) = \prod_{j=1}^n \bigl(Y^j_{s-} + g^j_s(\bx)\bigr) - \prod_{j=1}^n Y^j_{s-},
+\]
+and its drift is simply $\Lambda_s[g^{\Pi}_s]$. For ten jump factors, one evaluates a single functional instead of compensating $2^{10} - 1 = 1023$ terms.
+\end{perspective}
+
+\section{Unifying It\^o, Stratonovich, Backward, and Marcus Integrals}\label{sec:classical-int}
+
+In one dimension, let $f \in C^3(\R)$ with antiderivative $F' = f$. Several stochastic integrals of $f(X)$ against $\dd X$ coexist in probability, geometry, and physics. Within our framework, \emph{every one of them is simply a different choice of the increment function $g_s(x)$}, reflecting where $f$ is evaluated between $X_s$ and $X_s + x$.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Classical stochastic integrals of $f(X)$ against $\dd X$ ($F' = f$) realized as special cases of $\int g_s(\dd X_s)$.}
+\label{tab:integrals}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+Integral & Increment function $g_s(x)$ & Difference from It\^o \\
+\midrule
+It\^o (left endpoint) & $f(X_s)\,x$ & $0$ \\
+Stratonovich (midpoint) & $\frac{1}{2}\bigl(f(X_s) + f(X_s + x)\bigr)x$ & $\frac{1}{2}[f(X), X]$ \\
+Backward (right end) & $f(X_s + x)\,x$ & $[f(X), X]$ \\
+$\lambda$-point ($\lambda \in [0,1]$) & $\bigl((1-\lambda)f(X_s) + \lambda f(X_s + x)\bigr)x$ & $\lambda [f(X), X]$ \\
+Marcus (canonical) & $\Bigl(\int_0^1 f(X_s + ux)\,\dd u\Bigr) x = F(X_s + x) - F(X_s)$ & $\frac{1}{2}\int f'(X_s)c_s\,\dd s + \sum\bigl(\Delta F(X_s) - f(X_{s-})\Delta X_s\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Subtracting the increment functions in Table~\ref{tab:integrals} proves every conversion rule in one line. For the $\lambda$-point integral, the difference from It\^o is $\lambda\bigl(f(X_s+x) - f(X_s)\bigr)x$, which is the product of the increment functions of $f(X)$ and $X$; by Corollary~\ref{cor:prod}, its integral is $\lambda[f(X), X]_t = \lambda\int_0^t f'(X_s)c_s\,\dd s + \lambda\sum_{s\le t} \Delta f(X_s)\Delta X_s$. For the Marcus integral, $\int_0^1 f(X_s + ux)\,\dd u\cdot x = F(X_s + x) - F(X_s)$, so Theorem~\ref{th:ito} yields the ordinary chain rule even in the presence of jumps:
+\begin{equation}\label{eq:marcus}
+  \int_0^t f(X_s) \diamond \dd X_s = F(X_t) - F(X_0).
+\end{equation}
+Figure~\ref{fig:int-geom} explains geometrically why Stratonovich coincides with Marcus on continuous paths (same second-order Taylor expansion at $x=0$) yet breaks the chain rule across a jump: Stratonovich averages only the two endpoints of the jump, whereas Marcus integrates $f$ continuously along the line segment connecting $X_{s-}$ to $X_s$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.95, transform shape]
+  % Left: graph of f(z) across a jump from X_s to X_s + x
+  \draw[->, thick] (0, 0) -- (6.2, 0) node[right] {$z$};
+  \draw[->, thick] (0, 0) -- (0, 3.0) node[above] {$f(z)$};
+
+  \coordinate (A) at (1.55, 1.0);
+  \coordinate (B) at (4.95, 2.35);
+
+  % Marcus exact shaded area under curve
+  \fill[diagrust!16] (1.55, 0) -- (1.55, 1.0) .. controls (2.5, 2.65) and (3.8, 2.75) .. (4.95, 2.35) -- (4.95, 0) -- cycle;
+
+  % Ito rectangle (blue dashed)
+  \draw[diagblue, line width=1.0pt, densely dashed] (1.55, 0) rectangle (4.95, 1.0);
+  % Stratonovich trapezoid (teal dash-dot)
+  \draw[diagteal, line width=1.05pt, dash dot] (1.55, 1.0) -- (4.95, 2.35);
+  % Backward top line (slate dotted)
+  \draw[diagslate, line width=0.9pt, densely dotted] (1.55, 2.35) -- (4.95, 2.35) -- (4.95, 0);
+
+  % Smooth curve f(z)
+  \draw[covernavy, line width=1.4pt] (0.5, 0.45) .. controls (0.95, 0.65) and (1.25, 0.85) .. (1.55, 1.0)
+    .. controls (2.5, 2.65) and (3.8, 2.75) .. (4.95, 2.35)
+    .. controls (5.35, 2.2) and (5.65, 1.9) .. (5.9, 1.7);
+
+  \fill[covernavy] (A) circle (1.8pt) node[left=2pt, yshift=4pt] {$f(X_{s-})$};
+  \fill[covernavy] (B) circle (1.8pt) node[right=2pt, yshift=3pt] {$f(X_s)$};
+  \node[below=2pt] at (1.55, 0) {$X_{s-}$};
+  \node[below=2pt] at (4.95, 0) {$X_s = X_{s-} + x$};
+
+  % Legend panel on right
+  \begin{scope}[xshift=7.0cm, yshift=0.35cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (0, 2.35) {Jump contribution over $[X_{s-}, X_s]$};
+    \draw[diagblue, line width=1.0pt, densely dashed] (0, 1.80) -- (0.75, 1.80);
+    \node[anchor=west] at (0.85, 1.80) {\emph{It\^o}, left rectangle $f(X_{s-})\,x$};
+    \draw[diagteal, line width=1.05pt, dash dot] (0, 1.25) -- (0.75, 1.25);
+    \node[anchor=west] at (0.85, 1.25) {\emph{Stratonovich}, trapezoid $\frac{f(X_{s-})+f(X_s)}{2}\,x$};
+    \draw[diagslate, line width=0.9pt, densely dotted] (0, 0.70) -- (0.75, 0.70);
+    \node[anchor=west] at (0.85, 0.70) {\emph{Backward}, right rectangle $f(X_s)\,x$};
+    \fill[diagrust!22, draw=diagrust] (0, 0.04) rectangle (0.75, 0.28);
+    \node[anchor=west] at (0.85, 0.16) {\emph{Marcus}, exact area $F(X_s) - F(X_{s-})$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometric meaning of the four stochastic integrals across a single jump $x = \Delta X_s$. It\^o, Stratonovich, and Backward approximate $\int_{X_{s-}}^{X_s} f(z)\,\dd z$ by a left rectangle, a trapezoid, or a right rectangle, whereas Marcus integrates $f$ exactly along the jump segment and preserves the chain rule.}
+\label{fig:int-geom}
+\end{figure}
+
+\begin{example}[Explicit comparison on $X_t = W_t + N_t$]\label{ex:four-int-explicit}
+Let $X_t = W_t + N_t$ ($W$ standard Brownian, $N$ independent Poisson of intensity $\lambda > 0$). First take $f(x) = x$, so $F(x) = \frac{1}{2}x^2$. By Table~\ref{tab:integrals} and $[X,X]_t = t + N_t$:
+\begin{align*}
+  I^{\text{It\^o}}_t &= \frac{1}{2}(X_t^2 - t - N_t), &
+  I^{\text{Strat}}_t = I^{\text{Marcus}}_t &= \frac{1}{2} X_t^2, &
+  I^{\text{Back}}_t &= \frac{1}{2}(X_t^2 + t + N_t).
+\end{align*}
+(For quadratic $F$, the trapezoid rule is exact, so Stratonovich and Marcus coincide.) Using $\Ex{X_t} = \lambda t$ and $\Ex{X_t^2} = (1+\lambda)t + \lambda^2 t^2$, the expectations of the three integrals already differ:
+\[
+  \Ex{I^{\text{It\^o}}_t} = \frac{1}{2}\lambda^2 t^2, \qquad
+  \Ex{I^{\text{Marcus}}_t} = \frac{1}{2}\bigl((1+\lambda)t + \lambda^2 t^2\bigr), \qquad
+  \Ex{I^{\text{Back}}_t} = (1+\lambda)t + \frac{1}{2}\lambda^2 t^2.
+\]
+For a non-quadratic function such as $f(x) = \cos(2x)$, $F(x) = \frac{1}{2}\sin(2x)$, Stratonovich and Marcus diverge at every jump. Figure~\ref{fig:four-integrals} confirms this on a simulated path. Stratonovich tracks Marcus until the first jump at $t = 0.27$ and then departs at each jump, while Marcus remains equal to $\frac{1}{2}\sin(2X_t)$.
+\end{example}
+
+\begin{workedexample}{Four Integrals of $f(x) = e^x$ Across a Jump $x = -0.20$}\label{wex:ch3-four-exp}
+Take $f(x) = e^x$ (antiderivative $F(x) = e^x$) and trace what happens at a single discontinuity $\Delta X_s = x = -0.20$ starting from $X_{s-} = 0$ (so $f(0) = 1$ and $f(-0.20) = e^{-0.20} \approx 0.818731$).
+
+\emph{Step 1: Evaluate the four single-jump increments from Table~\ref{tab:integrals}.}
+\begin{align*}
+  \Delta I^{\text{It\^o}}_s &= f(0)\,x = 1 \times (-0.20) = -0.200000, \\
+  \Delta I^{\text{Strat}}_s &= \frac{f(0) + f(-0.20)}{2}\,x = \frac{1 + 0.818731}{2}(-0.20) = -0.181873, \\
+  \Delta I^{\text{Back}}_s &= f(-0.20)\,x = 0.818731 \times (-0.20) = -0.163746, \\
+  \Delta I^{\text{Marcus}}_s &= F(-0.20) - F(0) = e^{-0.20} - 1 = -0.181269.
+\end{align*}
+
+\emph{Step 2: Quantify the Stratonovich--Marcus gap.} Because $e^x$ is strictly convex, the trapezoid chord lies strictly above the curve $y = e^x$ on $[-0.20, 0]$. Multiplying by the negative jump $x = -0.20$ gives
+\[
+  \Delta I^{\text{Strat}}_s - \Delta I^{\text{Marcus}}_s = -0.000604 \approx \frac{1}{12} f''(0)\,x^3 = \frac{(-0.20)^3}{12} = -0.000667,
+\]
+matching the classical third-order trapezoid error formula. Along a full jump-diffusion $X_t = \sigma W_t + a N_t$ ($X_0 = 0$), the Marcus integral obeys the ordinary chain rule $I^{\text{Marcus}}_t = e^{X_t} - 1$, whereas the Stratonovich integral accumulates a systematic error at every jump:
+\[
+  I^{\text{Strat}}_t = e^{X_t} - 1 + \biggl(\frac{1 + e^a}{2}\,a - (e^a - 1)\biggr)\sum_{s \le t} e^{X_{s-}}\,\one_{\Delta N_s = 1}.
+\]
+\end{workedexample}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig02_four_integrals.pdf}
+  \caption{(a)~Four stochastic integrals of $\cos(2X)$ against $\dd X$ along the sample path $X = W + N$ of Figure~\ref{fig:squares}. (b)~Cumulative discrepancy from the ordinary chain rule $\frac{1}{2}\sin(2X_t)$: Marcus stays identically zero across every jump, while Stratonovich departs at $t \in \{0.27, 0.61, 0.83\}$.}
+  \label{fig:four-integrals}
+\end{figure}
+
+\section{Logarithmic Transformation and Jump Corrections}\label{sec:varswap}\label{sec:log-jump}
+
+Comparing two pathwise functionals of a semimartingale reduces, inside our framework, to subtracting their increment functions and inspecting the Taylor expansion at $0$. Consider a strictly positive exponential semimartingale $Y_t = Y_0 e^{X_t}$ ($Y_0 > 0$), where $X$ is locally in $\cX$. We wish to relate the quadratic variation $[X,X]_T = \int_0^T (x^2)(\dd X_s)$ directly to the stochastic logarithm $\int_0^T \dd Y_s / Y_{s-}$ and the ordinary logarithm $\ln(Y_T / Y_0) = X_T - X_0$.
+
+The increment functions of $X$ and $\int \dd Y / Y_-$ are $x$ and $e^x - 1$, respectively. Decomposing $x^2$ algebraically at the level of increment functions gives
+\[
+  x^2 = 2(e^x - 1) - 2x + r(x), \qquad r(x) \defeq x^2 - 2(e^x - 1 - x).
+\]
+Observe that $r(0) = r'(0) = r''(0) = 0$. By Theorem~\ref{th:decomp} and Proposition~\ref{prop:loc}, both the linear It\^o integral and the continuous diffusive term of $r$ vanish identically, leaving only the pure jump sum:
+\begin{equation}\label{eq:varswap-rep}
+  [X,X]_T = 2\int_0^T \frac{\dd Y_s}{Y_{s-}} - 2\ln\frac{Y_T}{Y_0} + \sum_{s \le T} r(\Delta X_s).
+\end{equation}
+On any continuous path ($\Delta X \equiv 0$), the quadratic variation $[X,X]_T$ equals $2\int_0^T \dd Y_s / Y_{s-} - 2\ln(Y_T/Y_0)$ identically, independently of the volatility dynamics of $X$. When jumps occur, \eqref{eq:varswap-rep} isolates the exact discrepancy $\sum_{s \le T} r(\Delta X_s)$, whose leading Taylor behavior
+\[
+  r(x) = -\frac{1}{3}x^3 - \frac{1}{12}x^4 + O(x^5)
+\]
+is strictly asymmetric in the sign of $\Delta X_s$: negative jumps produce a positive residual $r(x) > 0$, whereas positive jumps produce a negative residual $r(x) < 0$.
+
+\begin{workedexample}{Logarithmic Correction and Third-Order Jump Asymmetry}\label{wex:ch3-varswap}
+Suppose on $[0, 1]$ a jump-diffusion $X$ has integrated continuous quadratic variation $\int_0^1 c_s\,\dd s = 0.04$ and experiences one jump $\Delta X_\tau = -0.20$ at $\tau = 0.5$, with $Y_t = Y_0 e^{X_t}$.
+
+\emph{Step 1: Exact quadratic variation.} Summing the continuous and jump parts gives
+\[
+  [X, X]_1 = 0.04 + (-0.20)^2 = 0.08000 \qquad \bigl(\sqrt{[X, X]_1} = 0.2828\bigr).
+\]
+
+\emph{Step 2: Logarithmic combination and jump residual.} Set $R_1 \defeq 2\int_0^1 \frac{\dd Y_s}{Y_{s-}} - 2\ln\frac{Y_1}{Y_0}$. By \eqref{eq:varswap-rep}, the entire continuous component cancels out identically, leaving only the single cubic-order jump residual
+\[
+  r(-0.20) = (-0.20)^2 - 2\bigl(e^{-0.20} - 1 - (-0.20)\bigr)
+  = 0.04 - 2(0.818731 - 0.80) = +0.002538.
+\]
+Hence $R_1 = [X, X]_1 - r(-0.20) = 0.077462$ (with $\sqrt{R_1} = 0.2783$).
+
+\emph{Step 3: Sign asymmetry.} Repeating the evaluation for an upward jump of equal size $\Delta X_\tau = +0.20$ yields
+\[
+  r(+0.20) = (0.20)^2 - 2\bigl(e^{0.20} - 1 - 0.20\bigr) = 0.04 - 2(1.221403 - 1.20) = -0.002806,
+\]
+so $R_1$ underestimates $[X, X]_1$ on negative jumps and overestimates it on positive jumps, directly reflecting the leading $-\frac{1}{3}x^3$ term in $r(x)$.
+\end{workedexample}
+
+\paragraph{Bridge to Chapter~\ref{ch:mult}.}
+All results of Chapters~\ref{ch:sewing}--\ref{ch:calculus} concern \emph{additive} functionals constructed as limits of sums $\sum_i A_{t_i, t_{i+1}}$. Yet exponential martingales, Radon--Nikodym densities for Girsanov's theorem, exponential killing potentials, and linear matrix SDEs evolve by \emph{multiplication} rather than addition. Chapter~\ref{ch:mult} replaces additive sums by time-ordered matrix products $\prodo_{s\le t}(\bI + \bg_s(\dX_s))$ and folds measure changes and killing into a single weighted generator $\cL^M$.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol1-hints}; selected solution outlines appear in Appendix~\ref{app:vol1-solutions}.}
+
+\begin{exercise}[Paul L\'evy's characterization of Brownian motion from $\Lambda$]\label{ex:ch3-1}
+Let $X \in \cX$ be a real continuous process with $X_0 = 0$ and constant increment functional $\Lambda[g] = \frac{1}{2}g''(0)$ (equivalently, $X_t$ and $X_t^2 - t$ are martingales).
+\begin{enumerate}
+  \item Fix $\xi \in \R$ and apply It\^o's formula (Theorem~\ref{th:ito}) to $f(x) = e^{\mathrm{i}\xi x}$ (noting $\Lambda[e^{\mathrm{i}\xi y} - 1] = -\frac{1}{2}\xi^2$) and integration by parts with $e^{\frac{1}{2}\xi^2 t}$ to prove that $Z_t^\xi \defeq \exp\!\left[\mathrm{i}\xi X_t + \frac{1}{2}\xi^2 t\right]$ is a bounded martingale on $[0, T]$.
+  \item From $\Ex[_s]{Z_t^\xi} = Z_s^\xi$ for $0 \le s < t \le T$, prove that
+  \[
+    \Ex[_s]{e^{\mathrm{i}\xi(X_t - X_s)}} = e^{-\frac{1}{2}\xi^2(t - s)} \qquad \forall \xi \in \R.
+  \]
+  \item Deduce that $X_t - X_s$ is independent of $\cF_s$ and distributed as $\mathcal{N}(0, t - s)$, so $X$ is a standard Brownian motion. Give a simple counterexample (with jumps) showing that $X_t$ and $X_t^2 - t$ can both be martingales without $X$ being Brownian when continuity fails.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Integration by parts and triple products with simultaneous jumps]\label{ex:ch3-2}
+Let $X^1_t = \sigma_1 W^1_t + a_1 N_t$, $X^2_t = \sigma_2 W^2_t + a_2 N_t$, and $X^3_t = a_3 N_t$, where $\dd\langle W^1, W^2 \rangle_t = \rho\,\dd t$ and $N$ is an independent Poisson process of intensity $\lambda > 0$.
+\begin{enumerate}
+  \item Use Corollary~\ref{cor:prod} to compute the quadratic covariation $[X^1, X^2]_t$ explicitly.
+  \item Apply the integration-by-parts identity \eqref{eq:produit} to $X^1_t X^2_t$ and take expectations to prove that
+  \[
+    \Ex{X^1_t X^2_t} = (\rho\sigma_1\sigma_2 + \lambda a_1 a_2)t + \lambda^2 a_1 a_2 t^2.
+  \]
+  \item Write down the single increment function $g^\Pi_s(y_1, y_2, y_3)$ of the triple product $P_t = X^1_t X^2_t X^3_t$ following the Perspective box in Section~3.2.
+  \item Evaluate $\Lambda[g^\Pi_s]$ and integrate from $0$ to $t$ to prove that
+  \[
+    \Ex{X^1_t X^2_t X^3_t} = \lambda a_1 a_2 a_3 t + \lambda a_3\bigl(\rho\sigma_1\sigma_2 + 3\lambda a_1 a_2\bigr)t^2 + \lambda^3 a_1 a_2 a_3 t^3.
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Stratonovich versus Marcus on $f(x) = x^3$]\label{ex:ch3-3}
+Let $X_t = W_t + N_t$ ($W$ standard Brownian motion, $N$ independent Poisson of intensity $\lambda > 0$), and take $f(x) = x^3$ with antiderivative $F(x) = \frac{1}{4}x^4$.
+\begin{enumerate}
+  \item From Table~\ref{tab:integrals}, write out the increment functions $g^{\mathrm{S}}_s(x)$ (Stratonovich) and $g^{\mathrm{M}}_s(x)$ (Marcus) and simplify their difference to prove that
+  \[
+    g^{\mathrm{S}}_s(x) - g^{\mathrm{M}}_s(x) = \frac{1}{4}(2 X_s + x)\,x^3.
+  \]
+  \item Explain why the absence of $x$ and $x^2$ terms in~(a) guarantees that $I^{\mathrm{Strat}}$ and $I^{\mathrm{Marcus}}$ coincide on every continuous semimartingale.
+  \item Apply Theorem~\ref{th:decomp} to express $I^{\mathrm{Strat}}_t - I^{\mathrm{Marcus}}_t$ as a pure jump sum, and specialize to $X = W + N$ (where $\Delta X_s \in \{0, 1\}$) to obtain
+  \[
+    I^{\mathrm{Strat}}_t - \frac{1}{4}X_t^4 = \frac{1}{4}\sum_{s \le t} (2 X_{s-} + 1)\,\Delta N_s.
+  \]
+  \item Compute the exact expected discrepancy $\Ex{I^{\mathrm{Strat}}_t - I^{\mathrm{Marcus}}_t}$ as a function of $\lambda$ and $t$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Continuous versus pure-jump exponential martingale via It\^o's formula]\label{ex:ch3-4}
+Consider two strictly positive unit-mean martingales started at $X_0 = 1$: the continuous exponential Brownian martingale $X^{(1)}_t = \exp\!\left[\sigma W_t - \frac{1}{2}\sigma^2 t\right]$ ($\sigma > 0$) and the pure-jump compensated Poisson exponential $X^{(2)}_t = (1 + a)^{N_t} e^{-\lambda a t}$ ($\lambda > 0$, $a > -1$, $a \ne 0$, with $\tilde{N}_t = N_t - \lambda t$).
+\begin{enumerate}
+  \item Apply Theorem~\ref{th:ito} to verify that $\dd X^{(1)}_t = \sigma X^{(1)}_t\,\dd W_t$ and $\dd X^{(2)}_t = a X^{(2)}_{t-}\,\dd\tilde{N}_t$, confirming that both solve $\dd X_t = X_{t-}\,\dd M_t$ for a centered martingale $M_t$.
+  \item Apply Theorem~\ref{th:ito} and \eqref{eq:decomp} to $f(x) = \ln x$ on $X^{(1)}$ and $X^{(2)}$ to decompose $\ln X^{(j)}_t$ into a martingale plus a finite-variation drift, proving that
+  \[
+    \Ex{\ln X^{(1)}_T} = -\frac{1}{2}\sigma^2 T, \qquad
+    \Ex{\ln X^{(2)}_T} = \lambda T\bigl(\ln(1 + a) - a\bigr).
+  \]
+  \item Explain the strict negativity of $\ln(1 + a) - a$ for all $a \in (-1, \infty)\setminus\{0\}$ via Jensen's inequality, and verify that in the diffusion limit $\lambda \to \infty$, $a \to 0$ with $\lambda a^2 = \sigma^2$, the jump correction $\lambda\bigl(\ln(1 + a) - a\bigr)$ converges to $-\frac{1}{2}\sigma^2$.
+\end{enumerate}
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+The composition rule \eqref{eq:comp} was established for general semimartingales by \cite{cerny22} starting from It\^o's formula; here it follows directly from first-order equivalence of germs, and It\^o's formula is derived from it. The Marcus integral was introduced in \cite{marcus81}. The continuous-path logarithmic identity \eqref{eq:varswap-rep} was popularized in quantitative finance as log-contract variance replication by \cite{dupire93} and \cite{neuberger94}.

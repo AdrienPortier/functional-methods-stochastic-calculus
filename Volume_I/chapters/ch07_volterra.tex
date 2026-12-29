@@ -1,0 +1,297 @@
+\chapter{Volterra Stochastic Sewing and Fractional Processes}\label{ch:volterra}
+\chaptermark{Volterra Sewing and Fractional Processes}
+
+\paragraph{The memory obstruction.}
+Chapters~\ref{ch:sewing}--\ref{ch:singular} stayed within the Markovian semimartingale universe: every driving process had independent or locally Markovian increments, and every sewing germ $A_{s,t}$ depended only on the two endpoints of $[s, t]$. Yet processes with power-law memory---defined by convolving Brownian motion against a singular Volterra kernel $K(t-s) = (t-s)^{H-1/2}/\Gamma(H+1/2)$ with Hurst exponent $H \in (0, 1) \setminus \{\frac{1}{2}\}$---break both foundations at once. First, for $H \ne \frac{1}{2}$, the resulting fractional process is neither Markovian nor a semimartingale, so the increment functional $\Lambda$ and local generator $\cL^M$ do not apply directly on $\R^d$. Second, ordinary two-parameter sewing (Theorem~\ref{th:sewing}) assumes an additive germ $A_{s,t}$ with $\delta A_{s,u,t} = A_{s,t} - A_{s,u} - A_{u,t}$, whereas a Volterra integral $\int_0^t K(t-s)\,Y_s\,\dd W_s$ carries the outer observation time $t$ inside the integrand itself.
+
+This chapter resolves the memory obstruction in three steps: we analyze the exact Gaussian law and H\"older regularity of Riemann--Liouville fractional Brownian motion $W^H$, lift stochastic sewing to three-parameter Volterra germs $A_{s,r}^t$ with singular weights $(t-r)^{-\beta}$ \citep{harang21}, and exhibit the Bernstein--Laplace representation that embeds $W^H$ into a continuum of Markovian Ornstein--Uhlenbeck processes.
+
+\section{Fractional Calculus and Riemann--Liouville Brownian Motion}\label{sec:rl-fbm}
+
+\begin{primer}{Fractional Integrals and Derivatives}
+For $\alpha > 0$ and a locally integrable function $f : [0, T] \to \R$, the \emph{Riemann--Liouville fractional integral} of order $\alpha$ is the convolution
+\[
+  (I^\alpha f)(t) \defeq \frac{1}{\Gamma(\alpha)}\int_0^t (t - s)^{\alpha - 1}\,f(s)\,\dd s = (K_\alpha * f)(t),
+  \qquad K_\alpha(t) \defeq \frac{t^{\alpha - 1}}{\Gamma(\alpha)}.
+\]
+Because the Beta integral satisfies $\int_0^t (t-u)^{\alpha-1} u^{\beta-1}\,\dd u = \frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)} t^{\alpha+\beta-1}$, fractional integrals obey the semigroup law $I^\alpha I^\beta = I^{\alpha + \beta}$ for all $\alpha, \beta > 0$, with $I^1 f(t) = \int_0^t f(s)\,\dd s$. For $\alpha \in (0, 1)$, the \emph{Riemann--Liouville fractional derivative} of order $\alpha$ is $D^\alpha f(t) \defeq \frac{\dd}{\dd t}(I^{1-\alpha} f)(t)$, which satisfies $D^\alpha (I^\alpha f) = f$ and $I^{1-\alpha}(I^\alpha f) = I^1 f$.
+\end{primer}
+
+Fix a Hurst parameter $H \in (0, 1)$ and set the fractional order
+\begin{equation}\label{eq:alpha-def}
+  \alpha \defeq H + \frac{1}{2} \in \biggl(\frac{1}{2}, \frac{3}{2}\biggr),
+  \qquad K(t) \defeq K_\alpha(t) = \frac{t^{H - 1/2}}{\Gamma(H + 1/2)}\,\one_{t > 0}.
+\end{equation}
+Note that $K \in L^2([0, T])$ for every $H > 0$, because $\int_0^T t^{2H - 1}\,\dd t = \frac{T^{2H}}{2H} < \infty$. When $H \in (0, 1/2)$, the kernel $K(t) \propto t^{H-1/2}$ blows up at $t = 0^+$, concentrating memory intensely on the immediate past; when $H = 1/2$, $K(t) \equiv 1$ recovers standard Brownian integration; when $H \in (1/2, 1)$, $K(t)$ vanishes at $0$ and induces long-range positive persistence.
+
+\begin{definition}[Riemann--Liouville fractional Brownian motion]\label{def:rl-fbm}
+Let $(W_t)_{t \ge 0}$ be a standard Brownian motion on $(\Omega, \cF, (\cF_t), \PP)$. For any $H > 0$, the \emph{Riemann--Liouville fractional Brownian motion} (Type-II fBM) is the centered Gaussian Volterra process
+\begin{equation}\label{eq:rl-fbm}
+  W_t^H \defeq \int_0^t K(t - s)\,\dd W_s = \frac{1}{\Gamma(H + 1/2)}\int_0^t (t - s)^{H - 1/2}\,\dd W_s.
+\end{equation}
+\end{definition}
+
+Because the integrand $s \mapsto K(t-s)$ is deterministic and square-integrable on $[0, t]$, $W_t^H$ is a well-defined Wiener integral for each fixed $t \ge 0$, yet $t \mapsto W_t^H$ is \emph{not} a semimartingale when $H \neq 1/2$ (its $p$-variation is infinite for $p < 1/H$ and zero for $p > 1/H$; see Exercise~\ref{ex:ch7-3}). Its exact finite-dimensional Gaussian law is given next.
+
+\begin{proposition}[Exact mean, variance, covariance, and H\"older regularity of $W^H$]\label{prop:rl-fbm-law}
+For every $H > 0$, $(W_t^H)_{t \ge 0}$ is a centered Gaussian process ($\Ex{W_t^H} = 0$) with exact variance and covariance for $0 < s \le t$:
+\begin{align}\label{eq:rl-fbm-cov}
+  \Var(W_t^H) &= \frac{t^{2H}}{2H\,\Gamma(H + 1/2)^2}, \nonumber \\
+  \Cov(W_s^H, W_t^H) &= \frac{1}{\Gamma(H + 1/2)^2}\int_0^s (s - u)^{H - 1/2}(t - u)^{H - 1/2}\,\dd u.
+\end{align}
+Under the singularity-free substitution $s - u = s\,z^{1/(H + 1/2)}$ ($z \in [0, 1]$), the covariance integral becomes bounded and smooth on $[0, 1]$ for all $H > 0$:
+\begin{equation}\label{eq:rl-fbm-cov-smooth}
+  \Cov(W_s^H, W_t^H) = \frac{s^{H + 1/2}}{(H + 1/2)\,\Gamma(H + 1/2)^2}\int_0^1 \bigl(t - s + s\,z^{1/(H+1/2)}\bigr)^{H - 1/2}\,\dd z.
+\end{equation}
+In addition, $W^H$ has a continuous modification whose sample paths are almost surely locally $\gamma$-H\"older continuous for every $\gamma \in (0, H)$ and nowhere $H$-H\"older continuous.
+\end{proposition}
+
+\begin{proof}
+It\^o's isometry directly gives $\Cov(W_s^H, W_t^H) = \int_0^s K(s-u) K(t-u)\,\dd u$, which yields \eqref{eq:rl-fbm-cov} immediately; setting $s = t$ gives $\int_0^t (t-u)^{2H-1}\,\dd u = t^{2H}/(2H)$. Setting $s - u = s\,z^{1/\alpha}$ with $\alpha = H + 1/2$ gives $-\dd u = \frac{s}{\alpha} z^{\frac{1}{\alpha}-1}\,\dd z$, while $(s-u)^{\alpha-1} = s^{\alpha-1} z^{1 - \frac{1}{\alpha}}$, so the singular factor $z^{1-1/\alpha}$ cancels identically with $z^{1/\alpha - 1}$ and produces \eqref{eq:rl-fbm-cov-smooth}. For H\"older regularity, by It\^o's isometry and scaling $u = s + (t-s)v$,
+\begin{align*}
+  \Ex{(W_t^H - W_s^H)^2}
+  &= \int_s^t K(t-u)^2\,\dd u + \int_0^s \bigl(K(t-u) - K(s-u)\bigr)^2\,\dd u \\
+  &= \frac{(t-s)^{2H}}{\Gamma(\alpha)^2}\Biggl[\frac{1}{2H} + \int_0^{s/(t-s)} \bigl((1 + w)^{H - 1/2} - w^{H - 1/2}\bigr)^2\,\dd w\Biggr] \\
+  &\le C_H\,(t - s)^{2H},
+\end{align*}
+because the improper integral $\int_0^\infty ((1+w)^{H-1/2} - w^{H-1/2})^2\,\dd w$ converges for every $H \in (0, 1)$. Because $W_t^H - W_s^H$ is Gaussian, $\Ex{|W_t^H - W_s^H|^{2m}} \le C_{H,m} |t - s|^{2mH}$ for every $m \ge 1$, so the Kolmogorov continuity theorem gives $\gamma$-H\"older sample paths for every $\gamma < H$.
+\end{proof}
+
+Notice an important quantitative feature of the normalization \eqref{eq:rl-fbm} that appears in Table~\ref{tab:ch7-fbm}: as $H \downarrow 0$, the denominator $2H\,\Gamma(H+1/2)^2$ shrinks toward zero, so $\Var(W_1^H)$ grows (from $1.0$ at $H = 0.5$ to $2.2546$ at $H = 0.1$) while the temporal correlation $\Corr(W_{0.5}^H, W_1^H)$ drops sharply from $0.7071$ down to $0.2774$, reflecting rapid anti-persistent fluctuation of increments.
+
+\begin{workedexample}{Riemann--Liouville Fractional Integrals and Checking $\Var(W_1^H)$ by Hand}\label{wex:ch7-rl-calc}
+Let us practice computing fractional integrals and check two rows of Table~\ref{tab:ch7-fbm} directly from the formulas of Section~\ref{sec:rl-fbm}.
+
+\emph{Step 1: Fractional integral of a power $f(s) = s^\gamma$ ($\gamma > -1$).} By definition,
+\[
+  (I^\alpha s^\gamma)(t) = \frac{1}{\Gamma(\alpha)}\int_0^t (t - s)^{\alpha - 1} s^\gamma\,\dd s.
+\]
+Substitute $s = t u$ ($\dd s = t\,\dd u$, $u \in [0, 1]$) and use Euler's Beta identity $\int_0^1 (1 - u)^{\alpha - 1} u^\gamma\,\dd u = \frac{\Gamma(\alpha)\Gamma(\gamma + 1)}{\Gamma(\alpha + \gamma + 1)}$:
+\[
+  (I^\alpha s^\gamma)(t) = \frac{\Gamma(\gamma + 1)}{\Gamma(\gamma + \alpha + 1)}\,t^{\gamma + \alpha}.
+\]
+Test the semigroup law $I^{1/2}(I^{1/2} 1) = I^1 1$ on $\gamma = 0$: since $\Gamma(1) = 1$ and $\Gamma\bigl(\frac{3}{2}\bigr) = \frac{\sqrt{\pi}}{2}$, we get $(I^{1/2} 1)(t) = \frac{2}{\sqrt{\pi}} t^{1/2}$; applying $I^{1/2}$ a second time multiplies by $\frac{\Gamma(3/2)}{\Gamma(2)} t^{1/2} = \frac{\sqrt{\pi}}{2} t^{1/2}$, yielding $\frac{2}{\sqrt{\pi}}\cdot\frac{\sqrt{\pi}}{2} t = t = (I^1 1)(t)$.
+
+\emph{Step 2: Verify $\Var(W_1^H)$ and $\Corr(W_{0.5}^H, W_1^H)$ in Table~\ref{tab:ch7-fbm}.} From \eqref{eq:rl-fbm-cov}:
+\begin{itemize}
+  \item At $H = 0.5$ ($\alpha = 1$, $\Gamma(1) = 1$): $\Var(W_t^{0.5}) = t$, $\Cov(W_{0.5}^{0.5}, W_1^{0.5}) = 0.5$, and $\Corr(W_{0.5}^{0.5}, W_1^{0.5}) = \frac{0.5}{\sqrt{0.5 \times 1}} = \frac{1}{\sqrt{2}} \approx 0.7071$ (standard Brownian motion).
+  \item At $H = 0.1$ ($\alpha = 0.6$, $\Gamma(0.6) \approx 1.48919$):
+  \[
+    \Var(W_1^{0.1}) = \frac{1}{2(0.1)\,\Gamma(0.6)^2} = \frac{1}{0.2 \times 2.21769} = 2.2546,
+  \]
+  matching Table~\ref{tab:ch7-fbm} identically.
+\end{itemize}
+\end{workedexample}
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Exact variance and half-horizon correlation of the Riemann--Liouville fractional Brownian motion $W^H$ across Hurst exponents $H$, computed via \eqref{eq:rl-fbm-cov-smooth} to $10^{-15}$.}
+\label{tab:ch7-fbm}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Hurst $H$ & Order $\alpha = H + \frac{1}{2}$ & $\Var(W_1^H)$ exact & $\Var(W_1^H)$ quad.\ & $\Corr(W_{0.5}^H, W_1^H)$ \\
+\midrule
+$0.10$ & $0.60$ & $2.254595$ & $2.254595$ & $0.2774$ \\
+$0.30$ & $0.80$ & $1.229621$ & $1.229621$ & $0.5689$ \\
+$0.50$ & $1.00$ & $1.000000$ & $1.000000$ & $0.7071$ \\
+$0.80$ & $1.30$ & $0.775960$ & $0.775960$ & $0.8059$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Volterra Stochastic Sewing Lemma}\label{sec:volterra-sewing}
+
+In Chapter~\ref{ch:sewing} (Theorem~\ref{th:sewing}), stochastic sewing constructs an additive integral $\cA_t$ from a two-parameter germ $A_{s,t}$ whenever $\norm{\delta A_{s,u,t}}_{L^p} \le C_2 |t-s|^{1/2 + \varepsilon_1}$ and $\norm{\Ex[_s]{\delta A_{s,u,t}}}_{L^p} \le C_1 |t-s|^{1 + \varepsilon_2}$. For a nonlinear stochastic Volterra integral
+\[
+  \mathcal{V}_t = \int_0^t K(t - s)\,Y_s\,\dd W_s \qquad \text{or} \qquad \mathcal{V}_t = \int_0^t K(t - s)\,b(X_s)\,\dd s,
+\]
+the evaluation time $t$ sits inside the kernel $K(t-s)$, so the natural local germ is a \emph{three-parameter} object $A_{s,r}^t$ indexed by the integration subinterval $[s, r] \subseteq [0, t]$ and the outer observation time $t$. Figure~\ref{fig:volterra-lift} contrasts the two-parameter sewing triangle of Chapter~\ref{ch:sewing} with this Volterra lift.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  box/.style={draw, sharp corners, minimum width=4.35cm, minimum height=14mm, inner xsep=6pt, align=center}]
+  \node[box, draw=covernavy, fill=covernavy!7] (v1) at (0, 0)
+    {\textbf{Chapter~\ref{ch:sewing} Sewing}\\Germ $A_{s,t}$, defect $\delta A_{s,u,t}$\\Additive integral $\cA_t$};
+  \node[box, draw=diagrust, fill=diagrust!8] (v2) at (7.35, 0)
+    {\textbf{Volterra Sewing (Ch.~\ref{ch:volterra})}\\Kernel germ $A_{s,r}^t = K(t-s)\,\Xi_{s,r}$\\Convolution $\int_0^t K(t-s)\,\dd\Xi_s$};
+  \draw[->, thick, diagrust] (v1) -- node[above=2pt, font=\scriptsize] {Fix $t$, freeze $K(t-\cdot)$} (v2);
+  \node[font=\scriptsize, text=diagslate, align=center] at (3.68, -1.20)
+    {Conditioning at $s$ exploits rough noise smoothing when $H < 1/2$ (Catellier--Gubinelli, Harang--Tindel)};
+\end{tikzpicture}
+\caption{Lifting the stochastic sewing lemma of Chapter~\ref{ch:sewing} from additive two-parameter increments to three-parameter singular Volterra germs $A_{s,r}^t$.}
+\label{fig:volterra-lift}
+\end{figure}
+
+For each fixed $t \in (0, T]$, define the two-parameter subinterval defect on $0 \le s \le u \le r \le t$:
+\[
+  \delta^t A_{s,u,r} \defeq A_{s,r}^t - A_{s,u}^t - A_{u,r}^t.
+\]
+The following theorem adapts the Volterra stochastic sewing lemma of \citet{harang21} (Proposition~2.5) to the $L^p$-filtered setting of Chapter~\ref{ch:sewing}.
+
+\begin{theorem}[Volterra stochastic sewing lemma]\label{thm:volterra-sewing}
+Fix $T > 0$, $p \ge 2$, and a filtered probability space $(\Omega, \cF, (\cF_t)_{t \in [0,T]}, \PP)$. For each fixed $t \in (0, T]$, let $(A_{s,r}^t)_{0 \le s \le r \le t}$ be an $L^p$-integrable family such that $A_{s,r}^t$ is $\cF_r$-measurable and $A_{s,s}^t = 0$. Suppose there exist constants $\varepsilon_1, \varepsilon_2 > 0$, $\beta_1, \beta_2 \ge 0$ with $\beta_1 < \frac{1}{2} + \varepsilon_1$, $\beta_2 < 1 + \varepsilon_2$, and $C_1, C_2 \ge 0$ such that for all $0 \le s \le u \le r < t$:
+\begin{align}
+  \norm{\delta^t A_{s,u,r}}_{L^p} &\le C_2\,(t - r)^{-\beta_1}\,|r - s|^{1/2 + \varepsilon_1}, \label{eq:vsew-1} \\
+  \norm{\Ex[_s]{\delta^t A_{s,u,r}}}_{L^p} &\le C_1\,(t - r)^{-\beta_2}\,|r - s|^{1 + \varepsilon_2}. \label{eq:vsew-2}
+\end{align}
+Then for every $t \in (0, T]$, the Riemann sums $\sum_{[s_i, s_{i+1}] \in \pi} A_{s_i, s_{i+1}}^t$ converge in $L^p(\Omega)$ as the mesh $|\pi| \to 0$ on $[0, t]$ to a unique limit $\mathcal{V}_t \in L^p(\Omega)$ satisfying
+\begin{equation}\label{eq:vsew-bound}
+  \norm{\mathcal{V}_t - A_{0,t}^t}_{L^p}
+  \le K\bigl(C_2\,t^{1/2 + \varepsilon_1 - \beta_1} + C_1\,t^{1 + \varepsilon_2 - \beta_2}\bigr),
+\end{equation}
+where $K = K(p, \varepsilon_1, \varepsilon_2, \beta_1, \beta_2)$ depends only on the exponents and the Burkholder--Davis--Gundy constant.
+\end{theorem}
+
+\begin{proof}
+Fix $t \in (0, T]$ and consider the dyadic partitions $\pi_n = \{t_k^n = k 2^{-n} t : 0 \le k \le 2^n\}$ of $[0, t]$. Put $S_n \defeq \sum_{k=0}^{2^n - 1} A_{t_k^n, t_{k+1}^n}^t$ and let $u_k^n = \frac{1}{2}(t_k^n + t_{k+1}^n)$ be the midpoint of $[t_k^n, t_{k+1}^n]$. Then
+\[
+  S_n - S_{n+1} = \sum_{k=0}^{2^n - 1} \delta^t A_{t_k^n, u_k^n, t_{k+1}^n}
+  = \sum_{k=0}^{2^n - 1} Z_k^n + \sum_{k=0}^{2^n - 1} \Ex[_{t_k^n}]{\delta^t A_{t_k^n, u_k^n, t_{k+1}^n}},
+\]
+where $Z_k^n \defeq \delta^t A_{t_k^n, u_k^n, t_{k+1}^n} - \Ex[_{t_k^n}]{\delta^t A_{t_k^n, u_k^n, t_{k+1}^n}}$ is a martingale difference sequence with respect to $(\cF_{t_{k+1}^n})_{k \ge 0}$. Isolate the terminal subinterval $k = 2^n - 1$ (where $t - t_{k+1}^n = 0$): on $[t_{2^n-1}^n, t]$, we split further or absorb the integrable singular weight by replacing $(t - r)^{-\beta}$ with the interval average $\int_{t_k^n}^{t_{k+1}^n} (t - v)^{-\beta}\,\dd v / \Delta_n$ (with $\Delta_n = 2^{-n} t$). For $k \le 2^n - 2$, $t - t_{k+1}^n = (2^n - 1 - k)\Delta_n \ge \Delta_n$, so the Burkholder--Davis--Gundy inequality (for $p \ge 2$) gives
+\begin{align*}
+  \Biggl\lVert \sum_{k=0}^{2^n - 2} Z_k^n \Biggr\rVert_{L^p}
+  &\le c_p \Biggl(\sum_{k=0}^{2^n - 2} \norm{Z_k^n}_{L^p}^2\Biggr)^{1/2}
+   \le 2 c_p C_2\,\Delta_n^{1/2 + \varepsilon_1 - \beta_1}\Biggl(\sum_{j=1}^{2^n - 1} j^{-2\beta_1}\Biggr)^{1/2}.
+\end{align*}
+If $2\beta_1 < 1$, the sum behaves as $(2^n)^{1 - 2\beta_1}$, which gives $(2^n)^{1/2 - \beta_1} \Delta_n^{1/2 + \varepsilon_1 - \beta_1} = t^{1/2 + \varepsilon_1 - \beta_1}\,2^{-n\varepsilon_1}$. If $2\beta_1 \ge 1$ (which happens for very rough kernels $H \in (0, 1/2)$ when $\beta_1 = 1/2 - H$ and we only need $\beta_1 < 1/2 + \varepsilon_1$), $\sum_{j=1}^{2^n-1} j^{-2\beta_1} \le C(\log 2^n + 1)$, which gives $t^{1/2 + \varepsilon_1 - \beta_1} 2^{-n(1/2 + \varepsilon_1 - \beta_1)} n^{1/2}$, still summable geometrically in $n$ because $\beta_1 < \frac{1}{2} + \varepsilon_1$. Similarly, the triangle inequality on the conditional-expectation sum yields
+\begin{align*}
+  \Biggl\lVert \sum_{k=0}^{2^n - 2} \Ex[_{t_k^n}]{\delta^t A_{t_k^n, u_k^n, t_{k+1}^n}} \Biggr\rVert_{L^p}
+  &\le C_1\,\Delta_n^{1 + \varepsilon_2 - \beta_2}\sum_{j=1}^{2^n - 1} j^{-\beta_2} \\
+  &\le C C_1\,t^{1 + \varepsilon_2 - \beta_2}\,2^{-n\min(\varepsilon_2,\, 1+\varepsilon_2-\beta_2)},
+\end{align*}
+which is also geometrically summable because $\beta_2 < 1 + \varepsilon_2$. Summing over $n \ge 0$ proves that $(S_n)$ is Cauchy in $L^p(\Omega)$ and satisfies \eqref{eq:vsew-bound}; independence of the partition sequence follows exactly as in Theorem~\ref{th:sewing}.
+\end{proof}
+
+\begin{remark}[Regularization by rough noise]
+An unexpected feature of Theorem~\ref{thm:volterra-sewing} discovered by \citet{catellier16} and \citet{le20} is that \emph{rougher} drivers ($H \downarrow 0$) can actually \emph{improve} existence and uniqueness for singular drift equations $\dd X_t = b(X_t)\,\dd t + \dd W_t^H$. Because the conditional variance $\Var(W_r^H - W_s^H \mid \cF_s) \approx c_H (r - s)^{2H}$ is much larger at small scales $(r - s) \ll 1$ when $H$ is tiny, the conditional Gaussian density smooths irregular drifts $b$ far more strongly than standard Brownian motion does, so the conditional expectation bound \eqref{eq:vsew-2} holds even for distributional drifts $b$ when $H$ is small enough.
+\end{remark}
+
+\begin{workedexample}{Verifying Volterra Sewing Exponents for $\int_0^t K(t-s) Y_s\,\dd W_s$}\label{wex:ch7-vsew-check}
+Let $H \in \bigl(0, \frac{1}{2}\bigr)$ so the kernel $K(v) = v^{H - 1/2}/\Gamma(H + 1/2)$ is singular at $0$, and let $Y$ be an adapted process satisfying $\norm{Y_u - Y_s}_{L^2} \le C_Y |u - s|^\gamma$ for some $\gamma > 0$ (for example, $Y_s = f(W_s^H)$ with $\gamma = H$, even when $H = 0.10$). Let us verify every hypothesis of Theorem~\ref{thm:volterra-sewing} ($p = 2$) for the natural Volterra germ
+\[
+  A_{s,r}^t \defeq Y_s \int_s^r K(t - v)\,\dd W_v \qquad (0 \le s \le r \le t).
+\]
+
+\emph{Step 1: Compute the subinterval defect $\delta^t A_{s,u,r}$.} Splitting $\int_s^r = \int_s^u + \int_u^r$ gives
+\[
+  \delta^t A_{s,u,r} = A_{s,r}^t - A_{s,u}^t - A_{u,r}^t = (Y_s - Y_u)\int_u^r K(t - v)\,\dd W_v.
+\]
+
+\emph{Step 2: Conditional expectation bound \eqref{eq:vsew-2}.} Because $Y_s - Y_u$ is $\cF_u$-measurable and $\int_u^r K(t - v)\,\dd W_v$ is centered and independent of $\cF_u$, conditioning on $\cF_u$ first yields
+\[
+  \Ex[_s]{\delta^t A_{s,u,r}} = \Ex[_s]<bigg>{(Y_s - Y_u)\,\Ex[_u]<bigg>{\int_u^r K(t - v)\,\dd W_v}} = 0.
+\]
+Thus \eqref{eq:vsew-2} holds trivially with $C_1 = 0$.
+
+\emph{Step 3: $L^2$ norm bound \eqref{eq:vsew-1} and exponent check.} Conditioning on $\cF_u$ and applying It\^o's isometry gives
+\[
+  \Ex{(\delta^t A_{s,u,r})^2}
+  = \Ex{(Y_s - Y_u)^2}\,\int_u^r K(t - v)^2\,\dd v.
+\]
+Since $H - \frac{1}{2} < 0$ and $t - v \ge t - r$ for every $v \in [u, r]$, the kernel is bounded above on $[u, r]$ by $K(t - v) \le K(t - r) = (t - r)^{-(1/2 - H)} / \Gamma(H + 1/2)$. Hence
+\begin{align*}
+  \norm{\delta^t A_{s,u,r}}_{L^2}
+  &\le \frac{C_Y}{\Gamma(H + 1/2)}\,(t - r)^{-(1/2 - H)}\,|u - s|^\gamma |r - u|^{1/2} \\
+  &\le C_2\,(t - r)^{-(1/2 - H)}\,|r - s|^{1/2 + \gamma}.
+\end{align*}
+Reading off $\beta_1 = \frac{1}{2} - H$ and $\varepsilon_1 = \gamma > 0$, the threshold $\beta_1 < \frac{1}{2} + \varepsilon_1$ becomes $\frac{1}{2} - H < \frac{1}{2} + \gamma$, which holds strictly for \emph{every} $H > 0$ and $\gamma > 0$. Theorem~\ref{thm:volterra-sewing} therefore constructs $\int_0^t K(t-s) Y_s\,\dd W_s$ cleanly even when $H = 0.10$.
+\end{workedexample}
+
+\section{Sample-Path Geometry and the Bernstein--Laplace Markovian Lift}\label{sec:rough-paths}
+
+Figure~\ref{fig:ch7-rough} illustrates the qualitative and quantitative shift across $H \in \{0.10, 0.30, 0.50, 0.80\}$ driven by the exact same Brownian increments. On the left, the standardized $H = 0.10$ trajectory exhibits sharp local spikes and rapid anti-persistent reversals, whereas $H = 0.80$ drifts in smooth persistent waves. On the right, the exact autocorrelation curve $\Corr(W_{0.5}^H, W_t^H)$ computed via \eqref{eq:rl-fbm-cov-smooth} decays far more sharply at $H = 0.10$ (dropping below $0.30$ by $t = 1$) than for standard Brownian motion ($0.71$) or persistent $H = 0.80$ ($0.81$).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_rough_paths_and_skew.pdf}
+\caption{Left: standardized sample paths $W_t^H / \mathrm{SD}(W_1^H)$ of Riemann--Liouville fBM across $H \in \{0.10, 0.30, 0.50, 0.80\}$ driven by identical Brownian increments. Right: exact autocorrelation $\Corr(W_{0.5}^H, W_t^H)$ for $t \in [0.5, 1.0]$ evaluated via \eqref{eq:rl-fbm-cov-smooth}.}
+\label{fig:ch7-rough}
+\end{figure}
+
+Although $W^H$ is non-Markovian in $\R$, the singular kernel $K(t) = t^{H-1/2}/\Gamma(H+1/2)$ ($H \in (0, 1/2)$) is \emph{completely monotone} on $(0, \infty)$: $(-1)^n K^{(n)}(t) \ge 0$ for all $n \ge 0$. By Bernstein's theorem, $K$ is the Laplace transform of a positive spectral measure $\mu_H$ on $(0, \infty)$,
+\begin{equation}\label{eq:bernstein-lift}
+  K(t) = \int_0^\infty e^{-xt}\,\mu_H(\dd x), \qquad
+  \mu_H(\dd x) = \frac{\cos(\pi H)}{\pi}\,x^{-H - 1/2}\,\dd x,
+\end{equation}
+which decomposes $W^H$ as an infinite-dimensional superposition $W_t^H = \int_0^\infty Y_t^x\,\mu_H(\dd x)$ of Markovian Ornstein--Uhlenbeck processes $\dd Y_t^x = -x Y_t^x\,\dd t + \dd W_t$ driven by the same Brownian motion (derived step by step in Exercise~\ref{ex:ch7-4}). Truncating the integral \eqref{eq:bernstein-lift} by quadrature nodes $(x_j, w_j)_{j=1}^m$ produces finite-dimensional Markovian approximations that reconnect singular Volterra equations to the generator calculus of Part~I \citep{abijaber19a}.
+
+\begin{remark}[Rough paths, turbulence, and stochastic volatility]
+Processes with Hurst exponent $H \in (0, 1/2)$ arise naturally wherever local fluctuations exhibit scale-invariant roughness across time scales, including rough-path integration, intermittent velocity fields in hydrodynamic turbulence, and affine Volterra equations in stochastic volatility \citep{gatheral18,abijaber19b}. In all these settings, Volterra sewing supplies the pathwise and $L^p$ integration theory, while the Laplace lift \eqref{eq:bernstein-lift} bridges non-Markovian memory back to Markovian operator approximations.
+\end{remark}
+
+\begin{perspective}{Two-Parameter Sewing vs.\ Volterra Sewing}
+The stochastic sewing lemma of Chapter~\ref{ch:sewing} constructs additive integrals driven by semimartingales with two-parameter germs $A_{s,t}$. Lifting the germ to $A_{s,r}^t$ with an integrable singularity $(t-r)^{-\beta}$ extends the exact same martingale-difference orthogonality to non-Markovian Volterra convolutions $K(t-s) \propto (t-s)^{H-1/2}$ ($H \in (0, 1/2)$), while retaining explicit $L^p$ convergence rates.
+\end{perspective}
+
+\paragraph{Bridge to Chapter~\ref{ch:signatures}.}
+Volterra sewing handles non-Markovianity generated by a \emph{linear} convolution kernel $K(t-s)$. What if a functional depends nonlinearly on the \emph{entire path} $(X_s)_{0 \le s \le T}$---for instance, through its chronological order of moves, enclosed area, or arbitrary continuous path functionals---without any Markovian state or convolution kernel at all? Chapter~\ref{ch:signatures} resolves this ultimate path-dependence obstruction by lifting the multiplicative sewing of Chapter~\ref{ch:mult} from finite matrices into the extended tensor algebra $T((\R^{d+1}))$.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol1-hints}; selected solution outlines appear in Appendix~\ref{app:vol1-solutions}.}
+
+\begin{exercise}[Fractional derivatives and the Mittag--Leffler eigenfunction]\label{ex:ch7-1}
+Recall the Riemann--Liouville fractional integral $I^\alpha$ and derivative $D^\alpha f(t) = \frac{\dd}{\dd t}(I^{1-\alpha} f)(t)$ ($\alpha \in (0, 1)$) from Section~\ref{sec:rl-fbm}.
+\begin{enumerate}
+  \item Using Worked Example~\ref{wex:ch7-rl-calc}, compute $D^\alpha(t^\gamma)$ for $\gamma > -1$ and verify that $D^\alpha(I^\alpha t^\gamma) = t^\gamma$.
+  \item Surprising contrast with ordinary calculus: compute $D^\alpha(1)$ (the fractional derivative of the constant $1$) and verify it is \emph{not} zero, whereas $D^\alpha(t^{\alpha - 1}) = 0$.
+  \item For $\lambda \in \R$ and $\alpha > 0$, define the \emph{Mittag--Leffler function} $E_\alpha(-\lambda t^\alpha) \defeq \sum_{k=0}^\infty \frac{(-\lambda t^\alpha)^k}{\Gamma(1 + \alpha k)}$. Applying $I^\alpha$ term by term, prove that $f(t) = E_\alpha(-\lambda t^\alpha)$ solves the linear fractional Volterra equation
+  \[
+    f(t) = 1 - \lambda\,(I^\alpha f)(t),
+  \]
+  and verify that $\alpha = 1$ recovers $f(t) = e^{-\lambda t}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Non-stationary increments of Riemann--Liouville fBM]\label{ex:ch7-2}
+Unlike Mandelbrot--Van Ness (Type-I) fractional Brownian motion, the Riemann--Liouville (Type-II) process $W^H$ of Definition~\ref{def:rl-fbm} does not have stationary increments when $H \ne 1/2$.
+\begin{enumerate}
+  \item Using the increment variance identity in the proof of Proposition~\ref{prop:rl-fbm-law}, write $\Var(W_2^H - W_1^H)$ as $\Var(W_1^H)$ plus an explicit strictly positive integral for $H \ne 1/2$:
+  \[
+    \Var(W_2^H - W_1^H) = \Var(W_1^H) + \frac{1}{\Gamma(H + 1/2)^2}\int_0^1 \bigl((1 + w)^{H - 1/2} - w^{H - 1/2}\bigr)^2\,\dd w.
+  \]
+  \item Conclude that $\Var(W_2^H - W_1^H) > \Var(W_1^H)$ for every $H \ne 1/2$, while equality holds if and only if $H = 1/2$.
+  \item Show however that for fixed lag $\Delta > 0$ and large starting time $s \to \infty$, $\Var(W_{s+\Delta}^H - W_s^H)$ converges to the stationary Mandelbrot--Van Ness variance $C_H \Delta^{2H}$ with
+\[
+  C_H = \frac{1}{\Gamma(H+1/2)^2}\biggl(\frac{1}{2H} + \int_0^\infty ((1+w)^{H-1/2} - w^{H-1/2})^2\,\dd w\biggr).
+\]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Why fractional Brownian motion is never a semimartingale for $H \ne 1/2$]\label{ex:ch7-3}
+Consider a uniform partition $t_i = i h$ ($0 \le i \le n$, $h = T/n$) of $[0, T]$, and let $Q_n^{(2)} \defeq \sum_{i=0}^{n-1} (W_{t_{i+1}}^H - W_{t_i}^H)^2$ be the sampled quadratic variation of $W^H$ ($H \in (0, 1)$).
+\begin{enumerate}
+  \item Using the two-sided increment variance bound $c_1 h^{2H} \le \Ex{(W_{t_{i+1}}^H - W_{t_i}^H)^2} \le c_2 h^{2H}$ from Proposition~\ref{prop:rl-fbm-law} (with $c_1 = \frac{1}{2H\Gamma(H+1/2)^2}$ and $c_2 = C_H$ from Exercise~\ref{ex:ch7-2}), prove that
+  \[
+    c_1 T^{2H} n^{1 - 2H} \le \Ex{Q_n^{(2)}} \le c_2 T^{2H} n^{1 - 2H}.
+  \]
+  \item Deduce that as $n \to \infty$, $\Ex{Q_n^{(2)}} \to +\infty$ if $H < 1/2$ (rough regime) and $\Ex{Q_n^{(2)}} \to 0$ if $H > 1/2$ (persistent regime).
+  \item Explain why this precludes $W^H$ from belonging to the semimartingale class $\cX$ of Chapter~\ref{ch:integral} (where $\Ex{Q_n^{(2)}} \to \Ex{[X, X]_T} \in (0, \infty)$ whenever the continuous part is non-zero).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Markovian continuum representation of $W^H$ via Laplace transform]\label{ex:ch7-4}
+This exercise derives the Bernstein--Laplace representation \eqref{eq:bernstein-lift} expressing the non-Markovian rough process $W^H$ ($H \in (0, 1/2)$) as an infinite superposition of Markovian Ornstein--Uhlenbeck processes.
+\begin{enumerate}
+  \item Substitute $u = x t$ in Euler's Gamma integral $\Gamma\bigl(\frac{1}{2} - H\bigr) = \int_0^\infty u^{-H - 1/2} e^{-u}\,\dd u$ to prove the Laplace representation of the singular Volterra kernel:
+  \[
+    K(t) = \frac{t^{H - 1/2}}{\Gamma(H + 1/2)} = \int_0^\infty e^{-xt}\,\mu_H(\dd x), \qquad
+    \mu_H(\dd x) \defeq \frac{x^{-H - 1/2}}{\Gamma(H + 1/2)\Gamma(1/2 - H)}\,\dd x.
+  \]
+  \item Using Euler's reflection formula $\Gamma(z)\Gamma(1 - z) = \frac{\pi}{\sin(\pi z)}$, simplify the normalizing constant to $\frac{\cos(\pi H)}{\pi}$ (check at $H = 0.1$: $\frac{\cos(0.1\pi)}{\pi} \approx 0.3027$).
+  \item Applying stochastic Fubini formally to $W_t^H = \int_0^t K(t - s)\,\dd W_s$, prove that
+  \[
+    W_t^H = \int_0^\infty Y_t^x\,\mu_H(\dd x), \qquad
+    \dd Y_t^x = -x Y_t^x\,\dd t + \dd W_t \quad (Y_0^x = 0),
+  \]
+  where all OU factors $Y^x$ are driven by the \emph{same} Brownian motion $W$ with mean-reversion speeds $x \in (0, \infty)$.
+\end{enumerate}
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+The Volterra stochastic sewing lemma (Theorem~\ref{thm:volterra-sewing}) is due to \cite{harang21}, extending \cite{le20}. Regularization by fractional Brownian motion with small $H$ was established by \cite{catellier16}. Affine Volterra processes and multifactor Laplace approximations of singular kernels are developed systematically in \cite{abijaber19a} and \cite{abijaber19b}.

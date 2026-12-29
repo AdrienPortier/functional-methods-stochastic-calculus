@@ -1,0 +1,189 @@
+\chapter{Stochastic Control, HJB Equations, Viscosity Solutions, and Impulse QVI}\label{ch:v2-control}
+\chaptermark{Stochastic Control, HJB, and Impulse QVI}
+
+\paragraph{Obstruction and guiding idea.}
+Parts~I and~II relied on \emph{linearity}: a fixed generator $\cL^M$ satisfies superposition $\cL^M(u_1 + u_2) = \cL^M u_1 + \cL^M u_2$. The first fundamental breakdown of linearity occurs when an agent chooses an adapted control process $\boldsymbol{\alpha}_t \in A$ dynamically to maximize an objective, replacing the fixed linear operator $\cL^M$ by the nonlinear Bellman operator $\sup_{\ba \in A}\{\cL^{\ba} v + f(\cdot, \ba)\}$ or by an impulse obstacle $\mathcal{M}[v]$. Superposition disappears, and degenerate volatility or constraints create kinks where classical derivatives cease to exist. The guiding idea combines Bellman's Dynamic Programming Principle with a smooth verification theorem for regular value functions, Crandall--Lions viscosity solutions to restore uniqueness across kinks, and quasi-variational inequalities (QVIs) for discrete impulse resets.
+
+\section{Warm-Up: One-Dimensional Linear-Quadratic Riccati Control}\label{sec:v2-ch8-warmup}
+
+Before general jump-diffusions, we solve a scalar controlled diffusion $\dd X_t = \alpha_t\,\dd t + \sigma\,\dd W_t$ ($\sigma > 0$) minimizing the quadratic cost
+\[
+  J(t, x; \alpha) \defeq \Ex[_{t,x}]<Bigg>{\int_t^T \bigl(q X_s^2 + \alpha_s^2\bigr)\,\dd s + c X_T^2}
+  \qquad (q > 0,\; c \ge 0).
+\]
+
+\begin{workedexample}{1D Linear-Quadratic Control and Riccati Closure}\label{wex:v2ch8-lq}
+Test the quadratic candidate $w(t, x) = p(t) x^2 + \psi(t)$ with $p(T) = c$ and $\psi(T) = 0$. Completing the square inside the Bellman minimization $\partial_t w + \inf_{\alpha \in \R}\{\alpha w_x + \frac{1}{2}\sigma^2 w_{xx} + q x^2 + \alpha^2\} = 0$ gives $\inf_\alpha\{2 p x \alpha + \alpha^2\} = -p^2 x^2$, attained uniquely at the linear feedback $\alpha^*(t, x) = -p(t) x$. Collecting coefficients of $x^2$ and $1$ reduces the nonlinear PDE to two scalar ODEs:
+\[
+  \dot{p}(t) = p(t)^2 - q \quad (p(T) = c), \qquad \dot{\psi}(t) = -\sigma^2 p(t) \quad (\psi(T) = 0),
+\]
+solved explicitly by $p(t) = \sqrt{q}\,\frac{c + \sqrt{q}\tanh(\sqrt{q}(T-t))}{\sqrt{q} + c\tanh(\sqrt{q}(T-t))}$. Applying It\^o's formula to $w(s, X_s)$ under any square-integrable control $\alpha$ proves $J(t, x; \alpha) = w(t, x) + \Ex[_{t,x}]{\int_t^T (\alpha_s + p(s) X_s)^2\,\dd s} \ge w(t, x)$, with equality iff $\alpha_s = -p(s) X_s^*$. Notice how linear-quadratic control reuses the exact scalar Riccati machinery of Chapter~\ref{ch:v2-duality}.
+\end{workedexample}
+
+\section{Dynamic Programming and Verification for Controlled Jump-Diffusions}\label{sec:v2-ch8-verif}
+
+Let $\mathcal{A}$ be a class of admissible adapted controls $\boldsymbol{\alpha} = (\boldsymbol{\alpha}_t)_{t \in [0, T]}$ taking values in $A \subset \R^m$. For each action $\ba \in A$, let $\cL^{\ba}$ be the controlled Markov generator specified by the controlled increment functional $\Lambda_{\bx}^{\ba}[g]$:
+\begin{align*}
+  \cL^{\ba}[v](\bx) &= \bb(\bx, \ba)\cdot\nabla v(\bx) + \frac{1}{2}\tr\bigl(\bC(\bx, \ba)\nabla^2 v(\bx)\bigr) \\
+  &\quad + \int_{\R^d}\bigl(v(\bx + \by) - v(\bx) - \nabla v(\bx)\cdot\bh(\by)\bigr)\,\nu_{\bx}^{\ba}(\dd\by).
+\end{align*}
+Given running reward $f(\bx, \ba)$, terminal reward $g(\bx)$, and discount rate $\rho \ge 0$, define the value function
+\begin{equation}\label{eq:v2-ctrl-val}
+  v(t, \bx) \defeq \sup_{\boldsymbol{\alpha} \in \mathcal{A}}
+  \Ex[_{t,\bx}]<Bigg>{\int_t^T e^{-\rho(s-t)}\,f(\bX_s^{\boldsymbol{\alpha}}, \boldsymbol{\alpha}_s)\,\dd s + e^{-\rho(T-t)}\,g(\bX_T^{\boldsymbol{\alpha}})}.
+\end{equation}
+By Bellman's Dynamic Programming Principle, splitting $[t, T]$ at $t + \dd t$ and applying It\^o's formula with jumps yields the Hamilton--Jacobi--Bellman (HJB) integro-differential equation:
+\begin{equation}\label{eq:v2-hjb}
+  \partial_t v(t, \bx) - \rho v(t, \bx) + \sup_{\ba \in A}\bigl\{\cL^{\ba}[v(t, \cdot)](\bx) + f(\bx, \ba)\bigr\} = 0,
+  \qquad v(T, \bx) = g(\bx).
+\end{equation}
+
+\begin{theorem}[Verification theorem for controlled jump-diffusions]\label{th:v2-hjb-verif}
+Let $w \in C^{1,2}([0, T)\times\R^d) \cap C([0, T]\times\R^d)$ satisfy \eqref{eq:v2-hjb} and $|w(t, \bx)| \le K(1 + |\bx|^2)$, and suppose every $\boldsymbol{\alpha} \in \mathcal{A}$ satisfies $\Ex[_{t,\bx}]{\sup_{s\in[t,T]} |\bX_s^{\boldsymbol{\alpha}}|^2} < \infty$ together with integrability of the jump compensator. Then:
+\begin{enumerate}
+  \item $w(t, \bx) \ge v(t, \bx)$ for all $(t, \bx) \in [0, T]\times\R^d$.
+  \item If a measurable feedback map $\ba^*(t, \bx) \in \arg\max_{\ba \in A}\{\cL^{\ba}[w(t, \cdot)](\bx) + f(\bx, \ba)\}$ generates an admissible closed-loop solution $\bX^*$, then $w = v$ and $\boldsymbol{\alpha}_s^* \defeq \ba^*(s, \bX_s^*)$ is optimal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $\boldsymbol{\alpha} \in \mathcal{A}$ and put $\tau_n \defeq \inf\{s \ge t : |\bX_s^{\boldsymbol{\alpha}}| \ge n\} \wedge T$. Applying It\^o's formula to $e^{-\rho(s-t)} w(s, \bX_s^{\boldsymbol{\alpha}})$ on $[t, \tau_n]$ gives
+\[
+  e^{-\rho(\tau_n - t)} w(\tau_n, \bX_{\tau_n}^{\boldsymbol{\alpha}}) - w(t, \bx)
+  = \int_t^{\tau_n} e^{-\rho(s-t)}\bigl(\partial_t w - \rho w + \cL^{\boldsymbol{\alpha}_s}[w]\bigr)(s, \bX_s^{\boldsymbol{\alpha}})\,\dd s + M_{\tau_n},
+\]
+where $M_{\cdot \wedge \tau_n}$ is a true zero-mean martingale. By \eqref{eq:v2-hjb}, the integrand is at most $-f(\bX_s^{\boldsymbol{\alpha}}, \boldsymbol{\alpha}_s)$; taking expectations and sending $n \to \infty$ by dominated convergence (justified by $|w| \le K(1 + |\bx|^2)$ and $\sup |\bX^{\boldsymbol{\alpha}}|^2 \in L^1$) yields $w(t, \bx) \ge J(t, \bx; \boldsymbol{\alpha})$, proving~(i). Under $\ba^*$, equality holds pointwise at every $(s, \bX_s^*)$, yielding $w(t, \bx) = J(t, \bx; \boldsymbol{\alpha}^*) \le v(t, \bx)$ and proving~(ii).
+\end{proof}
+
+\begin{example}[Merton CRRA allocation under compound Poisson crash jumps]\label{ex:v2-merton-jumps}
+Let wealth follow $\dd X_t / X_{t-} = [r + \pi_t(\mu - r - \lambda_J J)]\,\dd t + \pi_t\sigma\,\dd W_t + \pi_t J\,\dd N_t$ ($J \in (-1, 0)$, intensity $\lambda_J \ge 0$), maximizing $\Ex{X_T^{1-\gamma}/(1 - \gamma)}$ ($\gamma > 0, \gamma \ne 1$) subject to $1 + \pi J > 0$. Substituting $w(t, x) = e^{c(T-t)} x^{1-\gamma}/(1 - \gamma)$ into \eqref{eq:v2-hjb} yields the scalar concave optimality equation
+\[
+  (\mu - r - \lambda_J J) - \gamma\sigma^2\pi^* + \lambda_J J\,(1 + \pi^* J)^{-\gamma} = 0.
+\]
+At $\lambda_J = 0$, this gives Merton's ratio $\pi^* = (\mu - r)/(\gamma\sigma^2)$. For $(\mu, r, \sigma, \gamma, J) = (8\%, 3\%, 20\%, 3, -25\%)$, raising $\lambda_J$ from $0$ to $0.40\,\mathrm{yr}^{-1}$ (holding expected return fixed at $8\%$) slashes optimal leverage from $41.67\%$ down to $24.37\%$.
+\end{example}
+
+\section{Viscosity Solutions and Impulse Quasi-Variational Inequalities}\label{sec:v2-ch8-visc}
+
+When volatility degenerates or controls hit constraints, $v$ need not belong to $C^{1,2}$, breaking classical verification. Viscosity theory replaces pointwise derivatives by smooth test functions touching $v$ from above or below.
+
+\begin{definition}[Viscosity solution]\label{def:v2-viscosity}
+Write \eqref{eq:v2-hjb} as $-\partial_t v(t, \bx) + H(t, \bx, v, \nabla v, \nabla^2 v) = 0$, where $H$ is degenerate elliptic (non-increasing in the symmetric Hessian matrix). A continuous function $v$ is:
+\begin{itemize}
+  \item a \emph{viscosity subsolution} if for every $(t_0, \bx_0)$ and $\varphi \in C^{1,2}$ such that $v - \varphi$ has a local maximum at $(t_0, \bx_0)$ with $v(t_0, \bx_0) = \varphi(t_0, \bx_0)$, one has $-\partial_t\varphi + H(t_0, \bx_0, \varphi, \nabla\varphi, \nabla^2\varphi) \le 0$;
+  \item a \emph{viscosity supersolution} if the reverse inequality ($\ge 0$) holds whenever $v - \varphi$ has a local minimum at $(t_0, \bx_0)$;
+  \item a \emph{viscosity solution} if it is both a subsolution and a supersolution.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[Classical consistency and eikonal selection]\label{prop:v2-visc-consist}
+\leavevmode
+\begin{enumerate}
+  \item Every classical $C^{1,2}$ solution of $-\partial_t v + H(t, \bx, v, \nabla v, \nabla^2 v) = 0$ is a viscosity solution.
+  \item For the 1D eikonal equation $|v'(x)| - 1 = 0$ on $(-1, 1)$ with $v(\pm 1) = 0$, the tent $v(x) = 1 - |x|$ is a viscosity solution, whereas $w(x) = |x| - 1$ is not.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In~(i), a local maximum of $v - \varphi$ at $(t_0, \bx_0)$ forces $\partial_t\varphi = \partial_t v$, $\nabla\varphi = \nabla v$, and $\nabla^2 v \preceq \nabla^2\varphi$; degenerate ellipticity of $H$ gives $-\partial_t\varphi + H(\dots, \nabla^2\varphi) \le -\partial_t v + H(\dots, \nabla^2 v) = 0$, and symmetrically for supersolutions. In~(ii), at the kink $x_0 = 0$: any smooth $\varphi$ touching $v(x) = 1 - |x|$ from above satisfies $|\varphi'(0)| \le 1$, so $|\varphi'(0)| - 1 \le 0$, while no smooth $\varphi$ touches $v$ from below (supersolution holds vacuously). Conversely, touching $w(x) = |x| - 1$ from below with $\varphi(x) \equiv -1$ yields $|\varphi'(0)| - 1 = -1 < 0$, violating the supersolution inequality.
+\end{proof}
+
+\paragraph{Impulse control and quasi-variational inequalities.}
+When every state adjustment incurs a fixed cost $c_{\mathrm{fix}} > 0$, continuous control is suboptimal: the agent waits inside a continuation region and applies discrete jumps $\xi_k$ at stopping times $\tau_k$. The HJB PDE becomes a \emph{quasi-variational inequality} (QVI):
+\begin{equation}\label{eq:v2-qvi}
+  \min\Bigl\{\rho v - \cL[v] - f,\; v - \mathcal{M}[v]\Bigr\} = 0,
+  \qquad \mathcal{M}[v](x) \defeq \inf_{\xi \in \R}\bigl(v(x + \xi) + c_{\mathrm{fix}}\bigr).
+\end{equation}
+
+\section{Illustrations: Two-Sided Impulse Band and $\varepsilon^{1/3}$ Execution Frictions}\label{sec:v2-ch8-illust}
+
+\paragraph{1. Stationary symmetric impulse band (Miller--Orr QVI).}
+Let $X_t = \sigma W_t$ incur running holding cost $r_{\mathrm{hold}}|X_t|\,\dd t$ and fixed reset cost $c_{\mathrm{fix}} > 0$. Minimizing long-run average cost $g$ per unit time ($\rho \downarrow 0$) gives the QVI ODE $\frac{1}{2}\sigma^2 v''(x) + r_{\mathrm{hold}}|x| = g$ on $(-h, h)$ with symmetry $v(0) = v'(0) = 0$, smooth fit $v'(\pm h) = 0$, and value matching $v(\pm h) = c_{\mathrm{fix}}$. Integrating on $[0, h]$ gives $v'(x) = \frac{2g}{\sigma^2}x - \frac{r_{\mathrm{hold}}}{\sigma^2}x^2$; setting $v'(h) = 0$ fixes $g = \frac{1}{2}r_{\mathrm{hold}} h$, and integrating again yields $v(h) = \frac{r_{\mathrm{hold}} h^3}{6\sigma^2} = c_{\mathrm{fix}}$, giving the exact cube-root intervention band
+\[
+  h^* = \left(\frac{6\,c_{\mathrm{fix}}\,\sigma^2}{r_{\mathrm{hold}}}\right)^{1/3},
+  \qquad g^* = \frac{1}{2}r_{\mathrm{hold}}\,h^*.
+\]
+Because $v'(x) = \frac{r_{\mathrm{hold}}}{\sigma^2} x(h^* - x) > 0$ on $(0, h^*)$, $v(x) < v(0) + c_{\mathrm{fix}} = \mathcal{M}[v](x)$ strictly inside the band (Figure~\ref{fig:v2-visc-qvi}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig24_viscosity_and_qvi.pdf}
+\caption{Non-smooth control geometry: (a)~viscosity test functions $\varphi$ touching $v(x) = 1 - |x|$ from above satisfy $|\varphi'(0)| \le 1$, whereas $w(x) = |x| - 1$ fails the supersolution test; (b)~stationary Miller--Orr QVI value function on $(-h^*, h^*)$ with smooth fit $v'(\pm h^*) = 0$.}
+\label{fig:v2-visc-qvi}
+\end{figure}
+
+\paragraph{2. Optimal execution under transient impact and $\varepsilon^{1/3}$ friction scaling.}
+Liquidating $X_0 > 0$ shares over $[0, T]$ under temporary linear impact $-\eta v_t$ ($v_t = -\dot{X}_t$) and inventory variance penalty $\lambda_{\mathrm{av}}\sigma_p^2 X_t^2$ minimizes $\int_0^T (\eta\dot{X}_t^2 + \lambda_{\mathrm{av}}\sigma_p^2 X_t^2)\,\dd t$, whose Euler--Lagrange equation $\ddot{X} = \kappa^2 X$ ($\kappa \defeq \sqrt{\lambda_{\mathrm{av}}\sigma_p^2 / \eta}$) yields the Almgren--Chriss schedule $X^*(t) = X_0\sinh(\kappa(T - t)) / \sinh(\kappa T)$ \citep{almgren01}. When impact is instead \emph{transient} with exponential resilience, optimal liquidation combines discrete impulses with continuous trading.
+
+\begin{proposition}[Obizhaeva--Wang resilient execution \citep{obizhaeva13}]\label{prop:v2-ow}
+Suppose selling $\dd u_t \ge 0$ ($\int_{[0, T]}\dd u_t = X_0$) incurs expected transient impact cost $C(u) = \frac{1}{2}\iint_{[0, T]^2} \kappa_{\mathrm{ow}} e^{-\rho|t - s|}\,\dd u_s\,\dd u_t$ ($\kappa_{\mathrm{ow}}, \rho > 0$). Then $C(u)$ is uniquely minimized by two equal discrete block trades at $t = 0$ and $t = T$ joined by a constant interior rate:
+\begin{equation}\label{eq:v2-ow-opt}
+  \Delta u_0^* = \Delta u_T^* = \frac{X_0}{2 + \rho T}, \qquad
+  \frac{\dd u_t^*}{\dd t} = \frac{\rho X_0}{2 + \rho T} \quad (0 < t < T), \qquad
+  C(u^*) = \frac{\kappa_{\mathrm{ow}} X_0^2}{2 + \rho T}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Because $e^{-\rho|t - s|}$ is strictly positive definite (Fourier transform $\frac{2\rho}{\rho^2 + \omega^2} > 0$), $C(u)$ is strictly convex. Its Fredholm optimality condition requires $\int_{[0, T]} e^{-\rho|t - s|}\,\dd u_s^*$ to be constant on $[0, T]$. Substituting \eqref{eq:v2-ow-opt} gives $\frac{X_0}{2 + \rho T}\bigl(e^{-\rho t} + e^{-\rho(T-t)} + \rho\int_0^T e^{-\rho|t-s|}\,\dd s\bigr) = \frac{2X_0}{2 + \rho T}$ identically for all $t \in [0, T]$, and integrating $\frac{1}{2}\kappa_{\mathrm{ow}}\mu\,\dd u_t^*$ yields $C(u^*)$.
+\end{proof}
+
+Similarly, under proportional transaction costs $\varepsilon S_t |\dd\phi_t|$ ($\varepsilon > 0$), singular HJB control \citep{whalley97} restricts trading to minimal Skorokhod reflection at the edges of a \emph{no-trade wedge} $[\Delta_t^{\mathrm{BS}} - w_t, \Delta_t^{\mathrm{BS}} + w_t]$ whose half-width exhibits the exact same cube-root friction scaling as the Miller--Orr QVI:
+\[
+  w_t \approx \left(\frac{3\,e^{-r(T - t)}\,\varepsilon\,S_t\,\Gamma_{\mathrm{BS}}(t, S_t)^2}{2\,\gamma_{\mathrm{av}}}\right)^{1/3}.
+\]
+Figure~\ref{fig:v2-exec-fric} displays the Almgren--Chriss efficient frontier alongside the $12\,000$-path transaction-cost comparison showing the $\varepsilon^{1/3}$ band halving mean cost drag while crossing over in $95\%$ tail shortfall at $\varepsilon = 100\,\mathrm{bps}$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_execution_frictions.pdf}
+\caption{(a)~Almgren--Chriss mean--variance execution frontier. (b)~Proportional transaction-cost hedging: naive weekly delta rebalancing vs.\ the $\varepsilon^{1/3}$ singular-control no-trade band (cutting mean cost drag by $> 50\%$).}
+\label{fig:v2-exec-fric}
+\end{figure}
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[HJB verification and ergodic limit for 1D LQ control]\label{ex:v2ch8-1}
+For $\dd X_t = \alpha_t\,\dd t + \sigma\,\dd W_t$ and $J(t, x; \alpha) = \Ex[_{t,x}]{\int_t^T (q X_s^2 + \alpha_s^2)\,\dd s + c X_T^2}$ ($q > 0, c \ge 0$):
+\begin{enumerate}
+  \item Derive the HJB PDE and Riccati ODEs $\dot{p} = p^2 - q$ ($p(T) = c$), $\dot{\psi} = -\sigma^2 p$ ($\psi(T) = 0$) of Worked Example~\ref{wex:v2ch8-lq}.
+  \item Give a self-contained It\^o proof of $J(t, x; \alpha) = w(t, x) + \Ex[_{t,x}]{\int_t^T (\alpha_s + p(s)X_s)^2\,\dd s}$.
+  \item At $c = 0$, verify $p(t) = \sqrt{q}\tanh(\sqrt{q}(T - t))$, $\psi(t) = \sigma^2\ln\cosh(\sqrt{q}(T - t))$, and $\lim_{T \to \infty} T^{-1} v(0, x) = \sigma^2\sqrt{q}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Viscosity uniqueness vs.\ a.e.\ non-uniqueness for $|v'(x)| = 1$]\label{ex:v2ch8-2}
+Consider $|v'(x)| - 1 = 0$ on $(-1, 1)$ with $v(\pm 1) = 0$ (Proposition~\ref{prop:v2-visc-consist}(ii)).
+\begin{enumerate}
+  \item Construct an infinite family of distinct Lipschitz functions $v_n$ ($n \ge 1$) with $v_n(\pm 1) = 0$ and $|v_n'(x)| = 1$ a.e.
+  \item Using a constant test function $\varphi \equiv v(x_0)$, prove no continuous viscosity supersolution can attain a local minimum at an interior point $x_0 \in (-1, 1)$.
+  \item Prove directly from Definition~\ref{def:v2-viscosity} that $v^*(x) = 1 - |x|$ is the unique continuous viscosity solution (test $\psi_\varepsilon^\pm(x) = (1 + \varepsilon)(1 \mp x)$ from above and $\varphi_{\varepsilon,\delta}(x) = (1 - \varepsilon)(1 - \sqrt{x^2 + \delta^2})$ from below).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Symmetric impulse band via renewal-reward analysis]\label{ex:v2ch8-3}
+Let $X_t = \sigma W_t$ reset instantaneously to $0$ (cost $c_{\mathrm{fix}} > 0$) whenever $|X_t| = h > 0$, with running cost $r_{\mathrm{hold}}|X_t|\,\dd t$ and cycle time $\tau_h \defeq \inf\{t > 0 : |X_t| = h\}$.
+\begin{enumerate}
+  \item Using the martingale $X_t^2 - \sigma^2 t$ stopped at $\tau_h$, verify $\Ex[_0]{\tau_h} = h^2 / \sigma^2$.
+  \item Solve $\frac{1}{2}\sigma^2 u''(x) + |x| = 0$ on $(-h, h)$ with $u(\pm h) = 0, u'(0) = 0$ to prove $\Ex[_0]{\int_0^{\tau_h} |X_s|\,\dd s} = h^3 / (3\sigma^2)$.
+  \item Minimize the renewal-reward average cost $g(h) = (c_{\mathrm{fix}} + r_{\mathrm{hold}} u(0))/\Ex[_0]{\tau_h} = c_{\mathrm{fix}}\sigma^2 / h^2 + \frac{1}{3}r_{\mathrm{hold}} h$ over $h > 0$ to recover $h^* = (6 c_{\mathrm{fix}}\sigma^2 / r_{\mathrm{hold}})^{1/3}$ and $g(h^*) = \frac{1}{2}r_{\mathrm{hold}} h^*$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Obizhaeva--Wang resilient execution: instant, TWAP, and optimal blocks]\label{ex:v2ch8-4}
+In Proposition~\ref{prop:v2-ow}, put $z \defeq \rho T > 0$.
+\begin{enumerate}
+  \item Compute $C(\mathrm{instant}) = \frac{1}{2}\kappa_{\mathrm{ow}} X_0^2$, $C(\mathrm{TWAP}) = \frac{\kappa_{\mathrm{ow}} X_0^2}{z^2}(z - 1 + e^{-z})$, and $C(u^*) = \frac{\kappa_{\mathrm{ow}} X_0^2}{2 + z}$.
+  \item Prove $C(u^*) < C(\mathrm{TWAP}) < C(\mathrm{instant})$ for all $z > 0$, while the relative saving vanishes as $z \downarrow 0$ and $z \to \infty$.
+  \item Show that the marginal impact $M(t) \defeq \int_0^T e^{-\rho|t-s|}\,\dd s$ of a constant-rate schedule satisfies $M(T/2) - M(0) = \rho^{-1}(1 - e^{-z/2})^2 > 0$, explaining why boundary blocks $\Delta u_0^* = \Delta u_T^*$ are forced by the Fredholm condition.
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Bridge to Chapter~\ref{ch:v2-bsde}.}
+HJB equations break linearity by optimizing over actions in a forward state dynamics. Even with no external control, linearity breaks whenever the instantaneous killing or accrual rate depends nonlinearly on the value $Y_t$ and its martingale sensitivity $\bm{Z}_t$---turning linear Feynman--Kac into a Pardoux--Peng Backward SDE in Chapter~\ref{ch:v2-bsde}.
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Viscosity solutions and stochastic control follow Crandall--Ishii--Lions and Fleming--Soner; optimal execution models are due to \citet{almgren01} and \citet{obizhaeva13}, and $\varepsilon^{1/3}$ transaction-cost asymptotics to \citet{whalley97}.

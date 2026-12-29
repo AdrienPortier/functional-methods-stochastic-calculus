@@ -1,0 +1,60 @@
+\chapter*{Overview: Three Primitives and the Obstruction Roadmap}
+\addcontentsline{toc}{chapter}{Overview: Three Primitives and the Obstruction Roadmap}
+\markboth{Overview}{Overview}
+\label{ch:v2-overview}
+
+This volume is self-contained. Every operator reduction, path-space adjoint, asymptotic expansion, and nonlinear evolution equation in Chapters~\ref{ch:v2-duality}--\ref{ch:v2-mckean} builds on three analytical primitives established in Volume~I.
+
+\section*{Three Primitives Imported from Volume~I}
+\begin{enumerate}
+  \item \textbf{Two-parameter sewing germ $A_{s,t}$ (Volume~I, Chapter~1):} Stochastic integration is constructed directly from a two-parameter increment germ $A_{s,t}$ whose additive defect $\delta A_{s,u,t} \defeq A_{s,t} - A_{s,u} - A_{u,t}$ satisfies a conditional-mean regularity bound $\norm{\Ex[_s]{\delta A_{s,u,t}}}_{L^2} \le C_1 |t - s|^{1 + \varepsilon_1}$ and a mean-square bound $\norm{\delta A_{s,u,t}}_{L^2} \le C_2 |t - s|^{1/2 + \varepsilon_2}$. Stochastic sewing uniquely assembles the integral $\mathcal{I}_t = \lim_{|\pi|\to 0} \sum_{[s,u]\in\pi} A_{s,u}$ without requiring a separate martingale construction.
+  \item \textbf{Infinitesimal increment functional $\Lambda_s[g]$ (Volume~I, Chapters~2--3):} For an $\R^d$-valued semimartingale integrator $\bX_t$ with predictable triplet $(\bb_s, \bC_s, \nu_s)$ and truncation $\bh(\by) = \by\one_{|\by|\le 1}$, the local drift of any $C^2$ increment functional $g(\Delta\bX)$ ($g(\bzero)=0$) is
+  \[
+    \Lambda_s[g] = \bb_s \cdot \nabla g(\bzero) + \frac{1}{2}\tr\bigl(\bC_s \nabla^2 g(\bzero)\bigr)
+    + \int_{\R^d \setminus \{\bzero\}} \bigl(g(\by) - \nabla g(\bzero)\cdot\bh(\by)\bigr)\,\nu_s(\dd\by).
+  \]
+  The nonlinear integral $\int_0^t g_s(\dX_s)$ unifies It\^o integrals ($g(\by) = \bm{h}\cdot\by$), quadratic covariation ($g(\by) = \by\by^\top$), and Poisson jump sums; $\int_0^t g_s(\dX_s) - \int_0^t \Lambda_s[g_s]\,\dd s$ is a local martingale, and its $L^2$-isometry is $\Ex<big>{\bigl(\int_0^T g_s(\dX_s) - \int_0^T \Lambda_s[g_s]\,\dd s\bigr)^2} = \Ex<big>{\int_0^T \Lambda_s[g_s^2]\,\dd s}$ when $g$ is centered or square-integrable.
+  \item \textbf{Stochastic weightings $M_t$ and weighted generators $\cL^M$ (Volume~I, Chapters~4--5):} Combining continuous killing at rate $k_s$ with a positive multiplicative increment weight $m_s(\by) > 0$ ($m_s(\bzero)=1$) defines
+  \[
+    M_t = \exp\!\left[-\int_0^t k_s\,\dd s\right]\prodo_{s \le t} m_s(\dX_s).
+  \]
+  In the Markovian setting, the unweighted generator is $\cL f(\bx) \defeq \Lambda_{\bx}[f(\bx+\cdot) - f(\bx)]$ (used whenever $M \equiv 1$), while the weighted generator is
+  \[
+    \cL^M f(\bx) \defeq \Lambda_{\bx}\bigl[m(\bx, \cdot)f(\bx + \cdot) - f(\bx)\bigr] - k(\bx)f(\bx).
+  \]
+  When $M$ is a positive probability martingale ($\Lambda[m - 1] = k$), the Esscher--Girsanov change of measure acts directly on the increment functional via $\Lambda^m[g] = \Lambda[m\,g]$. Whenever $u(\tau, \bx)$ solves the backward evolution equation $\partial_\tau u = \cL^M u$ with $u(0, \bx) = f(\bx)$ and $M_s u(T-s, \bX_s)$ is uniformly integrable, weighted Feynman--Kac yields $\Ex[_{\bx}]{M_T f(\bX_T)} = u(T, \bx)$.
+\end{enumerate}
+
+\paragraph{Two grand questions and the Obstruction Roadmap.}
+Volume~II is governed by two organizing questions:
+\begin{enumerate}
+  \item \emph{Parts~I--II (Linear operators):} How does an infinite-dimensional linear evolution operator $\cL^M$ collapse to finite-dimensional ODEs, one-dimensional contour integrals, discrete spectral series, path-space adjoints, or variational geodesics?
+  \item \emph{Part~III (Breaking linearity):} What mathematical structures replace linear Feynman--Kac expectation when linearity breaks through optimization over actions, value-dependent discounting, or distribution-dependent dynamics?
+\end{enumerate}
+Table~\ref{tab:v2-obstruction} traces the precise analytical obstruction opening each chapter and the operator mechanism that resolves it.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Obstruction roadmap of Volume~II: ten chapters organized by analytical obstruction and resolving mechanism.}
+\label{tab:v2-obstruction}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+Ch. & Topic & Obstruction & Resolving mechanism \\
+\midrule
+\ref{ch:v2-duality} & Duality, affine \& regimes & $\partial_\tau u = \cL^M u$ is an infinite-dimensional PIDE & Algebraic invariance collapses $\cL^M$ to $\dot{\bb}=\bbeta(\bb)$, $\dot{\bv}=\bA(\bb)\bv$, $\exp[t\bL]$ \\
+\ref{ch:v2-transforms} & Mellin transforms \& aliasing & Damped Fourier fails at moment explosion $\Phi(1+\alpha)=\infty$ & Capped kernel on $R\in(0,1)$ and Poisson bracket $I_{\Delta u}^c \le I \le I_{\Delta u}$ \\
+\ref{ch:v2-resolvent} & Resolvents \& inversion & Boundaries/kills block direct fixed-$T$ closure & Laplace lift $\cR_q^M = (q-\cL^M)^{-1}$, Erlangization, Fixed Talbot $\Talbot$ \\
+\ref{ch:v2-wh} & Operator Wiener--Hopf & Two-sided jumps overshoot barriers and couple extrema & Clock $e_q$ splits $q\cR_q = \cE_q^+\cE_q^-$; rational Kou factors \\
+\ref{ch:v2-spectral} & Sturm--Liouville spectra & Non-affine 1D diffusions break exponential closure & Liouville map to self-adjoint $\cH = -\frac{1}{2}\partial_{yy} + V(y)$ \\
+\midrule
+\ref{ch:v2-malliavin} & Malliavin calculus & Discontinuous $f$ ruins pathwise $\nabla f$ and FD & Wiener-space adjoint $\Ex{\langle DF, \bu\rangle_H} = \Ex{F\,\delta(\bu)}$ and BEL weights \\
+\ref{ch:v2-ldp} & Large deviations \& geometry & CLT misses $O(1)$ rare tails and $T\downarrow 0$ asymptotics & Esscher $\varepsilon\downarrow 0$ limit $I = \Lambda^*$, Varadhan tilts, Riemannian geodesics \\
+\midrule
+\ref{ch:v2-control} & Control, HJB \& QVI & Nonlinearity \#1: $\sup_{\ba}\cL^{\ba}$ and impulse kinks & HJB verification, Crandall--Lions viscosity solutions, impulse QVI \\
+\ref{ch:v2-bsde} & BSDEs \& $g$-expectations & Nonlinearity \#2: killing rate depends on $(Y_t, \bm{Z}_t)$ & Pardoux--Peng $(Y, \bm{Z})$ contraction, comparison, $g$-expectations \\
+\ref{ch:v2-mckean} & McKean--Vlasov \& MOT & Nonlinearity \#3: law $\mu_t$ enters $\cL^{\mu_t}$ or coupling & Propagation of chaos, Gy\"ongy projection, Strassen/MOT duality \\
+\bottomrule
+\end{tabular}
+\end{table}

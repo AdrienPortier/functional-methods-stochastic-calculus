@@ -1,0 +1,45 @@
+\chapter*{Overview and Conceptual Arc}
+\addcontentsline{toc}{chapter}{Overview and Conceptual Arc}
+\markboth{Overview and Conceptual Arc}{Overview and Conceptual Arc}
+\label{ch:v3-overview}
+
+This volume is self-contained. No prior background in von Neumann algebras or free probability is assumed: freeness, non-crossing partitions, and the minimal complex-analysis facts needed for Stieltjes--Perron inversion are introduced as they arise.
+
+\begin{prerequisites}{Three Primitives Imported from Volumes~I and~II}
+\begin{enumerate}[itemsep=1pt, parsep=0pt, topsep=2pt]
+  \item \textbf{Hilbert-space stochastic sewing (Volume~I, Ch.~\ref{ch:sewing}):} Theorem~\ref{th:sewing} relies solely on a Hilbert space $\cH$ and orthogonal conditional expectations $\EE_s$---never on commutativity---and transfers verbatim to $\cH = L^2(\cM, \tau)$ in Chapter~\ref{ch:noncom}.
+  \item \textbf{Multiplicative sewing (Volume~I, Ch.~\ref{ch:mult}):} Ordered products $\prodo_{s \le t} U_{s, s+\dd s}$ construct both unitary free Brownian motion and the positive free exponential martingale $\bSigma_t = \bM_t\bM_t^\top$.
+  \item \textbf{Operator resolvents (Volume~II, Ch.~\ref{ch:v2-resolvent}):} The Cauchy transform $G_\mu(z) = \tau[(z - X)^{-1}]$ is the noncommutative counterpart of the Markov resolvent $\cR_q = (q - \cL)^{-1}$, converting free convolutions and empirical spectral estimation into analytic continuation problems on $\Cplus$.
+\end{enumerate}
+\end{prerequisites}
+
+\paragraph{The conceptual arc.}
+The five chapters form a single progression in which each chapter resolves the mathematical obstruction left open by the previous one:
+\begin{enumerate}[itemsep=1pt, parsep=0pt, topsep=2pt]
+  \item \emph{Chapter~\ref{ch:noncom} (Multilinear sewing $\Lambda^n$):} lifts Volume~I's scalar increment functional $\Lambda$ to multilinear maps $\Lambda^n(a_1, \dots, a_{n-1})$, unifying $N = 1$, finite-$N$ random matrices, and $N = \infty$ free processes in one sewing framework.
+  \item \emph{Chapter~\ref{ch:largeN} (Large-$N$ concentration and BBP outliers):} proves that empirical spectra of $N\times N$ Hermitian jump-diffusions concentrate at rate $O(N^{-1/2})$ onto deterministic laws governed by Voiculescu's free Burgers PDE, except where isolated factor spikes cross the BBP threshold $\theta > \sqrt{q}$.
+  \item \emph{Chapters~\ref{ch:dualint}--\ref{ch:free-sub} (Dual resolvent calculus and subordination):} because limiting spectral densities rarely admit closed forms in real $x$-coordinates, switching to dual resolvent coordinates $w = G_\mu(z)$ linearizes $\boxplusfree$ and $\boxtimesfree$ into elementary holomorphic $1$-forms (Chapter~\ref{ch:dualint}) and globally convergent hyperbolic fixed-point maps in $\Cplus$ (Chapter~\ref{ch:free-sub}).
+  \item \emph{Chapter~\ref{ch:rie} (Inverse spectral cleaning):} applies the same empirical resolvent in reverse to invert sampling-noise distortion on large covariance matrices via the Oracle RIE and the Ledoit--P\'ech\'e nonlinear shrinkage formula.
+\end{enumerate}
+
+\paragraph{Suggested reading paths.}
+Readers focused on noncommutative stochastic calculus and random-matrix dynamics should read Part~I (Chapters~\ref{ch:noncom}--\ref{ch:largeN}) directly, consulting Volume~I, Chapter~\ref{ch:sewing} only as needed for the Hilbert-space sewing bound. Readers primarily interested in free convolutions, spectral tail probabilities, or high-dimensional covariance cleaning can start directly in Part~II (Chapters~\ref{ch:dualint}--\ref{ch:rie}), using the self-contained complex-analysis primer at the opening of Chapter~\ref{ch:dualint} and the notation dictionary in Appendix~\ref{app:notation}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Chapter roadmap of Volume~III across noncommutative calculus, random matrices, dual resolvents, and spectral estimation.}
+\label{tab:v3-roadmap}
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}c>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+Problem / topic & Classical counterpart & Ch. & Noncommutative / spectral engine \\
+\midrule
+Interleaved matrix SDEs & Entrywise It\^o / Fock space & \ref{ch:noncom} & Multilinear $\Lambda^n(a_1, \dots, a_{n-1})$ + sewing \\
+Large-$N$ spectral limits & $O(N^3)$ matrix simulation & \ref{ch:largeN} & $O(N^{-1/2})$ free Burgers + BBP transition \\
+Spectral tails \& moments & Numerical quadrature / Meijer-$G$ & \ref{ch:dualint} & Voiculescu--Stieltjes dual primitives \\
+General free convolution & Branch-cut root inversion & \ref{ch:free-sub} & Belinschi--Bercovici fixed point in $\Cplus$ \\
+Large covariance inversion & Sample $\mathbf{S}$, linear shrinkage & \ref{ch:rie} & Oracle RIE \& Ledoit--P\'ech\'e resolvent cleaning \\
+\bottomrule
+\end{tabular}
+\end{table}

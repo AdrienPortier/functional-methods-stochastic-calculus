@@ -1,0 +1,411 @@
+\chapter{Multiplicative Sewing, Weightings, and Girsanov's Theorem}\label{ch:mult}
+\chaptermark{Multiplicative Sewing and Girsanov's Theorem}
+
+We now replace sums by time-ordered products $\prod_i \bigl(\bI + \bg_{t_i}(\bX_{t_{i+1}} - \bX_{t_i})\bigr)$ as the partition mesh shrinks to zero. The resulting limit unifies Dol\'eans-Dade exponentials, linear matrix-valued stochastic systems, exponential killing potentials, and Girsanov Radon--Nikodym densities.
+
+\begin{example}[Two elementary infinitesimal products]\label{ex:prod}
+Let $W$ be a standard Brownian motion started at $0$. Because $1 + x = \exp\left[x - \frac{1}{2}x^2 + O(x^3)\right]$ and $(\dd W)^2 \doteq \dd t$, the product $\prod_i (1 + W_{t_{i+1}} - W_{t_i})$ converges to the Dol\'eans-Dade exponential $e^{W_T - T/2}$ (mean $1$, variance $e^T - 1$), whereas $\prod_i e^{W_{t_{i+1}} - W_{t_i}} = e^{W_T}$ (mean $e^{T/2}$). For a Poisson process $N$ of intensity $\lambda$ and $a > -1$, the product $\prod_i (1 + a(N_{t_{i+1}} - N_{t_i}))$ converges to $(1+a)^{N_T}$ (mean $e^{a\lambda T}$, variance $e^{(a^2+2a)\lambda T} - e^{2a\lambda T}$), because each jump multiplies the running product by $1 + a$.
+\end{example}
+
+\section{Multiplicative Stochastic Sewing}
+
+Fix a matrix dimension $q \ge 1$. Let $|\cdot|$ denote the Hilbert--Schmidt norm on $\mathrm{M}_q(\C)$, $\bI$ the $q\times q$ identity matrix, and $\norm{\mathbf{Z}} \defeq \Ex{|\mathbf{Z}|^2}^{1/2}$. Given a matrix-valued germ $\bA_{s,t}$, define the transition factors $\bU_{s,t} \defeq \bI + \bA_{s,t}$ and their \emph{multiplicative defect}
+\[
+  \delta^\times \bU_{s,u,t} \defeq \bU_{s,t} - \bU_{s,u}\bU_{u,t}, \qquad 0 \le s \le u \le t \le T.
+\]
+
+\begin{theorem}[Multiplicative stochastic sewing]\label{th:mult}
+Let $\bA$ be an $\mathrm{M}_q(\C)$-valued germ, $\bU_{s,t} = \bI + \bA_{s,t}$, and $\delta^\times \bU_{s,u,t} = \bU_{s,t} - \bU_{s,u}\bU_{u,t}$. Suppose there exist $C \ge 0$ and $\varepsilon \in (0,1]$ such that, almost surely for all $0 \le s \le u \le t \le T$,
+\begin{align}
+  \abs{\Ex[_s]{\bA_{s,t}}} &\le C(t-s), &
+  \Ex[_s]{\abs{\bA_{s,t}}^2} &\le C(t-s), \label{eq:m1} \\
+  \abs{\Ex[_s]{\delta^\times \bU_{s,u,t}}} &\le C(t-s)^{1+\varepsilon}, &
+  \Ex[_s]{\abs{\delta^\times \bU_{s,u,t}}^2} &\le C(t-s)^{1+\varepsilon}. \label{eq:m2}
+\end{align}
+Then there exists a unique adapted, $L^2$-bounded $\mathrm{M}_q(\C)$-valued process $\bM$ with $\bM_0 = \bI$ such that
+\begin{equation}\label{eq:m3}
+  \bM_t - \bM_s \doteq \bM_s\,\bA_{s,t}.
+\end{equation}
+The process $\bM$ is also the $L^2$-limit of time-ordered products $\mathbf{\Pi}_{\cS} \defeq \bU_{t_0, t_1}\bU_{t_1, t_2}\cdots \bU_{t_{m-1}, t_m}$. There exists $K$ such that for every partition $\cS = \{0 = t_0 < \dots < t_m = t\}$,
+\[
+  \norm{\mathbf{\Pi}_{\cS} - \bM_t} \le K|\cS|^{\varepsilon/2}.
+\]
+\end{theorem}
+
+\begin{proof}
+For any partition $\cS$ of $[s,t]$, let $\mathbf{\Pi}_{\cS}$ denote the ordered product of $\bU$ over $\cS$.
+
+\emph{Stability.} By \eqref{eq:m1}, $\Ex[_s]{\bU_{s,t}\bU_{s,t}^*} \le (1 + C(t-s))\bI$ in the Hermitian order, so for any $\cF_s$-measurable $\mathbf{Z}$,
+\begin{equation}\label{eq:stab}
+  \norm{\mathbf{Z}\bU_{s,t}}^2 \le (1 + C(t-s))\norm{\mathbf{Z}}^2, \qquad
+  \norm{\mathbf{Z}\mathbf{\Pi}_{\cS}} \le e^{CT}\norm{\mathbf{Z}}.
+\end{equation}
+
+\emph{Discrete Gr\"onwall recursion.} Suppose $\mathbf{e}_{i+1} = \mathbf{e}_i \bV_i + \mathbf{D}_i$ with $\mathbf{e}_i$ $\cF_{t_i}$-measurable, $r_i = t_{i+1} - t_i$, $\norm{\Ex[_{t_i}]{\mathbf{D}_i}} \le a r_i^{1+\varepsilon}$, $\norm{\mathbf{D}_i} \le a r_i^{(1+\varepsilon)/2}$, and $\bV_i$ satisfying \eqref{eq:stab} together with $\Ex[_{t_i}]{|\bV_i - \bI|^2} \le C r_i$. Then $\Ex[_{t_i}]{\bV_i \mathbf{D}_i^*} = \Ex[_{t_i}]{\mathbf{D}_i^*} + \Ex[_{t_i}]{(\bV_i - \bI)\mathbf{D}_i^*}$ has $L^2$-norm at most $C' a r_i^{1+\varepsilon/2}$. Expanding $\norm{\mathbf{e}_{i+1}}^2$ and applying Young's inequality $2xy \le x^2 + y^2$ yields
+\[
+  \norm{\mathbf{e}_{i+1}}^2 \le (1 + C'' r_i)\norm{\mathbf{e}_i}^2 + C'' a^2 r_i^{1+\varepsilon}.
+\]
+Starting from $\mathbf{e}_0 = \bzero$ on $[s,t]$, discrete Gr\"onwall gives
+\begin{equation}\label{eq:gron}
+  \norm{\mathbf{e}_n} \le K a (t-s)^{1/2} \max_i r_i^{\varepsilon/2}.
+\end{equation}
+
+\emph{Refinement.} If $\cS'$ inserts at most one point $v_i$ inside each interval $[t_i, t_{i+1}]$ of $\cS$, then the partial products $\mathbf{P}_i, \mathbf{Q}_i$ started from $\mathbf{Z}$ satisfy $\mathbf{P}_{i+1} - \mathbf{Q}_{i+1} = (\mathbf{P}_i - \mathbf{Q}_i)\bV_i + \mathbf{P}_i\,\delta^\times\bU_{t_i, v_i, t_{i+1}}$ with $\bV_i = \bU_{t_i, v_i}\bU_{v_i, t_{i+1}}$. By \eqref{eq:m2}, \eqref{eq:stab}, and \eqref{eq:gron}, $\norm{\mathbf{Z}(\mathbf{\Pi}_{\cS} - \mathbf{\Pi}_{\cS'})} \le K\norm{\mathbf{Z}}(t-s)^{1/2}|\cS|^{\varepsilon/2}$.
+
+\emph{Dyadic limit and continuous extension.} Let $\bM^n$ be the product on the dyadic grid $\cD_n$. By the refinement bound, $(\bM^n_t)$ is uniformly Cauchy in $L^2$ on dyadics with limit $\bM_t$. For dyadic $s < t$ in $\cD_m$ and $n \ge m$, refining $\{s,t\}$ to $\cD_n \cap [s,t]$ by inserting nearest midpoints yields $\norm{\bM^n_t - \bM^n_s \bU_{s,t}} \le K(t-s)^{(1+\varepsilon)/2}$, hence $\norm{\bM_t - \bM_s \bU_{s,t}} \le K(t-s)^{(1+\varepsilon)/2}$ and $\norm{\bM_t - \bM_s} \le K(t-s)^{1/2}$, extending $\bM$ continuously to $[0,T]$.
+
+\emph{Differential equation and uniqueness.} The germ $\mathbf{\Theta}_{s,t} = \bM_s \bA_{s,t}$ has defect $\delta\mathbf{\Theta}_{s,u,t} = \bM_s\,\delta^\times \bU_{s,u,t} + (\bM_s \bU_{s,u} - \bM_u)\bA_{u,t}$, which satisfies \eqref{eq:sew-hyp}. Since $\bM^n_t - \bI = \sum_i \bM^n_{t_i}\bA_{t_i, t_{i+1}}$ and Lemma~\ref{lem:orth} bounds
+\[
+  \norm<Bigg>{\sum_i (\bM^n_{t_i} - \bM_{t_i})\bA_{t_i, t_{i+1}}} \le C\sup_i \norm{\bM^n_{t_i} - \bM_{t_i}} \to 0,
+\]
+we obtain $\bM_t - \bI = \int_0^t \mathbf{\Theta}$, i.e., \eqref{eq:m3}. Finally, if $\bM'$ also satisfies \eqref{eq:m3}, setting $\mathbf{e}_i = \bM'_{t_i} - \mathbf{\Pi}_i$ on any partition $\cS$ satisfies \eqref{eq:gron} with $\mathbf{D}_i = \bM'_{t_{i+1}} - \bM'_{t_i}\bU_{t_i, t_{i+1}}$, proving both uniqueness and $\norm{\bM'_t - \mathbf{\Pi}_{\cS}} \le K|\cS|^{\varepsilon/2}$.
+\end{proof}
+
+\begin{corollary}[Ordered multiplicative integral]\label{cor:prodint}
+Let $\bX \in \cX$ have functional $\Lambda = (\Lambda_s)$ and let $\bg = (\bg_s)$ be an admissible $\mathrm{M}_q(\C)$-valued family with $\bg_s(\bzero) = \bzero$. As $|\cS| \to 0$, the time-ordered products $\prod_i (\bI + \bg_{t_i}(\bX_{t_{i+1}} - \bX_{t_i}))$ converge in $L^2$ to the unique adapted $L^2$-bounded solution $\bM_t = \prodo_{s \le t}(\bI + \bg_s(\dX_s))$ of $\bM_t - \bM_s \doteq \bM_s\,\bg_s(\bX_t - \bX_s)$ with $\bM_0 = \bI$. If $\Lambda_s[\bg_s] = \bzero$ for all $s$, then $\bM$ is a square-integrable martingale.
+\end{corollary}
+
+\begin{proof}
+Since $\delta^\times \bU_{s,u,t} = \delta\bA_{s,u,t} - \bA_{s,u}\bA_{u,t}$, Theorem~\ref{th:int} bounds $\delta\bA$, while conditioning on $\cF_u$ bounds $|\Ex[_s]{\bA_{s,u}\bA_{u,t}}| \le C(t-s)^{3/2}$ and $\Ex[_s]{|\bA_{s,u}\bA_{u,t}|^2} \le C(t-s)^2$. Proposition~\ref{prop:comp} with $B=0$ gives the martingale assertion.
+\end{proof}
+
+\begin{workedexample}{Dol\'eans-Dade Exponentials and Yor's Product Formula with Jumps}\label{wex:ch4-doleans-yor}
+Let $X^1_t = \sigma_1 W^1_t + a_1 N_t$ and $X^2_t = \sigma_2 W^2_t + a_2 N_t$, where $\dd\langle W^1, W^2 \rangle_t = \rho\,\dd t$, $N$ is an independent Poisson process of intensity $\lambda > 0$, and $a_1, a_2 > -1$.
+
+\emph{Step 1: Compute each Dol\'eans-Dade exponential.} Applying Proposition~\ref{prop:regmult}(i) to $E^j_t = \prodo_{s\le t}(1 + \dd X^j_s)$ ($j = 1, 2$) and Theorem~\ref{th:decomp} to $\ln(1 + y)$ (whose derivatives at $0$ are $1$ and $-1$) gives
+\[
+  E^j_t = \exp\!\left[\int_0^t \ln(1 + \dd X^j_s)\right]
+  = \exp\!\left[\sigma_j W^j_t - \frac{1}{2}\sigma_j^2 t\right] (1 + a_j)^{N_t}.
+\]
+By \eqref{eq:expmat}, its expectation requires no integration against the Gaussian or Poisson laws: since $\Lambda[y_j] = \lambda a_j$, we read off $\Ex{E^j_T} = e^{\lambda a_j T}$ immediately.
+
+\emph{Step 2: Multiply two exponentials via Yor's formula.} By Proposition~\ref{prop:regmult}(ii),
+\[
+  E^1_t E^2_t = \prodo_{s \le t}\bigl((1 + y_1)(1 + y_2)\bigr)(\dd\bX_s)
+  = \prodo_{s \le t}\bigl(1 + \dd X^1_s + \dd X^2_s + \dd[X^1, X^2]_s\bigr).
+\]
+Notice that the product is \emph{not} $\prodo(1 + \dd X^1 + \dd X^2)$: the cross-term $y_1 y_2$ captures both the Brownian covariation $\rho\sigma_1\sigma_2\,\dd t$ and the simultaneous jump multiplier $a_1 a_2\,\Delta N_s$.
+
+\emph{Step 3: Exact expectation of the product.} Applying \eqref{eq:expmat} to $g(y_1, y_2) = y_1 + y_2 + y_1 y_2$ yields
+\[
+  \Ex{E^1_T E^2_T} = \exp\!\left[T\,\Lambda[y_1 + y_2 + y_1 y_2]\right]
+  = \exp\!\left[T\bigl(\rho\sigma_1\sigma_2 + \lambda(a_1 + a_2 + a_1 a_2)\bigr)\right].
+\]
+Check: when $N = 0$ ($\lambda = 0$), $\Ex<big>{\exp\bigl[\sigma_1 W^1_T - \frac{1}{2}\sigma_1^2 T\bigr]\exp\bigl[\sigma_2 W^2_T - \frac{1}{2}\sigma_2^2 T\bigr]} = e^{\rho\sigma_1\sigma_2 T}$, matching the standard bivariate Gaussian moment-generating function.
+\end{workedexample}
+
+\section{Matrix Moments and the Noisy-Stiffness Oscillator}
+
+\begin{proposition}[Algebra of multiplicative integrals]\label{prop:regmult}
+Let $\bX \in \cX$ have functional $\Lambda$ and let $g, k$ be admissible families vanishing at $\bzero$.
+\begin{enumerate}
+  \item If $g$ is real-valued with $1 + g_s \ge a > 0$, then
+\[
+  \prodo_{s \le t}(1 + g_s(\dX_s)) = \exp\left[\int_0^t \ln(1 + g_s)(\dX_s)\right].
+\]
+  \item (Yor's formula) If $g, k$ are scalar-valued, then
+  \[
+    \prodo_{s \le t}\bigl(1 + g_s(\dX_s)\bigr)\,\prodo_{s \le t}\bigl(1 + k_s(\dX_s)\bigr)
+    = \prodo_{s \le t}\bigl((1+g_s)(1+k_s)\bigr)(\dX_s).
+  \]
+  \item If $\bX$ is a L\'evy process and $\bg : \R^d \to \mathrm{M}_q(\C)$ is deterministic and time-independent, then
+  \begin{equation}\label{eq:expmat}
+    \Ex<Bigg>{\prodo_{s \le T}\bigl(\bI + \bg(\dX_s)\bigr)} = e^{T\,\Lambda[\bg]},
+  \end{equation}
+  where $\Lambda[\bg]$ is the matrix obtained by applying $\Lambda$ entrywise to $\bg$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts (i) and (ii) hold identically for finite products and pass to the limit. For (iii), $\bM_t - \bI - \int_0^t \bM_s \Lambda[\bg]\,\dd s$ is a martingale by Proposition~\ref{prop:comp}, so $\mathbf{Y}(t) = \Ex{\bM_t}$ solves $\dot{\mathbf{Y}} = \mathbf{Y}\,\Lambda[\bg]$ with $\mathbf{Y}(0) = \bI$.
+\end{proof}
+
+Applying (i) and \eqref{eq:decomp} to $g(x) = x$ (for scalar $X$ with $\Delta X > -1$, localized on $\{\inf_s(1+\Delta X_s) \ge 1/n\}$) recovers the classical Dol\'eans-Dade exponential
+\[
+  \prodo_{s \le t}(1 + \dd X_s) = \exp\!\left[X_t - X_0 - \frac{1}{2}\int_0^t c_s\,\dd s\right]\prod_{s \le t}(1 + \Delta X_s)e^{-\Delta X_s}.
+\]
+Applied to Kronecker tensor powers, \eqref{eq:expmat} yields all moments of non-commuting random matrix products.
+
+\begin{corollary}[Exact tensor moments of random matrix products]\label{cor:tensor}
+Let $\bX$ be a L\'evy process with functional $\Lambda$, let $\bg : \R^d \to \mathrm{M}_q(\C)$ be deterministic admissible with $\bg(\bzero) = \bzero$, and set $\bM_T = \prodo_{s \le T}(\bI + \bg(\dX_s))$. For every integer $p \ge 1$, the $p$-th Kronecker power $\bM_T^{\otimes p} \in \mathrm{M}_{q^p}(\C)$ satisfies
+\begin{equation}\label{eq:tensor}
+  \Ex{\bM_T^{\otimes p}} = \exp\!\left[T\,\Lambda\bigl[(\bI + \bg)^{\otimes p} - \bI^{\otimes p}\bigr]\right].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $(\bU_1 \bU_2)^{\otimes p} = \bU_1^{\otimes p} \bU_2^{\otimes p}$, taking the $p$-th tensor power of the finite product turns $\bI + \bg$ into $(\bI + \bg)^{\otimes p}$; passing to the limit and applying \eqref{eq:expmat} yields \eqref{eq:tensor}.
+\end{proof}
+
+\begin{example}[Damped oscillator with noisy stiffness]\label{ex:oscill}
+Consider an oscillator of natural frequency $\omega > 0$ and damping $\gamma_0 > 0$ whose stiffness is perturbed by white noise of intensity $\sigma > 0$:
+\begin{equation}\label{eq:oscill}
+  \dd x_t = \dot{x}_t\,\dd t, \qquad
+  \dd \dot{x}_t = -(\omega^2 x_t + 2\gamma_0\dot{x}_t)\,\dd t + \sigma x_t\,\dd W_t.
+\end{equation}
+The state $\bv_t = (x_t, \dot{x}_t)^\top$ evolves by $\bv_t = \bM_t^\top \bv_0$, where $\bM_t = \prodo_{s \le t}(\bI + \bA^\top\,\dd s + \bB^\top\,\dd W_s)$ with $\bA = \begin{psmallmatrix} 0 & 1 \\ -\omega^2 & -2\gamma_0 \end{psmallmatrix}$ and $\bB = \begin{psmallmatrix} 0 & 0 \\ \sigma & 0 \end{psmallmatrix}$. Although $\bA$ and $\bB$ do not commute, $\bB^2 = \bzero$, so the first moment $\Ex{\bv_t} = e^{t\bA}\bv_0$ is independent of $\sigma$. For $p = 2$, however, Corollary~\ref{cor:tensor} closes the three second moments in an exact $3\times 3$ linear ODE:
+\[
+  \frac{\dd}{\dd t}\begin{pmatrix} \Ex{x_t^2} \\ \Ex{x_t \dot{x}_t} \\ \Ex{\dot{x}_t^2} \end{pmatrix}
+  = \begin{pmatrix} 0 & 2 & 0 \\ -\omega^2 & -2\gamma_0 & 1 \\ \sigma^2 & -2\omega^2 & -4\gamma_0 \end{pmatrix}
+  \begin{pmatrix} \Ex{x_t^2} \\ \Ex{x_t \dot{x}_t} \\ \Ex{\dot{x}_t^2} \end{pmatrix}.
+\]
+The characteristic polynomial of this $3\times 3$ matrix is $z^3 + 6\gamma_0 z^2 + (8\gamma_0^2 + 4\omega^2)z + 2(4\gamma_0\omega^2 - \sigma^2)$. By the Routh--Hurwitz criterion, all eigenvalues have strictly negative real part, and hence the mean energy $\frac{1}{2}\Ex{\omega^2 x_t^2 + \dot{x}_t^2} \to 0$ as $t \to \infty$, if and only if
+\begin{equation}\label{eq:threshold-osc}
+  \sigma^2 < 4\gamma_0\omega^2.
+\end{equation}
+\end{example}
+
+\begin{workedexample}{Constructing the $3\times 3$ Tensor Moment Matrix by Hand}\label{wex:ch4-tensor-hand}
+Let us derive every entry of the $3\times 3$ matrix in Example~\ref{ex:oscill} directly from Corollary~\ref{cor:tensor}, so the Kronecker-product machinery is completely transparent.
+
+\emph{Step 1: Expand the Kronecker increment.} The state $\bv_t = (x_t, \dot{x}_t)^\top$ satisfies $\bv_t^\top = \bv_0^\top \bM_t$, where $\bM_t = \prodo_{s\le t}(\bI + \bg(\dd s, \dd W_s))$ with $\bg(\tau, w) = \bA^\top \tau + \bB^\top w$. For $p = 2$,
+\[
+  (\bI + \bg)^{\otimes 2} - \bI^{\otimes 2} = \bg \otimes \bI + \bI \otimes \bg + \bg \otimes \bg.
+\]
+
+\emph{Step 2: Apply the Brownian increment functional $\Lambda$.} For the driving pair $(t, W_t)$, $\Lambda$ sends $\tau \mapsto 1$, $w \mapsto 0$, $w^2 \mapsto 1$, and all higher products ($\tau^2, \tau w$) to $0$. Therefore
+\[
+  \bK_2 \defeq \Lambda\bigl[(\bI + \bg)^{\otimes 2} - \bI^{\otimes 2}\bigr]
+  = \bA^\top \otimes \bI + \bI \otimes \bA^\top + \bB^\top \otimes \bB^\top.
+\]
+Taking the transpose gives the generator $\bK_2^\top = \bA \otimes \bI + \bI \otimes \bA + \bB \otimes \bB$ acting on the $4$-vector $\Ex{\bv_t \otimes \bv_t} = (\Ex{x_t^2}, \Ex{x_t \dot{x}_t}, \Ex{\dot{x}_t x_t}, \Ex{\dot{x}_t^2})^\top$. Computing each $4 \times 4$ Kronecker product from $\bA = \begin{psmallmatrix} 0 & 1 \\ -\omega^2 & -2\gamma_0 \end{psmallmatrix}$ and $\bB = \begin{psmallmatrix} 0 & 0 \\ \sigma & 0 \end{psmallmatrix}$:
+\[
+  \bA \otimes \bI + \bI \otimes \bA + \bB \otimes \bB
+  = \begin{pmatrix}
+    0 & 1 & 1 & 0 \\
+    -\omega^2 & -2\gamma_0 & 0 & 1 \\
+    -\omega^2 & 0 & -2\gamma_0 & 1 \\
+    \sigma^2 & -\omega^2 & -\omega^2 & -4\gamma_0
+  \end{pmatrix}.
+\]
+
+\emph{Step 3: Fold by symmetry and check stability.} Because the second and third components of $\Ex{\bv_t \otimes \bv_t}$ are equal ($\Ex{x_t\dot{x}_t} = \Ex{\dot{x}_t x_t}$), adding columns $2$ and $3$ and keeping one of rows $2$ and $3$ immediately reduces this $4 \times 4$ matrix to the $3 \times 3$ matrix of Example~\ref{ex:oscill}. Plugging in the parameters of Figure~\ref{fig:oscill} ($\omega = 1, \gamma_0 = 0.1, \sigma^2 = 0.8$) yields the characteristic polynomial $z^3 + 0.6 z^2 + 4.08 z - 0.8 = 0$. Its negative constant term forces a positive real root $z_+ \approx 0.1892$, directly explaining the exponential explosion $\sim e^{18.92} \approx 1.65 \times 10^8$ at $t = 100$.
+\end{workedexample}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig03_oscillator.pdf}
+  \caption{(a)~Mean energy $\Ex{x_t^2 + \dot{x}_t^2}$ of the noisy oscillator \eqref{eq:oscill} ($\omega = 1, \gamma_0 = 0.1, x_0 = 1, \dot{x}_0 = 0$, threshold $\sigma^2 = 0.4$). At $\sigma^2 = 0.8$, the exact $3\times 3$ matrix exponential reaches $1.69 \times 10^8$ at $t=100$, while $100\,000$ exact-drift Monte Carlo paths give $4.38 \times 10^6$ (underestimating by $38.5\times$) and a median energy of $0.22$. (b)~Exact stability diagram in $(\gamma_0, \sigma^2)$.}
+  \label{fig:oscill}
+\end{figure}
+
+\begin{perspective}{Non-Commuting Matrix Products vs.\ Monte Carlo and Magnus Series}
+Without \eqref{eq:tensor}, two classical options exist. The Magnus expansion \citep{magnus54} expresses $\ln \bM_T$ via nested iterated integrals and commutators, converging only for short time horizons. Direct Monte Carlo costs $O(N_{\mathrm{paths}} \cdot N_{\mathrm{steps}} \cdot q^3)$ and can fail silently. In Figure~\ref{fig:oscill} ($\sigma^2 = 0.8$, $t = 100$), $100\,000$ paths of $4\,000$ exact-drift steps take $5.94\,\mathrm{s}$ yet underestimate the exact mean energy ($1.688 \times 10^8$) by a factor of $38.5$, because the mean is dominated by rare explosive trajectories while the median decays to $0.217$. Equation~\eqref{eq:tensor} evaluates a single $3\times 3$ matrix exponential in $0.3\,\mathrm{ms}$ to $16$-digit accuracy. As a limitation, \eqref{eq:tensor} gives exact moments rather than the full distribution, and the symmetric tensor dimension $\binom{q+p-1}{p}$ grows rapidly with $q$ and $p$ (e.g., $715$ for $q=10, p=4$).
+\end{perspective}
+
+\section{Stochastic Weightings and Girsanov's Theorem}
+
+In Markov analysis, multiplicative functionals simultaneously perform exponential killing (via a potential rate $k_s$) and absolute-continuity changes of probability measure (via a Girsanov density factor $m_s$). Both are special cases of one multiplicative process.
+
+\begin{definition}[Stochastic weighting]\label{def:weight}
+Let $\bX \in \cX$, let $k = (k_s)$ be a real, progressively measurable, bounded killing rate process, and let $m = (m_s)$ be a family of strictly positive functions on $\R^d$ such that $m_s(\bzero) = 1$ and $m - 1$ is admissible. The \emph{stochastic weighting} with killing rate $k$ and increment weight $m$ is
+\begin{equation}\label{eq:weight}
+  M_t \defeq \exp\!\left[-\int_0^t k_s\,\dd s\right]\prodo_{s \le t} m_s(\dX_s).
+\end{equation}
+\end{definition}
+
+Over an infinitesimal step $\dd s$, $M$ is multiplied by $(1 - k_s\,\dd s)m_s(\dX_s)$. The product of two weightings $(k_1, m_1)$ and $(k_2, m_2)$ is simply the weighting $(k_1 + k_2, m_1 m_2)$.
+
+\begin{theorem}[Weighted generator and Girsanov's theorem]\label{th:weights}
+Let $\bX \in \cX$ have functional $\Lambda = (\Lambda_s)$ and triplet $(\bb_s, \bC_s, \nu_s)$, and let $M$ be the weighting \eqref{eq:weight} with parameters $(k, m)$.
+\begin{enumerate}
+  \item For every $f \in C^2_b(\R^d)$ with H\"older second derivative, define the \emph{weighted operator}
+  \begin{equation}\label{eq:LM}
+    \cL^M_s f(\bx) \defeq \Lambda_s\bigl[m_s\,f(\bx + \cdot) - f(\bx)\bigr] - k_s f(\bx).
+  \end{equation}
+  Then $M_t f(\bX_t) - \int_0^t M_s\,\cL^M_s f(\bX_s)\,\dd s$ is a martingale.
+  \item If $k_s = \Lambda_s[m_s - 1]$ for all $s$, then $M$ is a strictly positive martingale with $\Ex{M_T} = 1$. Under the probability measure $\QQ$ with Radon--Nikodym density $\dd\QQ/\dd\PP = M_T$, the process $\bX$ still belongs to $\cX$; its new increment functional is $\Lambda^m_s[g] = \Lambda_s[m_s g]$, with transformed triplet
+  \begin{equation}\label{eq:girsanov}
+    \bb^m_s = \bb_s + \bC_s \nabla m_s(\bzero) + \int \bh\,(m_s - 1)\,\dd\nu_s, \qquad
+    \bC^m_s = \bC_s, \qquad
+    \nu^m_s = m_s\,\nu_s.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $U_{s,t} = e^{-\int_s^t k_r\,\dd r} m_s(\bX_t - \bX_s)$; by Corollary~\ref{cor:prodint}, $R = M_t - M_s U_{s,t}$ satisfies both first-order equivalence bounds of \eqref{eq:equiv}.
+
+\emph{(i)} Writing $M_t f(\bX_t) - M_s f(\bX_s) = M_s[U_{s,t} f(\bX_t) - f(\bX_s)] + R f(\bX_s) + R(f(\bX_t) - f(\bX_s))$, the last two terms have conditional expectation $O((t-s)^{1+\varepsilon/2})$. Expanding $e^{-\int_s^t k_r\,\dd r}$ to first order and applying \eqref{eq:H} to $m_s f(\bX_s + \cdot) - f(\bX_s)$ shows that the conditional expectation agrees with
+\[
+  M_s \Ex[_s]<Bigg>{\int_s^t \cL^M_r f(\bX_r)\,\dd r}
+\]
+up to $O((t-s)^{1+\varepsilon'})$. Proposition~\ref{prop:comp} concludes.
+
+\emph{(ii)} Taking $f \equiv 1$ gives $\cL^M 1 = \Lambda[m-1] - k = 0$, so $M$ is a martingale. Setting $M_{s,t} = M_t / M_s$, the conditional version of Theorem~\ref{th:mult} yields $\Ex[_s]{|M_{s,t} - U_{s,t}|^2} \le K(t-s)^{1+\varepsilon}$ a.s. For any $g \in \cC_\alpha$,
+\[
+  \Ex[^{\QQ}]{g(\bX_t - \bX_s) \mid \cF_s} = \Ex[_s]{M_{s,t} g(\bX_t - \bX_s)}
+  = \Ex[_s]{(m_s g)(\bX_t - \bX_s)} + O\bigl(\norm{g}_{2,\alpha}(t-s)^{1+\varepsilon/2}\bigr).
+\]
+By \eqref{eq:H}, this equals
+\[
+  \Ex[_s]<Bigg>{\int_s^t \Lambda_r[m_r g]\,\dd r} + O(\norm{g}_{2,\alpha}(t-s)^{1+\varepsilon'}),
+\]
+and replacing $\EE_s$ by $\EE^{\QQ}_s$ inside the integral adds $O(\norm{g}_2(t-s)^{3/2})$. Computing $\nabla(mg)(\bzero) = \nabla g(\bzero)$ and $\nabla^2(mg)(\bzero) = \nabla^2 g(\bzero) + \nabla m(\bzero)\nabla g(\bzero)^\top + \nabla g(\bzero)\nabla m(\bzero)^\top$ in \eqref{eq:LK} gives \eqref{eq:girsanov}.
+\end{proof}
+
+Notice two immediate specializations of \eqref{eq:LM}:
+\begin{itemize}
+  \item When $M \equiv 1$ ($k \equiv 0$, $m \equiv 1$), $\cL^M$ reduces identically to the ordinary Markov generator $\cL_s f(\bx) = \Lambda_s[f(\bx + \cdot) - f(\bx)]$.
+  \item When $m \equiv 1$ (pure Feynman--Kac killing), $\cL^M_s f(\bx) = \cL_s f(\bx) - k_s f(\bx)$.
+\end{itemize}
+More generally, rewriting \eqref{eq:LM} as $\cL^M_s f(\bx) = \Lambda_s\bigl[m_s(f(\bx+\cdot) - f(\bx))\bigr] - (k_s - \Lambda_s[m_s - 1])f(\bx)$ shows that every stochastic weighting combines a Girsanov measure change with killing at effective rate $k_s - \Lambda_s[m_s - 1]$ inside one autonomous operator $\cL^M$ (Figure~\ref{fig:weighting-fusion}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.96, transform shape,
+  cbox/.style={draw=black!50, sharp corners, fill=white, minimum height=9mm, inner xsep=5pt, align=center},
+  ubox/.style={draw=covernavy, thick, sharp corners, fill=covernavy!9, minimum height=15mm, inner xsep=7pt, align=center}]
+  % Top row: Sequential measure-change and killing route
+  \node[font=\scriptsize\scshape, text=diagrust, anchor=west] at (-0.15, 1.68) {Measure-change and killing route (sequential transforms)};
+  \node[cbox] (p1) at (0.85, 0.85) {Base law $\PP$};
+  \node[cbox] (p2) at (3.75, 0.85) {Tilted $\QQ$};
+  \node[cbox] (p3) at (7.05, 0.85) {Sub-Markov $\QQ^k$};
+  \node[cbox] (p4) at (10.75, 0.85) {$h$-transform\\[-1pt]\scriptsize(new PDE per $T$)};
+  \draw[->, diagrust, thick] (p1) -- node[above, font=\scriptsize] {Girsanov $m$} (p2);
+  \draw[->, diagrust, thick] (p2) -- node[above, font=\scriptsize] {killing $k_t$} (p3);
+  \draw[->, diagrust, thick] (p3) -- node[above, font=\scriptsize] {Doob $h$} (p4);
+
+  % Bottom row: Single weighted operator
+  \node[font=\scriptsize\scshape, text=covernavy, anchor=west] at (-0.15, -0.25) {Single weighted operator $\cL^M$ (Theorem~\ref{th:weights})};
+  \node[cbox, draw=diagblue, minimum height=15mm, inner ysep=3pt] (u1) at (1.55, -1.42) {Killing $e^{-\int k_s\,\dd s}$\\[2pt]Weight $\prodo m(\dX)$};
+  \node[ubox] (u2) at (6.20, -1.42) {Single operator $\cL^M f(\bx)$\\[2pt]\scriptsize$\Lambda[m(f(\bx+\cdot)-f(\bx))] - k_{\mathrm{eff}} f(\bx)$};
+  \node[cbox, draw=diagteal, fill=diagteal!8, minimum height=15mm] (u3) at (10.85, -1.42) {Autonomous evolution\\[-1pt]\scriptsize all $T$ in one pass};
+  \draw[->, covernavy, thick] (u1) -- (u2);
+  \draw[->, diagteal, thick] (u2) -- (u3);
+\end{tikzpicture}
+\caption{Sequential measure-change and killing route versus the single weighted operator $\cL^M$. Rather than chaining time-inhomogeneous transformations for each horizon $T$, killing potentials and Girsanov weights combine multiplicatively into one autonomous operator $\cL^M$ (with $k_{\mathrm{eff}} = k - \Lambda[m-1]$ and $\cL^1 = \cL$).}
+\label{fig:weighting-fusion}
+\end{figure}
+
+To accommodate unbounded weights such as the Esscher weight $m(\by) = e^{\btheta \cdot \by}$, we use the following $L^2$-martingale criterion.
+
+\begin{proposition}[Unbounded weights]\label{prop:crit}
+Let $\bX \in \cX$ have triplet $(\bb_s, \bC_s, \nu_s)$, and let $m = (m_s)$ be strictly positive with $m_s(\bzero) = 1$. Set $m^n_s = 1 + (m_s - 1)(1 - \chi_{\mathrm{cut}}(\cdot/n))$. Suppose each $m^n - 1$ is admissible and
+\begin{equation}\label{eq:crit}
+  \sup_{s \le T}\biggl(\nabla m_s(\bzero)^\top \bC_s \nabla m_s(\bzero) + \int (m_s - 1)^2\,\dd\nu_s\biggr) \le C < \infty.
+\end{equation}
+Then the weighting $M$ with rate $k_s = \Lambda_s[m_s - 1]$ and weight $m$ is a square-integrable martingale satisfying $\Ex{M_T^2} \le e^{CT}$, and Theorem~\ref{th:weights}(i) holds for $M$.
+\end{proposition}
+
+\begin{proof}
+Let $M^n$ be the martingale associated with $m^n$. By Proposition~\ref{prop:regmult}(ii), $(M^n)^2$ has parameters $(2\Lambda[m^n-1], (m^n)^2)$, and $\Lambda[(m^n)^2 - 1] - 2\Lambda[m^n - 1] = \Lambda[(m^n - 1)^2] \le C$, so $\Ex{(M^n_t)^2} \le e^{Ct}$. On $\{\sup|\bX| \le n/2\}$, the products for $m^n$ and $m$ coincide and $\Lambda[m^n-1] \to \Lambda[m-1]$, so $M^n_t \to M_t$ in probability and in $L^1$ by uniform integrability; both the martingale property and \eqref{eq:LM} pass to the limit.
+\end{proof}
+
+The exact same proof applies to complex-valued $m, k$ upon replacing $(m_s - 1)^2$ by $|m_s - 1|^2$ and $(M^n)^2$ by $|M^n|^2$.
+
+\begin{example}[Explicit Esscher weighting on a Gaussian-jump L\'evy process]\label{ex:esscher-merton}
+Let $X$ be the Gaussian-jump compound Poisson diffusion of Example~\ref{ex:four-models}(ii) ($\mu, \sigma, \lambda, m_J, s_J$), and choose the Esscher weight $m(y) = e^{\theta y}$ ($\theta \in \R$) with rate $k = \Lambda[e^{\theta y} - 1] = \mu\theta + \frac{1}{2}\sigma^2\theta^2 + \lambda\bigl(e^{\theta m_J + \frac{1}{2}\theta^2 s_J^2} - 1\bigr)$. Then
+\[
+  M_t = e^{\theta X_t - k t}
+\]
+is a square-integrable martingale with $\Ex{M_T} = 1$, exact variance
+\[
+  \Var(M_T) = \exp\!\left[T\bigl(\sigma^2 \theta^2 + \lambda\bigl(e^{2\theta m_J + 2\theta^2 s_J^2} - 2e^{\theta m_J + \frac{1}{2}\theta^2 s_J^2} + 1\bigr)\bigr)\right] - 1,
+\]
+and explicit density obtained from the Gaussian-mixture density of $X_T$ via $f_{M_T}(z) = \frac{1}{|\theta| z} p_T\bigl(\frac{\ln z + kT}{\theta}\bigr)$ ($z > 0$). By Theorem~\ref{th:weights}(ii), $\Lambda^m[g] = \Lambda[e^{\theta y} g(y)]$, which transforms $X$ into another Gaussian-jump L\'evy process with identical diffusion $\sigma$ and shifted parameters:
+\[
+  \mu^{\QQ} = \mu + \theta\sigma^2, \qquad
+  \lambda^{\QQ} = \lambda\,e^{\theta m_J + \frac{1}{2}\theta^2 s_J^2}, \qquad
+  m_J^{\QQ} = m_J + \theta s_J^2, \qquad
+  s_J^{\QQ} = s_J.
+\]
+For a negative exponential tilt $\theta = -2$ on our baseline ($\sigma=0.2, \lambda=1, m_J=-0.1, s_J=0.15$), the jump intensity rises from $\lambda = 1.00$ to $\lambda^{\QQ} = 1.278$ and the mean jump shifts from $-0.10$ to $-0.145$.
+\end{example}
+
+\begin{workedexample}{Calibrating an Exponential Martingale Tilt via the Esscher Transform}\label{wex:ch4-risk-neutral}
+Let $X$ be the Gaussian-jump L\'evy process of Example~\ref{ex:esscher-merton} with parameters $\mu = 0.12$, $\sigma = 0.20$, $\lambda = 1.0$, $m_J = -0.10$, and $s_J = 0.15$, and fix a target exponential rate $r = 0.03$. Let us find the unique Esscher parameter $\theta^\star \in \R$ such that $e^{-rt} e^{X_t}$ is a $\QQ_\theta$-martingale.
+
+\emph{Step 1: Write the martingale equation via Theorem~\ref{th:weights}(ii).} Under $\QQ_\theta$ (weight $m(y) = e^{\theta y}$), the transformed functional is $\Lambda^m[g] = \Lambda[e^{\theta y} g(y)]$. The process $e^{-rt} e^{X_t}$ is a $\QQ_\theta$-martingale if and only if $\Lambda^m[e^y - 1] = r$. Using the shifted parameters of Example~\ref{ex:esscher-merton}, this reads
+\[
+  \Phi(\theta) \defeq \mu + \frac{1}{2}\sigma^2 + \theta\sigma^2
+  + \lambda\,e^{\theta m_J + \frac{1}{2}\theta^2 s_J^2}\Bigl(e^{m_J + (\theta + \frac{1}{2})s_J^2} - 1\Bigr) = r.
+\]
+
+\emph{Step 2: Check monotonicity and boundary signs.} Differentiating in $\theta$ gives $\Phi'(\theta) = \sigma^2 + \lambda\,\Ex{Y e^{\theta Y}(e^Y - 1)} > 0$ (since $y(e^y - 1) > 0$ for all $y \ne 0$), so $\Phi$ is strictly increasing with $\lim_{\theta \to \pm\infty} \Phi(\theta) = \pm\infty$; a unique root $\theta^\star$ always exists. At $\theta = 0$ (the base measure $\PP$),
+\[
+  \Phi(0) = 0.12 + 0.02 + (e^{-0.08875} - 1) = 0.05507 > r = 0.03,
+\]
+forcing $\theta^\star < 0$.
+
+\emph{Step 3: Solve numerically and compare with the pure-diffusion case.} Without jumps ($\lambda = 0$), the equation is linear with solution $\theta^\star_{\mathrm{diff}} = \frac{r - \mu - \frac{1}{2}\sigma^2}{\sigma^2}$. With jumps included, bisection yields
+\[
+  \theta^\star = -0.3568,
+\]
+producing the tilted parameters $\mu^{\QQ} = 0.1057$, $\lambda^{\QQ} = 1.0378$, $m_J^{\QQ} = -0.1080$, and $s_J^{\QQ} = 0.15$. Because the Esscher density tilts both the Brownian drift and the jump measure simultaneously, a modest $\theta^\star = -0.3568$ shifts $\Phi$ from $0.05507$ down to $0.03$.
+\end{workedexample}
+
+\begin{example}[Exponential moments and measure change for ratio processes]\label{ex:margrabe}
+For any L\'evy process $\bX$ with functional $\Lambda$ and constant weighting $(k, m)$, whenever $m(\by)e^{\bzeta\cdot\by}$ satisfies \eqref{eq:crit}, $M_t e^{\bzeta \cdot \bX_t}$ is again a weighting with
+\begin{equation}\label{eq:momexp}
+  \Ex{M_T e^{\bzeta \cdot \bX_T}} = e^{T \kappa_M(\bzeta)}, \qquad
+  \kappa_M(\bzeta) \defeq \Lambda\bigl[m(\by)e^{\bzeta \cdot \by} - 1\bigr] - k.
+\end{equation}
+As an application to bivariate ratio functionals, let $(X^1, X^2)$ be a bivariate L\'evy process with $\Lambda[e^{x_1} - 1] = r$, set $Y^j_t = Y^j_0 e^{X^j_t}$ ($j=1,2$), and consider $\Ex{e^{-rT}(Y^1_T - Y^2_T)^+}$. Factoring out $Y^1_T$ yields
+\[
+  \Ex{e^{-rT}(Y^1_T - Y^2_T)^+} = Y^1_0\,\Ex{M_T(1 - R_T)^+}, \qquad R_t \defeq \frac{Y^2_t}{Y^1_t},
+\]
+where $M_t = e^{-rt + X^1_t}$ has rate $r = \Lambda[e^{x_1} - 1]$ and weight $m(\bx) = e^{x_1}$. By Theorem~\ref{th:weights}(ii), $M$ defines a probability measure $\QQ^1$ under which $\ln(R_t/R_0) = X^2_t - X^1_t$ is a L\'evy process with functional $f \mapsto \Lambda[e^{x_1} f(x_2 - x_1)]$. In the Gaussian case with covariance $\bC$, $\ln R$ has variance rate $\sigma_{\mathrm{ex}}^2 = C_{11} + C_{22} - 2C_{12}$, yielding the closed-form identity (known as Margrabe's formula \citep{margrabe78})
+\[
+  \Ex{e^{-rT}(Y^1_T - Y^2_T)^+} = Y^1_0\,\Phi_{\mathcal{N}}(d_+) - Y^2_0\,\Phi_{\mathcal{N}}(d_-), \qquad
+  d_\pm = \frac{\ln(Y^1_0/Y^2_0) \pm \frac{1}{2}\sigma_{\mathrm{ex}}^2 T}{\sigma_{\mathrm{ex}}\sqrt{T}},
+\]
+independent of $r$. With jumps, the jump measure of $\ln R$ under $\QQ^1$ is immediately the pushforward of $e^{x_1}\nu(\dd\bx)$ under $(x_1, x_2) \mapsto x_2 - x_1$.
+\end{example}
+
+\paragraph{Bridge to Chapter~\ref{ch:sdes}.}
+Multiplicative sewing solves \emph{linear} matrix dynamics $\bM_t - \bM_s \doteq \bM_s\,\bA_{s,t}$ and identifies the weighted generator $\cL^M$ of a Markov process. Chapter~\ref{ch:sdes} generalizes this fixed-point stability argument to arbitrary \emph{nonlinear} stochastic differential equations $\bY_t - \bY_s \doteq \bg(\bY_s, \bX_t - \bX_s)$ and connects $\cL^M$ to backward parabolic PDEs via the weighted Feynman--Kac theorem.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol1-hints}; selected solution outlines appear in Appendix~\ref{app:vol1-solutions}.}
+
+\begin{exercise}[Dol\'eans-Dade exponential, variance, and multiplicative defect]\label{ex:ch4-1}
+Let $W$ be a standard real Brownian motion, $\sigma > 0$, and consider the scalar transition factor $U_{s,t} = 1 + \sigma(W_t - W_s)$.
+\begin{enumerate}
+  \item Compute the multiplicative defect $\delta^\times U_{s,u,t} = U_{s,t} - U_{s,u} U_{u,t}$ explicitly and verify that $\Ex[_s]{\delta^\times U_{s,u,t}} = 0$ and $\Ex[_s]{(\delta^\times U_{s,u,t})^2} = \sigma^4 (u-s)(t-u) \le \frac{1}{4}\sigma^4 (t-s)^2$, checking \eqref{eq:m2} with $\varepsilon = 1$.
+  \item By Corollary~\ref{cor:prodint} and Proposition~\ref{prop:regmult}(i), identify the limit $M_t = \prodo_{s\le t}(1 + \sigma\,\dd W_s) = \exp\!\left[\sigma W_t - \frac{1}{2}\sigma^2 t\right]$.
+  \item Using Yor's formula (Proposition~\ref{prop:regmult}(ii)) and \eqref{eq:expmat}---without integrating against the Gaussian density---prove that $\Ex{M_T^2} = e^{\sigma^2 T}$ and hence $\Var(M_T) = e^{\sigma^2 T} - 1$.
+  \item Repeat~(c) for the compensated Poisson exponential $M_t = \prodo_{s\le t}(1 + a(\dd N_s - \lambda\,\dd s))$ ($a > -1$), proving that $\Ex{M_T} = 1$ and $\Var(M_T) = e^{\lambda a^2 T} - 1$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Stability of a damped oscillator with Poisson stiffness kicks]\label{ex:ch4-2}
+Replace the Brownian stiffness noise in Example~\ref{ex:oscill} by a compensated Poisson jump noise $\tilde{N}_t = N_t - \lambda t$ of intensity $\lambda > 0$ and jump amplitude $\gamma \in \R$:
+\[
+  \dd x_t = \dot{x}_t\,\dd t, \qquad
+  \dd \dot{x}_t = -(\omega^2 x_t + 2\gamma_0\dot{x}_t)\,\dd t + \gamma x_{t-}\,\dd\tilde{N}_t.
+\]
+\begin{enumerate}
+  \item Write $\bv_t = (x_t, \dot{x}_t)^\top$ as $\bv_t^\top = \bv_0^\top \bM_t$, specifying the increment matrix $\bg(\tau, n) = \bA^\top \tau + \bB^\top (n - \lambda\tau)$ with $\bB = \begin{psmallmatrix} 0 & 0 \\ \gamma & 0 \end{psmallmatrix}$.
+  \item Evaluate $\Lambda[(\bI + \bg)^{\otimes 2} - \bI^{\otimes 2}]$ for the driving pair $(t, N_t)$, paying careful attention to the jump term $\lambda\bigl((\bI + \bB^\top)^{\otimes 2} - \bI^{\otimes 2} - \bB^\top \otimes \bI - \bI \otimes \bB^\top\bigr)$.
+  \item Show that the resulting $3 \times 3$ second-moment ODE matrix is identical to Example~\ref{ex:oscill} with $\sigma^2$ replaced by $\lambda\gamma^2$, and deduce the exact mean-square stability threshold $\lambda\gamma^2 < 4\gamma_0\omega^2$.
+  \item Explain why this threshold still holds even if the third-moment behavior ($p = 3$) differs sharply between Gaussian and Poisson noise.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Weighted generator for killing plus Girsanov tilt]\label{ex:ch4-3}
+Let $X_t = \mu t + \sigma W_t$ and consider the stochastic weighting
+\[
+  M_t = \exp\!\left[-\int_0^t r\,\dd s\right] \prodo_{s\le t} m(\dd X_s)
+\]
+with constant killing rate $r \ge 0$ and Esscher weight $m(y) = e^{\theta y}$ ($\theta \in \R$).
+\begin{enumerate}
+  \item Compute the weighted operator $\cL^M f(x) = \Lambda[e^{\theta y} f(x + y) - f(x)] - r f(x)$ explicitly as a second-order differential operator $a_2 f''(x) + a_1 f'(x) + a_0 f(x)$.
+  \item Check that $a_0 = \mu\theta + \frac{1}{2}\sigma^2\theta^2 - r = \Lambda[m - 1] - r$, and verify that $M_t = e^{-(r - \Lambda[m-1])t} \tilde{M}_t$, where $\tilde{M}_t$ is a unit-mean Girsanov martingale shifting the drift from $\mu$ to $\mu + \theta\sigma^2$.
+  \item Test $\cL^M$ on $f(x) = e^{\zeta x}$ and use Theorem~\ref{th:weights}(i) to deduce $\Ex{M_T e^{\zeta X_T}} = \exp\!\left[T\bigl(\mu(\theta + \zeta) + \frac{1}{2}\sigma^2(\theta + \zeta)^2 - r\bigr)\right]$ directly from \eqref{eq:momexp}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Cocycle property of $\prodo$ and breakdown of positivity at vanishing jump weights]\label{ex:ch4-4}
+For an admissible matrix family $\bg$ and driving process $\bX \in \cX$, denote by $\bM_{s,t} \defeq \prodo_{s < r \le t}(\bI + \bg_r(\dX_r))$ the ordered multiplicative integral on $[s, t]$ from Corollary~\ref{cor:prodint} (with $\bM_t = \bM_{0,t}$).
+\begin{enumerate}
+  \item By refining partitions that include the intermediate point $u \in [s, t]$ and passing to the $L^2$ limit, prove the multiplicative \emph{cocycle property} $\bM_{s,u}\bM_{u,t} = \bM_{s,t}$ for all $0 \le s \le u \le t$. Illustrate with two non-commuting $2\times 2$ jump matrices why reversing the order fails in general.
+  \item Consider the scalar compensated Poisson exponential $M_t = \prodo_{r \le t}(1 + a(\dd N_r - \lambda\,\dd r)) = (1 + a)^{N_t} e^{-\lambda a t}$ with $N_t \sim \mathrm{Poisson}(\lambda t)$ and $a \in \R$. Show that at the boundary value $a = -1$, $M_t = e^{\lambda t}\one_{\{N_t = 0\}}$ remains a non-negative martingale with $\Ex{M_t} = 1$, yet hits $0$ permanently at the first jump time $\tau_1 = \inf\{t > 0 : N_t = 1\}$; explain why the tilted measure $\dd\QQ = M_T\,\dd\PP$ is singular with respect to $\PP$ (concentrating all mass on the single path $N \equiv 0$ on $[0, T]$).
+  \item Show that for $a < -1$, $M_t$ still satisfies $\Ex{M_t} = 1$ and $\Ex{M_t^2} = e^{\lambda a^2 t}$, yet alternates in sign at every jump and cannot define a probability measure, confirming why strict jump positivity $m > 0$ is essential in Definition~\ref{def:weight}.
+\end{enumerate}
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Convergence of $\prod(1 + g(\dX))$ for semimartingales goes back to \cite{emery78}; deterministic multiplicative sewing is due to \cite{feyel08} and extended to non-autonomous semigroups in \cite{gerasimovics21}. Yor's formula is in \cite{yor76} and the stochastic exponential in \cite{doleans70}. Multiplicative compensators and measure changes for general semimartingales are treated systematically by \cite{cerny23}. The weighted operator \eqref{eq:LM} is the generator of the multiplicatively weighted Markov semigroup studied by \cite{palmowski02} and, in economics, by \cite{hansen09}.

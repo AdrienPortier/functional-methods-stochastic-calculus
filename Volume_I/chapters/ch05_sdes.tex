@@ -1,0 +1,351 @@
+\chapter{Nonlinear SDEs and the Weighted Feynman--Kac Formula}\label{ch:sdes}
+\chaptermark{Nonlinear SDEs and Weighted Feynman--Kac}
+
+A nonlinear stochastic differential equation (SDE) $\dd\bY = \bg(\bY, \dX)$ specifies the infinitesimal increment of $\bY$ directly as a function of its current state and the driving increment of $\bX$. In the language of Chapter~\ref{ch:sewing}, it reads
+\begin{equation}\label{eq:sde}
+  \bY_t - \bY_s \doteq \bg(\bY_s, \bX_t - \bX_s), \qquad \bg(\by, \bzero) = \bzero.
+\end{equation}
+Taking $\bg(\by, \bx) = \boldsymbol{\sigma}(\by)\bx$ recovers the classical It\^o SDE; taking $\bg(\by, \bx) = \bvarphi_{\bx}(\by) - \by$, where $\bvarphi$ is an ODE flow, recovers the canonical Marcus SDE.
+
+\section{Existence, Uniqueness, and Euler Approximation}
+
+\begin{theorem}[Existence, uniqueness, and Euler convergence]\label{th:sde}
+Let $\bX \in \cX$ be $\R^d$-valued and let $\bg : \R^m \times \R^d \to \R^m$ satisfy $\bg(\by, \bzero) = \bzero$. Suppose there exist $C \ge 0$ and $\alpha \in (0,1]$ such that, for all $\by, \by' \in \R^m$,
+\begin{equation}\label{eq:lip}
+  \norm{\bg(\by, \cdot)}_{2,\alpha} \le C(1 + |\by|), \qquad
+  \norm{\bg(\by, \cdot) - \bg(\by', \cdot)}_2 \le C|\by - \by'|.
+\end{equation}
+Then, for every $\bY_0 \in L^2(\cF_0)$, the equation \eqref{eq:sde} admits a unique adapted, $L^2$-bounded solution $\bY$ started at $\bY_0$. For every partition $\cS = \{0 = t_0 < \dots < t_n = T\}$, the nonlinear Euler scheme
+\[
+  \bY^{\cS}_0 = \bY_0, \qquad
+  \bY^{\cS}_{t_{i+1}} = \bY^{\cS}_{t_i} + \bg\bigl(\bY^{\cS}_{t_i}, \bX_{t_{i+1}} - \bX_{t_i}\bigr)
+\]
+satisfies $\max_i \norm{\bY^{\cS}_{t_i} - \bY_{t_i}}_2 \le K|\cS|^{\varepsilon/2}$, where $K$ and $\varepsilon > 0$ do not depend on $\cS$.
+\end{theorem}
+
+\begin{proof}
+The argument mirrors Theorem~\ref{th:mult} (which is the linear case $\bg(\by,\bx) = \by\,\bA(\bx)$) with one-step flow $\bJ_{s,t}(\by) \defeq \by + \bg(\by, \bX_t - \bX_s)$.
+
+\emph{Stability.} For $\by, \by' \in L^2(\cF_s)$, put $\be = \by - \by'$ and $\bm{G}(\bx) = \bg(\by, \bx) - \bg(\by', \bx)$. By \eqref{eq:lip}, \eqref{eq:H1}, and \eqref{eq:small},
+\begin{equation}\label{eq:stab-sde}
+  \bigl|\Ex[_s]{\bm{G}(\bX_t - \bX_s)}\bigr| \le C|\be|(t-s), \qquad
+  \Ex[_s]{\abs{\bm{G}(\bX_t - \bX_s)}^2} \le C|\be|^2 (t-s),
+\end{equation}
+whence $\norm{\bJ_{s,t}(\by) - \bJ_{s,t}(\by')}^2 \le (1 + C(t-s))\norm{\be}^2$. Taking $\by' = \bzero$ also bounds $\norm{\bY^{\cS}_{t_i}}$ uniformly in $\cS$.
+
+\emph{Composition defect.} Put $\bx = \bX_u - \bX_s$ and $\bz = \bX_t - \bX_u$. Then
+\[
+  \bJ_{s,t}(\by) - \bJ_{u,t}(\bJ_{s,u}(\by))
+  = \bigl[\bg(\by, \bx+\bz) - \bg(\by, \bx) - \bg(\by, \bz)\bigr]
+  - \bigl[\bg(\by + \bg(\by,\bx), \bz) - \bg(\by, \bz)\bigr].
+\]
+The first bracket was bounded in Theorem~\ref{th:int}. In the second, $\norm{\bg(\by + \bg(\by,\bx), \cdot) - \bg(\by,\cdot)}_2 \le C|\bg(\by,\bx)| \le C(1+|\by|)(1\wedge|\bx|)$. Almost surely,
+\begin{align*}
+  \bigl|\Ex[_s]{\bJ_{s,t}(\by) - \bJ_{u,t}(\bJ_{s,u}(\by))}\bigr| &\le C(1 + |\by|)(t-s)^{1+\varepsilon'}, \\
+  \Ex[_s]<big>{\bigl|\bJ_{s,t}(\by) - \bJ_{u,t}(\bJ_{s,u}(\by))\bigr|^2} &\le C(1 + |\by|)^2 (t-s)^{1+\varepsilon'}.
+\end{align*}
+For two nested partitions, the error $\be_i$ satisfies $\be_{i+1} = \be_i + \bm{G}_i + \bm{D}_i$, so $\norm{\be_{i+1}}^2 \le (1 + Cr_i)\norm{\be_i}^2 + Cr_i^{1+\varepsilon'}$. The dyadic limit and uniqueness follow verbatim as in Theorem~\ref{th:mult}.
+\end{proof}
+
+Because \eqref{eq:lip} bounds $\bg(\by, \bx)$ uniformly in $\bx$, it excludes $\boldsymbol{\sigma}(\by)\bx$ for large jumps. Pathwise localization removes this restriction immediately.
+
+\begin{corollary}[Unbounded driving increments]\label{cor:sdeloc}
+Let $\bX \in \cX$, $\bY_0 \in L^2(\cF_0)$, and $\bg : \R^m \times \R^d \to \R^m$ with $\bg(\by, \bzero) = \bzero$. Suppose that for every $n \ge 1$, the truncated coefficient $\bg_n(\by, \bx) \defeq \bg(\by, \bx)\bigl(1 - \chi_{\mathrm{cut}}(\bx/n)\bigr)$ satisfies \eqref{eq:lip} with a constant $C_n$. Then the Euler schemes for $\bg$ converge in probability at each $t \in [0,T]$ to a process $\bY$ coinciding with the solution for $\bg_n$ on $\Omega_n = \{\sup_{s \le T}|\bX_s| \le n/2\}$.
+\end{corollary}
+
+\begin{proof}
+On $\Omega_n$, every increment of $\bX$ has norm at most $n$, so the Euler schemes for $\bg$ and $\bg_n$ coincide identically and converge to $\bY^n$. Since $\PP(\Omega_n) \to 1$, the limits glue consistently.
+\end{proof}
+
+For $\bg(\by, \bx) = \boldsymbol{\sigma}(\by)\bx$, Corollary~\ref{cor:sdeloc} requires only Lipschitz continuity of $\boldsymbol{\sigma}$, and $\bX$ needs no finite moments (it may be $\alpha$-stable with $\alpha \in (0,1)$).
+
+\begin{proposition}[Markov generator of an SDE solution]\label{prop:gen}
+Under Theorem~\ref{th:sde}, suppose also $\sup_{\by} \norm{\bg(\by,\cdot)}_{2,\alpha} < \infty$. Then $\bY \in \cX$ with increment functional $\Lambda^{\bY}_s[f] = \Lambda_s[f \circ \bg(\bY_s, \cdot)]$. If $\bX$ is a L\'evy process with functional $\Lambda$, then $\bY$ is Markovian and, for every $f \in C^2_b(\R^m)$ with H\"older second derivative, $f(\bY_t) - \int_0^t \cL f(\bY_s)\,\dd s$ is a martingale, where
+\begin{equation}\label{eq:gen}
+  \cL f(\by) = \Lambda\bigl[f(\by + \bg(\by, \cdot)) - f(\by)\bigr].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Conditional bounds give $\Ex[_s]{|\bY_t - \bY_s|^2} \le C(t-s)$, so $\bg_s = \bg(\bY_s, \cdot)$ is admissible and $\bY = \bY_0 + \int \bg_s(\dX_s)$. Theorem~\ref{th:comp}(i) and Theorem~\ref{th:ito} yield $\Lambda^{\bY}$ and \eqref{eq:gen}. When $\bX$ has stationary independent increments, each Euler scheme is a Markov chain, and the Markov property passes to the limit.
+\end{proof}
+
+\begin{workedexample}{Solving the Ornstein--Uhlenbeck SDE and Its Euler Scheme Step by Step}\label{wex:ch5-ou-exact}
+Consider the mean-reverting Ornstein--Uhlenbeck SDE
+\[
+  \dd Y_t = \kappa(\theta - Y_t)\,\dd t + \sigma\,\dd W_t, \qquad Y_0 = y_0,
+\]
+with parameters $\kappa > 0$, $\theta \in \R$, and $\sigma > 0$.
+
+\emph{Step 1: Cast in nonlinear SDE form and verify uniqueness.} Taking driving process $\bX_t = (t, W_t)^\top$ and increment function $g(y, (\tau, w)) = \kappa(\theta - y)\tau + \sigma w$, we have $|g(y, \bx) - g(y', \bx)| \le \kappa |y - y'|\,|\tau|$ and linear growth in $|y|$. By Corollary~\ref{cor:sdeloc}, a unique strong solution exists and is the limit of the Euler recursion $Y^h_{i+1} = (1 - \kappa h)Y^h_i + \kappa\theta h + \sigma(W_{t_{i+1}} - W_{t_i})$.
+
+\emph{Step 2: Read off the Markov generator from Proposition~\ref{prop:gen}.} Since $\Lambda[f(\tau, w)] = \partial_\tau f(0,0) + \frac{1}{2}\partial_{ww} f(0,0)$, evaluating \eqref{eq:gen} on $f(y + g(y, \tau, w)) - f(y)$ gives
+\[
+  \cL f(y) = \kappa(\theta - y)f'(y) + \frac{1}{2}\sigma^2 f''(y).
+\]
+
+\emph{Step 3: Solve explicitly by integrating factor.} Applying integration by parts (Corollary~\ref{cor:prod}) to $e^{\kappa t} Y_t$ gives
+\[
+  \dd(e^{\kappa t} Y_t) = \kappa e^{\kappa t} Y_t\,\dd t + e^{\kappa t}\bigl(\kappa(\theta - Y_t)\,\dd t + \sigma\,\dd W_t\bigr)
+  = \kappa\theta e^{\kappa t}\,\dd t + \sigma e^{\kappa t}\,\dd W_t.
+\]
+Integrating from $0$ to $t$ and multiplying by $e^{-\kappa t}$ yields the exact closed-form Gaussian solution:
+\[
+  Y_t = y_0 e^{-\kappa t} + \theta(1 - e^{-\kappa t}) + \sigma\int_0^t e^{-\kappa(t-s)}\,\dd W_s.
+\]
+By It\^o's isometry (Theorem~\ref{th:iso}), its mean and variance are
+\[
+  \Ex{Y_t} = \theta + (y_0 - \theta)e^{-\kappa t}, \qquad
+  \Var(Y_t) = \sigma^2 \int_0^t e^{-2\kappa(t-s)}\,\dd s = \frac{\sigma^2}{2\kappa}\bigl(1 - e^{-2\kappa t}\bigr).
+\]
+As $t \to \infty$, $Y_t$ converges in distribution to the stationary law $\mathcal{N}\bigl(\theta, \frac{\sigma^2}{2\kappa}\bigr)$. Notice also that the Euler recursion $Y^h_{i+1} = (1 - \kappa h)Y^h_i + \dots$ remains non-oscillatory and stable only when $\kappa h < 2$.
+\end{workedexample}
+
+\section{Change of Variables as Flow Conjugation}
+
+\begin{proposition}[Conjugation rule for nonlinear SDEs]\label{prop:conj}
+Under Proposition~\ref{prop:gen}, let $\bvarphi : \R^m \to \R^m$ be a diffeomorphism such that $\bvarphi$ and $\bvarphi^{-1}$ have bounded derivatives of orders $1$ to $3$. Then $\bm{Z} = \bvarphi(\bY)$ solves
+\begin{equation}\label{eq:conj}
+  \dd\bm{Z} = \tilde{\bg}(\bm{Z}, \dX), \qquad
+  \bz + \tilde{\bg}(\bz, \bx) \defeq \bvarphi\bigl(\bvarphi^{-1}(\bz) + \bg(\bvarphi^{-1}(\bz), \bx)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Theorems~\ref{th:ito} and~\ref{th:comp}, $\dd\bm{Z}$ has germ $\bvarphi(\bY_s + \bg(\bY_s, \bx)) - \bvarphi(\bY_s) = \tilde{\bg}(\bm{Z}_s, \bx)$. Applying the chain rule up to second derivatives in $\bx$ shows that $\tilde{\bg}$ inherits \eqref{eq:lip} from $\bg$ and the $C^3_b$ bounds on $\bvarphi, \bvarphi^{-1}$.
+\end{proof}
+
+Writing $\bJ_{\bx}(\by) = \by + \bg(\by, \bx)$ for the local increment map, \eqref{eq:conj} states simply
+\[
+  \tilde{\bJ}_{\bx} = \bvarphi \circ \bJ_{\bx} \circ \bvarphi^{-1}.
+\]
+Changing coordinates in a nonlinear SDE conjugates the increment map (Figure~\ref{fig:conj}). No It\^o correction term appears until one expands $\tilde{\bg}$ in powers of $\bx$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  nd/.style={draw=covernavy!75, sharp corners, fill=diagtint, minimum width=2.9cm, minimum height=7.5mm, align=center}]
+  \node[nd] (y0) at (0, 1.55) {State $\by = \bY_s$};
+  \node[nd] (y1) at (5.35, 1.55) {$\bJ_{\bx}(\by) = \by + \bg(\by,\bx)$};
+  \node[nd] (z0) at (0, 0) {Transformed $\bz = \bvarphi(\by)$};
+  \node[nd] (z1) at (5.35, 0) {$\tilde{\bJ}_{\bx}(\bz) = \bz + \tilde{\bg}(\bz,\bx)$};
+
+  \draw[->, covernavy, thick] (y0) -- node[above] {increment map $\bJ_{\bx}$} (y1);
+  \draw[->, diagblue, thick] (y0) -- node[left] {$\bvarphi$} (z0);
+  \draw[->, diagblue, thick] (y1) -- node[right] {$\bvarphi$} (z1);
+  \draw[->, diagrust, thick] (z0) -- node[below] {$\tilde{\bJ}_{\bx} = \bvarphi \circ \bJ_{\bx} \circ \bvarphi^{-1}$} (z1);
+
+  \node[anchor=west, text width=3.95cm, font=\scriptsize, align=left] at (7.25, 0.78)
+    {\emph{Marcus invariance.}\\
+     If $\bJ_x = \phi_x$ is the flow of a vector field $\boldsymbol{\sigma}$, then $\bvarphi \circ \phi_x \circ \bvarphi^{-1}$ is the flow of the pushforward field $\bvarphi_*\boldsymbol{\sigma}$, so the ordinary chain rule holds with jumps.};
+\end{tikzpicture}
+\caption{Commutative conjugation square of Proposition~\ref{prop:conj}. Transforming the state via $\bm{Z} = \bvarphi(\bY)$ conjugates the one-step increment map $\bJ_{\bx}$ without generating correction terms.}
+\label{fig:conj}
+\end{figure}
+
+\begin{example}[Marcus SDE and geometric exponential]
+(i) For scalar $X$ and a vector field $\boldsymbol{\sigma}$ on $\R^m$ with flow $\partial_x \phi_x(\by) = \boldsymbol{\sigma}(\phi_x(\by))$, $\phi_0(\by) = \by$, the Marcus SDE uses $\bJ_x(\by) = \phi_x(\by)$, so on an increment $x$, the state flows along $\boldsymbol{\sigma}$ for duration $x$. Because $\phi_x \circ \phi_{x'} = \phi_{x+x'}$, the Euler scheme is exact, $\bY_t = \phi_{X_t - X_0}(\bY_0)$, and expanding $\bg(\by,x) = \boldsymbol{\sigma}(\by)x + \frac{1}{2}(D\boldsymbol{\sigma}\cdot\boldsymbol{\sigma})(\by)x^2 + O(x^3)$ exposes the Stratonovich correction at second order. (ii) For the linear scalar SDE $\dd Y = Y\,\dd X$ ($\Delta X > -1$), $J_x(y) = y(1+x)$; conjugating by $\varphi = \ln$ gives $\tilde{J}_x(z) = z + \ln(1+x)$, i.e., $\dd(\ln Y) = \ln(1 + \dd X)$.
+\end{example}
+
+\begin{workedexample}{Conjugation on a Geometric Jump-Diffusion and the Lamperti Transform}\label{wex:ch5-conj-cir}
+Proposition~\ref{prop:conj} lets us transform SDEs cleanly by conjugating the one-step map $J_{\bx}$, then expanding once at the end.
+
+\emph{Part A: Logarithm of a geometric jump-diffusion.} Let $Y_t > 0$ solve $\dd Y_t = Y_{t-}(r\,\dd t + \sigma\,\dd W_t + a\,\dd N_t)$ with $a > -1$. Its one-step increment map is $J_{\tau, w, n}(y) = y(1 + r\tau + \sigma w + a n)$. Conjugating by $\varphi(y) = \ln y$ ($\varphi^{-1}(z) = e^z$) yields
+\[
+  \tilde{J}_{\tau, w, n}(z) = \ln\bigl(e^z(1 + r\tau + \sigma w + a n)\bigr) = z + \ln(1 + r\tau + \sigma w + a n).
+\]
+Thus $\tilde{g}(z; \tau, w, n) = \ln(1 + r\tau + \sigma w + a n)$ is independent of $z$. Expanding $\ln(1 + u) = u - \frac{1}{2}u^2 + O(u^3)$ for small continuous increments while keeping the discrete jump $n = 1$ exact via Theorem~\ref{th:decomp} gives immediately:
+\[
+  \dd(\ln Y_t) = \biggl(r - \frac{1}{2}\sigma^2\biggr)\dd t + \sigma\,\dd W_t + \ln(1 + a)\,\dd N_t.
+\]
+
+\emph{Part B: Lamperti transform of the Feller square-root diffusion.} For the strictly positive square-root diffusion $\dd X_t = \alpha(\bar{x} - X_t)\,\dd t + \xi\sqrt{X_t}\,\dd W_t$ under the Feller condition $2\alpha\bar{x} > \xi^2$, define $\varphi(x) = \frac{2\sqrt{x}}{\xi}$ (so $\varphi^{-1}(z) = \frac{1}{4}\xi^2 z^2$ and $\varphi'(x) = (\xi\sqrt{x})^{-1}$). Conjugating $J_{\tau, w}(x) = x + \alpha(\bar{x} - x)\tau + \xi\sqrt{x}\,w$ gives
+\[
+  \tilde{g}(z; \tau, w) = \frac{2}{\xi}\sqrt{\frac{1}{4}\xi^2 z^2 + \alpha\biggl(\bar{x} - \frac{1}{4}\xi^2 z^2\biggr)\tau + \frac{1}{2}\xi^2 z\,w} - z.
+\]
+Taylor-expanding $\sqrt{z^2 + \epsilon} - z = \frac{\epsilon}{2z} - \frac{\epsilon^2}{8z^3} + O(\epsilon^3)$ with $\epsilon = \frac{4\alpha}{\xi^2}\bigl(\bar{x} - \frac{1}{4}\xi^2 z^2\bigr)\tau + 2 z w$ and substituting $w^2 \doteq \tau$ gives the unit-diffusion SDE
+\[
+  \dd Z_t = \left(\frac{4\alpha\bar{x} - \xi^2}{2\xi^2 Z_t} - \frac{\alpha}{2}Z_t\right)\dd t + \dd W_t.
+\]
+Notice how the Feller boundary $4\alpha\bar{x} > \xi^2$ appears directly as the positivity of the repulsive $1/Z_t$ drift pushing $Z_t$ away from $0$.
+\end{workedexample}
+
+\section{Weighted Backward (Feynman--Kac) Equation}
+
+For diffusions with unbounded or non-Lipschitz coefficients, such as the Feller square-root diffusion or squared Bessel processes, global Lipschitz bounds fail. We therefore work up to localizing stopping times.
+
+\begin{definition}[Locally regular Markov data]\label{def:locreg}
+Let $\bX$ be an $\R^d$-valued Markov process with state-dependent functional $\Lambda_{\bX_s}$ and $M$ the weighting with rate $k(\bX_s)$ and weight $m(\bX_s, \cdot)$. The triple $(\bX, k, m)$ is \emph{locally regular} if there exist increasing stopping times $\tau_n \le T$ with $\PP(\tau_n = T) \to 1$ and processes $\bX^n \in \cX$ with bounded $(k^n, m^n)$ satisfying Definition~\ref{def:weight} such that $\bX_s = \bX^n_s$ for $s \le \tau_n$, and for $s < \tau_n$:
+\[
+  \Lambda^n_s = \Lambda_{\bX_s}, \qquad
+  |\bX_s| + M_s \le n, \qquad
+  k(\bX_s) = k^n_s, \qquad
+  m(\bX_s, \cdot) = m^n_s.
+\]
+\end{definition}
+
+\begin{example}[Explicit verification: the Feller square-root diffusion]\label{ex:cir-explicit}
+Let $X_t \ge 0$ solve the Feller (Cox--Ingersoll--Ross) equation \citep{cox85}
+\[
+  \dd X_t = \alpha(\bar{x} - X_t)\,\dd t + \xi \sqrt{X_t}\,\dd W_t \qquad (\alpha, \bar{x}, \xi > 0, \; X_0 = x_0 > 0),
+\]
+with killing weighting
+\[
+  M_t = \exp\left[-\int_0^t X_s\,\dd s\right]
+\]
+($k(x) = x$, $m \equiv 1$). Although $\sqrt{x}$ is not Lipschitz at $0$, Yamada--Watanabe uniqueness \citep{yamada71} gives a unique strong non-negative solution. Its exact transition law is a scaled non-central $\chi^2$ distribution with $\nu_{\mathrm{df}} = 4\alpha \bar{x}/\xi^2$ degrees of freedom (strictly positive for all $t$ under the Feller condition $2\alpha \bar{x} \ge \xi^2$), exact first two moments
+\[
+  \Ex{X_t} = \bar{x} + (x_0 - \bar{x})e^{-\alpha t}, \qquad
+  \Var(X_t) = x_0 \frac{\xi^2}{\alpha}(e^{-\alpha t} - e^{-2\alpha t}) + \frac{\bar{x}\xi^2}{2\alpha}(1 - e^{-\alpha t})^2,
+\]
+and stationary Gamma density $p_\infty(x) = \frac{\beta^\gamma}{\Gamma(\gamma)} x^{\gamma - 1} e^{-\beta x}$ with $\gamma = \frac{2\alpha\bar{x}}{\xi^2}$, $\beta = \frac{2\alpha}{\xi^2}$. Setting $\tau_n = \inf\{t \le T : X_t \ge n-1\} \wedge T$, the stopped process $X^n = X_{\cdot \wedge \tau_n}$ has bounded characteristics $b_s = \one_{s<\tau_n}\alpha(\bar{x}-X_s)$ and $c_s = \one_{s<\tau_n}\xi^2 X_s$ (only the square $(\xi\sqrt{x})^2 = \xi^2 x$ enters $\Lambda$), so $(X, k, 1)$ is locally regular with $M \le 1$.
+\end{example}
+
+\begin{theorem}[Weighted backward equation / Feynman--Kac]\label{th:FK}
+Let $(\bX, k, m)$ be locally regular Markov data with weighted operator
+\begin{equation}\label{eq:LMx}
+  \cL^M f(\bx) \defeq \Lambda_{\bx}\bigl[m(\bx, \cdot)f(\bx + \cdot) - f(\bx)\bigr] - k(\bx)f(\bx).
+\end{equation}
+Let $f : \R^d \to \C$ be continuous and let $u : [0,T] \times \R^d \to \C$ be continuous, with continuous $\partial_t u$ and spatial derivatives up to order $3$ on $(0,T] \times \R^d$. Suppose the jump integral in $\cL^M u$ converges absolutely and uniformly on compacts, and that
+\begin{equation}\label{eq:retro}
+  \partial_t u(t, \bx) = \cL^M u(t, \cdot)(\bx) \quad (0 < t \le T), \qquad u(0, \bx) = f(\bx).
+\end{equation}
+Then $L_s \defeq M_s\,u(T-s, \bX_s)$ ($0 \le s \le T$) is a local martingale. If in addition
+\begin{equation}\label{eq:ui}
+  \bigl\{M_\tau\,u(T-\tau, \bX_\tau) : \tau \le T \text{ stopping time}\bigr\} \text{ is uniformly integrable,}
+\end{equation}
+then $\Ex[_{\bx}]{M_T f(\bX_T)} = u(T, \bx)$. We refer to \eqref{eq:ui} as the \emph{integrability condition}.
+\end{theorem}
+
+Figure~\ref{fig:fk-flow} visualizes the weighted Feynman--Kac martingale $L_s = M_s u(T-s, \bX_s)$ transporting the terminal datum $f$ backward along the contours of $\partial_t u = \cL^M u$ while exponentially attenuating trajectories that spend time in high-killing regions $k(\bx)$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig19_feynman_kac_flow.pdf}
+\caption{Weighted Feynman--Kac transport (Theorem~\ref{th:FK}): forward sample trajectories started from $(0, x_0)$ evolve across the backward PDE level contours of $u(T-t, x)$, with stochastic weights $M_t = \exp\left[-\int_0^t k(X_s)\,\dd s\right]$ attenuating paths that visit high-killing regions before reaching the terminal datum $f(X_T)$.}
+\label{fig:fk-flow}
+\end{figure}
+
+\begin{proof}
+Multiply $u$ by a smooth compactly supported cutoff equal to $1$ on $\{|\bx| \le j\}$ to obtain $u_j$, fix $n, j$, work before $\tau_n$ and for $s \le T - 1/j$, and set $v(s, \bx) = u_j(T-s, \bx)$. Splitting space and time for $s < t$,
+\[
+  M_t v(t, \bX_t) - M_s v(s, \bX_s) = \bigl[M_t v(s, \bX_t) - M_s v(s, \bX_s)\bigr] + M_t\bigl[v(t, \bX_t) - v(s, \bX_t)\bigr].
+\]
+By Theorem~\ref{th:weights}(i), the first bracket has conditional expectation
+\[
+  \Ex[_s]<Bigg>{\int_s^t M_r \cL^M v(s,\cdot)(\bX_r)\,\dd r},
+\]
+where replacing $v(s,\cdot)$ by $v(r,\cdot)$ costs $o(t-s)$ uniformly in $s$. In the second bracket, continuity of $\partial_s v$ and \eqref{eq:small} give $(t-s)M_s \partial_s v(s,\bX_s) + o_{L^1}(t-s)$. Summing over partitions as in Proposition~\ref{prop:comp} shows that $M_t v(t, \bX_t) - \int_0^t M_s(-\partial_t u_j + \cL^M u_j)(T-s, \bX_s)\,\dd s$ is a martingale up to $\tau_n$. Letting $j \to \infty$ (using uniform absolute convergence of $\cL^M u$) shows that $L_{\cdot \wedge \tau_n}$ is a martingale; uniform integrability \eqref{eq:ui} passes to $n \to \infty$ and $s \to T$.
+\end{proof}
+
+Condition \eqref{eq:ui} cannot be omitted (strict local martingales exist with $\cL^M 1 = 0$ yet $\Ex{M_T} < 1$, as demonstrated by the $3$-dimensional Bessel process in Exercise~\ref{ex:ch5-4}). In practice, \eqref{eq:ui} holds automatically whenever $u$ and $M$ are bounded, or whenever $u$ is bounded, $m$ satisfies \eqref{eq:crit}, and $k - \Lambda[m-1]$ is bounded below by $-C$ (since then $M_t \le e^{CT} M'_t$ for the $L^2$-martingale $M'$ of Proposition~\ref{prop:crit}).
+
+\begin{workedexample}{Ornstein--Uhlenbeck Process with Linear Killing Potential}\label{wex:ch5-fk-ou}
+Let $X_t$ solve the centered Ornstein--Uhlenbeck SDE $\dd X_t = -\kappa X_t\,\dd t + \sigma\,\dd W_t$ ($\kappa, \sigma > 0$, $X_0 = x_0$), and consider the unbounded killing weighting
+\[
+  M_t = \exp\!\left[-\alpha\int_0^t X_s\,\dd s\right] \qquad (\alpha > 0, \; m \equiv 1)
+\]
+with terminal datum $f(x) \equiv 1$. We compute $u(T, x_0) = \Ex[_{x_0}]{M_T}$ via Theorem~\ref{th:FK} and verify \eqref{eq:ui} explicitly.
+
+\emph{Step 1: Solve the weighted backward PDE \eqref{eq:retro}.} From \eqref{eq:LMx},
+\[
+  \cL^M u = -\kappa x\,\partial_x u + \frac{1}{2}\sigma^2 \partial_{xx} u - \alpha x\,u,
+\]
+with $u(0, x) = 1$. Trying the exponential-affine ansatz $u(\tau, x) = \exp\bigl[a(\tau) + b(\tau) x\bigr]$ with $a(0) = b(0) = 0$ turns $\partial_\tau u = \cL^M u$ into $\dot{a} + \dot{b}x = -\kappa b x + \frac{1}{2}\sigma^2 b^2 - \alpha x$. Matching powers of $x$ gives two uncoupled ODEs:
+\[
+  \dot{b}(\tau) = -\kappa b(\tau) - \alpha, \qquad
+  \dot{a}(\tau) = \frac{1}{2}\sigma^2 b(\tau)^2,
+\]
+whose exact solutions are
+\begin{align*}
+  b(\tau) &= -\frac{\alpha}{\kappa}\bigl(1 - e^{-\kappa\tau}\bigr), \\
+  a(\tau) &= \frac{\alpha^2 \sigma^2}{2\kappa^2}\!\left(\tau - \frac{2}{\kappa}\bigl(1 - e^{-\kappa\tau}\bigr) + \frac{1}{2\kappa}\bigl(1 - e^{-2\kappa\tau}\bigr)\right).
+\end{align*}
+
+\emph{Step 2: Verify uniform integrability \eqref{eq:ui} despite unbounded $M_t$.} Because $X_t$ takes negative values, $M_t$ is not bounded above. Nevertheless, applying It\^o's formula to $\ln L_s = -\alpha\int_0^s X_r\,\dd r + a(T-s) + b(T-s)X_s$ cancels every $X_s\,\dd s$ term identically, leaving
+\[
+  L_s = u(T, x_0)\,\exp\!\left[\int_0^s \sigma b(T - r)\,\dd W_r - \frac{1}{2}\int_0^s \sigma^2 b(T - r)^2\,\dd r\right].
+\]
+Since $r \mapsto \sigma b(T-r)$ is deterministic and bounded on $[0, T]$, $L_s$ is a square-integrable martingale with $\Ex{L_s^2} = u(T, x_0)^2 \exp\bigl[\int_0^s \sigma^2 b(T-r)^2\,\dd r\bigr] \le u(T, x_0)^2 e^{2 a(T)} < \infty$. Hence $\{L_\tau : \tau \le T\}$ is bounded in $L^2$ and therefore uniformly integrable. Theorem~\ref{th:FK} guarantees $\Ex[_{x_0}]{M_T} = \exp\bigl[a(T) + b(T) x_0\bigr]$.
+
+\emph{Step 3: Independent Gaussian check.} From Worked Example~\ref{wex:ch5-ou-exact}, $\int_0^T X_s\,\dd s$ is Gaussian with mean $x_0(1 - e^{-\kappa T})/\kappa = -x_0 b(T)/\alpha$ and variance $2 a(T)/\alpha^2$, confirming $\Ex[_{x_0}]{e^{-\alpha\int_0^T X_s\,\dd s}} = \exp[a(T) + b(T) x_0]$. At $\kappa = \sigma = \alpha = T = 1$ and $x_0 = 0$, $a(1) = 0.084046$ and $u(1, 0) = e^{a(1)} \approx 1.08768$.
+\end{workedexample}
+
+\paragraph{Bridge to Part~II.}
+Part~I built a self-contained local-to-global stochastic calculus from two-parameter germs $A_{s,t}$, the increment functional $\Lambda_s[g]$, and the weighted generator $\cL^M$. Two structural assumptions sustained every theorem in Chapters~\ref{ch:sewing}--\ref{ch:sdes}: \emph{smoothness} of integrands and SDE coefficients, and \emph{Markovianity} (two-parameter additivity of increments). Part~II breaks both walls in turn. Chapter~\ref{ch:singular} treats Dirac measures, non-smooth functions, and H\"older drifts by smoothing germs through the transition semigroup $\cP_r$; Chapters~\ref{ch:volterra} and~\ref{ch:signatures} leave the Markovian world altogether via three-parameter Volterra sewing for singular memory kernels and multiplicative sewing in the tensor algebra for general path functionals.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol1-hints}; selected solution outlines appear in Appendix~\ref{app:vol1-solutions}.}
+
+\begin{exercise}[Exact strong $L^2$ error of Euler for a pure-jump linear SDE]\label{ex:ch5-1}
+Let $N$ be a Poisson process of intensity $\lambda > 0$, $a > 0$, and consider $\dd Y_t = a Y_{t-}\,\dd N_t$ ($Y_0 = 1$) on $[0, T]$, whose exact solution is $Y_t = (1+a)^{N_t}$. On a uniform grid with step $h = T/n$, the Euler scheme reads $Y^h_{i+1} = Y^h_i(1 + a\Delta N_i)$ with $\Delta N_i = N_{t_{i+1}} - N_{t_i}$.
+\begin{enumerate}
+  \item Explain why $Y_T$ and $Y^h_T$ can differ only on subintervals where $\Delta N_i \ge 2$.
+  \item Compute the exact moments $\Ex{Y_T} = e^{\lambda a T}$, $\Ex{Y^h_T} = (1 + \lambda a h)^n$, and $\Ex{Y_T^2} = e^{\lambda T(a^2 + 2a)}$.
+  \item Using independence of the increments $\Delta N_i$, compute $\Ex{(Y^h_T)^2}$ and $\Ex{Y_T Y^h_T}$ in closed form, proving
+  \[
+    \Ex{(Y^h_T)^2} = \bigl(1 + 2a\lambda h + a^2(\lambda h + \lambda^2 h^2)\bigr)^n, \qquad
+    \Ex{Y_T Y^h_T} = \Bigl(e^{\lambda a h}\bigl(1 + a(1+a)\lambda h\bigr)\Bigr)^n.
+  \]
+  \item Expanding $\Ex{(Y^h_T)^2}$ and $\Ex{Y_T Y^h_T}$ to order $h = T/n$ as $n \to \infty$ (via $(1 + c_1 h + c_2 h^2)^n = \exp\bigl[c_1 T + \bigl(c_2 - \frac{1}{2}c_1^2\bigr)Th + O(h^2)\bigr]$), prove the exact strong-error limit
+  \[
+    \lim_{n \to \infty} n\,\Ex{(Y_T - Y^h_T)^2} = \frac{1}{2}\lambda^2 a^4 T^2\,e^{\lambda T(a^2 + 2a)},
+  \]
+  confirming rigorously that $\norm{Y_T - Y^h_T}_2 = \Theta(h^{1/2})$ (matching Theorem~\ref{th:sde}) and relating the factor $\frac{1}{2}\lambda^2 a^4$ to double-jump subintervals $\{\Delta N_i = 2\}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Semigroup property from weighted Feynman--Kac and exact Ornstein--Uhlenbeck transition law]\label{ex:ch5-2}
+Let $(\bX, k, m)$ be locally regular Markov data and define $(\cP_t^M f)(\bx) \defeq \Ex[_{\bx}]{M_t f(\bX_t)}$ for bounded continuous $f$.
+\begin{enumerate}
+  \item Assuming that for every bounded continuous $f$, $u(t, \bx) \defeq (\cP_t^M f)(\bx)$ is the unique regular solution of the backward equation $\partial_t u = \cL^M u$ with $u(0, \cdot) = f$ satisfying \eqref{eq:ui}, prove the semigroup property $\cP_{t+s}^M f = \cP_t^M(\cP_s^M f)$ for all $s, t \ge 0$ by applying Theorem~\ref{th:FK} to $v(t, \bx) \defeq (\cP_{t+s}^M f)(\bx)$ with initial datum $g(\bx) = (\cP_s^M f)(\bx)$.
+  \item Specialize to the $1$-dimensional Ornstein--Uhlenbeck process $\dd Y_t = -\kappa Y_t\,\dd t + \sigma\,\dd W_t$ ($\kappa, \sigma > 0$, $k \equiv 0$, $m \equiv 1$) with generator $\cL f(y) = -\kappa y f'(y) + \frac{1}{2}\sigma^2 f''(y)$. Verify directly that the Gaussian transition density
+  \[
+    p_t(y_0, y) = \frac{1}{\sqrt{2\pi v(t)}}\exp\!\left[-\frac{(y - y_0 e^{-\kappa t})^2}{2 v(t)}\right], \qquad
+    v(t) \defeq \frac{\sigma^2}{2\kappa}\bigl(1 - e^{-2\kappa t}\bigr),
+  \]
+  solves the backward Kolmogorov equation $\partial_t p_t(y_0, y) = -\kappa y_0\,\partial_{y_0} p_t(y_0, y) + \frac{1}{2}\sigma^2 \partial_{y_0 y_0} p_t(y_0, y)$ for all $t > 0$.
+  \item Verify directly that the Chapman--Kolmogorov semigroup composition
+  \[
+    \int_\R p_t(y_0, z)\,p_s(z, y)\,\dd z = p_{t+s}(y_0, y)
+  \]
+  holds via the mean and variance identities $e^{-\kappa(t+s)} = e^{-\kappa t} e^{-\kappa s}$ and $v(t+s) = e^{-2\kappa s} v(t) + v(s)$, and identify the stationary Gaussian law as $t \to \infty$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Exact solution of the stochastic Verhulst logistic SDE by conjugation]\label{ex:ch5-3}
+Consider the stochastic logistic population model ($Y_0 > 0$, $\gamma > 0$, $\sigma > 0$):
+\[
+  \dd Y_t = (\mu Y_t - \gamma Y_t^2)\,\dd t + \sigma Y_t\,\dd W_t.
+\]
+\begin{enumerate}
+  \item Apply the conjugation rule of Proposition~\ref{prop:conj} with $\varphi(y) = 1/y$ (on $y > 0$) to prove that $Z_t \defeq 1/Y_t$ solves the linear SDE
+  \[
+    \dd Z_t = \bigl(\gamma + (\sigma^2 - \mu)Z_t\bigr)\dd t - \sigma Z_t\,\dd W_t.
+  \]
+  \item Define $E_t \defeq \exp\!\left[\bigl(\mu - \frac{1}{2}\sigma^2\bigr)t + \sigma W_t\right]$, compute $\dd(E_t Z_t)$ using integration by parts (Corollary~\ref{cor:prod}), and show that $E_t Z_t = Z_0 + \gamma\int_0^t E_s\,\dd s$.
+  \item Invert $Z_t = 1/Y_t$ to obtain the exact closed-form solution
+  \[
+    Y_t = \frac{Y_0\,\exp\!\left[\bigl(\mu - \frac{1}{2}\sigma^2\bigr)t + \sigma W_t\right]}{1 + \gamma Y_0 \int_0^t \exp\!\left[\bigl(\mu - \frac{1}{2}\sigma^2\bigr)s + \sigma W_s\right]\dd s},
+  \]
+  and deduce that $Y_t$ remains strictly positive for all $t \ge 0$ with zero probability of explosion.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Failure of Feynman--Kac without uniform integrability: the 3D Bessel strict local martingale]\label{ex:ch5-4}
+Let $\bW_t = (W^1_t, W^2_t, W^3_t)^\top$ be a standard $3$-dimensional Brownian motion started at $\bW_0 = (r_0, 0, 0)^\top$ ($r_0 > 0$), and define its Euclidean norm $R_t \defeq |\bW_t|$.
+\begin{enumerate}
+  \item Apply It\^o's formula (Theorem~\ref{th:ito}) to $f(\bx) = |\bx|$ on $\R^3 \setminus \{\bzero\}$ to verify that $R_t$ has Markov generator $\cL u(r) = \frac{1}{r} u'(r) + \frac{1}{2} u''(r)$ (i.e., $\dd R_t = \frac{1}{R_t}\,\dd t + \dd\tilde{W}_t$).
+  \item Check that $u(t, r) \defeq 1/r$ is a time-independent solution of $\partial_t u = \cL u$ with $u(0, r) = 1/r$ and $M \equiv 1$, so Theorem~\ref{th:FK} implies that $L_s = 1/R_s$ is a \emph{local} martingale.
+  \item Using the exact $3$-dimensional Gaussian transition density of $\bW_T$ in spherical coordinates centered at $\bzero$, compute $\Ex[_{r_0}]{1/R_T}$ explicitly and prove that
+  \[
+    \Ex[_{r_0}]<bigg>{\frac{1}{R_T}} = \frac{1}{r_0}\,\mathrm{erf}\!\left(\frac{r_0}{\sqrt{2T}}\right) < \frac{1}{r_0} = u(T, r_0).
+  \]
+  \item Conclude why condition~\eqref{eq:ui} fails for $L_s = 1/R_s$, and analyze the limits of $\Ex[_{r_0}]{1/R_T}$ as $T \downarrow 0$ and as $T \to \infty$ (showing $\Ex[_{r_0}]{1/R_T} \sim \sqrt{2/(\pi T)} \to 0$).
+\end{enumerate}
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Nonlinear equations $\dd\bY = \bg(\bY, \dX)$ driven by semimartingales were studied by \cite{emery78}; deterministic nonlinear sewing for approximate flows is developed in \cite{brault19}. The weighted backward equation \eqref{eq:retro} generalizes the classical Feynman--Kac formula to simultaneous jump weights via $\cL^M$.

@@ -1,0 +1,523 @@
+\chapter{The Increment Functional \texorpdfstring{$\Lambda$}{Lambda} and Nonlinear Integration}\label{ch:integral}\label{ch:int}
+\chaptermark{The Increment Functional and Nonlinear Integration}
+
+In classical stochastic calculus, linear integration against a semimartingale, quadratic covariation, and integration against a Poisson random measure are constructed separately. Allowing an arbitrary nonlinear function of the increment unifies all three by sewing the germ
+\[
+  A_{s,t} = g_s(\bX_t - \bX_s), \qquad g_s(\bzero) = 0,
+\]
+whose integral is written $\int_0^T g_s(\dX_s)$. For any reader trained in classical It\^o--L\'evy theory, three special choices recover the familiar objects immediately:
+\begin{itemize}
+  \item \emph{Linear $g_s(\by) = \bm{H}_s \cdot \by$:} $\int_0^T g_s(\dX_s) = \int_0^T \bm{H}_s \cdot \dX_s$ is the classical It\^o stochastic integral.
+  \item \emph{Quadratic $g(\by) = \by\by^\top$:} $\int_0^T g(\dX_s) = [\bX, \bX]_T$ is the matrix quadratic covariation.
+  \item \emph{Indicator $g(\by) = \one_B(\by)$ ($\bzero \notin \overline{B}$):} $\int_0^T g(\dX_s) = \int_0^T\!\int_B N(\dd s, \dd\by)$ counts the jumps of $\bX$ landing in $B$.
+\end{itemize}
+This chapter characterizes the driving increment functional $\Lambda$, constructs $\int_0^T g_s(\dX_s)$ via Chapter~\ref{ch:sewing}, computes its drift and variance from $\Lambda$ alone, and proves its canonical decomposition into linear, diffusive, and jump parts.
+
+Throughout Volume~I, $(\Omega, \cF, (\cF_t)_{0 \le t \le T}, \PP)$ is a filtered probability space satisfying the usual conditions, and $\Ex[_s]{\,\cdot\,} = \Ex{\,\cdot \mid \cF_s}$.
+
+\section{The Infinitesimal Increment Functional \texorpdfstring{$\Lambda$}{Lambda}}
+
+For a smooth bounded function $g : \R^d \to \R$ vanishing at $\bzero$, consider the infinitesimal rate of expected increment response:
+\begin{equation}\label{eq:Lambda-intuition}
+  \Lambda[g] \defeq \lim_{r \downarrow 0} \frac{1}{r}\,\Ex{g(\bX_{s+r} - \bX_s) \mid \cF_s}.
+\end{equation}
+Let us evaluate \eqref{eq:Lambda-intuition} explicitly on four fundamental scalar processes before stating the general representation theorem:
+\begin{itemize}
+  \item \emph{Deterministic drift} $X_t = b t$: Taylor expansion gives $\Lambda[g] = b\,g'(0)$.
+  \item \emph{Scaled Brownian motion} $X_t = \sigma W_t$: since $W_{s+r}-W_s \sim \mathcal{N}(0,r)$, second-order expansion gives $\Lambda[g] = \frac{1}{2}\sigma^2 g''(0)$.
+  \item \emph{Poisson process} $N_t$ of intensity $\lambda$: a single jump of size $1$ occurs with probability $\lambda r + O(r^2)$, so $\Lambda[g] = \lambda g(1)$.
+  \item \emph{Compound Poisson process} $J_t = \sum_{k=1}^{N_t} \xi_k$ with intensity $\lambda$ and jump law $\mu_\xi$: conditioning on one jump gives $\Lambda[g] = \lambda \int_{\R} g(y)\,\mu_\xi(\dd y)$.
+\end{itemize}
+In every case, $\Lambda$ is a positive linear functional on smooth functions vanishing at $0$ ($g \ge 0 \implies \Lambda[g] \ge 0$), because it is a limit of expectations of $g$. Combinations and limits of these four examples exhaust all such functionals.
+
+\begin{primer}{Three Concentric Layers: $\Lambda$, the Pair $(\Lambda, g)$, and the Weighting $M$}
+A reader coming from standard It\^o calculus may ask whether a stochastic process in this volume is specified by $\Lambda$ alone, by a pair $(\Lambda, g)$, or by additional data. The hierarchy is clean and separates three distinct layers:
+\begin{enumerate}
+  \item \emph{The driving semimartingale $\bX$ is determined locally by $\Lambda = (\Lambda_s)$ alone} (equivalently, by its instantaneous characteristic triplet $(\bb_s, \bC_s, \nu_s)$ in Theorem~\ref{th:LK}, together with $\bX_0$). For a time-homogeneous L\'evy process, the single deterministic functional $\Lambda$ fixes the entire finite-dimensional distribution of $\bX$.
+  \item \emph{Any derived additive process $Y_t = \int_0^t g_s(\dX_s)$ is determined by the pair $(\Lambda, g)$}: $\Lambda$ specifies the law of the infinitesimal increments $\dX_s$, while $g_s(\by)$ specifies how those increments are transformed and accumulated.
+  \item \emph{A weighted Markov evolution (Chapters~\ref{ch:mult}--\ref{ch:sdes}) adds the multiplicative weighting $M$} (killing rate $k_s$ and jump/increment weight $m_s(\by)$), encoded directly into the weighted generator $\cL^M$ (with $\cL^1 = \cL$ when $M \equiv 1$).
+\end{enumerate}
+\end{primer}
+
+To formulate the general theorem cleanly, we fix three auxiliary smooth functions on $\R^d$ once and for all (disambiguating them from all other symbols in the book):
+\begin{itemize}
+  \item a \emph{truncation function} $\bh : \R^d \to \R^d$ of class $C^\infty$ with compact support, equal to $\bx$ for $|\bx| \le 1$;
+  \item a \emph{radial cutoff} $\chi_{\mathrm{cut}} : \R^d \to [0,1]$ of class $C^\infty$, non-decreasing in $|\bx|$, vanishing for $|\bx| \le 1$ and equal to $1$ for $|\bx| \ge 2$;
+  \item a \emph{size gauge} $\psi_2 \in \cC_\infty$ with $\psi_2(\bx) = |\bx|^2$ for $|\bx| \le 1$ and $1 \wedge |\bx|^2 \le \psi_2(\bx)$,
+\end{itemize}
+where $\cC_\infty$ denotes the space of $C^\infty$ functions $g : \R^d \to \R$, bounded together with all their derivatives, satisfying $g(\bzero) = 0$.
+
+\begin{theorem}[L\'evy--Khintchine representation of $\Lambda$]\label{th:LK}
+Let $\Lambda : \cC_\infty \to \R$ be a linear functional satisfying:
+\begin{enumerate}
+  \item \emph{Positivity:} $\Lambda[g] \ge 0$ whenever $g \ge 0$;
+  \item \emph{No jumps to infinity:} $\Lambda[\chi_{\mathrm{cut}}(\cdot / R)] \to 0$ as $R \to \infty$.
+\end{enumerate}
+Then there exists a unique triplet $(\bb, \bC, \nu)$ consisting of a drift vector $\bb \in \R^d$, a symmetric positive semidefinite $d\times d$ covariance matrix $\bC$, and a positive L\'evy measure $\nu$ on $\R^d \setminus \{\bzero\}$ satisfying $\int (1 \wedge |\by|^2)\,\nu(\dd\by) < \infty$, such that for every $g \in \cC_\infty$,
+\begin{equation}\label{eq:LK}
+  \Lambda[g] = \bb \cdot \nabla g(\bzero) + \frac{1}{2}\tr\bigl(\bC\,\nabla^2 g(\bzero)\bigr)
+  + \int_{\R^d \setminus \{\bzero\}} \bigl(g(\by) - \nabla g(\bzero) \cdot \bh(\by)\bigr)\,\nu(\dd\by).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Jump measure $\nu$.} Restricted to $C^\infty$ functions compactly supported in $\R^d \setminus \{\bzero\}$, $\Lambda$ is a positive linear functional. By the Riesz representation theorem, there is a unique Radon measure $\nu$ on $\R^d \setminus \{\bzero\}$ representing $\Lambda$. For any smooth $\varphi : \R^d \to [0,1]$ compactly supported in $\R^d \setminus \{\bzero\}$, positivity gives $\int \varphi \psi_2\,\dd\nu = \Lambda[\varphi\psi_2] \le \Lambda[\psi_2] < \infty$, whence $\int (1 \wedge |\by|^2)\,\nu(\dd\by) \le \Lambda[\psi_2] < \infty$.
+
+\emph{Functions flat at $\bzero$.} Suppose $g \in \cC_\infty$ satisfies $\nabla g(\bzero) = \bzero$ and $\nabla^2 g(\bzero) = \bzero$. Writing $\chi_a = \chi_{\mathrm{cut}}(\cdot / a)$ for $0 < a < 1 < 2 \le R$, split
+\[
+  g = g(1 - \chi_a) + g\,\chi_a(1 - \chi_R) + g\,\chi_R.
+\]
+Near $\bzero$, $|g(\bx)| \le C|\bx|^3$, so $|g(1-\chi_a)| \le C' a\,\psi_2$ and $|\Lambda[g(1-\chi_a)]| \le C' a\,\Lambda[\psi_2] \to 0$ as $a \downarrow 0$. Likewise $|\Lambda[g\chi_R]| \le \norm{g}_\infty \Lambda[\chi_R] \to 0$ as $R \to \infty$. The middle term is compactly supported away from $\bzero$ and dominated by $C\psi_2$, so dominated convergence yields $\Lambda[g] = \int g\,\dd\nu$.
+
+\emph{General case.} The function $g - \nabla g(\bzero)\cdot\bh - \frac{1}{2}\sum_{i,j} \partial_{ij}g(\bzero)\,h_i h_j$ is flat at $\bzero$. Setting $b_i = \Lambda[h_i]$ and $C_{ij} = \Lambda[h_i h_j] - \int h_i h_j\,\dd\nu$ produces \eqref{eq:LK}. For any $\bu \in \R^d$, positivity gives $\Lambda[(\bu \cdot \bh)^2] \ge \Lambda[(\bu \cdot \bh)^2 \chi_a] = \int (\bu \cdot \bh)^2 \chi_a\,\dd\nu$, so letting $a \downarrow 0$ shows $\bu^\top \bC \bu \ge 0$. Uniqueness of $\bb$ and $\bC$ follows by testing $g = h_i$ and $g = h_i h_j$.
+\end{proof}
+
+Formula \eqref{eq:LK} extends directly to $C^2$ bounded functions with bounded derivatives. We define $\norm{g}_2 \defeq \norm{g}_\infty + \norm{\nabla g}_\infty + \norm{\nabla^2 g}_\infty$ and, for $\alpha \in (0,1]$, $\norm{g}_{2,\alpha} \defeq \norm{g}_2 + [\nabla^2 g]_\alpha$, where $[\,\cdot\,]_\alpha$ is the $\alpha$-H\"older seminorm. Let $\cC_\alpha$ denote the space of functions with $\norm{g}_{2,\alpha} < \infty$ and $g(\bzero) = 0$. The shift operator $\tau_{\ba} g(\bx) \defeq g(\ba + \bx) - g(\ba)$ captures the effect of an increment $\ba$ that has already occurred.
+
+\begin{lemma}[Bounds and product rule for $\Lambda$]\label{lem:Lambda}
+Let $\Lambda$ be given by \eqref{eq:LK} with $|\bb| + |\bC| + \int (1 \wedge |\by|^2)\,\nu(\dd\by) \le C$, and let $\alpha \in (0,1]$. There exists a constant $C'$ depending only on $C, \alpha, d, \bh$ such that, for all $g, k \in \cC_\alpha$ and $\ba \in \R^d$,
+\begin{enumerate}
+  \item $\abs{\Lambda[g]} \le C'\norm{g}_2$;
+  \item $\abs{\Lambda[\tau_{\ba} g - g]} \le C'\norm{g}_{2,\alpha}(1 \wedge |\ba|^\alpha)$;
+  \item $\Lambda[gk] = \nabla g(\bzero)^\top \bC\,\nabla k(\bzero) + \int g(\by)k(\by)\,\nu(\dd\by)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For $|\by| \le 1$, $|g(\by) - \nabla g(\bzero)\cdot\bh(\by)| \le \frac{1}{2}\norm{\nabla^2 g}_\infty |\by|^2$; for $|\by| > 1$, it is bounded by $C\norm{g}_2$. (ii) Apply (i) to $\tilde{g} = \tau_{\ba}g - g$, noting $\norm{\tilde{g}}_2 \le C\norm{g}_{2,\alpha}(1 \wedge |\ba|^\alpha)$ by the mean-value theorem. (iii) Since $g(\bzero) = k(\bzero) = 0$, we have $\nabla(gk)(\bzero) = \bzero$ and $\nabla^2(gk)(\bzero) = \nabla g(\bzero)\nabla k(\bzero)^\top + \nabla k(\bzero)\nabla g(\bzero)^\top$.
+\end{proof}
+
+\begin{workedexample}{Evaluating $\Lambda$ and the Product Rule on a Correlated Bivariate Jump-Diffusion}\label{wex:ch2-2d-lambda}
+Let $\bX_t = (X^1_t, X^2_t)^\top$ be a two-dimensional L\'evy process with correlated Brownian motions and a \emph{shared} Poisson shock $N_t$ of intensity $\lambda > 0$:
+\[
+  X^1_t = \mu_1 t + \sigma_1 W^1_t + a_1 N_t, \qquad
+  X^2_t = \mu_2 t + \sigma_2 W^2_t + a_2 N_t, \qquad
+  \dd\langle W^1, W^2 \rangle_t = \rho\,\dd t,
+\]
+where $\ba = (a_1, a_2)^\top \ne \bzero$ is the common jump vector and $N$ is independent of $(W^1, W^2)$.
+
+\emph{Step 1: Read off the triplet $(\bb, \bC, \nu)$.} Every jump of $\bX$ has size $\ba$, so $\nu = \lambda\,\delta_{\ba}$. The diffusive covariance matrix is
+\[
+  \bC = \begin{pmatrix} \sigma_1^2 & \rho\sigma_1\sigma_2 \\ \rho\sigma_1\sigma_2 & \sigma_2^2 \end{pmatrix}.
+\]
+Because the jump measure has finite total mass $\lambda$, \eqref{eq:LK} simplifies upon setting $\bb = (\mu_1, \mu_2)^\top + \lambda\,\bh(\ba)$: the truncation term $\nabla g(\bzero)\cdot\bh(\ba)$ cancels out identically, leaving the $\bh$-independent formula
+\[
+  \Lambda[g] = \mu_1 \partial_1 g(\bzero) + \mu_2 \partial_2 g(\bzero)
+  + \frac{1}{2}(\sigma_1^2 \partial_{11} g + 2\rho\sigma_1\sigma_2 \partial_{12} g + \sigma_2^2 \partial_{22} g)(\bzero)
+  + \lambda\,g(a_1, a_2).
+\]
+
+\emph{Step 2: Apply the product rule Lemma~\ref{lem:Lambda}(iii).} Choose the linear coordinate functions $g_1(y_1, y_2) = y_1$ and $g_2(y_1, y_2) = y_2$ (localized away from $\infty$), whose gradients at $\bzero$ are $\be_1 = (1,0)^\top$ and $\be_2 = (0,1)^\top$:
+\begin{align*}
+  \Lambda[y_1^2] &= \be_1^\top \bC \be_1 + \lambda a_1^2 = \sigma_1^2 + \lambda a_1^2, \\
+  \Lambda[y_2^2] &= \be_2^\top \bC \be_2 + \lambda a_2^2 = \sigma_2^2 + \lambda a_2^2, \\
+  \Lambda[y_1 y_2] &= \be_1^\top \bC \be_2 + \lambda a_1 a_2 = \rho\sigma_1\sigma_2 + \lambda a_1 a_2.
+\end{align*}
+
+\emph{Step 3: Numerical illustration of jump-induced correlation.} Take $\sigma_1 = 0.20$, $\sigma_2 = 0.30$, $\rho = 0.50$, $\lambda = 2$, $a_1 = -0.10$, and $a_2 = -0.15$ (two diffusion coordinates subject to a common negative Poisson shock). Then
+\begin{gather*}
+  \Lambda[y_1^2] = 0.04 + 0.02 = 0.060, \qquad
+  \Lambda[y_2^2] = 0.09 + 0.045 = 0.135, \\
+  \Lambda[y_1 y_2] = 0.030 + 0.030 = 0.060.
+\end{gather*}
+Hence the total correlation of $(X^1_t, X^2_t)$ is
+\[
+  \Corr(X^1_t, X^2_t) = \frac{\Lambda[y_1 y_2]}{\sqrt{\Lambda[y_1^2]\,\Lambda[y_2^2]}}
+  = \frac{0.060}{\sqrt{0.060 \times 0.135}} = \frac{0.060}{0.090} = \frac{2}{3} \approx 0.6667,
+\]
+substantially above the diffusive correlation $\rho = 0.50$ because both coordinates jump downward simultaneously.
+\end{workedexample}
+
+Figure~\ref{fig:lk-anatomy} illustrates the local--global splitting performed by $\Lambda[g]$ across the truncation threshold $|\by| \le 1$, alongside the corresponding L\'evy--It\^o path decomposition of an integrator $\bX \in \cX$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig18_levy_khintchine_anatomy.pdf}
+\caption{Anatomy of the increment functional $\Lambda$ (Theorem~\ref{th:LK}): (a)~separation of an integrand $g(y)$ into its local second-order Taylor germ inside $|y| \le 1$ (evaluated by $(b, C)$) and its global jump tail (integrated against $\nu$); (b)~pathwise decomposition of a semimartingale $X_t$ into drift, diffusion, and discontinuous jumps.}
+\label{fig:lk-anatomy}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.94, transform shape,
+  inb/.style={draw=black!45, sharp corners, fill=white, minimum width=3.15cm, minimum height=6.0mm, inner xsep=4pt, align=center},
+  outb/.style={draw=covernavy!75, sharp corners, fill=diagtint, minimum width=4.85cm, minimum height=6.0mm, inner xsep=4pt, align=center}]
+  % Central machine Lambda
+  \node[draw=covernavy, line width=0.9pt, fill=covernavy!10, sharp corners, minimum width=2.75cm, minimum height=3.95cm, align=center] (L) at (0, 0)
+    {\large $\Lambda[\,\cdot\,]$\\[4pt]\scriptsize Triplet $(\bb, \bC, \nu)$\\[2pt]\scriptsize $\bb\cdot\nabla g + \frac{1}{2}\tr(\bC\nabla^2 g)$\\[-1pt]\scriptsize $+\int (g - \nabla g\cdot\bh)\,\dd\nu$};
+
+  % Inputs on left (uniform width & aligned column)
+  \node[inb] (i1) at (-4.35,  1.65) {$g(\by) = \by$};
+  \node[inb] (i2) at (-4.35,  0.99) {$g(\by) = y_i y_j$};
+  \node[inb] (i3) at (-4.35,  0.33) {$g(\by) = f(\by)s(\by)$};
+  \node[inb] (i4) at (-4.35, -0.33) {$g(\by) = e^{\ba\cdot\by} - 1$};
+  \node[inb] (i5) at (-4.35, -0.99) {$g(\by) = m(\by) k(\by)$};
+  \node[inb] (i6) at (-4.35, -1.65) {$g(\by) = \one_B(\by)$};
+
+  % Outputs on right (uniform width & aligned column)
+  \node[outb] (o1) at (5.20,  1.65) {Drift of $\bX_t$};
+  \node[outb] (o2) at (5.20,  0.99) {Quadratic covariation rate};
+  \node[outb] (o3) at (5.20,  0.33) {Bilinear covariation $\langle f, s\rangle_\Lambda$};
+  \node[outb] (o4) at (5.20, -0.33) {L\'evy exponent $\psi(\ba)$};
+  \node[outb] (o5) at (5.20, -0.99) {Girsanov functional $\Lambda^m[k]$};
+  \node[outb] (o6) at (5.20, -1.65) {Jump intensity $\nu(B)$};
+
+  \foreach \k in {1,...,6} {
+    \draw[->, covernavy!75] (i\k.east) -- (L.west |- i\k.east);
+    \draw[->, diagblue] (L.east |- o\k.west) -- (o\k.west);
+  }
+\end{tikzpicture}
+\caption{Six evaluations of the increment functional $\Lambda$. Applying the same functional to six test functions produces the drift, quadratic variation rate, bilinear covariation form, characteristic exponent, Girsanov transformation, and jump intensity.}
+\label{fig:lambda-machine}
+\end{figure}
+
+\section{Explicit Catalog of Classic L\'evy Processes: Density, Moments, and \texorpdfstring{$\Lambda$}{Lambda}}
+
+To build concrete intuition before moving to abstract theorems, let us compute $\Lambda[g]$, the density $p_t(x)$, expectation $\Ex{X_t}$, and variance $\Var(X_t)$ explicitly for four workhorse scalar processes.
+
+\begin{example}[Four explicit L\'evy processes and their functionals]\label{ex:four-models}
+In each case, $X_0 = 0$ and $\Lambda[g]$ is evaluated on smooth bounded functions $g$ with $g(0)=0$.
+\begin{enumerate}
+  \item \textbf{Drifted Brownian motion} $X_t = \mu t + \sigma W_t$ ($\sigma > 0$):
+  \[
+    \Lambda[g] = \mu g'(0) + \frac{1}{2}\sigma^2 g''(0), \qquad
+    p_t(x) = \frac{1}{\sqrt{2\pi\sigma^2 t}}\exp\!\left[-\frac{(x-\mu t)^2}{2\sigma^2 t}\right],
+  \]
+  with $\Ex{X_t} = \mu t$ and $\Var(X_t) = \sigma^2 t$.
+  \item \textbf{Gaussian-jump compound Poisson diffusion} $X_t = \mu t + \sigma W_t + \sum_{k=1}^{N_t} \xi_k$ where $N_t \sim \mathrm{Poisson}(\lambda t)$ and $\xi_k \sim \mathcal{N}(m_J, s_J^2)$:
+  \[
+    \Lambda[g] = \mu g'(0) + \frac{1}{2}\sigma^2 g''(0) + \lambda \int_{\R} g(y)\,\frac{e^{-(y-m_J)^2/(2s_J^2)}}{\sqrt{2\pi s_J^2}}\,\dd y.
+  \]
+  Conditioning on the jump count $N_t = k$ yields the explicit Gaussian-mixture density
+  \[
+    p_t(x) = \sum_{k=0}^\infty \frac{(\lambda t)^k e^{-\lambda t}}{k!}\,\frac{1}{\sqrt{2\pi(\sigma^2 t + k s_J^2)}}\exp\!\left[-\frac{(x - \mu t - k m_J)^2}{2(\sigma^2 t + k s_J^2)}\right],
+  \]
+  with $\Ex{X_t} = t\Lambda[y] = (\mu + \lambda m_J)t$ and $\Var(X_t) = t\Lambda[y^2] = \bigl(\sigma^2 + \lambda(m_J^2 + s_J^2)\bigr)t$.
+  \item \textbf{Double-exponential L\'evy process} with jump density $f_\xi(y) = p_+ \eta_+ e^{-\eta_+ y}\one_{y>0} + (1-p_+)\eta_- e^{\eta_- y}\one_{y<0}$ ($\eta_+ > 1$, $\eta_- > 0$):
+  \[
+    \Lambda[e^{\zeta y} - 1] = \mu\zeta + \frac{1}{2}\sigma^2 \zeta^2 + \lambda\biggl(\frac{p_+\eta_+}{\eta_+ - \zeta} + \frac{(1-p_+)\eta_-}{\eta_- + \zeta} - 1\biggr) \quad (-\eta_- < \Re\zeta < \eta_+),
+  \]
+  with $\Ex{X_t} = \bigl(\mu + \lambda\bigl(\frac{p_+}{\eta_+} - \frac{1-p_+}{\eta_-}\bigr)\bigr)t$ and $\Var(X_t) = \bigl(\sigma^2 + 2\lambda\Bigl(\frac{p_+}{\eta_+^2} + \frac{1-p_+}{\eta_-^2}\Bigr)\bigr)t$.
+  \item \textbf{Symmetric $\alpha$-stable L\'evy process} ($\alpha \in (0,2)$) with characteristic function $\Ex{e^{\mathrm{i}u X_t}} = e^{-t|u|^\alpha}$: here $\bb = 0$, $\bC = 0$, and $\nu(\dd y) = c_\alpha |y|^{-1-\alpha}\,\dd y$ with
+\[
+  c_\alpha = \biggl(2\int_0^\infty (1-\cos y)y^{-1-\alpha}\dd y\biggr)^{-1},
+\]
+which gives
+  \[
+    \Lambda[g] = c_\alpha \int_{\R \setminus \{0\}} \bigl(g(y) - g'(0)\,h(y)\bigr)\,\frac{\dd y}{|y|^{1+\alpha}}.
+  \]
+  Although $p_t(x)$ has no elementary closed form except for $\alpha = 1$ (Cauchy, $p_t(x) = \frac{t}{\pi(t^2+x^2)}$), it is self-similar ($p_t(x) = t^{-1/\alpha}p_1(x t^{-1/\alpha})$) with power-law tails $\PP(|X_t| > x) \sim \frac{2c_\alpha t}{\alpha} x^{-\alpha}$. Consequently $\Var(X_t) = \infty$ for every $\alpha < 2$, and $\Ex{|X_t|} < \infty$ if and only if $\alpha > 1$ (in which case $\Ex{X_t} = 0$). By contrast, Volume~III shows that the free-probability analogue of an $\alpha$-stable law admits an elementary closed-form distribution function for every $\alpha \in (1,2)$.
+\end{enumerate}
+\end{example}
+
+\begin{primer}{Symmetric $\alpha$-Stable Laws and Heavy-Tailed Scaling}
+A random variable $X$ is \emph{$\alpha$-stable} ($\alpha \in (0,2]$) if the sum of $n$ independent copies $X_1 + \dots + X_n$ has the same law as $n^{1/\alpha} X + d_n$ for some shift $d_n \in \R$. By the generalized central limit theorem, $\alpha$-stable laws are the \emph{only} possible limit distributions of rescaled sums of i.i.d.\ random variables. The Gaussian case is $\alpha = 2$ (scaling $n^{1/2}$, finite variance); for $\alpha \in (0,2)$, the process jumps infinitely often in every time interval, exhibits heavy power-law tails $|x|^{-1-\alpha}$, and has finite $p$-th absolute moment if and only if $p < \alpha$. Notably, our class $\cX$ below accommodates \emph{all} $\alpha$-stable processes without requiring even a first moment.
+\end{primer}
+
+\section{Integrator Processes and Construction of \texorpdfstring{$\int g(\dX)$}{the Integral}}
+
+\begin{definition}[Class $\cX$ of integrator processes]\label{def:X}
+Let $(\bb_s, \bC_s, \nu_s)_{0 \le s \le T}$ be a progressively measurable, uniformly bounded random triplet; that is, there exists $C \ge 0$ such that $|\bb_s| + |\bC_s| + \int (1 \wedge |\by|^2)\,\nu_s(\dd\by) \le C$ for all $s \in [0,T]$, and let $\Lambda_s$ be the associated functional \eqref{eq:LK}.
+
+An adapted c\`adl\`ag process $\bX$ in $\R^d$ is said to have \emph{increment functional $\Lambda = (\Lambda_s)$} if, for every $\alpha \in (0,1]$, there exist $C_\alpha \ge 0$ and $\varepsilon > 0$ such that, for all $0 \le s \le t \le T$ and every $\cF_s$-measurable random function $g$ bounded in $\cC_\alpha$, almost surely
+\begin{equation}\label{eq:H}
+  \Biggl|\Ex[_s]{g(\bX_t - \bX_s)} - \Ex[_s]<Bigg>{\int_s^t \Lambda_r[g]\,\dd r}\Biggr|
+  \le C_\alpha \norm{g}_{2,\alpha}(t-s)^{1+\varepsilon}.
+\end{equation}
+We write $\cX$ for the class of processes admitting such a functional.
+\end{definition}
+
+Testing \eqref{eq:H} with the size gauge $g = \psi_2$ yields the uniform small-increment bound
+\begin{equation}\label{eq:small}
+  \Ex[_s]{1 \wedge |\bX_t - \bX_s|^2} \le C(t-s).
+\end{equation}
+Subdividing $[s,t]$, applying \eqref{eq:H} to $\tau_{\bX_{t_i} - \bX_s}g$ on each subinterval, and letting the mesh vanish gives the exact integral identity and $C^2$-bound:
+\begin{equation}\label{eq:H1}
+  \Ex[_s]{g(\bX_t - \bX_s)} = \Ex[_s]<Bigg>{\int_s^t \Lambda_r[\tau_{\bX_r - \bX_s} g]\,\dd r},
+  \qquad
+  \bigl|\Ex[_s]{g(\bX_t - \bX_s)}\bigr| \le C\norm{g}_2 (t-s).
+\end{equation}
+
+\begin{proposition}[Examples belonging to $\cX$]\label{prop:classX}
+The following processes belong to $\cX$:
+\begin{enumerate}
+  \item Every $\R^d$-valued L\'evy process (including $\alpha$-stable processes with no finite moments). Here $\Lambda_s = \Lambda$ is deterministic and time-independent, with L\'evy--Khintchine triplet $(\bb, \bC, \nu)$.
+  \item Every semimartingale whose characteristics are absolutely continuous in time with uniformly bounded densities $(\bb_s, \bC_s, \nu_s)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In both cases, for every bounded $f \in C^2_b(\R^d)$, $f(\bX_t) - \int_0^t \Lambda_r[f(\bX_r + \cdot) - f(\bX_r)]\,\dd r$ is a martingale (\cite[Thm.~31.5]{sato} for L\'evy processes; \cite[Thm.~II.2.42]{js} for semimartingales). Applying this conditionally on $\cF_s$ to $\bx \mapsto g(\bx - \bX_s)$ yields the identity in \eqref{eq:H1}. Setting $g = \psi_2$ gives \eqref{eq:small}. By Lemma~\ref{lem:Lambda}(ii) and Jensen's inequality, the left-hand side of \eqref{eq:H} is bounded by
+\[
+  C\norm{g}_{2,\alpha} \int_s^t \Ex[_s]{1 \wedge |\bX_r - \bX_s|^\alpha}\,\dd r
+  \le C'\norm{g}_{2,\alpha}(t-s)^{1+\alpha/2}. \qedhere
+\]
+\end{proof}
+
+Conversely, Theorem~\ref{th:ito} will show that every $\bX \in \cX$ satisfies the martingale characterization of \cite[Thm.~II.2.42]{js}, so $\cX$ coincides with semimartingales having bounded absolutely continuous characteristics. Describing them through \eqref{eq:H} yields direct sewing convergence rates without building the It\^o integral first. Unbounded coefficients are handled by localization in Section~\ref{sec:loc}.
+
+\begin{definition}[Admissible increment families]\label{def:adm}
+A family $g = (g_s)_{0 \le s \le T}$ of random functions $g_s : \R^d \to \R$ with $g_s(\bzero) = 0$ and $g_s$ $\cF_s$-measurable is called \emph{admissible} if there exist $\alpha \in (0,1]$, $C \ge 0$, and $\rho > 0$ such that:
+\begin{enumerate}
+  \item $\norm{g_s}_{2,\alpha} \le C$ for all $s \in [0,T]$;
+  \item $\Ex[_s]{\norm{g_t - g_s}_2^2} \le C(t-s)^{2\rho}$ almost surely for all $0 \le s \le t \le T$;
+  \item $s \mapsto g_s$ is c\`adl\`ag with respect to uniform convergence on compact sets.
+\end{enumerate}
+A vector- or matrix-valued family $\bg = (\bg_s)$ is admissible if every component is admissible.
+\end{definition}
+
+For instance, $g_s(\bx) = f(\bX_s)k(\bx)$ is admissible whenever $f$ is bounded H\"older and $k \in \cC_\alpha$, and $g_s(\bx) = f(\bX_s + \bx) - f(\bX_s)$ is admissible whenever $\norm{f}_{2,\alpha} < \infty$.
+
+\begin{theorem}[Existence of the nonlinear integral $\int g(\dX)$]\label{th:int}
+Let $\bX \in \cX$ and let $g = (g_s)_{0 \le s \le T}$ be an admissible family of functions. Then the germ $A_{s,t} = g_s(\bX_t - \bX_s)$ is sewable in $L^2(\Omega)$. Its integral is denoted by
+\[
+  \int_0^t g_s(\dX_s) \defeq \lim_{|\cS| \to 0} \sum_{i} g_{t_i}(\bX_{t_{i+1}} - \bX_{t_i}) \qquad \text{in } L^2(\Omega),
+\]
+with convergence error at most $K|\cS|^{\varepsilon/2}$. The local remainder $R_{s,t} \defeq \int_s^t g_r(\dX_r) - g_s(\bX_t - \bX_s)$ also satisfies, almost surely for each fixed $s \le t$,
+\begin{equation}\label{eq:estint}
+  \abs{\Ex[_s]{R_{s,t}}} \le K(t-s)^{1+\varepsilon}, \qquad
+  \Ex[_s]{\abs{R_{s,t}}^2} \le K^2(t-s)^{1+\varepsilon}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:small}, $\bX$ is continuous in probability, so $A$ is continuous in $L^2$. For $s \le u \le t$, let $\bx = \bX_u - \bX_s$ and $\by = \bX_t - \bX_u$; the additive defect splits cleanly as
+\begin{equation}\label{eq:defect-split}
+  \delta A_{s,u,t} = \bigl[(\tau_{\bx} g_s - g_s)(\by)\bigr] + \bigl[(g_s - g_u)(\by)\bigr].
+\end{equation}
+\emph{Conditional expectation.} Conditioning first on $\cF_u$ (which knows $\bx, g_s, g_u$) and applying \eqref{eq:H} together with Lemma~\ref{lem:Lambda}(i)--(ii) bounds the two brackets by $C(t-u)(1 \wedge |\bx|^\alpha) + C(t-u)^{1+\varepsilon}$ and $C(t-u)\norm{g_s - g_u}_2 + C(t-u)^{1+\varepsilon}$. Taking $\EE_s$ and using \eqref{eq:small} and Definition~\ref{def:adm}(ii) yields $|\Ex[_s]{\delta A_{s,u,t}}| \le C(t-s)^{1+\varepsilon'}$ with $\varepsilon' = \min(\alpha/2, \rho, \varepsilon)$.
+
+\emph{Second moment.} Since $|(\tau_{\bx}g_s - g_s)(\by)| \le C(1 \wedge |\bx|)(1 \wedge |\by|)$ and $|(g_s - g_u)(\by)| \le C\norm{g_s - g_u}_2(1 \wedge |\by|)$, applying \eqref{eq:small} conditionally on $\cF_u$ gives
+\[
+  \Ex[_s]{\abs{\delta A_{s,u,t}}^2} \le C(t-u)\,\Ex[_s]{1 \wedge |\bx|^2 + \norm{g_s - g_u}_2^2} \le C(t-s)^{1+\min(1, 2\rho)}.
+\]
+Proposition~\ref{prop:cond} and Theorem~\ref{th:sewing} complete the proof.
+\end{proof}
+
+\begin{theorem}[Drift and variance of the nonlinear integral]\label{th:iso}
+Let $\bX \in \cX$ have increment functional $\Lambda = (\Lambda_s)$, and let $g, k$ be admissible families. Then
+\begin{equation}\label{eq:Mg}
+  M^g_t \defeq \int_0^t g_s(\dX_s) - \int_0^t \Lambda_s[g_s]\,\dd s
+\end{equation}
+is a square-integrable martingale. In particular,
+\[
+  \Ex<Bigg>{\int_0^t g_s(\dX_s)} = \Ex<Bigg>{\int_0^t \Lambda_s[g_s]\,\dd s},
+\]
+and for all $0 \le s \le t \le T$,
+\begin{equation}\label{eq:iso}
+  \Ex[_s]{(M^g_t - M^g_s)(M^k_t - M^k_s)} = \Ex[_s]<Bigg>{\int_s^t \Lambda_r[g_r k_r]\,\dd r},
+\end{equation}
+where $\Lambda_r[g_r k_r] = \nabla g_r(\bzero)^\top \bC_r \nabla k_r(\bzero) + \int g_r(\by) k_r(\by)\,\nu_r(\dd\by)$.
+\end{theorem}
+
+\begin{proof}
+Set $B_t = \int_0^t \Lambda_r[g_r]\,\dd r$. By \eqref{eq:H},
+\[
+  \Ex[_s]{A_{s,t}} = \Ex[_s]<Bigg>{\int_s^t \Lambda_r[g_s]\,\dd r} + O((t-s)^{1+\varepsilon}),
+\]
+and replacing $g_s$ by $g_r$ costs $O((t-s)^{1+\rho})$ by Lemma~\ref{lem:Lambda}(i) and Definition~\ref{def:adm}(ii); Proposition~\ref{prop:comp} shows that $M^g$ is a martingale. By polarization, it suffices to prove \eqref{eq:iso} for $k = g$. Since $g_s^2 \in \cC_\alpha$, we have
+\[
+  \Ex[_s]{A_{s,t}^2} = \Ex[_s]<Bigg>{\int_s^t \Lambda_r[g_r^2]\,\dd r} + O((t-s)^{1+\varepsilon}),
+\]
+and repeating Proposition~\ref{prop:iso} under $\PP(\cdot \mid G)$ for arbitrary $G \in \cF_s$ gives \eqref{eq:iso}.
+\end{proof}
+
+The same functional determines both the drift $\Lambda[g]$ and the variance $\Lambda[g^2]$. Henceforth we take c\`adl\`ag modifications of $M^g$ and $\int g(\dX)$.
+
+\begin{example}[Explicit drift and variance on a Gaussian-jump L\'evy process]\label{ex:merton-int}
+Let $X$ be the Gaussian-jump compound Poisson diffusion of Example~\ref{ex:four-models}(ii) with $\mu = 0$, $\sigma = 0.2$, $\lambda = 1$, $m_J = -0.1$, $s_J = 0.15$, and let $g(y) = e^y - 1$ (localized away from $\infty$). Direct evaluation of $\Lambda[g]$ and $\Lambda[g^2]$ yields:
+\begin{align*}
+  \Lambda[e^y - 1] &= \frac{1}{2}\sigma^2 + \lambda\bigl(e^{m_J + s_J^2/2} - 1\bigr)
+  = 0.02 + (e^{-0.08875} - 1) = -0.06492, \\
+  \Lambda[(e^y - 1)^2] &= \sigma^2 + \lambda\bigl(e^{2m_J + 2s_J^2} - 2e^{m_J + s_J^2/2} + 1\bigr)
+  = 0.04 + 0.02793 = 0.06793.
+\end{align*}
+Thus on $[0,T]$, the nonlinear integral $I_T = \int_0^T (e^{\dd X_s} - 1)$ has exact expectation $\Ex{I_T} = -0.06492\,T$ and exact variance $\Var(I_T) = 0.06793\,T$ (standard deviation $0.2606\sqrt{T}$), computed directly from two evaluations of $\Lambda$.
+\end{example}
+
+\begin{workedexample}{Mean and Variance of a State-Dependent Nonlinear Integral}\label{wex:ch2-state-dep}
+Theorem~\ref{th:iso} gives the variance of the \emph{compensated martingale} $M^g_T = I_T - \int_0^T \Lambda_s[g_s]\,\dd s$. When $g_s$ depends on the state, the drift integral is itself random, so $\Var(I_T)$ differs from $\Var(M^g_T)$. Let us compute both explicitly on $X_t = \sigma W_t + a N_t$ ($W \perp N$, intensity $\lambda > 0$) with the state-dependent family $g_s(y) = W_s\,(e^y - 1)$ (locally admissible by Section~\ref{sec:loc}).
+
+\emph{Step 1: Evaluate $\Lambda[g_s]$ and $\Lambda[g_s^2]$.} Since $W_s$ is $\cF_s$-measurable, it pulls out of the spatial functional $\Lambda$:
+\[
+  \Lambda[g_s] = \alpha_1 W_s, \qquad
+  \Lambda[g_s^2] = \alpha_2 W_s^2,
+\]
+where $\alpha_1 \defeq \frac{1}{2}\sigma^2 + \lambda(e^a - 1)$ and $\alpha_2 \defeq \sigma^2 + \lambda(e^a - 1)^2$.
+
+\emph{Step 2: Expectation and martingale variance.} By Theorem~\ref{th:iso}, $I_T = \int_0^T W_s(e^{\dd X_s} - 1) = M^g_T + \alpha_1 \int_0^T W_s\,\dd s$. Taking expectations immediately gives
+\[
+  \Ex{I_T} = \alpha_1 \int_0^T \Ex{W_s}\,\dd s = 0,
+\]
+while the $L^2$-isometry \eqref{eq:iso} yields the martingale variance
+\[
+  \Var(M^g_T) = \Ex{(M^g_T)^2} = \int_0^T \Ex{\Lambda[g_s^2]}\,\dd s = \alpha_2 \int_0^T s\,\dd s = \frac{1}{2}\alpha_2 T^2.
+\]
+
+\emph{Step 3: Full variance of $I_T$.} The random drift $B_T = \alpha_1 \int_0^T W_s\,\dd s$ has variance $\Var(B_T) = \frac{1}{3}\alpha_1^2 T^3$ (as computed in Worked Example~\ref{wex:ch1-cubic}). To find the cross-covariance $\Cov(M^g_T, B_T)$, decompose $M^g_T = \sigma \int_0^T W_s\,\dd W_s + (e^a - 1)\int_0^T W_s\,\dd \tilde{N}_s$. The jump martingale is independent of $W$ and centered, so its covariance with $B_T$ is $0$. For the Brownian part, reflecting $W \mapsto -W$ leaves $\int_0^T W_s\,\dd W_s = \frac{1}{2}(W_T^2 - T)$ invariant while reversing the sign of $B_T = \alpha_1 \int_0^T W_s\,\dd s$; by symmetry of Brownian motion,
+\[
+  \Ex<Bigg>{\Biggl(\int_0^T W_s\,\dd W_s\Biggr) B_T} = 0.
+\]
+Therefore $M^g_T$ and $B_T$ are uncorrelated, and
+\[
+  \Var(I_T) = \Var(M^g_T) + \Var(B_T) = \frac{1}{2}\alpha_2 T^2 + \frac{1}{3}\alpha_1^2 T^3.
+\]
+\end{workedexample}
+
+\section{Canonical Decomposition and Jump Separation}
+
+Setting $\bX^{\bh}_t \defeq \int_0^t \bh(\dX_s)$ and $\int_0^t \bm{H}_s \cdot \dX^{\bh}_s \defeq \int_0^t (\bm{H}_s \cdot \bh)(\dX_s)$, the next theorem expresses any nonlinear integral in terms of three familiar classical components.
+
+\begin{theorem}[Canonical decomposition of $\int g(\dX)$]\label{th:decomp}
+Let $\bX \in \cX$ have triplet $(\bb_s, \bC_s, \nu_s)$ and let $g = (g_s)$ be an admissible family. Almost surely, for all $t \in [0,T]$,
+\begin{equation}\label{eq:decomp}
+\begin{aligned}
+  \int_0^t g_s(\dX_s) ={}& \int_0^t \nabla g_s(\bzero) \cdot \dX^{\bh}_s
+  + \frac{1}{2}\int_0^t \tr\bigl(\bC_s \nabla^2 g_s(\bzero)\bigr)\,\dd s \\
+  &+ \sum_{s \le t} \bigl(g_{s-}(\Delta \bX_s) - \nabla g_{s-}(\bzero) \cdot \bh(\Delta \bX_s)\bigr),
+\end{aligned}
+\end{equation}
+where the jump sum over $\{s \le t : \Delta \bX_s \ne \bzero\}$ converges absolutely.
+\end{theorem}
+
+\begin{proof}
+By linearity, reduce to $k_s = g_s - \nabla g_s(\bzero)\cdot\bh$, which satisfies $|k_s| \le C\psi_2$. Split $k = k\chi_a + k(1 - \chi_a)$ where $\chi_a = \chi_{\mathrm{cut}}(\cdot/a)$ vanishes for $|\bx| \le a$.
+
+\emph{Large increments ($k\chi_a$).} On $[0,t]$, a c\`adl\`ag path has only finitely many jumps exceeding $a/2$. Once the partition mesh is sufficiently small, every subinterval without such a jump has $|\Delta \bX| \le a$ and contributes $0$, whereas a subinterval containing a jump at $s$ contributes $(k_{t_i}\chi_a)(\bX_{t_{i+1}} - \bX_{t_i}) \to (k_{s-}\chi_a)(\Delta \bX_s)$. Hence $\int_0^t (k_s\chi_a)(\dX_s) = \sum_{s \le t} (k_{s-}\chi_a)(\Delta \bX_s)$ almost surely. Applying this to $\psi_2\chi_a$ with Theorem~\ref{th:iso} and monotone convergence gives
+\[
+  \Ex<Bigg>{\sum_{s \le t} \psi_2(\Delta\bX_s)} \le Ct < \infty,
+\]
+so $\sum_{s \le t} k_{s-}(\Delta\bX_s)$ converges absolutely as $a \downarrow 0$.
+
+\emph{Small increments ($k(1-\chi_a)$).} This family has zero gradient at $\bzero$ and Hessian $\nabla^2 k_s(\bzero) = \nabla^2 g_s(\bzero)$. By Theorem~\ref{th:iso} and Lemma~\ref{lem:Lambda}(iii), its martingale part has variance
+\[
+  \Ex<Bigg>{\int_0^t\!\!\int k_s^2 (1-\chi_a)^2\,\dd\nu_s\,\dd s}
+  \le C a^2\,\Ex<Bigg>{\int_0^t\!\!\int \psi_2\,\dd\nu_s\,\dd s} \longrightarrow 0 \qquad (a \downarrow 0),
+\]
+while its drift
+\[
+  \int_0^t \biggl(\frac{1}{2}\tr(\bC_s \nabla^2 k_s(\bzero)) + \int k_s(1-\chi_a)\,\dd\nu_s\biggr)\dd s
+\]
+converges to $\frac{1}{2}\int_0^t \tr(\bC_s \nabla^2 g_s(\bzero))\,\dd s$ by dominated convergence.
+\end{proof}
+
+\begin{example}[Threshold separation of continuous variance and jumps]\label{ex:threshold}
+Let $X \in \cX$ be scalar with continuous variance density $c_s$. For a threshold $a > 0$, choose $g_a(x) = x^2\bigl(1 - \chi_{\mathrm{cut}}(x/a)\bigr)$, which keeps squares of small increments ($|x| \le a$) and discards large ones ($|x| \ge 2a$). Theorem~\ref{th:decomp} immediately gives
+\[
+  \int_0^T g_a(\dd X_s) = \int_0^T c_s\,\dd s + \sum_{s \le T} g_a(\Delta X_s) \xrightarrow[a \downarrow 0]{} \int_0^T c_s\,\dd s.
+\]
+Thus summing squared high-frequency increments below a shrinking threshold cleanly separates the integrated diffusive variance $\int_0^T c_s\,\dd s$ from the jump variance $\sum (\Delta X_s)^2$, as illustrated by the dash-dotted curve in Figure~\ref{fig:squares}(b).
+\end{example}
+
+\begin{workedexample}{Canonical Decomposition of $\int_0^T (\dd X_s)^3$ and $\int_0^T \sin(\dd X_s)$}\label{wex:ch2-decomp}
+Let $X_t = \sigma W_t + a N_t$ ($W \perp N$, intensity $\lambda > 0$, jump size $a \ne 0$). Because $X$ has finite jump activity, Proposition~\ref{prop:loc} lets us replace $\bh$ by the identity in \eqref{eq:decomp}, so for any smooth $g$ with $g(0) = 0$:
+\[
+  \int_0^T g(\dd X_s) = g'(0) X_T + \frac{1}{2} g''(0)\sigma^2 T + \sum_{s \le T}\bigl(g(\Delta X_s) - g'(0)\Delta X_s\bigr).
+\]
+Let us test two concrete choices of $g$:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Cubic increments $g(y) = y^3$.} Here $g'(0) = 0$ and $g''(0) = 0$, so both the linear It\^o integral and the diffusive $\dd s$ term vanish identically. Every jump of $X$ equals $a$, whence
+  \[
+    \int_0^T (\dd X_s)^3 = \sum_{s \le T} (\Delta X_s)^3 = a^3 N_T.
+  \]
+  In particular, the Brownian component contributes nothing (matching Exercise~\ref{ex:ch1-1}), whereas jump skewness survives untouched.
+  \item \emph{Bounded oscillatory increments $g(y) = \sin(y)$.} Here $g'(0) = 1$ and $g''(0) = 0$, so
+  \begin{align*}
+    \int_0^T \sin(\dd X_s)
+    &= X_T + \sum_{s \le T}\bigl(\sin(\Delta X_s) - \Delta X_s\bigr) \\
+    &= (\sigma W_T + a N_T) + (\sin a - a) N_T = \sigma W_T + (\sin a) N_T.
+  \end{align*}
+\end{enumerate}
+As a sanity check against Theorem~\ref{th:iso}, $\Ex{\sigma W_T + (\sin a) N_T} = \lambda T \sin a = T\,\Lambda[\sin]$ and $\Var(\sigma W_T + (\sin a) N_T) = (\sigma^2 + \lambda\sin^2 a)T = T\,\Lambda[\sin^2]$ match exactly.
+\end{workedexample}
+
+\section{Localization and Measurable Integrands}\label{sec:loc}
+
+Because Riemann sums $\sum_i g_{t_i}(\bX_{t_{i+1}} - \bX_{t_i})$ are defined path by path, two pairs $(\bX, g)$ and $(\bX^n, g^n)$ that agree on an event $\Omega_n$ have identical sums on $\Omega_n$.
+
+\begin{definition}[Localization]\label{def:loc}
+An adapted c\`adl\`ag process $\bX$ and an adapted family $g = (g_s)$ are \emph{locally in $\cX$} and \emph{locally admissible} if there exist increasing events $\Omega_n$ with $\PP\bigl(\bigcup_n \Omega_n\bigr) = 1$, processes $\bX^n \in \cX$, and admissible families $g^n$ such that, on $\Omega_n$, $\bX = \bX^n$ on $[0,T]$ and $g_s(\bx) = g^n_s(\bx)$ whenever $|\bx| \le 2\sup_{r \le T} |\bX_r|$.
+\end{definition}
+
+\begin{proposition}[Localized integral]\label{prop:loc}
+Under Definition~\ref{def:loc}, the sums $\sum_i g_{t_i}(\bX_{t_{i+1}} - \bX_{t_i})$ converge in probability as $|\cS| \to 0$ to a process $\int_0^t g_s(\dX_s)$ coinciding with $\int_0^t g^n_s(\dd\bX^n_s)$ on $\Omega_n$. The decomposition \eqref{eq:decomp} continues to hold, and $\bh$ may be replaced by the identity (so $\bX^{\bh}$ becomes $\bX - \bX_0$).
+\end{proposition}
+
+\begin{proof}
+Every increment of $\bX$ on $[0,T]$ has norm at most $2\sup_{r \le T}|\bX_r|$, so the sums for $(g, \bX)$ and $(g^n, \bX^n)$ agree on $\Omega_n$, where the latter converge in $L^2$. Replacing $\bh$ by the identity simply adds and subtracts the finite sum $\sum_{s \le t} \nabla g_{s-}(\bzero) \cdot (\Delta\bX_s - \bh(\Delta\bX_s))$.
+\end{proof}
+
+For example, if $f \in C^3(\R^d)$ without any boundedness condition, $g_s(\bx) = f(\bX_s + \bx) - f(\bX_s)$ is locally admissible via $\Omega_n = \{\sup_{r \le T}|\bX_r| \le n\}$ and smooth compactly supported cutoffs equal to $1$ on the ball of radius $3n$.
+
+Finally, the $L^2$-isometry \eqref{eq:iso} depends on $g_s$ solely through $\nabla g_s(\bzero)$ and its values away from $\bzero$. This extends the compensated integral to general measurable predictable integrands, yielding the full $L^2$ stochastic integral against continuous martingales and compensated Poisson random measures.
+
+\begin{proposition}[Extension by isometry to measurable integrands]\label{prop:L2}
+Let $\bX \in \cX$ have triplet $(\bb_s, \bC_s, \nu_s)$, and let $\cG^2$ be the Hilbert space of predictable pairs $(\bvarphi, \gamma)$ with $\bvarphi_s \in \R^d$ and $\gamma_s : \R^d \setminus \{\bzero\} \to \R$ satisfying
+\[
+  \norm{(\bvarphi, \gamma)}_{\cG^2}^2 \defeq
+  \Ex<Bigg>{\int_0^T \Biggl(\bvarphi_s^\top \bC_s \bvarphi_s + \int_{\R^d \setminus \{\bzero\}} \gamma_s(\by)^2\,\nu_s(\dd\by)\Biggr)\dd s} < \infty.
+\]
+The map sending $(\nabla g(\bzero), g)$ to the compensated martingale $M^g_T = \int_0^T g_s(\dX_s) - \int_0^T \Lambda_s[g_s]\,\dd s$ extends uniquely to a linear isometry from $\cG^2$ into $L^2(\Omega)$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:iso}, it suffices to show density of admissible pairs $(\nabla g(\bzero), g)$ in $\cG^2$. By a monotone class argument, linear combinations of $\one_{(u,v]}(s) G (\bm{p}, \psi(\by))$ with bounded $\cF_u$-measurable $G$, $\bm{p} \in \R^d$, and $\psi \in C_c^\infty(\R^d \setminus \{\bzero\})$ are dense. Approximating $\one_{(u,v]}$ by piecewise-linear continuous functions and $(\bm{p}, \psi)$ by $\bm{p}\cdot \bh^a + \psi$ with $\bh^a(\bx) = \bx(1 - \chi_{\mathrm{cut}}(\bx/a))$ yields the density as $a \downarrow 0$.
+\end{proof}
+
+\begin{example}[Compensated jump counting]
+For any Borel set $B \subset \R^d$ with $\bzero \notin \overline{B}$, the pair $(\bzero, \one_B) \in \cG^2$ maps to the compensated counting martingale $\#\{s \le t : \Delta\bX_s \in B\} - \int_0^t \nu_s(B)\,\dd s$.
+\end{example}
+
+\paragraph{Bridge to Chapter~\ref{ch:calculus}.}
+We can now integrate any smooth function $g_s$ against a driving process $\bX \in \cX$ and read off its drift and variance directly from $\Lambda_s$. A structural question immediately arises: if $\bY_t = \bY_0 + \int_0^t \bg_s(\dX_s)$, does $\bY$ again belong to $\cX$, and how do we integrate a second function $\varphi_s$ against $\dd\bY_s$? Chapter~\ref{ch:calculus} shows that this single composition property implies It\^o's formula with jumps, integration by parts, and the exact conversions between It\^o, Stratonovich, backward, and Marcus integrals.
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol1-hints}; selected solution outlines appear in Appendix~\ref{app:vol1-solutions}.}
+
+\begin{exercise}[Computing $\Lambda$, moments, and L\'evy exponents for jump-diffusions]\label{ex:ch2-1}
+For each of the following scalar L\'evy processes $X_t = \mu t + \sigma W_t + J_t$ ($X_0 = 0$), write down the functional $\Lambda[g]$, the L\'evy exponent $\psi(\zeta) \defeq \Lambda[e^{\zeta y} - 1]$ (specifying its domain in $\zeta \in \R$), and the exact mean $\Ex{X_T}$ and variance $\Var(X_T)$:
+\begin{enumerate}
+  \item \emph{Symmetric Bernoulli jumps:} $J_t = \sum_{k=1}^{N_t} \xi_k$ with $N_t \sim \mathrm{Poisson}(\lambda t)$ and $\PP(\xi_k = +a) = \PP(\xi_k = -a) = \frac{1}{2}$ ($a > 0$).
+  \item \emph{One-sided exponential jumps:} $J_t = -\sum_{k=1}^{N_t} E_k$ where $N_t \sim \mathrm{Poisson}(\lambda t)$ and $E_k \sim \mathrm{Exp}(\eta)$ ($\eta > 0$).
+  \item In~(a), fix $v > 0$ and take the high-frequency small-jump limit $\lambda \to \infty$, $a \to 0$ with $\lambda a^2 = v^2$ constant. Show that $\Lambda[g] \to \mu g'(0) + \frac{1}{2}(\sigma^2 + v^2) g''(0)$ for every $g \in \cC_\infty$ and $\psi(\zeta) \to \mu\zeta + \frac{1}{2}(\sigma^2 + v^2)\zeta^2$, confirming convergence to a drifted Brownian motion.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Truncation-function invariance of $\Lambda$]\label{ex:ch2-2}
+Let $\Lambda$ be a L\'evy--Khintchine functional \eqref{eq:LK} with triplet $(\bb, \bC, \nu)$ relative to a truncation function $\bh$, and let $\tilde{\bh}$ be a second smooth compactly supported truncation function satisfying $\tilde{\bh}(\bx) = \bx$ near $\bzero$.
+\begin{enumerate}
+  \item Show that $\int |\tilde{\bh}(\by) - \bh(\by)|\,\nu(\dd\by) < \infty$ even when $\nu$ has infinite total mass (such as an $\alpha$-stable measure).
+  \item Prove that $\Lambda$ admits the same representation \eqref{eq:LK} relative to $\tilde{\bh}$, with unchanged $(\bC, \nu)$ and shifted drift
+  \[
+    \tilde{\bb} = \bb + \int_{\R^d \setminus \{\bzero\}} \bigl(\tilde{\bh}(\by) - \bh(\by)\bigr)\,\nu(\dd\by).
+  \]
+  \item Let $X_t = \frac{3}{2} N_t$ ($N$ Poisson of intensity $\lambda = 2$), and compare the triplet $(b, 0, \nu)$ when $h_1(y) = y\one_{|y| \le 1}$ versus $h_2(y) = y\one_{|y| \le 2}$ (ignoring smoothing at the boundary). Verify that both triplets produce the identical functional $\Lambda[g] = 2 g(3/2)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Uniqueness of the L\'evy triplet, positivity, and additivity of $\Lambda$]\label{ex:ch2-3}
+Let $\Lambda : \cC_\infty \to \R$ be a L\'evy--Khintchine functional \eqref{eq:LK} relative to a fixed truncation function $\bh$.
+\begin{enumerate}
+  \item Suppose two triplets $(\bb, \bC, \nu)$ and $(\tilde{\bb}, \tilde{\bC}, \tilde{\nu})$ represent the same functional $\Lambda$ on $\cC_\infty$. By testing $\Lambda$ on smooth functions $g \in \cC_\infty$ compactly supported in $\R^d \setminus \{\bzero\}$, prove that $\nu = \tilde{\nu}$.
+  \item Testing $\Lambda$ on $g(\by) = h_i(\by)$ and $g(\by) = h_i(\by) h_j(\by)$ ($1 \le i, j \le d$), prove that $\bb = \tilde{\bb}$ and $\bC = \tilde{\bC}$.
+  \item From positivity of $\Lambda$ (Theorem~\ref{th:LK}(i)) applied to $g_a(\by) = (\bu \cdot \bh(\by))^2\bigl(1 - \chi_{\mathrm{cut}}(\by / a)\bigr)$ as $a \downarrow 0$, prove directly that $\bu^\top \bC \bu \ge 0$ for every $\bu \in \R^d$. Show also that if $\bX^{(1)}$ and $\bX^{(2)}$ are independent L\'evy processes with functionals $\Lambda^{(1)}$ and $\Lambda^{(2)}$, then $\bX = \bX^{(1)} + \bX^{(2)}$ has functional $\Lambda = \Lambda^{(1)} + \Lambda^{(2)}$ and triplet $(\bb^{(1)} + \bb^{(2)}, \bC^{(1)} + \bC^{(2)}, \nu^{(1)} + \nu^{(2)})$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Compensated jump counting and martingale isometry on a $\pm 1$ compound Poisson process]\label{ex:ch2-4}
+Let $X_t = \sum_{k=1}^{N_t} \xi_k$ ($X_0 = 0$) where $N_t \sim \mathrm{Poisson}(\lambda t)$ ($\lambda > 0$) and $\xi_k \stackrel{\mathrm{i.i.d.}}{\sim} \frac{1}{2}\delta_{+1} + \frac{1}{2}\delta_{-1}$ are independent of $N$, so $\Lambda[g] = \frac{\lambda}{2}\bigl(g(1) + g(-1)\bigr)$.
+\begin{enumerate}
+  \item For any function $g : \R \to \R$ with $g(0) = 0$, express the nonlinear integral $I^g_T = \int_0^T g(\dd X_s)$ in terms of the upward and downward jump counts $N_T^+ \defeq \#\{s \le T : \Delta X_s = +1\}$ and $N_T^- \defeq \#\{s \le T : \Delta X_s = -1\}$, and identify its compensator $B^g_T = T\,\Lambda[g]$ and martingale part $M^g_T = I^g_T - B^g_T$.
+  \item Apply Theorem~\ref{th:iso} to prove the martingale isometry
+  \[
+    \Var\Biggl(\int_0^T g(\dd X_s)\Biggr) = T\,\Lambda[g^2] = \frac{\lambda T}{2}\bigl(g(1)^2 + g(-1)^2\bigr),
+  \]
+  and verify this formula directly using that $N_T^+$ and $N_T^-$ are independent $\mathrm{Poisson}(\lambda T / 2)$ random variables.
+  \item Specialize to $g_1(y) = y$ and $g_2(y) = y^2$: verify that $I^{g_1}_T = N_T^+ - N_T^- = X_T$ and $I^{g_2}_T = N_T^+ + N_T^- = N_T$, compute $\Cov(X_T, N_T) = T\,\Lambda[g_1 g_2]$, and explain why $X_T$ and $N_T$ are uncorrelated yet dependent.
+\end{enumerate}
+\end{exercise}
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+Theorem~\ref{th:LK} is a generator version of the L\'evy--Khintchine formula. Convergence of $\sum g(\bX_{t_{i+1}} - \bX_{t_i})$ for deterministic time-independent $C^2$ functions $g$ and general semimartingales goes back to \cite{emery78}. \cite{cerny22} adopt the right-hand side of \eqref{eq:decomp} as their starting definition and derive a streamlined semimartingale calculus from it. We follow the opposite path: constructing $\int g(\dX)$ directly via stochastic sewing makes It\^o's integral a linear special case and provides convergence rates automatically. Example~\ref{ex:threshold} is the threshold variance estimator of \cite{mancini09}.

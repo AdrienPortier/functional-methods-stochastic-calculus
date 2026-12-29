@@ -1,0 +1,378 @@
+% =========================================================================
+% Shared Editorial Style — Functional Methods in Stochastic Calculus
+% Authentic academic monograph typography (Springer Finance / Cambridge)
+% =========================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[round]{natbib}
+
+% Load amsmath/amsthm/mathtools BEFORE newtxmath (prevents \openbox clash)
+\usepackage{amsmath,amsthm,mathtools}
+
+% Classic monograph typography: mlmodern (reinforced Computer Modern) + script primitives
+\usepackage{amssymb}
+\usepackage{mlmodern}
+\usepackage{bm}
+\usepackage{mathrsfs}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{emptypage}
+
+\usepackage{booktabs,array,tabularx,multirow}
+% Royal scientific monograph geometry (175 mm x 250 mm, text width 133 mm)
+\usepackage[
+  paperwidth=175mm,
+  paperheight=250mm,
+  inner=20mm,
+  outer=22mm,
+  top=22mm,
+  bottom=24mm,
+  headheight=14pt,
+  headsep=15pt,
+  footskip=20pt
+]{geometry}
+\linespread{1.06}
+
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlist[enumerate,1]{label=(\roman*)}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,decorations.pathreplacing,fit,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=sc,labelsep=period}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy,plainpages=false]{hyperref}
+
+% Authentic flat academic print palette (Springer Finance / Cambridge / Princeton / SIAM)
+\definecolor{volIblue}{HTML}{1B3B6F}
+\definecolor{volIIgreen}{HTML}{1D5B4C}
+\definecolor{volIIIburg}{HTML}{7A2332}
+\definecolor{volIVslate}{HTML}{333F4F}
+\definecolor{paperwarm}{HTML}{FDFCFA}
+
+% Internal diagram accents (kept compatible with existing TikZ diagrams)
+\definecolor{covernavy}{HTML}{1B3B6F}
+\definecolor{covergold}{HTML}{B8934A}
+\definecolor{coverpaper}{HTML}{FDFCFA}
+\definecolor{linknavy}{HTML}{1B3B6F}
+\definecolor{diagblue}{HTML}{1B4F91}
+\definecolor{diagrust}{HTML}{B84A14}
+\definecolor{diagteal}{HTML}{1D5B4C}
+\definecolor{diagslate}{HTML}{55606E}
+\definecolor{diagtint}{HTML}{F4F6F9}
+
+% =========================================================================
+% Split-Panel Editorial Front & Back Covers (Shreve-Inspired: Upper Hierarchy
+% + Seamless Mathematical Cover Illustration; Detailed Back Cover)
+% Front Usage: \MakeEditorialCover{color}{Volume I}{Title}{Subtitle}{Sub-subtitle}{art_file}
+% =========================================================================
+\newcommand{\MakeEditorialCover}[6]{%
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % Crisp warm off-white upper paper background
+  \fill[paperwarm] (current page.south west) rectangle (current page.north east);
+
+  % Top solid publisher ink stripe (7 mm)
+  \fill[#1] (current page.north west) rectangle ([yshift=-7mm]current page.north east);
+
+  % Lower solid matte publisher ink plate (110 mm height = 44% of page, hosting the 3D illustration)
+  \fill[#1] (current page.south west) rectangle ([yshift=110mm]current page.south east);
+
+  % Seamless studio-shaded 3D mathematical cover illustration inside lower plate
+  \node[anchor=south, inner sep=0pt] at ([yshift=23mm]current page.south)
+    {\includegraphics[width=142mm]{#6}};
+
+  % 1. Series title, by far the largest element
+  \node[anchor=north west, inner sep=0pt, text=black, align=left, font=\fontsize{30}{39}\selectfont\bfseries]
+    at ([xshift=21mm, yshift=-27mm]current page.north west)
+    {Functional Methods\\in Stochastic Calculus};
+
+  \draw[#1, line width=1.4pt]
+    ([xshift=21mm, yshift=-60mm]current page.north west)
+    -- ([xshift=-21mm, yshift=-60mm]current page.north east);
+
+  % 2. Volume number
+  \node[anchor=north west, inner sep=0pt, text=#1]
+    at ([xshift=21mm, yshift=-72mm]current page.north west)
+    {\fontsize{19}{23}\selectfont\sffamily\bfseries #2};
+
+  % 3. Volume title
+  \node[anchor=north west, inner sep=0pt, text=black!80, text width=140mm, align=left, font=\fontsize{20}{27}\selectfont]
+    at ([xshift=21mm, yshift=-85mm]current page.north west)
+    {\hyphenpenalty=10000 #3};
+
+  % Author, alone at the foot of the cover
+  \node[anchor=south west, inner sep=0pt, text=white, font=\large\normalfont]
+    at ([xshift=21mm, yshift=13mm]current page.south west)
+    {\AuthorName};
+\end{tikzpicture}
+\end{titlepage}%
+}
+
+% Detailed Back Cover (Quatrième de couverture — last page of each volume)
+% Flowing vertical layout so sections never overlap regardless of blurb length.
+% Usage: \MakeBackCover{color}{Volume I}{Title}{Blurb paragraph}{Detailed 2x2 grid}
+\newcommand{\MakeBackCover}[5]{%
+\clearpage
+\ifodd\value{page}\mbox{}\thispagestyle{empty}\clearpage\fi
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[paperwarm] (current page.south west) rectangle (current page.north east);
+  \fill[#1] (current page.north west) rectangle ([yshift=-7mm]current page.north east);
+  \fill[#1] (current page.south west) rectangle ([yshift=12mm]current page.south east);
+
+  % Header row (flush-left series title, flush-right volume label)
+  \node[anchor=north west, inner sep=0pt, text=#1, font=\footnotesize\sffamily\bfseries]
+    at ([xshift=21mm, yshift=-17mm]current page.north west)
+    {FUNCTIONAL METHODS IN STOCHASTIC CALCULUS};
+  \node[anchor=north east, inner sep=0pt, text=black!60, font=\footnotesize\sffamily\bfseries]
+    at ([xshift=-21mm, yshift=-17mm]current page.north east)
+    {\MakeUppercase{#2 OF III}};
+  \draw[black!70, line width=0.5pt]
+    ([xshift=21mm, yshift=-23.5mm]current page.north west)
+    -- ([xshift=-21mm, yshift=-23.5mm]current page.north east);
+
+  % Flowing body block aligned exactly to the 133 mm header margins
+  \node[anchor=north west, inner sep=0pt, text width=133mm, align=left]
+    at ([xshift=21mm, yshift=-33mm]current page.north west) {%
+      {\fontsize{14.5}{18.5}\selectfont\bfseries\color{black!92}#3\par}%
+      \vspace{5mm}%
+      {\small\setlength{\baselineskip}{13.8pt}\color{black!82}\raggedright #4\par}%
+      \vspace{11mm}%
+      {\scriptsize\sffamily\bfseries\color{#1}TOPICS COVERED IN THIS VOLUME\par}%
+      \vspace{2mm}%
+      {\color{#1!45}\hrule height 0.5pt}%
+      \vspace{4.5mm}%
+      {\color{black!85}#5\par}%
+      \vspace{11mm}%
+      {\scriptsize\sffamily\bfseries\color{#1}THE THREE-VOLUME SERIES\par}%
+      \vspace{2mm}%
+      {\color{#1!45}\hrule height 0.5pt}%
+      \vspace{4.5mm}%
+      {\footnotesize\setlength{\baselineskip}{14.5pt}\color{black!80}%
+        \textbf{Volume I.} \textit{Foundations: Sewing, Increments, Regularity, and Memory}\par
+        \textbf{Volume II.} \textit{Operators, Duality, and Nonlinear Analysis}\par
+        \textbf{Volume III.} \textit{Noncommutative Calculus and Random Matrices}\par}%
+    };
+\end{tikzpicture}
+\mbox{}%
+}
+
+% Helper macro for clean 2x2 detailed topics on the Back Cover (exact 133 mm width)
+\newcommand{\BackTopicGrid}[8]{%
+\noindent\begin{tabular}{@{}p{62mm}@{\hspace{9mm}}p{62mm}@{}}
+  {\raggedright\footnotesize\sffamily\bfseries\color{black!90}#1\par\vspace{2.5pt}%
+   \footnotesize\normalfont\setlength{\baselineskip}{11.8pt}\color{black!75}#2\par}
+  &
+  {\raggedright\footnotesize\sffamily\bfseries\color{black!90}#3\par\vspace{2.5pt}%
+   \footnotesize\normalfont\setlength{\baselineskip}{11.8pt}\color{black!75}#4\par} \\[11pt]
+  {\raggedright\footnotesize\sffamily\bfseries\color{black!90}#5\par\vspace{2.5pt}%
+   \footnotesize\normalfont\setlength{\baselineskip}{11.8pt}\color{black!75}#6\par}
+  &
+  {\raggedright\footnotesize\sffamily\bfseries\color{black!90}#7\par\vspace{2.5pt}%
+   \footnotesize\normalfont\setlength{\baselineskip}{11.8pt}\color{black!75}#8\par}
+\end{tabular}}
+
+% Running headers (twoside)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\thepage}
+\fancyhead[RE]{\footnotesize\scshape\nouppercase{\leftmark}}
+\fancyhead[LO]{\footnotesize\itshape\nouppercase{\rightmark}}
+\fancyhead[RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Classical Part, Chapter, and Section Formatting
+\titleformat{\part}[display]
+  {\centering\normalfont}
+  {\large\scshape Part \thepart}
+  {0.9em}
+  {\LARGE\bfseries}
+  [\vspace{0.9em}\rule{0.35\textwidth}{0.5pt}]
+
+\titleformat{\chapter}[display]
+  {\normalfont}
+  {\normalsize\scshape\color{black!70} \chaptername\ \thechapter}
+  {0.45em}
+  {\LARGE\bfseries\raggedright}
+  [\vspace{0.55em}\rule{\textwidth}{0.55pt}]
+\titlespacing*{\chapter}{0pt}{-10pt}{16pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\raggedright}
+  {\thesection}
+  {0.7em}
+  {}
+\titlespacing*{\section}{0pt}{14pt}{5.5pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\raggedright}
+  {\thesubsection}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% Classic Monograph Mathematical Environments (Karatzas-Shreve / Revuz-Yor + light gray theorems)
+\allowdisplaybreaks[1]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{chapter}
+
+% Major theorems isolated by an ultra-light neutral gray wash (no border, no side bar)
+\tcolorboxenvironment{theorem}{
+  enhanced, breakable, lines before break=5, pad at break*=3pt,
+  sharp corners, frame hidden, colback=black!4.5,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt,
+  before upper={\widowpenalty=10000\clubpenalty=10000\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+}
+
+% Definitions, propositions, lemmas, and corollaries stay unboxed in pure classic amsthm style.
+
+% Classical vs. Functional Perspective (monochrome hairline rules, no side frames)
+\newenvironment{perspective}[1]{%
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    sharp corners, frame hidden, colback=white,
+    borderline north={0.45pt}{0pt}{black!55},
+    borderline south={0.45pt}{0pt}{black!55},
+    left=2pt, right=2pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt,
+    before upper={\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+  ]%
+  \noindent\textbf{\textsc{Classical vs.\ Functional Perspective: #1.}}\enspace\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+% State-of-the-Art & Practical Payoff (monochrome hairline rules, no side frames)
+\newenvironment{payoffbox}[1]{%
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    sharp corners, frame hidden, colback=white,
+    borderline north={0.45pt}{0pt}{black!55},
+    borderline south={0.45pt}{0pt}{black!55},
+    left=2pt, right=2pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt,
+    before upper={\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}}
+  ]%
+  \noindent\textbf{\textsc{State-of-the-Art \& Practical Payoff: #1.}}\enspace\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+% Pedagogical Primer (monochrome hairline rules, no side frames, breakable if >= 4 lines fit)
+\newenvironment{primer}[1]{%
+  \begin{tcolorbox}[
+    enhanced, breakable, lines before break=3, pad at break*=3pt,
+    sharp corners, frame hidden, colback=white,
+    skin first=enhancedfirst, skin middle=enhancedmiddle, skin last=enhancedlast,
+    borderline north={0.5pt}{0pt}{black!55},
+    borderline south={0.5pt}{0pt}{black!55},
+    left=2pt, right=2pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt,
+    before upper={\widowpenalty=10000\clubpenalty=10000\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}}
+  ]%
+  \noindent\textbf{\textsc{Primer: #1.}}\enspace\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+% Practitioner Desk Card (compact monochrome hairline rules, keep intact)
+\newenvironment{deskcard}[1]{%
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    sharp corners, frame hidden, colback=white,
+    borderline north={0.45pt}{0pt}{black!55},
+    borderline south={0.45pt}{0pt}{black!55},
+    left=2pt, right=2pt, top=4.5pt, bottom=4.5pt, before skip=6.5pt, after skip=6.5pt,
+    before upper={\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}}
+  ]%
+  \noindent\textbf{\textsc{Desk Card --- #1.}}\enspace\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+% Volume Prerequisites (compact monochrome hairline rules, keep intact)
+\newenvironment{prerequisites}[1]{%
+  \begin{tcolorbox}[
+    enhanced, unbreakable,
+    sharp corners, frame hidden, colback=white,
+    borderline north={0.45pt}{0pt}{black!55},
+    borderline south={0.45pt}{0pt}{black!55},
+    left=2pt, right=2pt, top=4.5pt, bottom=4.5pt, before skip=7pt, after skip=7pt
+  ]%
+  \noindent\textbf{\textsc{Prerequisites: #1.}}\enspace\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+% Step-by-step Worked Example (firm top/bottom black rules ONLY, no ghost side frames)
+\newcounter{workedexample}[chapter]
+\renewcommand{\theworkedexample}{\thechapter.\arabic{workedexample}}
+\newenvironment{workedexample}[1]{%
+  \refstepcounter{workedexample}%
+  \begin{tcolorbox}[
+    enhanced, breakable, lines before break=5, pad at break*=3pt,
+    sharp corners, frame hidden, colback=white,
+    borderline north={0.85pt}{0pt}{black!85},
+    borderline south={0.85pt}{0pt}{black!85},
+    left=2pt, right=2pt, top=6pt, bottom=6pt, before skip=8pt, after skip=8pt,
+    before upper={\widowpenalty=10000\clubpenalty=10000\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}}
+  ]%
+  \noindent\textbf{Worked Example~\theworkedexample\ (#1).}\enspace\ignorespaces
+}{%
+  \end{tcolorbox}%
+}
+
+% Clean Shreve-style Guided Exercise environment (numbered per chapter, unboxed for airy readability)
+\newcounter{exercise}[chapter]
+\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+\newenvironment{exercise}[1][]{%
+  \refstepcounter{exercise}%
+  \par\addvspace{7pt}%
+  \noindent\textbf{Exercise~\theexercise\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\enspace\ignorespaces
+  \setlist[enumerate,1]{label=(\alph*),leftmargin=1.8em,itemsep=2pt,topsep=3pt}%
+}{%
+  \par\addvspace{5pt}%
+}
+\newcommand{\exhint}[1]{\par\smallskip\noindent{\footnotesize\color{black!68}\emph{Hint / Check:}\enspace #1}}
+
+% Editorial float parameters
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{0.15em}
+\raggedbottom

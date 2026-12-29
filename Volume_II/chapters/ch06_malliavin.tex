@@ -1,0 +1,222 @@
+\chapter{Malliavin Calculus: Integration by Parts on Path Space}\label{ch:v2-malliavin}
+\chaptermark{Malliavin Calculus on Path Space}
+
+\paragraph{Obstruction and guiding idea.}
+Two central problems of stochastic analysis resist direct differentiation: computing parameter sensitivities $\nabla_{\bx}\Ex[_{\bx}]{f(\bX_T)}$ when $f$ is discontinuous (so $\nabla f$ collapses to a Dirac mass and central finite differences suffer an $O(h^{-1/2})$ variance blow-up as bump size $h \downarrow 0$), and proving that the law of a nonlinear Wiener functional $F$ admits a smooth density without solving a parabolic PDE. The guiding idea of \emph{Malliavin calculus} is an infinite-dimensional adjoint duality on Wiener space,
+\[
+  \Ex{\langle DF, \bu \rangle_H} = \Ex{F\,\delta(\bu)},
+\]
+which transfers differentiation off the singular test function $f$ and onto the driving Gaussian noise via the divergence operator $\delta$.
+
+\section{Warm-Up: One-Dimensional Gaussian Integration by Parts}\label{sec:v2-ch6-warmup}
+
+Let $Z \sim \mathcal{N}(0, 1)$ have density $\phi(z) = (2\pi)^{-1/2} e^{-z^2/2}$, which obeys $\phi'(z) = -z\phi(z)$. For every $\varphi \in C_p^1(\R)$ (polynomially bounded derivative), integrating by parts once on $\R$ gives
+\begin{equation}\label{eq:v2-gauss-ibp}
+  \Ex{\varphi'(Z)} = \int_{\R} \varphi'(z)\phi(z)\,\dd z
+  = -\int_{\R} \varphi(z)\phi'(z)\,\dd z
+  = \Ex{\varphi(Z)\,Z}.
+\end{equation}
+On Wiener space, a Brownian path $(\bW_s)_{s \in [0, T]}$ is assembled from infinitesimal independent Gaussian shocks $\dd\bW_t$. Perturbing $\bW \mapsto \bW + \varepsilon\int_0^\cdot \bh(s)\,\dd s$ along a deterministic Cameron--Martin direction $\bh \in H \defeq L^2([0, T]; \R^d)$ lifts \eqref{eq:v2-gauss-ibp} to path space via Girsanov's theorem.
+
+\section{Cameron--Martin Space, Derivative $D$, and Sobolev Closure}\label{sec:v2-ch6-D}
+
+Fix a $d$-dimensional standard Brownian motion $\bW = (W_t^1, \dots, W_t^d)_{t \in [0, T]}$ on canonical Wiener space $(\Omega, \cF, \PP)$, and let $H \defeq L^2([0, T]; \R^d)$ with inner product $\langle \bh_1, \bh_2 \rangle_H \defeq \int_0^T \bh_1(s)\cdot\bh_2(s)\,\dd s$. For each $\bh \in H$, the Wiener integral $W(\bh) \defeq \int_0^T \bh(s)\cdot\dd\bW_s$ is centered Gaussian with $\Ex{W(\bh_1)W(\bh_2)} = \langle \bh_1, \bh_2\rangle_H$.
+
+\begin{definition}[Malliavin derivative and Sobolev--Watanabe space $\mathbb{D}^{1,2}$]\label{def:v2-mall-D}
+Let $\mathcal{S}$ be the space of smooth cylindrical functionals $F = \varphi(W(\bh_1), \dots, W(\bh_m))$ with $\varphi \in C_p^\infty(\R^m)$ and $\bh_1, \dots, \bh_m \in H$. The \emph{Malliavin derivative} of $F \in \mathcal{S}$ is the $H$-valued random variable $DF = (D_t F)_{t \in [0, T]} \in L^2(\Omega; H)$ defined by
+\begin{equation}\label{eq:v2-mall-D}
+  D_t F \defeq \sum_{k=1}^m \partial_k \varphi\bigl(W(\bh_1), \dots, W(\bh_m)\bigr)\,\bh_k(t) \in \R^d.
+\end{equation}
+The space $\mathbb{D}^{1,2}$ is the closure of $\mathcal{S}$ under the Hilbert norm $\norm{F}_{1,2}^2 \defeq \Ex{F^2} + \Ex{\norm{DF}_H^2}$.
+\end{definition}
+
+Geometrically, $\langle DF, \bh\rangle_H = \left.\frac{\dd}{\dd\varepsilon}\right|_{\varepsilon=0} F\bigl(\bW + \varepsilon\int_0^\cdot \bh(s)\,\dd s\bigr)$ is the directional derivative along Cameron--Martin shifts. Closability of $D$ is proved in Theorem~\ref{th:v2-mall-ibp} below; it immediately validates the chain rule.
+
+\begin{lemma}[Chain rule]\label{lem:v2-mall-chain}
+If $\psi \in C^1(\R^k)$ has bounded partial derivatives and $\bm{F} = (F_1, \dots, F_k) \in (\mathbb{D}^{1,2})^k$, then $\psi(\bm{F}) \in \mathbb{D}^{1,2}$ and $D_t\psi(\bm{F}) = \sum_{j=1}^k \partial_j\psi(\bm{F})\,D_t F_j$.
+\end{lemma}
+
+\begin{proof}
+Mollify $\psi$ by $\psi_n \in C_c^\infty(\R^k)$ and approximate $F_j$ by $F_{j,n} \in \mathcal{S}$ in $\mathbb{D}^{1,2}$. The classical chain rule holds on $\mathcal{S}$; uniform boundedness of $\nabla\psi_n$, dominated convergence, and closability of $D$ pass to the limit.
+\end{proof}
+
+\begin{workedexample}{Computing $D_t F$ and $\norm{F}_{1,2}$ on Three Elementary Functionals}\label{wex:v2ch6-deriv}
+For a $1$-dimensional Brownian motion $W$ on $[0, T]$:
+\begin{enumerate}
+  \item $F_1 = W_T^3$: since $W_T = W(\one_{[0,T]})$, $D_t W_T = 1$ and $D_t(W_T^3) = 3W_T^2$ (non-adapted, $\cF_T$-measurable), with $\norm{F_1}_{1,2}^2 = \Ex{W_T^6} + 9T\,\Ex{W_T^4} = 15T^3 + 27T^3 = 42T^3$.
+  \item $F_2 = \int_0^T W_s\,\dd s = \int_0^T (T - s)\,\dd W_s$: directly from \eqref{eq:v2-mall-D}, $D_t F_2 = T - t$ and $\int_0^T (D_t F_2)^2\,\dd t = \frac{1}{3}T^3 = \Var(F_2)$.
+  \item $S_T = S_0\exp\!\left[(r - \frac{1}{2}\sigma^2)T + \sigma W_T\right]$: by Lemma~\ref{lem:v2-mall-chain}, $D_t S_T = \sigma S_T$ for $t \in [0, T]$.
+\end{enumerate}
+\end{workedexample}
+
+\section{Adjoint Divergence $\delta$, Clark--Ocone, and Density Regularity}\label{sec:v2-ch6-ibp}
+
+\begin{theorem}[Integration by parts and Skorokhod divergence \citep{nualart06}]\label{th:v2-mall-ibp}
+Let $\delta : \operatorname{Dom}(\delta) \subset L^2(\Omega; H) \to L^2(\Omega)$ be the $L^2$-adjoint of $D$, defined by $\bu \in \operatorname{Dom}(\delta)$ iff there exists $\delta(\bu) \in L^2(\Omega)$ such that
+\begin{equation}\label{eq:v2-mall-ibp}
+  \Ex{\langle DF, \bu \rangle_H} = \Ex<Bigg>{\int_0^T D_t F \cdot \bu_t\,\dd t} = \Ex{F\,\delta(\bu)} \qquad \forall F \in \mathbb{D}^{1,2}.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $D$ is closable from $L^2(\Omega)$ to $L^2(\Omega; H)$.
+  \item Every adapted $\bu \in L^2(\Omega \times [0, T]; \R^d)$ lies in $\operatorname{Dom}(\delta)$ and $\delta(\bu) = \int_0^T \bu_t\cdot\dd\bW_t$ coincides with the It\^o integral.
+  \item If $F \in \mathbb{D}^{1,2}$ and $\bu \in \operatorname{Dom}(\delta)$ satisfy $F\bu \in L^2(\Omega; H)$ and $F\delta(\bu) - \langle DF, \bu\rangle_H \in L^2(\Omega)$, then $F\bu \in \operatorname{Dom}(\delta)$ and
+  \begin{equation}\label{eq:v2-skorokhod-pullout}
+    \delta(F\bu) = F\,\delta(\bu) - \int_0^T D_t F \cdot \bu_t\,\dd t.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} For $F \in \mathcal{S}$ and deterministic $\bh \in H$, Girsanov's theorem (Volume~I, Chapter~4) gives $\Ex{F(\bW + \varepsilon\int_0^\cdot \bh)} = \Ex{F(\bW)\exp[\varepsilon W(\bh) - \frac{1}{2}\varepsilon^2\norm{\bh}_H^2]}$. Differentiating at $\varepsilon = 0$ yields $\Ex{\langle DF, \bh\rangle_H} = \Ex{F\,W(\bh)}$. Applying this to $FG$ ($F, G \in \mathcal{S}$) gives $\Ex{G\langle DF, \bh\rangle_H} = \Ex{FG\,W(\bh)} - \Ex{F\langle DG, \bh\rangle_H}$. If $F_n \to 0$ in $L^2$ and $DF_n \to \boldsymbol{\eta}$ in $L^2(\Omega; H)$, testing against dense combinations $\{G\bh\}$ forces $\boldsymbol{\eta} = \bzero$, proving~(i).
+
+\emph{Step 2.} For $G \in \mathcal{S}$, $F \in \mathbb{D}^{1,2}$, and $\bu \in \operatorname{Dom}(\delta)$, $D(GF) = G\,DF + F\,DG$ yields $\Ex{\langle DG, F\bu\rangle_H} = \Ex{\langle D(GF), \bu\rangle_H} - \Ex{G\langle DF, \bu\rangle_H} = \Ex{G(F\delta(\bu) - \langle DF, \bu\rangle_H)}$, proving~(iii). For an elementary adapted process $\bu_t = \sum_{j=0}^{n-1} \bm{F}_j\one_{(t_j, t_{j+1}]}(t)$ with $\bm{F}_j \in (\mathcal{S} \cap \cF_{t_j})^d$, causality forces $D_t\bm{F}_j = \bzero$ on $(t_j, t_{j+1}]$, so \eqref{eq:v2-skorokhod-pullout} gives $\delta(\bu) = \sum_j \bm{F}_j\cdot(\bW_{t_{j+1}} - \bW_{t_j}) = \int_0^T \bu_t\cdot\dd\bW_t$. Closedness of $\delta$ and density of elementary adapted processes prove~(ii).
+\end{proof}
+
+\begin{corollary}[Clark--Ocone martingale representation]\label{cor:v2-clark-ocone}
+Every $F \in \mathbb{D}^{1,2}$ admits the explicit representation
+\begin{equation}\label{eq:v2-clark-ocone}
+  F = \Ex{F} + \int_0^T \Ex[_t]{D_t F}\cdot\dd\bW_t.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Write $F = \Ex{F} + \int_0^T \bphi_t\cdot\dd\bW_t$ for adapted $\bphi \in L^2$. For every adapted $\bu \in L^2$, Theorem~\ref{th:v2-mall-ibp}(ii) and It\^o's isometry give $\Ex{\int_0^T \bphi_t\cdot\bu_t\,\dd t} = \Ex{F\,\delta(\bu)} = \Ex{\int_0^T D_t F\cdot\bu_t\,\dd t} = \Ex{\int_0^T \Ex[_t]{D_t F}\cdot\bu_t\,\dd t}$, forcing $\bphi_t = \Ex[_t]{D_t F}$ a.e.
+\end{proof}
+
+\begin{workedexample}{Clark--Ocone for $W_T^3$ and an Anticipating Skorokhod Integral}\label{wex:v2ch6-clark}
+For $F = W_T^3$, $D_t F = 3W_T^2$ and $\Ex[_t]{3W_T^2} = 3(W_t^2 + T - t)$, so Corollary~\ref{cor:v2-clark-ocone} yields $W_T^3 = 3\int_0^T (W_t^2 + T - t)\,\dd W_t$. Next, for the non-adapted integrand $u_t \equiv W_T = W_T\cdot\one_{[0,T]}$, the pull-out rule \eqref{eq:v2-skorokhod-pullout} gives
+\[
+  \delta(W_T\one_{[0,T]}) = W_T\,\delta(\one_{[0,T]}) - \int_0^T D_t(W_T)\,\dd t = W_T^2 - T,
+\]
+whose expectation is $\Ex{\delta(u)} = \Ex{1\cdot\delta(u)} = \Ex{\langle D(1), u\rangle_H} = 0$ identically.
+\end{workedexample}
+
+Before turning to diffusions, observe how \eqref{eq:v2-mall-ibp} immediately certifies the existence of a bounded continuous density for a general scalar functional $F \in \mathbb{D}^{1,2}$.
+
+\begin{proposition}[Density regularity via Malliavin integration by parts]\label{prop:v2-mall-density}
+Let $F \in \mathbb{D}^{1,2}$ and suppose there exists a covering vector $\bu \in \operatorname{Dom}(\delta)$ such that $\langle DF, \bu\rangle_H = 1$ a.s.\ (for instance $\bu = DF / \norm{DF}_H^2$ when $\norm{DF}_H^{-2}$ is sufficiently integrable). Then for every $\varphi \in C_b^1(\R)$,
+\begin{equation}\label{eq:v2-density-ibp}
+  \Ex{\varphi'(F)} = \Ex{\varphi(F)\,\delta(\bu)},
+\end{equation}
+and the law of $F$ admits a bounded continuous probability density given explicitly by $p_F(y) = \Ex{\one_{\{F > y\}}\,\delta(\bu)}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:v2-mall-chain}, $\langle D\varphi(F), \bu\rangle_H = \varphi'(F)\langle DF, \bu\rangle_H = \varphi'(F)$; taking expectations and invoking \eqref{eq:v2-mall-ibp} yields \eqref{eq:v2-density-ibp}. Applying \eqref{eq:v2-density-ibp} to $\Phi(x) = \int_{-\infty}^x \psi(y)\,\dd y$ for $\psi \in C_c^\infty(\R)$ and using Fubini's theorem gives
+\[
+  \Ex{\psi(F)} = \Ex{\Phi(F)\,\delta(\bu)} = \int_{\R} \psi(y)\,\Ex{\one_{\{F > y\}}\,\delta(\bu)}\,\dd y,
+\]
+identifying $p_F(y) = \Ex{\one_{\{F > y\}}\,\delta(\bu)}$, which is bounded by $\Ex{|\delta(\bu)|}$ and continuous in $y$ because $\PP(F = y) = 0$ (integrating $\one_{(y-\varepsilon, y+\varepsilon)}$ shows $\PP(|F - y| < \varepsilon) \le 2\varepsilon\,\Ex{|\delta(\bu)|} \to 0$).
+\end{proof}
+
+\section{Bismut--Elworthy--Li Formula and Discontinuous Sensitivities}\label{sec:v2-ch6-bel}
+
+Consider a uniformly elliptic $d$-dimensional diffusion
+\begin{equation}\label{eq:v2-mall-sde}
+  \dd\bX_t = \bb(\bX_t)\,\dd t + \bSigma(\bX_t)\,\dd\bW_t, \qquad \bX_0 = \bx \in \R^d,
+\end{equation}
+with $\bb, \bSigma \in C_b^1$ and invertible $\bSigma(\bx)$ with bounded inverse. Let $\mathbf{Y}_t \defeq \nabla_{\bx}\bX_t \in \R^{d\times d}$ be the tangent matrix solving $\dd\mathbf{Y}_t = \nabla\bb(\bX_t)\mathbf{Y}_t\,\dd t + \sum_{j=1}^d \nabla\bSigma_{\cdot j}(\bX_t)\mathbf{Y}_t\,\dd W_t^j$, $\mathbf{Y}_0 = \bI$.
+
+\begin{theorem}[Bismut--Elworthy--Li differentiation formula \citep{fournie99}]\label{th:v2-bel}
+Under \eqref{eq:v2-mall-sde}, let $f : \R^d \to \R$ be measurable with $f(\bX_T) \in L^2(\Omega)$, and let $a \in L^2([0, T]; \R)$ satisfy $\int_0^T a(t)\,\dd t = 1$. Then $\bx \mapsto \Ex[_{\bx}]{f(\bX_T)}$ is differentiable and
+\begin{equation}\label{eq:v2-bel}
+  \nabla_{\bx}\,\Ex[_{\bx}]{f(\bX_T)}
+  = \Ex[_{\bx}]<Bigg>{f(\bX_T)\,\int_0^T a(t)\,\bigl(\bSigma(\bX_t)^{-1}\mathbf{Y}_t\bigr)^\top \dd\bW_t}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First assume $f \in C_b^1(\R^d)$. Differentiating \eqref{eq:v2-mall-sde} in the Malliavin direction at time $t$ shows that $s \mapsto D_t\bX_s$ ($s \ge t$) solves the exact same linear SDE as $\mathbf{Y}_s$ started at $D_t\bX_t = \bSigma(\bX_t)$. Hence $D_t\bX_T = \mathbf{Y}_T \mathbf{Y}_t^{-1}\bSigma(\bX_t)$, or equivalently $\mathbf{Y}_T = (D_t\bX_T)\bSigma(\bX_t)^{-1}\mathbf{Y}_t$ for all $t \in [0, T]$. Multiplying by $a(t)$ and integrating over $[0, T]$ gives
+\[
+  \nabla_{\bx} f(\bX_T) = \mathbf{Y}_T^\top \nabla f(\bX_T)
+  = \int_0^T a(t)\,\bigl(\bSigma(\bX_t)^{-1}\mathbf{Y}_t\bigr)^\top (D_t f(\bX_T))\,\dd t.
+\]
+Taking expectations and invoking Theorem~\ref{th:v2-mall-ibp}(ii) (as $\bu_t = a(t)\bSigma(\bX_t)^{-1}\mathbf{Y}_t$ is adapted and square-integrable) proves \eqref{eq:v2-bel}. Continuity of the right-hand side in $f(\bX_T) \in L^2(\Omega)$ extends \eqref{eq:v2-bel} from $C_b^1$ to all $f$ with $f(\bX_T) \in L^2(\Omega)$.
+\end{proof}
+
+\paragraph{Role of the hypotheses.}
+Uniform invertibility of $\bSigma(\bx)$ guarantees that noise spans all $d$ spatial directions so $\bSigma^{-1}\mathbf{Y}_t$ is well-defined; when $\bSigma$ is degenerate (hypoelliptic diffusions), one must invoke higher Lie brackets (H\"ormander's condition). The freedom in choosing $a(t)$ with $\int_0^T a(t)\,\dd t = 1$ allows minimizing the variance of the Malliavin weight (Exercise~\ref{ex:v2ch6-4}).
+
+\section{Illustration: Discontinuous Sensitivities and Jump Conditioning}\label{sec:v2-ch6-illust}
+
+For geometric Brownian motion $\dd S_t = r S_t\,\dd t + \sigma S_t\,\dd W_t$ with $a(t) = 1/T$, we have $Y_t = S_t / S_0$ and $\sigma(S_t) = \sigma S_t$, so $\sigma(S_t)^{-1} Y_t = (S_0\sigma)^{-1}$ is deterministic and Theorem~\ref{th:v2-bel} collapses to
+\begin{equation}\label{eq:v2-bs-mall-delta}
+  \Delta \defeq e^{-rT}\frac{\partial}{\partial S_0}\Ex{f(S_T)}
+  = e^{-rT}\,\Ex<bigg>{f(S_T)\,\frac{W_T}{S_0 \sigma T}}.
+\end{equation}
+Differentiating \eqref{eq:v2-bs-mall-delta} a second time and applying \eqref{eq:v2-mall-ibp} to the anticipating integrand $u_t = W_T\one_{[0, T]}$ ($\delta(u) = W_T^2 - T$ from Worked Example~\ref{wex:v2ch6-clark}) yields the unbiased second-derivative weight valid for arbitrary $f(S_T) \in L^2$:
+\[
+  \Gamma \defeq \partial_{S_0}\Delta = e^{-rT}\,\Ex<bigg>{f(S_T)\,\frac{W_T^2 - \sigma T W_T - T}{S_0^2 \sigma^2 T^2}}.
+\]
+Moreover, if an independent compound Poisson jump process $J_t$ is added to $\ln S_t$, conditioning on the entire jump path $\cF^J$ leaves the Brownian driver untouched ($\sigma > 0$), so \eqref{eq:v2-bs-mall-delta} remains \emph{exact without modification} by the tower property. On a discontinuous digital indicator $f(S_T) = \one_{\{S_T > K\}}$ ($S_0 = K = 100$, $T = 1$, $r = 3\%$, $\sigma = 20\%$, $40\,000$ paths; Table~\ref{tab:v2-mall-bench} and Figure~\ref{fig:v2-mall-weights}), central finite differences explode in standard error as $O(h^{-1/2})$ ($48.7\times$ noisier at $h = 0.005$), whereas \eqref{eq:v2-bs-mall-delta} achieves $\mathrm{SE} = 1.41\times 10^{-4}$ with zero bump bias on both pure diffusions and jump-diffusions.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Discontinuous indicator sensitivity ($f(S_T) = \one_{\{S_T > K\}}$, $S_0 = K = 100$, $T = 1$, $40\,000$ paths): central finite differences vs.\ unbiased Malliavin weight \eqref{eq:v2-bs-mall-delta}.}
+\label{tab:v2-mall-bench}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Estimator & Exact $\Delta$ & Estimate $\widehat{\Delta}$ & Std.\ error (SE) & $|\widehat{\Delta} - \Delta|$ \\
+\midrule
+GBM: FD ($h = 2.0$) & $0.019333$ & $0.019257$ & $0.000328$ & $0.000076$ \\
+GBM: FD ($h = 0.1$) & $0.019333$ & $0.020622$ & $0.001578$ & $0.001289$ \\
+GBM: FD ($h = 0.005$) & $0.019333$ & $0.019409$ & $0.006861$ & $0.000076$ \\
+\textbf{GBM: Malliavin weight} & $\mathbf{0.019333}$ & $\mathbf{0.019348}$ & $\mathbf{0.000141}$ & $\mathbf{0.000015}$ \\
+\midrule
+\textbf{Jump-diffusion: Malliavin weight} & $\mathbf{0.017343}$ & $\mathbf{0.017318}$ & $\mathbf{0.000145}$ & $\mathbf{0.000025}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_malliavin_weights.pdf}
+\caption{(a)~Standard error of central finite differences explodes as $O(h^{-1/2})$ on $\one_{\{S_T > K\}}$, whereas the Malliavin weight holds $\mathrm{SE} = 1.41\times 10^{-4}$ ($48.7\times$ tighter than FD at $h = 0.005$). (b)~Monte Carlo path convergence on the discontinuous payoff.}
+\label{fig:v2-mall-weights}
+\end{figure}
+
+\section{Guided Exercises}
+
+\noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
+
+\begin{exercise}[Malliavin derivatives and Clark--Ocone for $W_T^4$ and $\int_0^T W_s\,\dd W_s$]\label{ex:v2ch6-1}
+Let $W$ be a $1$-dimensional standard Brownian motion on $[0, T]$.
+\begin{enumerate}
+  \item Compute $D_t(W_T^4)$ and $\Ex[_t]{D_t(W_T^4)}$ explicitly, and apply Corollary~\ref{cor:v2-clark-ocone} to prove $W_T^4 = 3T^2 + 4\int_0^T (W_t^3 + 3(T - t)W_t)\,\dd W_t$.
+  \item For $F = \frac{1}{2}(W_T^2 - T) = \int_0^T W_s\,\dd W_s$, compute $D_t F$, $\Ex[_t]{D_t F}$, and the Sobolev norm $\norm{F}_{1,2}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Skorokhod integral of the anticipating square $u_t = W_T^2$]\label{ex:v2ch6-2}
+Consider the anticipating process $u_t = W_T^2\one_{[0, T]}(t)$.
+\begin{enumerate}
+  \item Apply Theorem~\ref{th:v2-mall-ibp}(iii) to prove $\delta(W_T^2\one_{[0,T]}) = W_T^3 - 2TW_T$.
+  \item Verify directly from Gaussian moments that $\Ex{\delta(u)} = 0$ and $\Ex{\int_0^T (D_t W_T)u_t\,\dd t} = \Ex{W_T\delta(u)} = T^2$.
+  \item Compute $\Var(\delta(u))$ and contrast it with $\Ex{\int_0^T u_t^2\,\dd t} = 3T^3$, showing why the It\^o isometry fails for anticipating integrands.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Malliavin variance and density regularity: Wiener integral vs.\ $W_T^2$]\label{ex:v2ch6-3}
+Apply Proposition~\ref{prop:v2-mall-density} to two scalar Wiener functionals on $[0, T]$.
+\begin{enumerate}
+  \item For $F = \int_0^T h(s)\,\dd W_s$ with $h \in L^2([0, T])$, $\norm{h}_H > 0$, show that $u_t = h(t)/\norm{h}_H^2$ satisfies $\langle DF, u\rangle_H = 1$ with $\delta(u) = F/\norm{h}_H^2$, and verify that $p_F(y) = \Ex{\one_{\{F>y\}} F/\norm{h}_H^2}$ equals the $\mathcal{N}(0, \norm{h}_H^2)$ density.
+  \item For $F = W_T^2$, compute $\norm{DF}_H^2 = 4TW_T^2$, verify $\Ex{\norm{DF}_H^{-2}} = +\infty$, and explain why the formal covering weight $u_t = (2TW_T)^{-1}$ fails to lie in $L^2(\Omega\times[0,T])$, matching the blow-up of the $\chi^2$ density $p_{W_T^2}(y) = (2\pi Ty)^{-1/2} e^{-y/(2T)}$ at $y \downarrow 0$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Variance-minimizing Bismut--Elworthy--Li kernel for Ornstein--Uhlenbeck]\label{ex:v2ch6-4}
+Consider $\dd X_t = -\kappa X_t\,\dd t + \sigma\,\dd W_t$ ($\kappa, \sigma > 0$).
+\begin{enumerate}
+  \item Solve the tangent ODE $\dd Y_t = -\kappa Y_t\,\dd t$, $Y_0 = 1$, and write down the BEL weight $\pi_a \defeq \int_0^T a(t)\sigma^{-1} Y_t\,\dd W_t$ for any deterministic $a \in L^2([0, T])$ with $\int_0^T a(t)\,\dd t = 1$.
+  \item Using Cauchy--Schwarz on $1 = \int_0^T (a(t)e^{-\kappa t})(e^{\kappa t})\,\dd t$, find the unique variance-minimizing kernel $a^*(t) = \frac{2\kappa e^{2\kappa t}}{e^{2\kappa T} - 1}$ and $\Var(\pi_{a^*}) = \frac{2\kappa}{\sigma^2(e^{2\kappa T} - 1)}$.
+  \item Compare $\Var(\pi_{a^*})$ against the uniform weight $\Var(\pi_{1/T}) = \frac{1 - e^{-2\kappa T}}{2\kappa\sigma^2 T^2}$ as $\kappa T \to \infty$, explaining why the optimal kernel concentrates near $T$.
+\end{enumerate}
+\end{exercise}
+
+\paragraph{Bridge to Chapter~\ref{ch:v2-ldp}.}
+Malliavin calculus applied infinitesimal Cameron--Martin shifts $\varepsilon \to 0$ via Girsanov's theorem to differentiate expectations on path space. Chapter~\ref{ch:v2-ldp} applies macroscopic Cameron--Martin shifts of order $O(1/\sqrt{\varepsilon})$ to govern exponential rare-event probabilities and short-time heat-kernel asymptotics via Large Deviations.
+
+\section*{Notes}
+\addcontentsline{toc}{section}{Notes}
+The complete Wiener-space calculus is treated in \citet{nualart06}; Bismut--Elworthy--Li sensitivity weights and optimal kernels originate in \citet{fournie99}.

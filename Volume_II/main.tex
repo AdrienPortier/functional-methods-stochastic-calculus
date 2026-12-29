@@ -1,0 +1,70 @@
+\documentclass[10pt,twoside,openany]{book}
+\input{../common/book_style.tex}
+\input{../common/macros_notation.tex}
+
+\hypersetup{
+  pdfauthor={\AuthorName},
+  pdftitle={\SeriesTitle, Volume II: Operators, Duality, and Nonlinear Analysis},
+  bookmarksopen=true,
+  bookmarksnumbered=true
+}
+\externaldocument{../Volume_I/main}
+\externaldocument{../Volume_III/main}
+
+\begin{document}
+\frontmatter
+
+\MakeEditorialCover{volIblue}{Volume II}{%
+  Operators, Duality, and\\
+  Nonlinear Analysis}{%
+  Reductions, Resolvents, Spectra, Path-Space Adjoints, and Nonlinear Dynamics}{%
+  Duality, Transforms, Resolvents, Wiener--Hopf, Spectra, Malliavin, LDP, Control, BSDEs, and Mean Fields}{%
+  figures/cover_art_vol2.pdf}
+
+\clearpage\thispagestyle{empty}\vspace*{\fill}
+\begin{flushleft}\footnotesize\color{black!70}
+\textbf{\AuthorName}\\
+\texttt{\AuthorEmail}\\[1.1em]
+\textit{\SeriesTitle, Volume~II: Operators, Duality, and Nonlinear Analysis}\\
+Companion volumes: Volume~I (\textit{Foundations: Sewing, Increments, Regularity, and Memory}), Volume~III (\textit{Noncommutative Calculus and Random Matrices}).\\
+Preliminary edition, \SeriesDate.
+\end{flushleft}\clearpage
+
+\phantomsection\pdfbookmark[0]{Contents}{toc}\tableofcontents
+\include{chapters/preface}
+\include{chapters/ch00_overview}
+
+\mainmatter
+\part{Linear Operator Reductions}
+\include{chapters/ch01_duality_affine}
+\include{chapters/ch02_transforms_aliasing}
+\include{chapters/ch03_resolvents}
+\include{chapters/ch04_wiener_hopf}
+\include{chapters/ch05_sturm_liouville}
+
+\part{Path-Space Adjoint Calculus and Asymptotics}
+\include{chapters/ch06_malliavin}
+\include{chapters/ch07_ldp_geometry}
+
+\part{Breaking Linearity: Control, BSDEs, and Mean Fields}
+\include{chapters/ch08_control_hjb}
+\include{chapters/ch09_bsde}
+\include{chapters/ch10_mckean_mot}
+
+\appendix
+\renewcommand{\chaptername}{\appendixname}
+\input{../common/appB_notation_core.tex}
+\include{chapters/appB_hints}
+\include{chapters/appC_solutions}
+
+\backmatter
+\input{../common/bibliography_master.tex}
+
+\MakeBackCover{volIblue}{Volume II}{Operators, Duality, and Nonlinear Analysis}{%
+  This second volume of \emph{Functional Methods in Stochastic Calculus} develops a unified analytical theory of stochastic operators, duality, and nonlinearity. Starting from the sewing germ $A_{s,t}$, the increment functional $\Lambda_s$, and the weighted generator $\cL^M$ of Volume~I, it asks two structural questions: how infinite-dimensional linear evolution operators collapse to finite-dimensional ODEs, one-dimensional contour integrals, spectral series, or path-space adjoints; and what replaces linear Feynman--Kac expectation when optimization, value-dependent discounting, or law dependence breaks linearity. Concrete models from finance, insurance, and mathematical physics appear as concise illustrations where each theorem reveals its sharpest mechanism.}{%
+  \BackTopicGrid
+    {Duality \& Transforms}{Operator intertwining, affine regime-switching ODEs, polynomial closure, universal Mellin strip $R \in (0, 1)$, and the Exact Trapezoidal Aliasing Theorem.}
+    {Resolvents \& Spectra}{Weighted resolvents $\cR_q^M$, Erlangization and Richardson ladders, Fixed Talbot contour inversion, operator Wiener--Hopf factorization, and Sturm--Liouville Schr\"odinger spectra.}
+    {Malliavin \& Large Deviations}{Adjoint integration by parts $(D, \delta)$ on Wiener space, Clark--Ocone, Bismut--Elworthy--Li weights, Cram\'er--Esscher duality $I = \Lambda^*$, Varadhan tilts, and heat-kernel geodesics.}
+    {Control, BSDEs \& Mean Fields}{Jump-diffusion HJB verification, viscosity solutions, impulse QVIs, Pardoux--Peng BSDEs and $g$-expectations, McKean--Vlasov propagation of chaos, Gy\"ongy projection, and Martingale Optimal Transport.}}
+\end{document}

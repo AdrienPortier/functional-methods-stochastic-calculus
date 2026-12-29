@@ -1,0 +1,119 @@
+\chapter{Hints and Check Values}\label{app:vol1-hints}
+\begingroup\small
+
+This appendix collects concise hints and numerical check values for all thirty-two guided exercises of Volume~I, kept separate from the problem statements so readers can attempt each exercise before consulting an indication. Full solution outlines appear in Appendix~\ref{app:vol1-solutions}.
+
+\section*{Chapter~\ref{ch:sewing}: Two-Parameter Germs and Stochastic Sewing in \texorpdfstring{$L^2$}{L2}}
+
+\noindent\textbf{Exercise~\ref{ex:ch1-1}.}
+In~(b), $\Ex{(\delta A_{s,u,t})^2} = 27(u-s)(t-u)(t-s)$ and maximize $ab$ subject to $a+b = t-s$. Check for~(d): $\norm{S_n}_2 = \sqrt{15 T}\,h$ (at $T = 1$, $n = 100$: $\norm{S_{100}}_2 \approx 0.03873$).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch1-2}.}
+Use the identity $(a+b)(b-a) = b^2 - a^2$; this explains why $\sum_i \frac{1}{2}(W_{t_i} + W_{t_{i+1}})(W_{t_{i+1}} - W_{t_i})$ telescopes identically to $\frac{1}{2}W_t^2$ on every partition.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch1-3}.}
+For $K \sim \mathrm{Poisson}(\mu)$, recall $\Ex{K(K-1)} = \mu^2$ and $\Ex{K^2(K-1)^2} = \mu^4 + 4\mu^3 + 2\mu^2$. Thus $\Ex[_s]{A_{s,t} - (N_t - N_s)} = 0$ identically and $\norm{A_{s,t} - (N_t - N_s)}_2 = O(t-s)$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch1-4}.}
+In~(a) and~(b), use $\ln\frac{1}{r/2} = \ln\frac{1}{r} + \ln 2$. In~(c), $|\cS_n| = 1 - (1 - 1/n)^2 = (2n-1)/n^2 \le 2/n$, giving global $L^2$ error $O(n^{-1/4})$.
+
+\section*{Chapter~\ref{ch:integral}: The Increment Functional \texorpdfstring{$\Lambda$}{Lambda} and Nonlinear Integration}
+
+\noindent\textbf{Exercise~\ref{ex:ch2-1}.}
+In~(a), $\Lambda[e^{\zeta y}-1] = \mu\zeta + \frac{1}{2}\sigma^2\zeta^2 + \lambda(\cosh(\zeta a) - 1)$. In~(b), the domain is $\zeta > -\eta$ and $\Lambda[e^{\zeta y}-1] = \mu\zeta + \frac{1}{2}\sigma^2\zeta^2 - \frac{\lambda\zeta}{\eta + \zeta}$. In~(c), expand $g(a) + g(-a) = a^2 g''(0) + o(a^2)$ and $\cosh(\zeta a) - 1 = \frac{1}{2}\zeta^2 a^2 + O(a^4)$ as $a \to 0$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch2-2}.}
+In~(a), $\tilde{\bh} - \bh$ vanishes on a neighborhood of $\bzero$ and is bounded, so $|\tilde{\bh}(\by) - \bh(\by)| \le C(1 \wedge |\by|^2)$. In~(c), $b_1 = 0$ whereas $b_2 = 3$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch2-3}.}
+In~(a), for $g \in C^\infty_c(\R^d \setminus \{\bzero\})$, $g(\bzero) = 0$, $\nabla g(\bzero) = \bzero$, and $\nabla^2 g(\bzero) = \bzero$, so \eqref{eq:LK} collapses to $\int g\,\dd\nu$. In~(b), $\nabla h_i(\bzero) = \be_i$ and $\partial_{kl}(h_i h_j)(\bzero) = \delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}$. In~(c), independence gives $\Ex{e^{\mathrm{i}\bz\cdot(\bX^{(1)}_t + \bX^{(2)}_t)}} = \Ex{e^{\mathrm{i}\bz\cdot\bX^{(1)}_t}}\Ex{e^{\mathrm{i}\bz\cdot\bX^{(2)}_t}}$, so the L\'evy exponents add.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch2-4}.}
+In~(a), $I^g_T = g(1) N_T^+ + g(-1) N_T^-$ and $B^g_T = \frac{\lambda T}{2}(g(1) + g(-1))$. In~(b), thinning a Poisson process splits $N_T$ into independent $\mathrm{Poisson}(\lambda T/2)$ counts $N_T^+$ and $N_T^-$. In~(c), $g_1(y) g_2(y) = y^3$ is odd, so $\Lambda[g_1 g_2] = 0$, whereas $|X_T| \le N_T$ forces strong dependence (for example, $N_T = 0 \implies X_T = 0$).
+
+\section*{Chapter~\ref{ch:calculus}: Unified Calculus Rules}
+
+\noindent\textbf{Exercise~\ref{ex:ch3-1}.}
+In~(a), applying \eqref{eq:ito} to $e^{\mathrm{i}\xi X_t}$ gives a drift $-\frac{1}{2}\xi^2 e^{\mathrm{i}\xi X_t}\,\dd t$, which cancels identically against $\dd\bigl(e^{\frac{1}{2}\xi^2 t}\bigr)$. In~(c), a symmetric compensated Poisson process $\tilde{N}_t / \sqrt{\lambda}$ (or a symmetric $\pm 1$ compound Poisson process with $\lambda = 1$) satisfies $\Ex{X_t} = 0$ and $\Ex{X_t^2} = t$ while having jump paths.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch3-2}.}
+In~(a), $[X^1, X^2]_t = \rho\sigma_1\sigma_2 t + a_1 a_2 N_t$. In~(d), integrate $\frac{\dd}{\dd s}\Ex{X^1_s X^2_s X^3_s} = \Ex{\Lambda[g^\Pi_s]}$ using $\Ex{X^i_s} = \lambda a_i s$ and part~(b); at $\sigma_1 = \sigma_2 = 0$, $a_i = 1$, this reproduces $\Ex{N_t^3} = \lambda t + 3\lambda^2 t^2 + \lambda^3 t^3$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch3-3}.}
+In~(d), use Theorem~\ref{th:iso} with $\Lambda[g^{\mathrm{S}}_s - g^{\mathrm{M}}_s] = \frac{\lambda}{4}(2X_s + 1)$ and $\Ex{X_s} = \lambda s$. Check: $\Ex{I^{\mathrm{Strat}}_t - I^{\mathrm{Marcus}}_t} = \frac{1}{4}(\lambda t + \lambda^2 t^2)$ (equals $0.50$ at $\lambda = 1, t = 1$).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch3-4}.}
+In~(b), for $X^{(2)}$, $\Delta(\ln X^{(2)}_s) = \ln(1 + a)\,\Delta N_s$, while the continuous drift of $\ln X^{(2)}$ is $-\lambda a\,\dd t$. In~(c), expand $\ln(1 + a) - a = -\frac{1}{2}a^2 + O(a^3)$ as $a \to 0$.
+
+\section*{Chapter~\ref{ch:mult}: Multiplicative Sewing, Weightings, and Girsanov's Theorem}
+
+\noindent\textbf{Exercise~\ref{ex:ch4-1}.}
+In~(c), $(1 + \sigma y)^2 = 1 + 2\sigma y + \sigma^2 y^2$, so $\Lambda[2\sigma y + \sigma^2 y^2] = \sigma^2$. In~(d), apply Proposition~\ref{prop:regmult}(ii) to $g(y, \tau) = a(y - \lambda\tau)$, obtaining $\Lambda[(1+g)^2 - 1] = \lambda a^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch4-2}.}
+In~(b), $(\bI + \bB^\top)^{\otimes 2} - \bI^{\otimes 2} - \bB^\top\otimes\bI - \bI\otimes\bB^\top = \bB^\top \otimes \bB^\top$, and the drift compensation $-\lambda\bB^\top\tau$ cancels the linear jump terms $\lambda(\bB^\top \otimes \bI + \bI \otimes \bB^\top)$ identically.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch4-3}.}
+In~(a), differentiate $g(y) = e^{\theta y} f(x + y) - f(x)$ twice at $y = 0$: $g'(0) = f'(x) + \theta f(x)$ and $g''(0) = f''(x) + 2\theta f'(x) + \theta^2 f(x)$, giving $a_2 = \frac{1}{2}\sigma^2$ and $a_1 = \mu + \theta\sigma^2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch4-4}.}
+In~(a), for any partition $\cS = \cS_1 \cup \cS_2$ splitting at $u$, the finite product factors identically as $\prod_{\cS_1}(\bI + \bg) \cdot \prod_{\cS_2}(\bI + \bg)$. In~(b), $\PP(N_t = 0) = e^{-\lambda t}$ gives $\Ex{M_t} = 1$, while $M_t = 0$ on $\{t \ge \tau_1\}$. In~(c), $(1 + a)^{N_t}$ is negative whenever $N_t$ is odd, while Proposition~\ref{prop:regmult}(iii) still yields $\Ex{M_t} = 1$ and $\Ex{M_t^2} = e^{\lambda a^2 t}$.
+
+\section*{Chapter~\ref{ch:sdes}: Nonlinear SDEs and the Weighted Feynman--Kac Formula}
+
+\noindent\textbf{Exercise~\ref{ex:ch5-1}.}
+In~(c), use $\Ex{K c^K} = \mu c\,e^{\mu(c-1)}$ for $K \sim \mathrm{Poisson}(\mu)$. In~(d), writing $A = \lambda(a^2 + 2a)$, the $O(h)$ coefficients in $\Ex{(Y^h_T)^2}$ and $-2\Ex{Y_T Y^h_T}$ cancel in $a^2$ and $a^3$, leaving $+\frac{1}{2}\lambda^2 a^4 T h\,e^{AT}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch5-2}.}
+In~(a), both $t \mapsto (\cP_{t+s}^M f)(\bx)$ and $t \mapsto (\cP_t^M g)(\bx)$ solve $\partial_t v = \cL^M v$ with $v(0, \bx) = g(\bx)$. In~(b), use $\dot{v}(t) = \sigma^2 - 2\kappa v(t)$ and let $z = y - y_0 e^{-\kappa t}$. In~(c), write $Y_{t+s} = e^{-\kappa s} Y_t + \sigma\int_t^{t+s} e^{-\kappa(t+s-r)}\,\dd W_r$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch5-3}.}
+In~(a), expand $(z^{-1} + g(z^{-1}; \tau, w))^{-1} - z = -z^2 g + z^3 g^2 + O(g^3)$ and substitute $w^2 \doteq \tau$. In~(b), check that the $\dd W_t$ terms in $\dd(E_t Z_t)$ cancel identically.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch5-4}.}
+In~(c), integrate over the polar angle $\theta \in [0,\pi]$ first: $\int_0^\pi e^{r_0 r \cos\theta / T}\sin\theta\,\dd\theta = \frac{T}{r_0 r}(e^{r_0 r/T} - e^{-r_0 r/T})$, reducing the radial integral to two shifted Gaussians. In~(d), expand $\mathrm{erf}(u) = \frac{2}{\sqrt{\pi}}u + O(u^3)$ as $u \downarrow 0$ and $\mathrm{erf}(u) \to 1$ as $u \to +\infty$.
+
+\section*{Chapter~\ref{ch:singular}: Singular Integrands, Local Times, and Regularization by Noise}
+
+\noindent\textbf{Exercise~\ref{ex:ch6-1}.}
+In~(b), $\Ex{|W_s|^{-\beta}} = s^{-\beta/2}\Ex{|Z|^{-\beta}}$ where $\Ex{|Z|^{-\beta}} = \frac{2^{-\beta/2}}{\sqrt{\pi}}\Gamma\bigl(\frac{1-\beta}{2}\bigr)$. In~(c), at $\beta = 1/2$, the factor is $\frac{4}{3}\cdot\frac{2^{-1/4}}{\sqrt{\pi}}\Gamma\bigl(\frac{1}{4}\bigr) T^{3/4}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch6-2}.}
+In~(a), $p_r(0) = (\pi r)^{-1}$ ($\gamma = 1$), whose integral $\int_0^t r^{-1}\,\dd r = \infty$. In~(b), $\gamma = 2/3$, $q = 2/3$, rate $|\cS|^{1/6}$. In~(c), halving $n^{-1/6}$ requires $2^6 = 64\times$ more steps, versus $2^4 = 16\times$ for Brownian motion ($n^{-1/4}$).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch6-3}.}
+In~(a), for uniqueness, if $(z_1, k_1)$ and $(z_2, k_2)$ both satisfy~(i)--(iii), compute $(k_1(t) - k_2(t))^2 = 2\int_0^t (z_1(s) - z_2(s))\,\dd(k_1 - k_2)(s) \le 0$. In~(b), $\langle \widetilde{W}, \widetilde{W} \rangle_t = \int_0^t \mathrm{sgn}(W_s)^2\,\dd s = t$ (since $\{s : W_s = 0\}$ has Lebesgue measure zero). In~(c), $\Ex{|W_t|} = \sqrt{t}\,\Ex{|Z|} = \sqrt{2t/\pi}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch6-4}.}
+In~(a), $C_\theta = \frac{2^{\theta/2}}{\sqrt{\pi}}\Gamma\bigl(1 + \frac{\theta}{2}\bigr)$ (compare Worked Example~\ref{wex:ch6-heat-smooth}). In~(c), integrability of $r^{(\theta - 2)/\alpha}$ near $r = 0$ requires $\frac{\theta - 2}{\alpha} > -1 \iff \theta > 2 - \alpha$, which automatically forces $q > 1/2$ since $2 - \alpha > 1 - \alpha/2$ for $\alpha < 2$.
+
+\vspace{-6pt}
+\section*{Chapter~\ref{ch:volterra}: Volterra Stochastic Sewing and Fractional Processes}
+
+\noindent\textbf{Exercise~\ref{ex:ch7-1}.}
+In~(a), $D^\alpha(t^\gamma) = \frac{\Gamma(\gamma + 1)}{\Gamma(\gamma - \alpha + 1)} t^{\gamma - \alpha}$. In~(b), $D^\alpha(1) = \frac{t^{-\alpha}}{\Gamma(1 - \alpha)}$. In~(c), $I^\alpha\bigl(\frac{t^{\alpha k}}{\Gamma(1+\alpha k)}\bigr) = \frac{t^{\alpha(k+1)}}{\Gamma(1 + \alpha(k+1))}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch7-2}.}
+In~(a), set $s = 1, t = 2$ in the display of Proposition~\ref{prop:rl-fbm-law}'s proof; the integrand $((1+w)^{H-1/2} - w^{H-1/2})^2$ is strictly positive on $(0, 1)$ whenever $H \ne 1/2$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch7-3}.}
+Recall from Chapter~\ref{ch:integral} that every continuous semimartingale has finite quadratic variation, and any continuous semimartingale with zero quadratic variation must have finite total variation (whereas for $H > 1/2$, $\Ex<Big>{\sum |W_{t_{i+1}}^H - W_{t_i}^H|} \asymp n^{1 - H} \to \infty$).
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch7-4}.}
+In~(b), set $z = \frac{1}{2} - H$ so $\sin\bigl(\pi\bigl(\frac{1}{2} - H\bigr)\bigr) = \cos(\pi H)$. In~(c), recall from Worked Example~\ref{wex:ch5-ou-exact} that $Y_t^x = \int_0^t e^{-x(t-s)}\,\dd W_s$.
+
+\vspace{-6pt}
+\section*{Chapter~\ref{ch:signatures}: Path Signatures in the Tensor Algebra}
+
+\noindent\textbf{Exercise~\ref{ex:ch8-1}.}
+In~(a), $\be_0 \shuf \be_{11} = \be_{011} + \be_{101} + \be_{110}$ ($3$ terms), $\be_{01} \shuf \be_{10} = 2\be_{0110} + \be_{0101} + \be_{1010} + 2\be_{1001}$ ($6$ terms), and $\be_{10} \shuf \be_{10} = 2\be_{1010} + 4\be_{1100}$. In~(b), substitute $s_k = \tau(u_k)$ on $0 < u_1 < \dots < u_k < \tilde{T}$ using $\dd\widetilde{X}_u^i = \dot{X}^i_{\tau(u)}\dot{\tau}(u)\,\dd u$. In~(c), apply $\sigX_{0,T}^i = \sigX_{0,u}^i + \sigX_{u,T}^i$.\looseness=-1
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch8-2}.}
+In~(b), multiply the first two segments ($\be_\emptyset + \be_1 + \be_2 + \frac{1}{2}\be_{11} + \be_{12} + \frac{1}{2}\be_{22}$) and the last two segments ($\be_\emptyset - \be_1 - \be_2 + \frac{1}{2}\be_{11} + \be_{12} + \frac{1}{2}\be_{22}$) separately, then multiply both results. In~(d), retracing yields $\exp_\otimes[\be_1]\otimes\exp_\otimes[-\be_1] = \be_\emptyset$.\looseness=-1
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch8-3}.}
+In~(a), $\mathbf{A}^{\otimes 3}$ contains $\frac{1}{2}\be_{1100}$ once (from $\frac{1}{2}\be_{11} \otimes \be_0 \otimes \be_0$), giving $\Ex{\sigW_{0,T}^{1100}} = \frac{1}{3!}\cdot\frac{1}{2}T^3 = \frac{1}{12}T^3$, whereas $101$ and $1010$ can never be formed by concatenating $\be_0$ and $\be_{11}$.
+
+\smallskip\noindent\textbf{Exercise~\ref{ex:ch8-4}.}
+Check for~(c): $\Ex{\sigX_{0,T}^{1}} = \lambda a T$, $\Ex{\sigX_{0,T}^{11}} = \frac{1}{2}\lambda a^2 T + \frac{1}{2}\lambda^2 a^2 T^2$, and $\Ex{\sigX_{0,T}^{01}} = \Ex{\sigX_{0,T}^{10}} = \frac{1}{2}\lambda a T^2$.
+\par\endgroup

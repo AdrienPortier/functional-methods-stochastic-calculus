@@ -1,0 +1,59 @@
+\chapter{Notation Charter, Classical Dictionary, and Abbreviations}\label{app:notation}
+\chaptermark{Notation Charter and Classical Dictionary}
+
+\vspace{-10pt}
+{\footnotesize
+All three volumes of \emph{Functional Methods in Stochastic Calculus} adhere to standard stochastic-analysis notation under the French physics convention, so that a reader trained in classical It\^o, L\'evy, Markov, or free-probability treatises can switch into this framework without friction:
+\begin{enumerate}[itemsep=0pt, parsep=0pt, topsep=1.5pt]
+  \item \textbf{Scalars, vectors, and matrices:} scalars (random or deterministic) are italic or Greek ($x, r, \sigma, X_t, W_t$); vectors are bold italic ($\bx, \by, \bX_t, \bW_t, \bb(\tau), \bv(\tau)$); matrices are upright bold ($\bA, \bC, \bI, \bL, \bQ, \bG_t, \bSigma$).
+  \item \textbf{Time dependence:} subscripts ($X_t, \bX_t, Z_t, \cF_t$) denote stochastic processes and filtrations; parentheses ($b(\tau), \bb(\tau), \bv(\tau)$) denote deterministic functions of time.
+  \item \textbf{Operators, definitions, and exponentials:} probability operators are upright ($\EE, \PP, \QQ, \Var, \Cov$); operators are calligraphic ($\cL, \cP_t, \cR_q, \cH, \cE_q^\pm$) or script ($\VSprim_0, \VSprim_1$ for Voiculescu--Stieltjes primitives, distinct from $\cF_t$). We write plain $\cL$ for an unweighted Markov generator ($M \equiv 1$) and $\cL^M$ only when a non-trivial stochastic weighting $M$ is present. Definitions use $\defeq$ (reserving $\doteq$ for first-order equivalence of sewing germs), indicators use $\one_A$ or $\one_{\{\cdot\}}$ (reserving $\mathbf{1}$ for $(1, \dots, 1)^\top$), and multi-term exponentials use square brackets $\exp\left[\,\cdot\,\right]$.
+  \item \textbf{Standard variables:} $W_t / \bW_t$ for standard Brownian motion; $A_{s,t}$ and $\delta A_{s,u,t} \defeq A_{s,t} - A_{s,u} - A_{u,t}$ for two-parameter sewing germs; $q > 0$ for the resolvent Laplace parameter and $e_q \sim \mathrm{Exp}(q)$ for an independent exponential clock; $\zeta \in \C$ for spatial Fourier--Mellin transforms; $q_{ij}$ for finite-state Markov transition rates.
+\end{enumerate}
+}
+
+\enlargethispage{2.5\baselineskip}
+\vspace{-10pt}
+\section*{Dictionary to Classical Stochastic Calculus}
+\vspace{-7pt}
+\begin{center}\scriptsize
+\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}p{35mm}>{\raggedright\arraybackslash}p{58mm}@{}}
+\toprule
+Framework primitive & Classical counterpart & Exact coincidence \\
+\midrule
+Sewing germ $A_{s,t}$ & Riemann / It\^o / Strat.\ sum & $A_{s,t} = H_s(X_t - X_s)$ yields $\int H\,\dd X$ \\
+Increment functional $\Lambda_s[g]$ & Characteristics $(\bb_s, \bC_s, \nu_s)$ & $\Lambda[e^{\mathrm{i}\bxi\cdot(\cdot)}-1] = \psi(\bxi)$ (L\'evy exponent) \\
+Nonlinear integral $\int_0^T g_s(\dX_s)$ & It\^o, $[X,X]_T$, Poisson int. & Linear $g$: $\int \bm{H}_s\cdot\dX_s$; $\by\by^\top$: $[\bX,\bX]_T$ \\
+Weighted generator $\cL^M$ & Feynman--Kac + Girsanov & $\cL^M f = \cL f - kf$ ($m\equiv 1$); $\cL^1 = \cL$ \\
+Resolvent $\cR_q$ & Laplace semigroup / clock $e_q$ & $q\cR_q f(x) = \Ex[_x]{f(X_{e_q})} = q\!\int_0^\infty e^{-qt}\cP_t f\,\dd t$ \\
+Malliavin $(D, \delta)$ & Adjoint IBP on Wiener space & $\Ex{\langle DF, u\rangle_H} = \Ex{F\,\delta(u)}$ \\
+Multilinear $\Lambda^n$ & Free It\^o / Biane--Speicher & $N=1$: classical $\Lambda$; $N=\infty$: free cumulants $\kappa_n$ \\
+Cauchy transform $G_\mu(z)$ & Noncommutative resolvent & $G_\mu(z) = \tau[(z - X)^{-1}]$, dual to $\cR_q$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{-10pt}
+\section*{Fixed Symbols and Abbreviations}
+\vspace{-7pt}
+\begin{center}\scriptsize
+\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}ll@{\hspace{6pt}}ll@{}}
+\toprule
+Symbol / Abbr. & Meaning & Symbol / Abbr. & Meaning \\
+\midrule
+$\EE, \PP, \QQ$ & Expectation, measures & $W_t, \bW_t$ & Standard Brownian motion \\
+$A_{s,t}, \delta A_{s,u,t}$ & Sewing germ \& defect & $\Lambda, \Lambda_s$ & Infinitesimal increment functional \\
+$\cL, \cL^M, \bL$ & Generator, weighted, matrix & $\cP_t, \cR_q, \Talbot$ & Semigroup, resolvent, Talbot contour \\
+$\cH, V(y)$ & Schr\"odinger op.\ \& potential & $H, \alpha$ & Hurst exponent \& stability index \\
+$\sigX_{s,t}, \shuf$ & Path signature \& shuffle & $D_t, \delta$ & Malliavin derivative \& divergence \\
+$\bG_t, G_\mu(z)$ & GUE matrix \& Cauchy tr. & $\VSprim_0, \VSprim_1$ & Voiculescu--Stieltjes dual primitives \\
+ODE / PDE / PIDE & (Partial) integro-diff.\ eq. & SDE / BSDE & (Backward) stochastic diff.\ eq. \\
+LDP / HJB / QVI & Large dev.\ / HJB / QVI & MOT / CTMC & Martingale OT / Markov chain \\
+GUE / MP / BBP & GUE / Mar\v{c}enko--Pastur / BBP & RIE & Rotation-invariant spectral estimator \\
+\bottomrule
+\end{tabular}
+\end{center}
