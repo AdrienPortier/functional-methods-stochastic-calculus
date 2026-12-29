@@ -15,20 +15,33 @@ Three interconnected volumes of working notes built around three analytical prim
 
 ## What You Can Build with This Framework
 
-Beyond unifying notation across Itô calculus, Lévy jumps, Markov resolvents, and random matrices, working through these notes equips you to derive and implement concrete numerical and analytical techniques on everyday stochastic problems — for instance:
+The navy curve in each panel implements the method developed or derived in the named volume. **Reference** identifies a published algorithm used for comparison, and **Baseline** identifies a direct classical calculation or simulation. The table gives the exact implementation and the relevant prior work for each comparison.
 
-- **Moments of path time-averages** (*Vol. I, Ch. 4–5*). A $5\times 5$ matrix exponential gives the fourth moment of $A_T = \frac{1}{T}\int_0^T S_t\,\mathrm{d}t$. The benchmark measures relative error against a 65-digit reference as the GBM drift decreases to $10^{-14}$, including the loss of precision in the `float64` divided difference.
-- **Regime-switching term structures with transition jumps** (*Vol. II, Ch. 1*). A coupled affine ODE and a 200-step Monte Carlo scheme compute the same yields at maturities 1, 2, 5 and 10 years. Errors are measured against a high-accuracy adaptive ODE solve. At the smallest errors, the comparison includes the numerical uncertainty of that reference.
-- **Transform pricing of European calls** (*Vol. II, Ch. 2*). The corrected Mellin trapezoid on $R=1/2$, Fang–Oosterlee COS and the Carr–Madan FFT all price the same 100 strikes in Kou's jump-diffusion model. The reference uses adaptive integration on a separate contour. Carr–Madan uses admissible damping $\alpha=0.60$ and the sweep includes $N=16\,384$.
-- **Laplace inversion for first-passage probabilities** (*Vol. II, Ch. 3*). Fixed Talbot and Gaver–Stehfest are compared with the analytic Brownian hitting probability at every even order from 4 through 44 and 32, respectively. The curves show both minima and subsequent `float64` deterioration. The script also reports an equal-budget timing comparison with precomputed nodes and weights.
-- **Monte Carlo sensitivity of a threshold probability** (*Vol. II, Ch. 6*). A Malliavin weight and a forward finite difference with common random numbers estimate $\partial_{S_0} P(S_T>K)$. Each point reports RMSE over 60 replications against an analytic derivative.
-- **Spectral denoising of high-dimensional covariance matrices** (*Vol. III, Ch. 5*). In one Gaussian sample of size 200, the $120\times 120$ population covariance has 105 eigenvalues at 1 and 15 at 4.5. The panel shows signed errors for all 120 sorted eigenvalues, then Frobenius errors for the full matrices. These are 12.47 for the sample covariance, 8.61 for Ledoit–Wolf fitted from the data, and 7.78 for the finite-sample resolvent RIE with isotonic pooling.
+| Problem | Implementation in the volumes | Published reference methods and classical baselines |
+| :--- | :--- | :--- |
+| **(a) Fourth moment of a GBM time average** | **Vol. I, Ch. 4–5.** Solve the five-state moment system with a $5\times5$ matrix exponential. | Closed-form divided differences in `float64` and 150,000-path Monte Carlo. The error uses a 65-digit divided-difference reference, with drifts down to $10^{-14}$. |
+| **(b) Regime-switching CIR yields with transition jumps** | **Vol. II, Ch. 1.** Evolve the coupled affine transform by RK4 and recover yields at 1, 2, 5 and 10 years. | A 200-step Euler Monte Carlo baseline computes the same yields. An adaptive DOP853 solve sets the numerical reference, whose uncertainty matters near the smallest discrepancies. |
+| **(c) European call prices under Kou's model** | **Vol. II, Ch. 2.** Price via the capped payoff's Mellin transform on $R=1/2$ and subtract the closed-form leading trapezoidal aliasing term. | COS via put–call parity and Carr–Madan's damped FFT with $\alpha=0.60$, including $N=16\,384$. All methods price the same 100 strikes against independent adaptive quadrature. [Fang–Oosterlee (2008)](https://doi.org/10.1137/080718061), [Carr–Madan (1999)](https://doi.org/10.21314/JCF.1999.043). |
+| **(d) Brownian first-passage probability** | **Vol. II, Ch. 3.** Derive the Laplace transform from the resolvent and invert it with Fixed Talbot. Sweep every even order through 44. [Abate–Valkó (2004)](https://doi.org/10.1002/nme.995). | Gaver–Stehfest through order 32 and 80,000-path Monte Carlo with discrete monitoring. Errors use the analytic hitting probability. The script also compares inversion time with nodes and weights precomputed. [Stehfest (1970)](https://doi.org/10.1145/361953.361969). |
+| **(e) Sensitivity of an exceedance probability** | **Vol. II, Ch. 6.** Evaluate a Malliavin-weighted indicator for $\partial_{S_0}P(S_T>K)$. [Fournié et al. (1999)](https://doi.org/10.1007/s007800050068). | Forward finite differences with paired paths and a step of 0.05. Both estimators are assessed against the analytic derivative using RMSE across 60 trials. |
+| **(f) Covariance estimation in dimension 120** | **Vol. III, Ch. 5.** Apply the Ledoit–Péché shrinkage formula with the empirical Stieltjes resolvent at $\lambda_i+\mathrm{i}/\sqrt{n}$, then apply isotonic regression to the weights. [Ledoit–Péché (2011)](https://doi.org/10.1007/s00440-010-0298-3). | Sample covariance, data-fitted linear shrinkage and analytical nonlinear shrinkage with an Epanechnikov kernel. The four estimators share each observation matrix. [Ledoit–Wolf's linear estimator (2004)](https://doi.org/10.1016/S0047-259X(03)00096-4), [Ledoit–Wolf's nonlinear estimator (2020)](https://doi.org/10.1214/19-AOS1921). |
 
 <p align="center">
-  <picture><img src="docs/benchmarks/trilogy_techniques.png" width="900" alt="Six numerical comparisons, with shared time budgets for yields, calls and sensitivities, and covariance errors by rank and in Frobenius norm"></picture>
+  <picture><img src="docs/benchmarks/trilogy_techniques.png" width="900" alt="Six numerical comparisons with shared time budgets and distributions of covariance estimation errors across four populations"></picture>
 </p>
 
 Panels (b), (c) and (e) use logarithmic time axes. Within each panel, the dotted vertical line marks the same measured time budget for all methods. The script extends each initial sweep until it reaches or crosses that budget. Every measured point remains visible, including points beyond the budget. Rings mark the lowest measured error each method achieved within the budget. Timings use one BLAS thread and vary by machine.
+
+Panel (f) uses 200 independent Gaussian samples of size 200 per population. The four population spectra are isotropic, two factor models with 105 eigenvalues at 1 and 15 at either 1.7 or 4.5, and a spectrum spaced geometrically from 0.5 to 4.5. The upper plot shows the median signed eigenvalue error by rank for the strong-factor model. The lower plot shows all draws in relative Frobenius error $\|\widehat\Sigma-\Sigma\|_F/\|\Sigma\|_F$. Solid dots mark medians and horizontal segments span the 10th to 90th percentiles.
+
+| Population | Sample covariance | Ledoit–Wolf linear | Ledoit–Wolf nonlinear | Vol. III resolvent RIE |
+| :--- | ---: | ---: | ---: | ---: |
+| Isotropic | 77.9% | 1.2% | 8.2% | 15.3% |
+| Weak factors | 76.0% | 20.1% | 21.2% | 24.4% |
+| Strong factors | 60.8% | 43.6% | 39.1% | 39.7% |
+| Gradual spectrum | 66.4% | 41.1% | 41.1% | 41.5% |
+
+The table gives median relative Frobenius errors. In the strong-factor model, the resolvent RIE improves on linear shrinkage in 200 of 200 draws and on analytical nonlinear shrinkage in 13 of 200 draws.
 
 Run the [benchmark script](benchmarks/trilogy_techniques.py) from the repository root to regenerate the figure.
 

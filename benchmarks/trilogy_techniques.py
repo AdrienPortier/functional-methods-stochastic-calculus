@@ -441,8 +441,15 @@ def bench_panel_e():
 
 # =========================================================================
 # (f) Vol. III, Ch. 5: Denoising a 120 x 120 Sample Covariance (n = 200, c = 0.6)
-# 105 unit bulk eigenvalues and 15 factor eigenvalues at 4.5.
 # =========================================================================
+COVARIANCE_METHODS = ("Baseline · Sample covariance", "Reference · Ledoit–Wolf linear",
+                      "Reference · Ledoit–Wolf nonlinear", "Vol. III · Resolvent RIE")
+COVARIANCE_COLORS = (RUST, TEAL, PURPLE, NAVY)
+COVARIANCE_STYLES = (":", "--", "-.", "-")
+COVARIANCE_N = 200
+COVARIANCE_TRIALS = 200
+
+
 def pav_isotonic(y):
     blocks = [[float(v), 1] for v in y]
     i = 0
@@ -458,13 +465,32 @@ def pav_isotonic(y):
     return np.array([val for val, cnt in blocks for _ in range(cnt)])
 
 
-def bench_panel_f():
-    p, n = 120, 200
+def analytical_shrinkage_eigs(lam, n):
+    """Ledoit–Wolf (2020), §4.6, for positive eigenvalues and p < n."""
+    c = len(lam) / n
+    bandwidths = lam * n**(-1 / 3)
+    x = (lam[:, None] - lam[None, :]) / bandwidths
+    root5 = math.sqrt(5)
+    kernel_shape = 1 - x**2 / 5
+    kernel_scale = 3 / (4 * root5)
+    density = np.mean(kernel_scale * np.maximum(kernel_shape, 0) / bandwidths, axis=1)
+
+    # The product of the quadratic and the logarithm tends to zero at ±sqrt(5).
+    away_from_boundary = np.abs(x) != root5
+    log_term = np.zeros_like(x)
+    regular_x = x[away_from_boundary]
+    log_term[away_from_boundary] = np.log(np.abs((root5 - regular_x) / (root5 + regular_x)))
+    hilbert = np.mean((-0.3 * x + kernel_scale * kernel_shape * log_term)
+                      / (math.pi * bandwidths), axis=1)
+    scaled_lam = math.pi * c * lam
+    return lam / ((scaled_lam * density)**2 + (1 - c - scaled_lam * hilbert)**2)
+
+
+def covariance_trial(true_eigs, n, rng):
+    p = len(true_eigs)
     c = p / n
-    true_eigs = np.array([1.0] * 105 + [4.5] * 15)
     Sigma = np.diag(true_eigs)
 
-    rng = np.random.default_rng(42)
     X = rng.standard_normal((n, p)) * np.sqrt(true_eigs)
     S = (X.T @ X) / n
     lam, U = np.linalg.eigh(S)
@@ -477,11 +503,31 @@ def bench_panel_f():
     Sigma_lw, delta_lw = ledoit_wolf(X, assume_centered=True)
     mu_bar = float(np.mean(lam))
     xi_lw = (1.0 - delta_lw) * lam + delta_lw * mu_bar
+    xi_ans = analytical_shrinkage_eigs(lam, n)
+    Sigma_ans = (U * xi_ans) @ U.T
 
-    return (true_eigs, lam, xi_lw, xi_rie,
-            float(np.linalg.norm(S - Sigma, "fro")),
-            float(np.linalg.norm(Sigma_lw - Sigma, "fro")),
-            float(np.linalg.norm(Sigma_rie - Sigma, "fro")))
+    frobenius = np.array([np.linalg.norm(estimate - Sigma, "fro")
+                         for estimate in (S, Sigma_lw, Sigma_ans, Sigma_rie)])
+    sorted_spectra = np.stack((lam, xi_lw, np.sort(xi_ans), xi_rie))
+    return sorted_spectra - true_eigs, frobenius / np.linalg.norm(true_eigs)
+
+
+def bench_panel_f():
+    populations = {
+        "Isotropic": np.ones(120),
+        "Weak factors": np.r_[np.ones(105), np.full(15, 1.7)],
+        "Strong factors": np.r_[np.ones(105), np.full(15, 4.5)],
+        "Gradual spectrum": np.geomspace(0.5, 4.5, 120),
+    }
+    matrix_errors, median_spectral_errors = {}, {}
+    seeds = np.random.SeedSequence(42).spawn(len(populations))
+    for (name, spectrum), seed in zip(populations.items(), seeds):
+        rng = np.random.default_rng(seed)
+        spectral, frobenius = zip(*(covariance_trial(spectrum, COVARIANCE_N, rng)
+                                    for _ in range(COVARIANCE_TRIALS)))
+        matrix_errors[name] = np.stack(frobenius)
+        median_spectral_errors[name] = np.median(spectral, axis=0)
+    return populations["Strong factors"], median_spectral_errors["Strong factors"], matrix_errors
 
 
 def plot_budget_panel(ax, budget, series, methods):
@@ -498,39 +544,46 @@ def plot_budget_panel(ax, budget, series, methods):
     ax.yaxis.set_major_locator(LogLocator(numticks=8))
 
 
-def spectrum_error_plot(ax, bars, true_eigs, estimates, frobenius):
+def spectrum_error_plot(ax, matrix_ax, true_eigs, median_errors, matrix_errors):
     idx = np.arange(1, len(true_eigs) + 1)
-    names = ("Sample covariance", "Ledoit–Wolf", "Resolvent RIE")
-    colors = (RUST, TEAL, NAVY)
-
     first_factor = int(np.flatnonzero(true_eigs != true_eigs[0])[0]) + 0.5
     ax.axvspan(first_factor, len(idx) + 0.5, color="#eeeeee", zorder=0)
     ax.axhline(0, color=BLACK, lw=0.85)
-    for eigs, color, ls in zip(estimates, colors, (":", "--", "-")):
-        error = eigs - true_eigs
+    handles = []
+    for error, color, ls in zip(median_errors, COVARIANCE_COLORS, COVARIANCE_STYLES):
         for group in (idx < first_factor, idx > first_factor):
-            ax.plot(idx[group], error[group], color=color, ls=ls, lw=1.9)
+            line, = ax.plot(idx[group], error[group], color=color, ls=ls, lw=1.9)
+        handles.append(line)
     ax.set_xlim(0.5, len(idx) + 0.5)
     ax.margins(y=0.17)
     ax.set_xticks([1, 25, 50, 75, 105, 120])
-    ax.set_ylabel("Estimate − truth")
-    ax.set_xlabel("Eigenvalue rank (ascending)")
+    ax.set_ylabel("Median signed error")
+    ax.set_xlabel("Eigenvalue rank (strong factors)")
     ax.text(0.035, 0.91, "Bulk  ·  105 at 1", transform=ax.transAxes, ha="left", va="top")
     ax.text(first_factor - 1.5, 0.91, "Factors  ·  15 at 4.5 →",
             transform=ax.get_xaxis_transform(), ha="right", va="top", fontsize=8.5)
     style_ax(ax)
 
-    positions = [2, 1, 0]
-    bars.barh(positions, frobenius, color=colors, height=0.53)
-    for y, value in zip(positions, frobenius):
-        bars.annotate(f"{value:.2f}", (value, y), xytext=(5, 0), textcoords="offset points", va="center")
-    bars.set_yticks(positions, names)
-    bars.set_xlabel(r"Matrix error $\|\widehat\Sigma-\Sigma\|_F$")
-    bars.set_xlim(0, max(frobenius) * 1.17)
-    bars.xaxis.set_major_locator(MaxNLocator(nbins=5, integer=True))
-    bars.tick_params(axis="y", length=0)
-    style_ax(bars)
-    bars.yaxis.grid(False)
+    offsets = np.linspace(-0.31, 0.31, len(COVARIANCE_METHODS))
+    for position, errors in enumerate(matrix_errors.values()):
+        for offset, color, values in zip(offsets, COVARIANCE_COLORS, errors.T):
+            y = position + offset
+            pct = 100 * values
+            jitter = np.linspace(-0.06, 0.06, len(pct))
+            low, median, high = np.quantile(pct, [0.1, 0.5, 0.9])
+            matrix_ax.scatter(pct, y + jitter, s=4, color=color, alpha=0.14, linewidths=0)
+            matrix_ax.hlines(y, low, high, color=color, lw=1.35)
+            matrix_ax.scatter(median, y, s=24, color=color, edgecolor="white", linewidth=0.6, zorder=4)
+    matrix_ax.set_yticks(range(len(matrix_errors)), list(matrix_errors))
+    matrix_ax.set_ylim(len(matrix_errors) - 0.55, -0.55)
+    matrix_ax.set_xlim(0, 105 * max(errors.max() for errors in matrix_errors.values()))
+    matrix_ax.set_xlabel("Relative Frobenius error (%)")
+    matrix_ax.xaxis.set_major_locator(MaxNLocator(nbins=5, integer=True))
+    matrix_ax.tick_params(axis="y", length=0)
+    style_ax(matrix_ax)
+    matrix_ax.yaxis.grid(False)
+    matrix_ax.legend(handles, COVARIANCE_METHODS, frameon=False, loc="upper left",
+                     bbox_to_anchor=(0, -0.27), ncol=2, borderaxespad=0, columnspacing=1.2)
 
 
 def main():
@@ -540,7 +593,7 @@ def main():
     c_budget, c_series = bench_panel_c()
     d_tal, d_gs, d_mc = bench_panel_d()
     e_budget, e_series = bench_panel_e()
-    true_eigs, lam, xi_lw, xi_rie, frob_s, frob_lw, frob_rie = bench_panel_f()
+    true_eigs, median_spectral_error, matrix_errors = bench_panel_f()
 
     print(f"  (a) r={rs[-1]:.0e}: expm={expm_err[-1]:.2e}, divided differences={dd_err[-1]:.2e}")
     for method, points in (("Talbot", d_tal), ("Gaver–Stehfest", d_gs)):
@@ -552,33 +605,41 @@ def main():
         order, ms, error = best_at_budget(points, d_budget)
         print(f"      {method}: {order} evaluations, {ms * 1000:.1f} µs, error {error:.2e}")
     print(f"      Discrete Monte Carlo: {d_mc:.2e}")
-    print(f"  (f) Frobenius errors: sample={frob_s:.2f}, Ledoit–Wolf={frob_lw:.2f}, RIE={frob_rie:.2f}")
+    print(f"  (f) Relative Frobenius error, median [10th, 90th percentile], {COVARIANCE_TRIALS} draws per population")
+    for population, errors in matrix_errors.items():
+        print(f"      {population}")
+        quantiles = np.quantile(100 * errors, [0.1, 0.5, 0.9], axis=0)
+        for method, (low, median, high) in zip(COVARIANCE_METHODS, quantiles.T):
+            print(f"        {method}: {median:.1f}% [{low:.1f}%, {high:.1f}%]")
+        rie = errors[:, -1]
+        print(f"        RIE below linear Ledoit–Wolf: {np.count_nonzero(rie < errors[:, 1])}/{len(errors)} draws")
+        print(f"        RIE below nonlinear Ledoit–Wolf: {np.count_nonzero(rie < errors[:, 2])}/{len(errors)} draws")
 
-    fig = plt.figure(figsize=(11.2, 10.1), layout="constrained")
+    fig = plt.figure(figsize=(11.2, 11.0), layout="constrained")
     fig.get_layout_engine().set(h_pad=0.08, w_pad=0.07, hspace=0.12, wspace=0.09)
-    grid = fig.add_gridspec(3, 2, height_ratios=[1, 1, 1.24])
+    grid = fig.add_gridspec(3, 2, height_ratios=[1, 1, 1.55])
     a, b, c, d, e = [fig.add_subplot(grid[i, j]) for i, j in [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0)]]
-    covariance_grid = grid[2, 1].subgridspec(2, 1, height_ratios=[2.6, 1], hspace=0.10)
+    covariance_grid = grid[2, 1].subgridspec(2, 1, height_ratios=[1, 1.25], hspace=0.08)
     f = fig.add_subplot(covariance_grid[0])
-    bars = fig.add_subplot(covariance_grid[1])
+    matrix_ax = fig.add_subplot(covariance_grid[1])
 
     print("  (b) Yields at 1, 2, 5 and 10 years")
     plot_budget_panel(b, b_budget, b_series, [
-        ("Affine ODE · RK4", "o-", NAVY), ("Monte Carlo · 200 steps", "s--", RUST),
+        ("Vol. II · Affine ODE (RK4)", "o-", NAVY), ("Baseline · Monte Carlo", "s--", RUST),
     ])
     print("  (c) European call prices")
     plot_budget_panel(c, c_budget, c_series, [
-        ("Mellin · corrected trapezoid", "o-", NAVY), ("Fang–Oosterlee COS", "^-.", TEAL),
-        (r"Carr–Madan FFT · $\alpha=0.60$", "s--", RUST),
+        ("Vol. II · Corrected Mellin", "o-", NAVY), ("Reference · Fang–Oosterlee COS", "^-.", TEAL),
+        ("Reference · Carr–Madan FFT", "s--", RUST),
     ])
     print("  (e) Threshold sensitivity")
     plot_budget_panel(e, e_budget, e_series, [
-        ("Malliavin weight", "o-", NAVY), ("Finite difference · paired paths", "s--", RUST),
+        ("Vol. II · Malliavin weight", "o-", NAVY), ("Baseline · Paired finite difference", "s--", RUST),
     ])
 
-    a.loglog(rs, expm_err, "o-", ms=4, color=NAVY, label=rf"Matrix exponential ({expm_ms:.2g} ms)")
-    a.loglog(rs, dd_err, "^-.", ms=4, color=RUST, label="Divided differences")
-    a.loglog(rs, mc_err, "s--", ms=4, color=TEAL, label="Monte Carlo · 150,000 paths")
+    a.loglog(rs, expm_err, "o-", ms=4, color=NAVY, label=f"Vol. I · Matrix exp. ({expm_ms:.2g} ms)")
+    a.loglog(rs, dd_err, "^-.", ms=4, color=RUST, label="Baseline · Divided differences")
+    a.loglog(rs, mc_err, "s--", ms=4, color=TEAL, label="Baseline · Monte Carlo")
     a.invert_xaxis()
     a.set_xticks([1e-1, 1e-4, 1e-7, 1e-10, 1e-14])
     a.yaxis.set_major_locator(LogLocator(numticks=7))
@@ -594,11 +655,11 @@ def main():
     c.set_xlabel("Time for 100 strikes (ms)")
     c.set_ylabel("Maximum absolute price error")
 
-    for points, fmt, color, name in ((d_tal, "o-", NAVY, "Fixed Talbot"),
-                                      (d_gs, "^-.", PURPLE, "Gaver–Stehfest")):
+    for points, fmt, color, name in ((d_tal, "o-", NAVY, "Vol. II · Resolvent + Talbot"),
+                                      (d_gs, "^-.", PURPLE, "Reference · Gaver–Stehfest")):
         orders, _, errors = zip(*points)
         d.semilogy(orders, errors, fmt, ms=4, color=color, label=f"{name} · through {orders[-1]}")
-    d.axhline(d_mc, color=RUST, ls="--", label="Discrete Monte Carlo · 80,000 paths")
+    d.axhline(d_mc, color=RUST, ls="--", label="Baseline · Discrete Monte Carlo")
     d.set_xticks([4, 12, 20, 28, 36, 44])
     d.yaxis.set_major_locator(LogLocator(numticks=7))
     d.set_title("(d) First-passage probability", loc="left", fontweight="bold")
@@ -609,8 +670,8 @@ def main():
     e.set_xlabel("Time per estimate (ms)")
     e.set_ylabel("Sensitivity RMSE (60 trials)")
 
-    f.set_title(r"(f) Covariance denoising · $p=120$, $n=200$", loc="left", fontweight="bold")
-    spectrum_error_plot(f, bars, true_eigs, (lam, xi_lw, xi_rie), (frob_s, frob_lw, frob_rie))
+    f.set_title(f"(f) Covariance denoising · {COVARIANCE_TRIALS} draws per population", loc="left", fontweight="bold")
+    spectrum_error_plot(f, matrix_ax, true_eigs, median_spectral_error, matrix_errors)
 
     for ax in (a, b, c, d, e):
         style_ax(ax)
