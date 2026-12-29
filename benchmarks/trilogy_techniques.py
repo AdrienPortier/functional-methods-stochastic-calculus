@@ -1,4 +1,4 @@
-"""Generate the six numerical comparisons in docs/benchmarks/trilogy_techniques.png."""
+"""Generate the five numerical comparisons in docs/benchmarks/trilogy_techniques.png."""
 from decimal import Decimal, localcontext
 from fractions import Fraction
 import math
@@ -9,13 +9,10 @@ from scipy.integrate import quad_vec, solve_ivp
 from scipy.interpolate import CubicSpline
 from scipy.linalg import expm
 from scipy.stats import norm
-from sklearn.covariance import ledoit_wolf
 from threadpoolctl import threadpool_limits
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.ticker import LogLocator
-
-from covariance_data import load_measurements
 
 mpl.rcParams.update({
     "font.family": "STIXGeneral",
@@ -39,7 +36,6 @@ BLACK = "#1A1A1A"
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PNG = ROOT / "docs" / "benchmarks" / "trilogy_techniques.png"
-SPECTRUM_PNG = OUT_PNG.with_name("covariance_spectra.png")
 
 
 def style_ax(ax):
@@ -442,114 +438,6 @@ def bench_panel_e():
     )
 
 
-# =========================================================================
-# (f) Vol. III, Ch. 5: Covariance estimation on measured data
-# =========================================================================
-COVARIANCE_METHODS = ("Baseline · Sample covariance", "Reference · Ledoit–Wolf linear",
-                      "Reference · Ledoit–Wolf nonlinear", "Vol. III · Resolvent RIE")
-COVARIANCE_COLORS = (RUST, TEAL, PURPLE, NAVY)
-COVARIANCE_STYLES = (":", "--", "-.", "-")
-COVARIANCE_RATIOS = (0.35, 0.65)
-COVARIANCE_SCALES = ("Original units", "Standardized variables")
-COVARIANCE_TRIALS = 200
-
-
-def pav_isotonic(y):
-    blocks = [[float(v), 1] for v in y]
-    i = 0
-    while i < len(blocks) - 1:
-        if blocks[i][0] > blocks[i + 1][0]:
-            tot_w = blocks[i][1] + blocks[i + 1][1]
-            blocks[i] = [(blocks[i][0] * blocks[i][1] + blocks[i + 1][0] * blocks[i + 1][1]) / tot_w, tot_w]
-            blocks.pop(i + 1)
-            if i > 0:
-                i -= 1
-        else:
-            i += 1
-    return np.array([val for val, cnt in blocks for _ in range(cnt)])
-
-
-def analytical_shrinkage_eigs(lam, n):
-    """Ledoit–Wolf (2020), §4.6, for positive eigenvalues and p < n."""
-    c = len(lam) / n
-    bandwidths = lam * n**(-1 / 3)
-    x = (lam[:, None] - lam[None, :]) / bandwidths
-    root5 = math.sqrt(5)
-    kernel_shape = 1 - x**2 / 5
-    kernel_scale = 3 / (4 * root5)
-    density = np.mean(kernel_scale * np.maximum(kernel_shape, 0) / bandwidths, axis=1)
-
-    # At the kernel endpoints the quadratic times the logarithm tends to zero.
-    # Far away, the moment expansion avoids cancellation of the terms linear in x.
-    hilbert_kernel = -0.3 * x
-    central = (np.abs(x) < 50) & (np.abs(x) != root5)
-    central_x = x[central]
-    hilbert_kernel[central] += (kernel_scale * kernel_shape[central]
-                                * np.log(np.abs((root5 - central_x) / (root5 + central_x))))
-    tail = np.abs(x) >= 50
-    inv = 1 / x[tail]
-    u = inv**2
-    hilbert_kernel[tail] = -inv * (1 + u * (1 + u * (15/7 + u * (125/21 + u * (625/33)))))
-    hilbert = np.mean(hilbert_kernel / (math.pi * bandwidths), axis=1)
-    scaled_lam = math.pi * c * lam
-    return lam / ((scaled_lam * density)**2 + (1 - c - scaled_lam * hilbert)**2)
-
-
-def covariance_trial(sample, reference, true_eigs, reference_norm):
-    n, p = sample.shape
-    effective_n = n - 1
-    c = p / effective_n
-    centered = sample - sample.mean(axis=0)
-    scale = np.sum(centered**2) / (effective_n * p)
-    X = centered / math.sqrt(scale * effective_n)
-    S = X.T @ X
-    _, s, Vh = np.linalg.svd(X, full_matrices=False)
-    lam = (s**2)[::-1]
-    U = Vh[::-1].T
-
-    z = lam + 1j / math.sqrt(effective_n)
-    m_hat = np.mean(1.0 / (lam[None, :] - z[:, None]), axis=1)
-    xi_rie = pav_isotonic(lam / (np.abs(1.0 - c - c * z * m_hat) ** 2))
-    Sigma_rie = (U * xi_rie) @ U.T
-
-    # Match the usual estimated-mean convention of the Ledoit–Wolf implementation,
-    # then put its 1/n covariance on the same 1/(n-1) scale as the other estimators.
-    Sigma_lw, delta_lw = ledoit_wolf(X, assume_centered=False)
-    Sigma_lw *= n
-    mu_bar = float(np.mean(lam))
-    xi_lw = (1.0 - delta_lw) * lam + delta_lw * mu_bar
-    if np.any(lam <= 0):
-        raise ValueError("The analytical nonlinear reference requires a positive sample spectrum")
-    xi_ans = analytical_shrinkage_eigs(lam, effective_n)
-    Sigma_ans = (U * xi_ans) @ U.T
-
-    frobenius = np.array([np.linalg.norm(scale * estimate - reference, "fro")
-                         for estimate in (S, Sigma_lw, Sigma_ans, Sigma_rie)])
-    sorted_spectra = scale * np.stack((lam, xi_lw, np.sort(xi_ans), xi_rie))
-    return (sorted_spectra - true_eigs) / true_eigs[-1], frobenius / reference_norm
-
-
-def bench_panel_f():
-    populations = load_measurements()
-    results = {units: {ratio: {} for ratio in COVARIANCE_RATIOS} for units in COVARIANCE_SCALES}
-    for (name, data), seed in zip(populations.items(), np.random.SeedSequence(42).spawn(len(populations))):
-        rng = np.random.default_rng(seed)
-        rows, p = data.shape
-        sizes = {ratio: math.ceil(p / ratio) + 1 for ratio in COVARIANCE_RATIOS}
-        subsets = {ratio: [rng.choice(rows, n, replace=False) for _ in range(COVARIANCE_TRIALS)]
-                   for ratio, n in sizes.items()}
-        for units, values in zip(COVARIANCE_SCALES, (data, data / data.std(axis=0, ddof=1))):
-            reference = np.cov(values, rowvar=False)
-            true_eigs = np.linalg.eigvalsh(reference)
-            reference_norm = np.linalg.norm(reference, "fro")
-            for ratio, indices in subsets.items():
-                spectral, frobenius = zip(*(covariance_trial(values[idx], reference, true_eigs, reference_norm)
-                                           for idx in indices))
-                results[units][ratio][name] = (sizes[ratio], np.median(spectral, axis=0), np.stack(frobenius))
-        print(f"    {name}: {rows:,} rows, {p} features, sample sizes {list(sizes.values())}", flush=True)
-    return results
-
-
 def plot_budget_panel(ax, budget, series, methods):
     for points, (name, fmt, color) in zip(series, methods):
         _, runtimes, errors = zip(*points)
@@ -564,89 +452,13 @@ def plot_budget_panel(ax, budget, series, methods):
     ax.yaxis.set_major_locator(LogLocator(numticks=8))
 
 
-def matrix_error_plot(ax, records, lo, hi, show_labels):
-    offsets = np.linspace(-0.31, 0.31, len(COVARIANCE_METHODS))
-    for position, (_, _, errors) in enumerate(records.values()):
-        for offset, color, values in zip(offsets, COVARIANCE_COLORS, errors.T):
-            y = position + offset
-            pct = 100 * values
-            jitter = np.linspace(-0.06, 0.06, len(pct))
-            low, median, high = np.quantile(pct, [0.1, 0.5, 0.9])
-            ax.scatter(pct, y + jitter, s=3, color=color, alpha=0.16, linewidths=0)
-            ax.hlines(y, low, high, color=color, lw=1.2)
-            ax.scatter(median, y, s=17, color=color, edgecolor="white", linewidth=0.5, zorder=4)
-    ax.set_yticks(range(len(records)), list(records) if show_labels else [""] * len(records))
-    ax.set_ylim(len(records) - 0.55, -0.55)
-    ax.set_xscale("log")
-    ax.set_xlim(lo, hi)
-    ticks = [tick for tick in (1, 3, 10, 30, 100, 300) if lo < tick < hi]
-    ax.set_xticks(ticks, [str(tick) for tick in ticks])
-    ax.tick_params(axis="both", which="minor", length=0)
-    ax.tick_params(axis="y", length=0)
-    style_ax(ax)
-    ax.yaxis.grid(False)
-
-
-def covariance_legend(ax):
-    handles = [mpl.lines.Line2D([0], [0], color=color, ls=ls)
-               for color, ls in zip(COVARIANCE_COLORS, COVARIANCE_STYLES)]
-    ax.legend(handles, COVARIANCE_METHODS, frameon=False, loc="upper left", ncol=2,
-              borderaxespad=0, columnspacing=1.2)
-
-
-def plot_covariance_panel(panel, results):
-    grid = panel.subgridspec(4, 2, height_ratios=[0.1, 1, 1, 0.34], hspace=0.11, wspace=0.09)
-    heading = panel.get_gridspec().figure.add_subplot(grid[0, :])
-    heading.set_axis_off()
-    heading.set_title("(f) Covariance estimation on measured data", loc="left", fontweight="bold")
-    all_errors = [errors for by_ratio in results.values() for datasets in by_ratio.values()
-                  for _, _, errors in datasets.values()]
-    lo = 90 * min(errors.min() for errors in all_errors)
-    hi = 110 * max(errors.max() for errors in all_errors)
-    fig = heading.figure
-    for i, (units, by_ratio) in enumerate(results.items()):
-        for j, (ratio, records) in enumerate(by_ratio.items()):
-            ax = fig.add_subplot(grid[i + 1, j])
-            matrix_error_plot(ax, records, lo, hi, show_labels=j == 0)
-            ax.set_title(f"{units} · {ratio:.2f}", loc="left", fontsize=8)
-    legend_ax = fig.add_subplot(grid[3, :])
-    legend_ax.set_axis_off()
-    legend_ax.set_title(r"Relative Frobenius error (%) · ratio $p/(n-1)$", fontsize=8.9, pad=5)
-    covariance_legend(legend_ax)
-
-
-def save_covariance_spectra(results):
-    ratio = COVARIANCE_RATIOS[-1]
-    chosen_units = COVARIANCE_SCALES[-1]
-    records = results[chosen_units][ratio]
-    fig, axes = plt.subplots(2, 2, figsize=(9.0, 6.3), layout="constrained")
-    for ax, (name, (n, medians, _)) in zip(axes.flat, records.items()):
-        ax.axhline(0, color=BLACK, lw=0.85)
-        ranks = np.arange(1, medians.shape[1] + 1)
-        for error, color, ls in zip(medians, COVARIANCE_COLORS, COVARIANCE_STYLES):
-            ax.plot(ranks, 100 * error, color=color, ls=ls, lw=1.8)
-        ax.set_yscale("symlog", linthresh=0.1)
-        ax.set_title(f"{name} · {len(ranks)} variables · {n} rows per sample", loc="left")
-        ax.set_xlabel("Eigenvalue rank (ascending)")
-        ax.set_ylabel("Median signed error (% of largest true eigenvalue)")
-        style_ax(ax)
-    covariance_legend(axes[-1, 0])
-    legend = axes[-1, 0].get_legend()
-    legend.set_bbox_to_anchor((0, -0.25))
-    fig.suptitle(rf"Eigenvalue errors on standardized measurements · $p/(n-1)\approx {ratio}$")
-    fig.savefig(SPECTRUM_PNG, dpi=185, facecolor="white")
-    plt.close(fig)
-
-
 def main():
-    print("Running six-panel benchmark", flush=True)
+    print("Running five-panel benchmark", flush=True)
     rs, expm_err, dd_err, mc_err, expm_ms = bench_panel_a()
     b_budget, b_series = bench_panel_b()
     c_budget, c_series = bench_panel_c()
     d_tal, d_gs, d_mc = bench_panel_d()
     e_budget, e_series = bench_panel_e()
-    print("  (f) Covariance estimation on measured data", flush=True)
-    covariance_results = bench_panel_f()
 
     print(f"  (a) r={rs[-1]:.0e}: expm={expm_err[-1]:.2e}, divided differences={dd_err[-1]:.2e}")
     for method, points in (("Talbot", d_tal), ("Gaver–Stehfest", d_gs)):
@@ -658,20 +470,14 @@ def main():
         order, ms, error = best_at_budget(points, d_budget)
         print(f"      {method}: {order} evaluations, {ms * 1000:.1f} µs, error {error:.2e}")
     print(f"      Discrete Monte Carlo: {d_mc:.2e}")
-    print(f"  (f) Relative Frobenius error, median [10th, 90th percentile], {COVARIANCE_TRIALS} subsets per condition")
-    for units, by_ratio in covariance_results.items():
-        for ratio, datasets in by_ratio.items():
-            print(f"    {units}, p/(n-1) ≈ {ratio}")
-            for name, (n, _, errors) in datasets.items():
-                quantiles = np.quantile(100 * errors, [0.1, 0.5, 0.9], axis=0)
-                intervals = ", ".join(f"{median:.2f} [{lo:.2f}, {hi:.2f}]" for lo, median, hi in quantiles.T)
-                print(f"      {name} (n={n}): {intervals}")
-
-    fig = plt.figure(figsize=(11.2, 11.0), layout="constrained")
+    fig = plt.figure(figsize=(11.2, 10.1), layout="constrained")
     fig.get_layout_engine().set(h_pad=0.08, w_pad=0.07, hspace=0.12, wspace=0.09)
-    grid = fig.add_gridspec(3, 2, height_ratios=[1, 1, 1.55])
-    a, b, c, d, e = [fig.add_subplot(grid[i, j]) for i, j in [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0)]]
-    plot_covariance_panel(grid[2, 1], covariance_results)
+    grid = fig.add_gridspec(3, 4)
+    a = fig.add_subplot(grid[0, :2])
+    b = fig.add_subplot(grid[0, 2:])
+    c = fig.add_subplot(grid[1, :2])
+    d = fig.add_subplot(grid[1, 2:])
+    e = fig.add_subplot(grid[2, 1:3])
 
     print("  (b) Yields at 1, 2, 5 and 10 years")
     plot_budget_panel(b, b_budget, b_series, [
@@ -726,13 +532,11 @@ def main():
         ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.22),
                   ncol=2, borderaxespad=0, columnspacing=1.2, handletextpad=0.55)
 
-    fig.suptitle("Six numerical comparisons in stochastic calculus", fontsize=15, color=NAVY, fontweight="bold")
+    fig.suptitle("Five numerical comparisons in stochastic calculus", fontsize=15, color=NAVY, fontweight="bold")
     OUT_PNG.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_PNG, dpi=185, facecolor="white")
     plt.close(fig)
-    save_covariance_spectra(covariance_results)
     print(f"Saved {OUT_PNG}")
-    print(f"Saved {SPECTRUM_PNG}")
 
 
 if __name__ == "__main__":
