@@ -17,18 +17,25 @@ Three interconnected volumes of working notes built around three analytical prim
 
 Beyond unifying notation across Itô calculus, Lévy jumps, Markov resolvents, and random matrices, working through these notes equips you to derive and implement concrete numerical and analytical techniques on everyday stochastic problems — for instance:
 
-- **Exact moments of path time-averages** (*Vol. I, Ch. 4–5*): represent $E[A_T^n]$ (for $A_T = \frac{1}{T}\int_0^T S_t\,\mathrm{d}t$) as a $5\times 5$ matrix exponential $\exp[T\mathbf{L}]$, staying exact to $10^{-16}$ in $\approx 0.1\,\mathrm{ms}$ across all $r \to 0$ where classical closed-form divided-difference formulas suffer catastrophic $0/0$ cancellation.
-- **Regime-switching term structures with transition jumps** (*Vol. II, Ch. 1*): collapse a two-regime CIR yield curve with jump-on-transition into a 3-equation coupled affine ODE ($\dot{b}, \dot{\mathbf{v}}$), recovering the full 1–10Y curve to $< 10^{-6}\,\mathrm{bps}$ in ~4 ms versus ~0.9 bps in ~400 ms by Monte Carlo.
-- **Damping-free transform pricing of vanilla European calls** (*Vol. II, Ch. 2*): compute $E[(S_T - K)_+]$ across 100 strikes on a fixed contour ($R = 1/2$) via $I_{\Delta u}^c$ with exact aliasing subtraction — avoiding moment-explosion failures of $\alpha$-damped FFTs while matching or outperforming tuned Fang–Oosterlee COS on heavy tails (on light tails, COS remains equally fast).
-- **Analytic Laplace inversion for first-passage and ruin probabilities** (*Vol. II, Ch. 3*): invert resolvent transforms $\widehat{p}(q)$ along the Fixed Talbot contour $\mathcal{C}_{\mathrm{T}}$, reaching $10^{-14}$ in ~0.03 ms where Gaver–Stehfest stalls around $10^{-7}$ in `float64` and discrete-step Monte Carlo carries monitoring bias.
-- **Low-variance Monte Carlo sensitivities of threshold probabilities** (*Vol. II, Ch. 6*): differentiate a discontinuous event $\partial_{S_0} P(S_T > K)$ (exceedance, default, or digital probability) using a smooth Malliavin weight instead of bump-and-revalue finite differences, cutting RMSE by $> 18\times$ at the same CPU cost (and extending cleanly to path averages where multi-step likelihood-ratio variance explodes).
-- **Spectral denoising of high-dimensional covariance matrices** (*Vol. III, Ch. 5*): invert Marčenko–Pastur sampling distortion directly through the empirical Stieltjes resolvent (Ledoit–Péché RIE), flattening the noisy eigenvalue bulk back onto the population spectrum and cutting Frobenius error by ~50% on a $120\times 120$ matrix ($n = 240$), well ahead of linear Ledoit–Wolf shrinkage.
+- **Moments of path time-averages** (*Vol. I, Ch. 4–5*). A $5\times 5$ matrix exponential gives the fourth moment of $A_T = \frac{1}{T}\int_0^T S_t\,\mathrm{d}t$. The benchmark measures relative error against a 65-digit reference as the GBM drift decreases to $10^{-14}$, including the loss of precision in the `float64` divided difference.
+- **Regime-switching term structures with transition jumps** (*Vol. II, Ch. 1*). A coupled affine ODE and a 200-step Monte Carlo scheme compute the same yields at maturities 1, 2, 5 and 10 years. Errors are measured against a high-accuracy adaptive ODE solve. At the smallest errors, the comparison includes the numerical uncertainty of that reference.
+- **Transform pricing of European calls** (*Vol. II, Ch. 2*). The corrected Mellin trapezoid on $R=1/2$, Fang–Oosterlee COS and the Carr–Madan FFT all price the same 100 strikes in Kou's jump-diffusion model. The reference uses adaptive integration on a separate contour. Carr–Madan uses admissible damping $\alpha=0.60$ and the sweep includes $N=16\,384$.
+- **Laplace inversion for first-passage probabilities** (*Vol. II, Ch. 3*). Fixed Talbot and Gaver–Stehfest are compared with the analytic Brownian hitting probability at every even order from 4 through 44 and 32, respectively. The curves show both minima and subsequent `float64` deterioration. The script also reports an equal-budget timing comparison with precomputed nodes and weights.
+- **Monte Carlo sensitivity of a threshold probability** (*Vol. II, Ch. 6*). A Malliavin weight and a forward finite difference with common random numbers estimate $\partial_{S_0} P(S_T>K)$. Each point reports RMSE over 60 replications against an analytic derivative.
+- **Spectral denoising of high-dimensional covariance matrices** (*Vol. III, Ch. 5*). In one Gaussian sample of size 200, the $120\times 120$ population covariance has 105 eigenvalues at 1 and 15 at 4.5. The panel shows signed errors for all 120 sorted eigenvalues, then Frobenius errors for the full matrices. These are 12.47 for the sample covariance, 8.61 for Ledoit–Wolf fitted from the data, and 7.78 for the finite-sample resolvent RIE with isotonic pooling.
 
 <p align="center">
-  <picture><img src="docs/benchmarks/trilogy_techniques.png" width="900" alt="Six concrete techniques built from the framework vs. classical and SOTA methods"></picture>
+  <picture><img src="docs/benchmarks/trilogy_techniques.png" width="900" alt="Six numerical comparisons, with shared time budgets for yields, calls and sensitivities, and covariance errors by rank and in Frobenius norm"></picture>
 </p>
 
-All curves are reproducible via [`benchmarks/trilogy_techniques.py`](benchmarks/trilogy_techniques.py).
+Panels (b), (c) and (e) use logarithmic time axes. Within each panel, the dotted vertical line marks the same measured time budget for all methods. The script extends each initial sweep until it reaches or crosses that budget. Every measured point remains visible, including points beyond the budget. Rings mark the lowest measured error each method achieved within the budget. Timings use one BLAS thread and vary by machine.
+
+Run the [benchmark script](benchmarks/trilogy_techniques.py) from the repository root to regenerate the figure.
+
+```sh
+python -m pip install numpy scipy matplotlib scikit-learn threadpoolctl
+python benchmarks/trilogy_techniques.py
+```
 
 ## [Volume I](PDFs/Volume%20I%20-%20Foundations.pdf)
 
