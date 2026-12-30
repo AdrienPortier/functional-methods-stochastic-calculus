@@ -60,12 +60,14 @@ hence $\norm{\cP_r\mu(\bX_s)}_2 \le C r^{-\gamma/2}$. Both terms of $\delta A_{s
 When $\mu = \delta_{\ba}$ is a Dirac mass at $\ba$, $L^{\ba}_t \defeq \cA^{\delta_{\ba}}_t$ is the \emph{local time} of $\bX$ at $\ba$. By $L^2$-continuity of translations, $\ba \mapsto L^{\ba}_t$ is continuous in $L^2(\Omega)$, which yields the occupation-time formula $\int_0^t f(\bX_s)\,\dd s = \int f(\ba) L^{\ba}_t\,\dd\ba$ for every compactly supported continuous $f$. The bounded initial-density hypothesis is not essential: for a deterministic start $\bX_0 = \bx_0$, the density of $\bX_s$ satisfies $\rho_s \le C s^{-\gamma}$, so summing the sewing bound dyadically over $[2^{-k-1}t, 2^{-k}t]$ still converges whenever $\gamma < 1$ and gives $\norm{\cA^\mu_t}_2 \le C t^{1-\gamma}$.
 
 \begin{corollary}[Exact existence threshold for $\alpha$-stable local time]\label{cor:stable}
-Let $X$ be a real strictly $\alpha$-stable L\'evy process whose increment densities are bounded. Whenever $\alpha > 1$, $X$ possesses a local time $L^a$ at every point $a \in \R$ satisfying $\norm{L^a_t - L^a_s}_2 \le K(t-s)^{1 - 1/(2\alpha)}$. For Brownian motion ($\alpha = 2$), the exponent equals $3/4$.
+Let $X$ be a real strictly $\alpha$-stable L\'evy process whose initial distribution and increments have bounded densities. Whenever $\alpha > 1$, $X$ possesses a local time $L^a$ at every point $a \in \R$ satisfying $\norm{L^a_t - L^a_s}_2 \le K(t-s)^{1 - 1/(2\alpha)}$. For Brownian motion ($\alpha = 2$), the exponent equals $3/4$. For a deterministic start the local time still exists, with $\norm{L^a_t}_2 \le K t^{1 - 1/\alpha}$.
 \end{corollary}
 
 \begin{proof}
-By self-similarity, $p_r(x) = r^{-1/\alpha} p_1(x r^{-1/\alpha})$, so \eqref{eq:gammadens} holds with $\gamma = 1/\alpha < 1 \iff \alpha > 1$.
+By self-similarity, $p_r(x) = r^{-1/\alpha} p_1(x r^{-1/\alpha})$, so \eqref{eq:gammadens} holds with $\gamma = 1/\alpha < 1 \iff \alpha > 1$. The deterministic start is the case treated just before the corollary.
 \end{proof}
+
+The bounded initial density matters only near $t = 0$: for $W_0 = 0$, L\'evy's theorem gives $\norm{L^0_t}_2 = \sqrt{t}$, which is larger than $t^{3/4}$ as $t \downarrow 0$.
 
 In the symmetric case, the threshold $\alpha > 1$ is sharp. The second moment of $L^a_T$ would equal $2\iint_{s+r\le T} \rho_s(a) p_r(0)\,\dd r\,\dd s$, where $\int_0 p_r(0)\,\dd r = p_1(0)\int_0 r^{-1/\alpha}\,\dd r$ diverges for $\alpha \le 1$. Thus the sewing condition $q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$ matches the exact probabilistic threshold.
 
@@ -81,7 +83,7 @@ From \eqref{eq:tlexpl} and L\'evy's theorem ($L^0_t \stackrel{d}{=} \sup_{s \le 
   \item \emph{Exact density of $L^0_t$:} folded normal $f_{L^0_t}(z) = \sqrt{\frac{2}{\pi t}}\,e^{-z^2/(2t)}\,\one_{z \ge 0}$.
   \item \emph{Exact variance of $L^0_t$:} $\Var(L^0_t) = \bigl(1 - \frac{2}{\pi}\bigr)t \approx 0.36338\,t$.
 \end{itemize}
-Numerically, summing $\sum_i \ell(W_{t_i} - a, t_{i+1} - t_i)$ computes $L^a_T$ directly from discrete path values, with no bandwidth parameter to tune, at $L^2$ rate $O(|\cS|^{1/4})$. The exponent is sharp: for $a = 0$ and $T = 1$, the exact $L^2$ error with $n$ equal steps is $0.339$, $0.245$, $0.175$, and $0.124$ at $n = 16, 64, 256, 1024$. Figure~\ref{fig:lt-stable} shows the $\alpha$-stable threshold, and this estimator against the folded-normal density on $8\,000$ paths.
+Numerically, summing $\sum_i \ell(W_{t_i} - a, t_{i+1} - t_i)$ computes $L^a_T$ directly from discrete path values, with no bandwidth parameter to tune, at $L^2$ rate $O(|\cS|^{1/4})$. The exponent is sharp: for $a = 0$ and $T = 1$, the exact $L^2$ error with $n$ equal steps is $0.339$, $0.245$, $0.175$, and $0.124$ at $n = 16, 64, 256, 1024$. Figure~\ref{fig:lt-stable} shows the $\alpha$-stable threshold, and this estimator against the folded-normal density on $6\,000$ paths.
 \end{example}
 
 \begin{workedexample}{Deriving the Closed-Form Brownian Local-Time Germ $\ell(x, r)$}\label{wex:ch6-lt-germ}
@@ -118,7 +120,7 @@ Multiplying by $|x|/\sqrt{\pi}$ and substituting $v_0 = |x|/\sqrt{2r}$ recovers 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig04_local_time_and_stable.pdf}
-  \caption{(a)~Standard symmetric $\alpha$-stable densities $p_1(x)$ for $\alpha \in \{0.7, 1.1, 1.5, 2.0\}$; local time exists if and only if $\alpha > 1$ ($q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$). (b)~Brownian local time $L^0_1$: $L^2$ error of the window-free sewing sum $\sum \ell(W_{t_i}, \Delta t_i)$ vs.\ step count $n$, with the reference slope $n^{-1/4}$ (errors taken against a sewing sum with $4096$ steps, hence too small at large $n$), and inset comparing its simulated distribution against the exact folded-normal density $\sqrt{2/\pi}\,e^{-z^2/2}$.}
+  \caption{(a)~Standard symmetric $\alpha$-stable densities $p_1(x)$ for $\alpha \in \{0.7, 1.1, 1.5, 2.0\}$; local time exists if and only if $\alpha > 1$ ($q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$). (b)~Brownian local time $L^0_1$: exact $L^2$ error of the window-free sewing sum $\sum \ell(W_{t_i}, \Delta t_i)$ vs.\ step count $n$, which approaches the reference slope $n^{-1/4}$, and inset comparing its simulated distribution ($512$ steps) against the exact folded-normal density $\sqrt{2/\pi}\,e^{-z^2/2}$.}
   \label{fig:lt-stable}
 \end{figure}
 
@@ -304,6 +306,7 @@ Let $f : \R \to \R$ be bounded and $\theta$-H\"older ($\theta \in (0, 1]$) with 
 
 \enlargethispage{2\baselineskip}
 \vspace{-4pt}
+\enlargethispage{3\baselineskip}
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}
 The results of this chapter are classical; the sewing proofs follow \cite{le20} (adapted to $L^2$), and \cite{butkovsky21} apply the same method to Euler convergence rates for H\"older drifts. Existence and continuity of $\alpha$-stable local times ($\alpha > 1$) go back to \cite{boylan64}; the 1D weak It\^o formula in \cite{fps95} holds under weaker assumptions than Theorem~\ref{th:weakito}. Regularization by Brownian noise was discovered by \cite{zvonkin74} and extended to bounded measurable drifts by \cite{veretennikov81} and to $\alpha$-stable noise by \cite{priola12}.\looseness=-1

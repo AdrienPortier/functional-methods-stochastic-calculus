@@ -30,7 +30,7 @@ with globally Lipschitz coefficients: $|\bb(\bx, \mu) - \bb(\by, \nu)| + |\bSigm
 Under the global Lipschitz condition above:
 \begin{enumerate}
   \item \eqref{eq:v2-mv-sde} admits a unique strong solution $(\bX_t)_{t \in [0, T]}$ with $\sup_{t \le T}\Ex{|\bX_t|^2} < \infty$.
-  \item Let $(\bX^{1,N}, \dots, \bX^{N,N})$ solve the interacting $N$-particle system driven by i.i.d.\ Brownian motions $\bW^1, \dots, \bW^N$ and empirical measure $\mu_t^N \defeq \frac{1}{N}\sum_{j=1}^N \delta_{\bX_t^{j,N}}$, started from $\bX_0^i \stackrel{\mathrm{i.i.d.}}{\sim} \mu_0$, and let $\bar{\bX}^i$ solve the independent limit SDE \eqref{eq:v2-mv-sde} driven by $(\bX_0^i, \bW^i)$. If $\bb(\bx, \mu) = \int \tilde{\bb}(\bx, \by)\,\mu(\dd\by)$ and $\bSigma(\bx, \mu) = \int \tilde{\bSigma}(\bx, \by)\,\mu(\dd\by)$ with bounded Lipschitz kernels, then there exists $C = C(L, T)$ independent of $N$ such that
+  \item Let $(\bX^{1,N}, \dots, \bX^{N,N})$ solve the interacting $N$-particle system driven by i.i.d.\ Brownian motions $\bW^1, \dots, \bW^N$ and empirical measure $\mu_t^N \defeq \frac{1}{N}\sum_{j=1}^N \delta_{\bX_t^{j,N}}$, started from $\bX_0^i \stackrel{\mathrm{i.i.d.}}{\sim} \mu_0$, and let $\bar{\bX}^i$ solve the independent limit SDE \eqref{eq:v2-mv-sde} driven by $(\bX_0^i, \bW^i)$. If $\bb(\bx, \mu) = \int \tilde{\bb}(\bx, \by)\,\mu(\dd\by)$ and $\bSigma(\bx, \mu) = \int \tilde{\bSigma}(\bx, \by)\,\mu(\dd\by)$ with bounded Lipschitz kernels, then there exists $C = C(L, T, \norm{\tilde{\bb}}_\infty, \norm{\tilde{\bSigma}}_\infty)$ independent of $N$ such that
   \begin{equation}\label{eq:v2-chaos-rate}
     \max_{1 \le i \le N} \sup_{t \in [0, T]} \Ex<big>{\bigl|\bX_t^{i,N} - \bar{\bX}_t^i\bigr|^2} \le \frac{C}{N}.
   \end{equation}
@@ -53,20 +53,22 @@ Synchronous coupling bounds $\Ex{W_2^2(\mu_s^N, \bar{\mu}_s^N)} \le \frac{1}{N}\
 
 Two Hilbert-space projections reduce high-dimensional or incomplete dynamics onto lower-dimensional Markovian or tradeable coordinates.
 
-\begin{theorem}[Gy\"ongy mimicking and McKean--Vlasov leverage \citep{gyongy86,guyon12}]\label{thm:v2-gyongy}
-Let $\dd S_t = r S_t\,\dd t + \sigma_t S_t\,\dd W_t$ be a square-integrable It\^o process with adapted volatility $\sigma_t \ge 0$. Then the one-dimensional Markovian diffusion $\dd\widehat{S}_t = r\widehat{S}_t\,\dd t + \sigma_{\mathrm{loc}}(t, \widehat{S}_t)\widehat{S}_t\,\dd\widehat{W}_t$ has identical one-dimensional marginals $\mathrm{Law}(\widehat{S}_t) = \mathrm{Law}(S_t)$ for every $t \ge 0$ iff
+\begin{theorem}[Gy\"ongy mimicking and McKean--Vlasov leverage \citep{gyongy86,brunick13,guyon12}]\label{thm:v2-gyongy}
+Let $\dd S_t = r S_t\,\dd t + \sigma_t S_t\,\dd W_t$, $S_0 > 0$, with adapted volatility $\sigma_t \ge 0$ and $\Ex{\int_0^t \sigma_s^2 S_s^2\,\dd s} < \infty$ for every $t$. The equation $\dd\widehat{S}_t = r\widehat{S}_t\,\dd t + \sigma_{\mathrm{loc}}(t, \widehat{S}_t)\widehat{S}_t\,\dd\widehat{W}_t$ has a weak solution with $\Ex{\int_0^t \sigma_{\mathrm{loc}}^2(s, \widehat{S}_s)\widehat{S}_s^2\,\dd s} < \infty$ and the same marginals $\mathrm{Law}(\widehat{S}_t) = \mathrm{Law}(S_t)$ for every $t \ge 0$ iff
 \begin{equation}\label{eq:v2-gyongy}
-  \sigma_{\mathrm{loc}}^2(t, K) = \Ex{\sigma_t^2 \mid S_t = K} \qquad \text{for a.e.\ } (t, K).
+  \sigma_{\mathrm{loc}}^2(t, K) = \Ex{\sigma_t^2 \mid S_t = K} \qquad \text{for } \mathrm{Law}(S_t)(\dd K)\,\dd t\text{-a.e.\ } (t, K).
 \end{equation}
-In particular, a stochastic-local volatility diffusion $\dd S_t = r S_t\,\dd t + L(t, S_t)\sqrt{V_t}\,S_t\,\dd W_t^1$ matches a prescribed Dupire local volatility $\sigma_{\mathrm{Dup}}(t, K)$ iff $L(t, K)^2 = \sigma_{\mathrm{Dup}}^2(t, K) / \Ex{V_t \mid S_t = K}$, turning the calibrated system into the McKean--Vlasov SDE
+This solution is unique in law when $c \le \sigma_{\mathrm{loc}} \le C$ for constants $c, C > 0$, but not in general. In particular, if $\sigma_{\mathrm{Dup}}$ gives uniqueness in law, for instance under such bounds, a stochastic-local volatility diffusion $\dd S_t = r S_t\,\dd t + L(t, S_t)\sqrt{V_t}\,S_t\,\dd W_t^1$ has the marginals of the Dupire diffusion with local volatility $\sigma_{\mathrm{Dup}}(t, K)$ iff $L(t, K)^2 = \sigma_{\mathrm{Dup}}^2(t, K) / \Ex{V_t \mid S_t = K}$, turning the calibrated system into the McKean--Vlasov SDE
 \begin{equation}\label{eq:v2-mv-slv}
   \frac{\dd S_t}{S_t} = r\,\dd t + \frac{\sigma_{\mathrm{Dup}}(t, S_t)}{\sqrt{\Ex{V_t \mid S_t}}}\,\sqrt{V_t}\,\dd W_t^1.
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-Applying It\^o--Tanaka (Volume~I, Chapter~6) to $C(t, K) = e^{-rt}\Ex{(S_t - K)^+}$ yields $\partial_t C + rK\partial_K C = \frac{1}{2} K^2\,\Ex{\sigma_t^2 \mid S_t = K}\,e^{-rt} p_{S_t}(K)$, where $e^{-rt} p_{S_t}(K) = \partial_{KK} C$. Comparing with Dupire's forward PDE $\partial_t C + rK\partial_K C = \frac{1}{2} K^2 \sigma_{\mathrm{loc}}^2(t, K)\partial_{KK} C$ shows both processes share identical marginal laws iff \eqref{eq:v2-gyongy} holds. Setting $\sigma_t = L(t, S_t)\sqrt{V_t}$ yields \eqref{eq:v2-mv-slv}.
+Applying It\^o--Tanaka (Volume~I, Chapter~6) to $C(t, K) = e^{-rt}\Ex{(S_t - K)^+}$ yields $\partial_t C + rK\partial_K C = \frac{1}{2} K^2\,\Ex{\sigma_t^2 \mid S_t = K}\,e^{-rt} p_{S_t}(K)$, where $e^{-rt} p_{S_t}(K) = \partial_{KK} C$. (In general these identities hold in the sense of distributions in $K$.) If $\widehat{S}$ has the same marginals, then $C$ also solves Dupire's forward PDE $\partial_t C + rK\partial_K C = \frac{1}{2} K^2 \sigma_{\mathrm{loc}}^2(t, K)\partial_{KK} C$, and subtraction gives \eqref{eq:v2-gyongy}. Conversely, under \eqref{eq:v2-gyongy} a weak solution with these marginals exists by \citet[Cor.~3.7]{brunick13}. The forward PDE alone does not prove this: when uniqueness fails, other solutions can have other marginals. For example, if $r = 0$, $S_0 = 1$ and $\sigma_t \equiv 1$, the function $\sigma_{\mathrm{loc}}(t, K) = \one_{K \ne 1}$ satisfies \eqref{eq:v2-gyongy}, but $\widehat{S} \equiv 1$ is also a solution. Uniqueness for bounded, non-degenerate measurable $\sigma_{\mathrm{loc}}$ is classical in dimension one. Setting $\sigma_t = L(t, S_t)\sqrt{V_t}$ yields \eqref{eq:v2-mv-slv}.
 \end{proof}
+
+Theorem~\ref{th:v2-mv-chaos} does not cover \eqref{eq:v2-mv-slv}: the conditional expectation $\Ex{V_t \mid S_t = K}$ is not a $W_2$-Lipschitz function of the joint distribution of $(S_t, V_t)$. Existence and uniqueness are known only in special cases \citep{lacker20}, and the particle method of Section~\ref{sec:v2-ch10-illust} is used here without a convergence proof.
 
 \begin{workedexample}{Gy\"ongy Mimicking Local Variance in a 2-State Mixture}\label{wex:v2ch10-gyongy-2state}
 Draw $\sigma \in \{\sigma_1, \sigma_2\} = \{15\%, 35\%\}$ at $t = 0$ with probabilities $(p_1, p_2) = (0.60, 0.40)$ and run $\dd S_t / S_t = \sigma\,\dd W_t$ ($S_0 = 100, r = 0, T = 1$). By Bayes' rule, the posterior weight of regime~$2$ given $S_1 = K$ is $w_2(K) = \frac{p_2 p_{\mathrm{LN}}(K; \sigma_2)}{p_1 p_{\mathrm{LN}}(K; \sigma_1) + p_2 p_{\mathrm{LN}}(K; \sigma_2)}$. Evaluating $\sigma_{\mathrm{loc}}(1, K) = \sqrt{\Ex{\sigma^2 \mid S_1 = K}}$ yields $21.10\%$ at $K = 100$ ($w_2 = 0.2201$), rising sharply to $31.05\%$ at $K = 70$ ($w_2 = 0.7393$) and $30.21\%$ at $K = 140$ ($w_2 = 0.6875$): extreme terminal realizations reveal the high-volatility regime, creating a nearly symmetric local-volatility smile.
@@ -124,15 +126,15 @@ The semi-static super-hedge $\varphi = (0, -\frac{11}{6})$, $\psi = (0, 1, 3)$, 
 Adding entropic regularization $-\varepsilon\sum_{i,j} \pi_{ij}(\ln\pi_{ij} - 1)$ ($\varepsilon > 0$) on a finite grid $\{x_1, \dots, x_n\}$ yields a strictly concave \emph{Martingale Schr\"odinger Bridge} solvable by alternating Sinkhorn projections and a globally convex Newton step.
 
 \begin{proposition}[Entropic Martingale Sinkhorn optimality]\label{prop:v2-msink}
-Let $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ lie in the interior of the discrete martingale polytope on $\{x_1, \dots, x_n\}$. For any payoff $c_{ij}$ and $\varepsilon > 0$, maximizing $\sum_{i,j} c_{ij}\pi_{ij} - \varepsilon\sum_{i,j}\pi_{ij}(\ln\pi_{ij} - 1)$ subject to $\sum_j \pi_{ij} = \mu_{1, i}$, $\sum_i \pi_{ij} = \mu_{2, j}$, and $\sum_j \pi_{ij}(x_j - x_i) = 0$ has a unique Gibbs optimizer
+Let $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ be probability vectors on $x_1 < \dots < x_n$, put $I \defeq \{i : \mu_{1,i} > 0\}$, and assume that some martingale coupling satisfies $\pi_{ij} > 0$ for all $i \in I$ and all $j$ (this forces $I \subset \{2, \dots, n-1\}$). For any payoff $c_{ij}$ and $\varepsilon > 0$, maximizing $\sum_{i,j} c_{ij}\pi_{ij} - \varepsilon\sum_{i,j}\pi_{ij}(\ln\pi_{ij} - 1)$ subject to $\sum_j \pi_{ij} = \mu_{1, i}$, $\sum_i \pi_{ij} = \mu_{2, j}$, and $\sum_j \pi_{ij}(x_j - x_i) = 0$ has a unique optimizer, which vanishes for $i \notin I$ and has the Gibbs form
 \begin{equation}\label{eq:v2-msink-gibbs}
-  \pi_{ij} = \exp\!\left[\frac{c_{ij}}{\varepsilon} + a_i + b_j + h_i(x_j - x_i)\right].
+  \pi_{ij} = \exp\!\left[\frac{c_{ij}}{\varepsilon} + a_i + b_j + h_i(x_j - x_i)\right] \qquad (i \in I,\ 1 \le j \le n).
 \end{equation}
 Holding $(a, b)$ fixed, the conditional drift $m_i(h_i) \defeq \frac{\sum_j \pi_{ij}(h_i)(x_j - x_i)}{\sum_j \pi_{ij}(h_i)}$ is strictly increasing with $\partial m_i / \partial h_i = \Var_{\pi(\cdot \mid x_i)}(X_2 - x_i) > 0$.
 \end{proposition}
 
 \begin{proof}
-Setting $\partial_{\pi_{ij}}\mathcal{L} = 0$ in the Lagrangian yields \eqref{eq:v2-msink-gibbs}; strict concavity of $-\pi(\ln\pi - 1)$ gives uniqueness. Differentiating the log-partition function $\Lambda_i(h_i) \defeq \ln\sum_j \exp[c_{ij}/\varepsilon + b_j + h_i(x_j - x_i)]$ yields $\Lambda_i'(h_i) = m_i(h_i)$ and $\Lambda_i''(h_i) = \Var_{\pi(\cdot \mid x_i)}(X_2 - x_i) > 0$.
+Rows with $\mu_{1,i} = 0$ vanish. On the others the optimizer is strictly positive: moving from a coupling with a zero entry towards the assumed positive one increases the entropy at infinite initial rate. Setting $\partial_{\pi_{ij}}\mathcal{L} = 0$ in the Lagrangian then yields \eqref{eq:v2-msink-gibbs}; strict concavity of $-\pi(\ln\pi - 1)$ gives uniqueness. Differentiating the log-partition function $\Lambda_i(h_i) \defeq \ln\sum_j \exp[c_{ij}/\varepsilon + b_j + h_i(x_j - x_i)]$ yields $\Lambda_i'(h_i) = m_i(h_i)$ and $\Lambda_i''(h_i) = \Var_{\pi(\cdot \mid x_i)}(X_2 - x_i) > 0$.
 \end{proof}
 
 \section{Illustrations: Particle SLV Mimicking and Semi-Static MOT Bounds}\label{sec:v2-ch10-illust}

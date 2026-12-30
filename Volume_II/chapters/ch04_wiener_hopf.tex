@@ -76,7 +76,7 @@ with $\sigma > 0$, Poisson intensity $\lambda > 0$, $p_+ + p_- = 1$, $\eta_+ > 1
 \end{equation}
 
 \begin{proposition}[Four-root rational Wiener--Hopf factorization]\label{prop:v2-kou-wh}
-For every $q > 0$, the Cram\'er--Lundberg equation $\Psi(\beta) = q$ has four strictly interlaced real roots
+If $p_+, p_- > 0$, then for every $q > 0$ the Cram\'er--Lundberg equation $\Psi(\beta) = q$ has four strictly interlaced real roots
 \begin{equation}\label{eq:v2-kou-roots}
   -\gamma_2 < -\eta_- < -\gamma_1 < 0 < \beta_1 < \eta_+ < \beta_2.
 \end{equation}
@@ -168,15 +168,21 @@ $95$ & $8.102$  & $5.516$  & $-2.586$ & $-31.92\%$ \\
 Combining the Erlang-$n$ clock $E_n(T)$ of Chapter~\ref{ch:v2-resolvent} with $q\cR_q = \cE_q^- \cE_q^+$ turns the moving free boundary of a finite-horizon optimal stopping problem $V_{\mathrm{Am}}(T, S) = \sup_{\tau \le T} \Ex[_S]{e^{-r\tau}(K - S_\tau)^+}$ into $n$ stationary Wiener--Hopf steps \citep{carr98,boyarchenko02}.
 
 \begin{theorem}[Operator Wiener--Hopf Canadization]\label{thm:v2-canadization}
-Let $X_t$ be a 1D L\'evy process, set $q \defeq n/T$, $Q \defeq r + q$, and let $u_k(x)$ ($x = \ln S$) be the optimal stopping value with $k \in \{0, \dots, n\}$ exponential stages remaining ($u_0(x) = g(x) \defeq (K - e^x)^+$). Define $\widetilde{g}_Q(x) \defeq ((\cE_Q^-)^{-1}g)(x) = K - e^x / \phi_Q^-(-\mathrm{i})$ on $\{x < \ln K\}$ and $w_k(x) \defeq \widetilde{g}_Q(x) - \frac{q}{Q}(\cE_Q^+ u_{k-1})(x)$. If $w_k$ crosses zero once from positive to negative at $x_k^* = \ln b_k$, then
+Let $r > 0$, let $X_t$ be a 1D L\'evy process with $\ln\Ex{e^{X_1}} \le r$, set $q \defeq n/T$, $Q \defeq r + q$, and let $u_k(x)$ ($x = \ln S$) be the optimal stopping value with $k \in \{0, \dots, n\}$ exponential stages remaining ($u_0(x) = g(x) \defeq (K - e^x)^+$). Define $\widetilde{g}_Q(x) \defeq K - e^x / \phi_Q^-(-\mathrm{i})$, so that $(\cE_Q^-\widetilde{g}_Q)(x) = K - e^x$, and $w_k(x) \defeq \widetilde{g}_Q(x) - \frac{q}{Q}(\cE_Q^+ u_{k-1})(x)$ for all $x \in \R$. Then $w_k$ is continuous, non-increasing, and has a zero $x_k^* = \ln b_k$. Moreover,
 \begin{equation}\label{eq:v2-wh-am}
   u_k(x) = \frac{q}{Q}(\cE_Q^-\cE_Q^+ u_{k-1})(x) + \cE_Q^-\bigl[w_k^+\bigr](x),
 \end{equation}
-and the stage-$k$ optimal stopping threshold $b_k = e^{x_k^*}$ solves $w_k(\ln b_k) = 0$.
+and it is optimal at stage $k$ to stop when $S$ first falls to $b_k = e^{x_k^*}$ or below, where $w_k(\ln b_k) = 0$.
 \end{theorem}
 
 \begin{proof}
-By memorylessness of $\tau_k \sim \mathrm{Exp}(q)$, $u_k(x) = \sup_{\tau \ge 0}\Ex[_x]{e^{-Q\tau} g(X_\tau) + q\int_0^\tau e^{-Qs} u_{k-1}(X_s)\,\dd s}$. Put $p_k \defeq q\cR_Q u_{k-1} = \frac{q}{Q}\cE_Q^-\cE_Q^+ u_{k-1}$ so $(Q - \cL)p_k = q u_{k-1}$; Dynkin's formula removes the running integral, giving $u_k - p_k = \sup_{\tau \ge 0}\Ex[_x]{e^{-Q\tau}(g - p_k)(X_\tau)}$. Putting $V \defeq \cE_Q^-[w_k^+]$ where $w_k = (\cE_Q^-)^{-1}(g - p_k)$, we verify: (i)~$V \ge \cE_Q^- w_k = g - p_k$ everywhere; (ii)~on $(-\infty, x_k^*]$, $x + \underline{X}_{e_Q} \le x_k^*$ a.s.\ gives $V = g - p_k$; and (iii)~on $(x_k^*, \infty)$, $(Q - \cL)V = Q(\cE_Q^+)^{-1}(w_k^+) = 0$ by causality of $(\cE_Q^+)^{-1}$. Hence $e^{-Qt}V(X_t)$ is the Snell envelope of $e^{-Qt}(g - p_k)(X_t)$, proving \eqref{eq:v2-wh-am}.
+By memorylessness of $\tau_k \sim \mathrm{Exp}(q)$, $u_k(x) = \sup_{\tau \ge 0}\Ex[_x]{e^{-Q\tau} g(X_\tau) + q\int_0^\tau e^{-Qs} u_{k-1}(X_s)\,\dd s}$. Put $p_k \defeq q\cR_Q u_{k-1} = \frac{q}{Q}\cE_Q^-\cE_Q^+ u_{k-1}$ so $(Q - \cL)p_k = q u_{k-1}$; Dynkin's formula removes the running integral, giving $u_k - p_k = \sup_{\tau \ge 0}\Ex[_x]{e^{-Q\tau}(g - p_k)(X_\tau)}$. Put $V \defeq \cE_Q^-[w_k^+] \ge 0$; it remains to show that $V$ is this supremum.
+
+\emph{Monotonicity of $w_k$.} Since $\Psi(1) = \ln\Ex{e^{X_1}} \le r = Q - q$, the process $e^{-Qt + X_t} + q\int_0^t e^{-Qs + X_s}\,\dd s$ is a supermartingale. Comparing starting points $x < x'$ with the same $\tau$ gives, by induction on $k$, $u_k(x) - u_k(x') \le e^{x'} - e^x$. Hence $w_k$ has slope at most $-\frac{e^x}{\phi_Q^-(-\mathrm{i})}\bigl[1 - \frac{q}{Q}\,\phi_Q^+(-\mathrm{i})\phi_Q^-(-\mathrm{i})\bigr] \le 0$, because $\phi_Q^+(-\mathrm{i})\phi_Q^-(-\mathrm{i}) = \frac{Q}{Q - \Psi(1)} \le \frac{Q}{q}$. As $w_k(-\infty) = K - \frac{q}{Q}K > 0$ and $w_k(+\infty) = -\infty$, a zero $x_k^*$ exists.
+
+\emph{(i)~$V \ge g - p_k$.} Indeed $V \ge \cE_Q^- w_k = K - e^x - p_k$, and $V \ge 0 \ge -p_k$. \emph{(ii)~$V = g - p_k$ on $(-\infty, x_k^*]$.} There $x + \underline{X}_{e_Q} \le x_k^*$, so $V = \cE_Q^- w_k = K - e^x - p_k$; since $V + p_k \ge 0$, this is $g - p_k$. \emph{(iii)~$e^{-Qt}V(X_t)$ is a supermartingale, and a martingale up to $\tau^* \defeq \inf\{t : X_t \le x_k^*\}$.} We have $V(x) = \Ex[_x]{w_k^+(\inf_{s \le e_Q} X_s)}$ with $w_k^+$ non-increasing. On $\{e_Q > t\}$ the infimum over $[0, e_Q]$ is at most the infimum over $[t, e_Q]$, so the Markov property and the lack of memory of $e_Q$ give $V(x) \ge \Ex[_x]{e^{-Qt}V(X_t)}$. At $\tau^*$ the two infima agree on $\{\tau^* \le e_Q\}$, while $w_k^+(\inf_{s \le e_Q}X_s) = 0$ on $\{e_Q < \tau^*\}$; hence $V(x) = \Ex[_x]{e^{-Q\tau^*}V(X_{\tau^*})}$.
+
+By (i) and (iii), $V \ge \sup_\tau \Ex[_x]{e^{-Q\tau}(g - p_k)(X_\tau)}$; by (ii) and (iii), $\tau^*$ attains equality. This proves \eqref{eq:v2-wh-am}.
 \end{proof}
 
 For exponential mixtures \eqref{eq:v2-kou-sup}--\eqref{eq:v2-kou-inf}, each operator $\cE_Q^\pm$ evaluates on an $M$-point spatial grid in one $O(M)$ linear sweep with zero matrix inversions. Applying $\mathrm{Rich}_3(4, 8, 16)$ on a 1Y ATM American put ($S_0 = K = 100$, $r = 5\%$, $\sigma_{\mathrm{tot}} = 25\%$) gives $7.9690$ against the Brownian value $7.9745$ (error $0.0055$, or $0.07\%$), and separates it from the variance-matched Kou price ($7.4845$ for $\lambda = 1.2$, $p_+ = 0.3$, $\eta_+ = 10$, $\eta_- = 8$; Figure~\ref{fig:v2-barriers}(b)).

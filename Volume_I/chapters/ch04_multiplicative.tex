@@ -137,6 +137,8 @@ Let $\bX$ be a L\'evy process with functional $\Lambda$, let $\bg : \R^d \to \ma
 Since $(\bU_1 \bU_2)^{\otimes p} = \bU_1^{\otimes p} \bU_2^{\otimes p}$, taking the $p$-th tensor power of the finite product turns $\bI + \bg$ into $(\bI + \bg)^{\otimes p}$; passing to the limit and applying \eqref{eq:expmat} yields \eqref{eq:tensor}.
 \end{proof}
 
+Boundedness of $\bg$ is not needed. Suppose that the truncations $\bg^n = \bg\,(1 - \chi_{\mathrm{cut}}(\cdot/n))$ are admissible and $\int_{|\by|>1} |\bg(\by)|^{2p}\,\nu(\dd\by) < \infty$, and let $\bM^n$ be the product for $\bg^n$, which equals $\bM$ on $\{\sup_{s \le T}|\bX_s - \bX_0| \le n/2\}$. By \eqref{eq:tensor} at order $2p$ (with $\bM^{\otimes p} \otimes \overline{\bM}^{\otimes p}$ in the complex case), $\bigl((\bM^n_T)^{\otimes p}\bigr)_n$ is bounded in $L^2$, hence uniformly integrable, and \eqref{eq:tensor} passes to the limit by dominated convergence inside $\Lambda$. This covers functions $\bg$ that are linear in $(\tau, w)$, as in the next example.
+
 \begin{example}[Damped oscillator with noisy stiffness]\label{ex:oscill}
 Consider an oscillator of natural frequency $\omega > 0$ and damping $\gamma_0 > 0$ whose stiffness is perturbed by white noise of intensity $\sigma > 0$:
 \begin{equation}\label{eq:oscill}
@@ -285,11 +287,11 @@ Let $\bX \in \cX$ have triplet $(\bb_s, \bC_s, \nu_s)$, and let $m = (m_s)$ be s
 \begin{equation}\label{eq:crit}
   \sup_{s \le T}\biggl(\nabla m_s(\bzero)^\top \bC_s \nabla m_s(\bzero) + \int (m_s - 1)^2\,\dd\nu_s\biggr) \le C < \infty.
 \end{equation}
-Then the weighting $M$ with rate $k_s = \Lambda_s[m_s - 1]$ and weight $m$ is a square-integrable martingale satisfying $\Ex{M_T^2} \le e^{CT}$, and Theorem~\ref{th:weights}(i) holds for $M$.
+Then the weighting $M$ with rate $k_s = \Lambda_s[m_s - 1]$ and weight $m$ is a square-integrable martingale satisfying $\Ex{M_T^2} \le e^{CT}$, and Theorem~\ref{th:weights}(i) and the formula $\Lambda^m_s[g] = \Lambda_s[m_s g]$ of Theorem~\ref{th:weights}(ii) hold for $M$.
 \end{proposition}
 
 \begin{proof}
-Let $M^n$ be the martingale associated with $m^n$. By Proposition~\ref{prop:regmult}(ii), $(M^n)^2$ has parameters $(2\Lambda[m^n-1], (m^n)^2)$, and $\Lambda[(m^n)^2 - 1] - 2\Lambda[m^n - 1] = \Lambda[(m^n - 1)^2] \le C$, so $\Ex{(M^n_t)^2} \le e^{Ct}$. On $\{\sup|\bX| \le n/2\}$, the products for $m^n$ and $m$ coincide and $\Lambda[m^n-1] \to \Lambda[m-1]$, so $M^n_t \to M_t$ in probability and in $L^1$ by uniform integrability; both the martingale property and \eqref{eq:LM} pass to the limit.
+Let $M^n$ be the martingale associated with $m^n$. By Proposition~\ref{prop:regmult}(ii), $(M^n)^2$ has parameters $(2\Lambda[m^n-1], (m^n)^2)$, and $\Lambda[(m^n)^2 - 1] - 2\Lambda[m^n - 1] = \Lambda[(m^n - 1)^2] \le C$, so $\Ex{(M^n_t)^2} \le e^{Ct}$. On $\{\sup|\bX| \le n/2\}$, the products for $m^n$ and $m$ coincide and $\Lambda[m^n-1] \to \Lambda[m-1]$, so $M^n_t \to M_t$ in probability and in $L^1$ by uniform integrability; both the martingale property and \eqref{eq:LM} pass to the limit. For (ii), the triplet \eqref{eq:girsanov} is bounded by \eqref{eq:crit} and the Cauchy--Schwarz inequality. Applying (i) to $f = g(\cdot - \bX_s)$ gives \eqref{eq:H1} under $\QQ$ with $\Lambda^m$; for $g = \psi_2$ this is \eqref{eq:small}, and the two together give \eqref{eq:H}.
 \end{proof}
 
 The exact same proof applies to complex-valued $m, k$ upon replacing $(m_s - 1)^2$ by $|m_s - 1|^2$ and $(M^n)^2$ by $|M^n|^2$.

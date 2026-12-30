@@ -165,7 +165,7 @@ Notice two numerical cautions when integrating \eqref{eq:v2-master}: (i)~for con
   \draw[->, thick, diagteal] (m3) -- (m4);
 
   \node[draw=diagrust, fill=diagrust!8, sharp corners, font=\scriptsize, align=center, inner xsep=5pt, inner ysep=3.5pt] (add) at (3.65, -1.42)
-    {\textbf{Additive functional} $Q_T = \int g(\dX) + \dots$ (Thm.~\ref{th:v2-additive})\\replace $e_{\ba}(\by) \mapsto e_{\ba}(\by)e^{-\vartheta g(\by)}$, with zero extra ODEs};
+    {\textbf{Additive functional} $Q_T = \int g(\dX) + \dots$ (Thm.~\ref{th:v2-additive})\\multiply $e_{\ba}$ by $e^{-\vartheta g}$, and by $e^{-\vartheta(g + G_{ij})}$ in $A_{ij}$: no extra ODE};
   \draw[->, diagrust, thick, dashed] (add.north) -- (m2.south);
   \draw[->, diagrust, thick, dashed] (add.east) -| (m3.south);
 \end{tikzpicture}
@@ -179,7 +179,7 @@ In Definition~\ref{def:v2-model}, let $\ba \in \R^d$ be such that $\dot{\bb}(\ta
   \int \bigl(|\by|^2 u_\tau(\by) + \psi_{\mathrm{ent}}(u_\tau(\by))\bigr)\,\nu(\dd\by) \quad (u_\tau = m e^{\bb(\tau)\cdot\by}), \\
   \int \bigl(|\by|^2 \tilde{u}_\tau(\by) + |\psi_{\mathrm{ent}}(\tilde{u}_\tau(\by))|\bigr)\,\Pi_{ij}(\dd\by) \quad (\tilde{u}_\tau = m_{ij} e^{\bb(\tau) \cdot \by})
 \end{gather*}
-stay bounded on $[0,T]$. Then \eqref{eq:v2-mastersol} holds for $\ba$ and every $\bv \in \C^n$; if this holds on a convex open set $U \subset \R^d$, then \eqref{eq:v2-mastersol} extends analytically to every $\ba \in \C^d$ with $\Re\ba \in U$ along which $\bb(\tau)$ does not blow up.
+stay bounded on $[0,T]$. Then \eqref{eq:v2-mastersol} holds for $\ba$ and every $\bv \in \C^n$; if this holds on a convex open set $U \subset \R^d$, then \eqref{eq:v2-mastersol} extends analytically to every $\ba \in \C^d$ with $\Re\ba \in U$ such that $\bb(\tau)$ stays finite on $[0, T]$ for every initial value $\Re\ba + \mathrm{i}s\,\Im\ba$, $0 \le s \le 1$.
 \end{proposition}
 
 \begin{proof}
@@ -187,16 +187,16 @@ By linearity, reduce to $\bv \in (0,\infty)^n$, so $\bv(\tau) \in (0,\infty)^n$ 
 \end{proof}
 
 \begin{theorem}[Additive path functionals at zero extra ODE dimension]\label{th:v2-additive}
-Under Definition~\ref{def:v2-model}, let $g : \R^d \to \R$ be locally admissible with $g(\bzero)=0$, let $G_{ij} : \R^d \to \R$ ($i \ne j$) be measurable, and let $\ell_1, \dots, \ell_n \in \R$ and $\bell \in \R^d$. Define
+Under Definition~\ref{def:v2-model}, let $g : \R^d \to \R$ be locally admissible with $g(\bzero)=0$, let $G_{ij} : \R^d \to \R$ ($i \ne j$) be measurable, and let $\ell^0_1, \dots, \ell^0_n \in \R$ and $\bell \in \R^d$. Define
 \[
-  Q_t \defeq \int_0^t g(\dX_s) + \sum_{s \le t,\, Z_{s-} \ne Z_s} G_{Z_{s-} Z_s}(\Delta\bX_s) + \int_0^t (\ell_{Z_s} + \bell \cdot \bX_s)\,\dd s.
+  Q_t \defeq \int_0^t g(\dX_s) + \sum_{s \le t,\, Z_{s-} \ne Z_s} G_{Z_{s-} Z_s}(\Delta\bX_s) + \int_0^t (\ell^0_{Z_s} + \bell \cdot \bX_s)\,\dd s.
 \]
 For $\ba \in \C^d$, $\vartheta \in \C$, and $\bv \in \C^n$, let $(\bb(\tau), \bv(\tau))$ solve $\dot{\bb} = \bbeta(\bb, \vartheta)$, $\dot{\bv} = \bA(\bb, \vartheta)\bv$ from $(\ba, \bv)$, where
 \begin{equation}\label{eq:v2-betaY}
 \begin{aligned}
   \beta_l(\ba, \vartheta) &= \Lambda^l\bigl[m\,e_{\ba}\,e^{-\vartheta g} - 1\bigr] - \kappa_l - \vartheta\ell_l, \\
-  A_{ii}(\ba, \vartheta) &= \Lambda^0_i\bigl[m\,e_{\ba}\,e^{-\vartheta g} - 1\bigr] - k_i - q_i - \vartheta\ell_i, \\
-  A_{ij}(\ba, \vartheta) &= q_{ij}\int_{\R^d} m_{ij}\,e_{\ba}\,e^{-\vartheta G_{ij}}\,\dd\Pi_{ij} \qquad (i \ne j).
+  A_{ii}(\ba, \vartheta) &= \Lambda^0_i\bigl[m\,e_{\ba}\,e^{-\vartheta g} - 1\bigr] - k_i - q_i - \vartheta\ell^0_i, \\
+  A_{ij}(\ba, \vartheta) &= q_{ij}\int_{\R^d} m_{ij}\,e_{\ba}\,e^{-\vartheta(g + G_{ij})}\,\dd\Pi_{ij} \qquad (i \ne j).
 \end{aligned}
 \end{equation}
 Subject to uniform integrability,
@@ -206,7 +206,7 @@ Subject to uniform integrability,
 \end{theorem}
 
 \begin{proof}
-By composition of increment functionals (Volume~I, Chapter~3), the generator of $(\bX, Q)$ acts on $f(\by, q)$ via $\Lambda[f(\by, g(\by))]$ plus drift $\ell_Z + \bell\cdot\bx$, independent of $Q$. Therefore the dual variable $-\vartheta$ conjugate to $Q$ has zero derivative ($\dot{\vartheta} = 0$) and enters \eqref{eq:v2-master} solely as a fixed parameter.
+By composition of increment functionals (Volume~I, Chapter~3), the generator of $(\bX, Q)$ acts on $f(\by, q)$ via $\Lambda[f(\by, g(\by))]$ plus drift $\ell^0_Z + \bell\cdot\bx$, independent of $Q$. At a transition $i \to j$ with $\Delta\bX = \by$, $Q$ jumps by $g(\by) + G_{ij}(\by)$, because $\int g(\dX)$ counts every jump of $\bX$, including those at regime changes; hence the factor $e^{-\vartheta(g + G_{ij})}$ in $A_{ij}$. Therefore the dual variable $-\vartheta$ conjugate to $Q$ has zero derivative ($\dot{\vartheta} = 0$) and enters \eqref{eq:v2-master} solely as a fixed parameter.
 \end{proof}
 
 \begin{corollary}[Continuous and transition payment streams]\label{cor:v2-flux}
@@ -236,7 +236,7 @@ Applying weighted It\^o differentiation under $(\bX', M')$ gives $\dd\bigl(M'_s 
 
 \section{Polynomial Closure and Exponential L\'evy Moments}\label{sec:v2-ch1-poly}
 
-Theorem~\ref{th:v2-dual}(ii) applies whenever an unweighted Markov process $\bX$ on $\R^d$ has drift $\bb(\bx)$ of degree at most $1$ and diffusion covariance $\bC(\bx)$ (plus second jump moments) of degree at most $2$. Its generator $\cL$ preserves the finite-dimensional space $\mathrm{Pol}_m(\R^d)$ of polynomials of total degree at most $m$ (\emph{polynomial processes}, \citealp{cuchiero12}), reducing all moments up to order $m$ to $\exp[T\bL]\bm{p}(\bx)$.
+Theorem~\ref{th:v2-dual}(ii) applies whenever an unweighted Markov process $\bX$ on $\R^d$ has drift $\bb(\bx)$ of degree at most $1$ and diffusion covariance $\bC(\bx)$ (plus second jump moments) of degree at most $2$, and jump moments of each order $3 \le j \le m$ of degree at most $j$. Its generator $\cL$ preserves the finite-dimensional space $\mathrm{Pol}_m(\R^d)$ of polynomials of total degree at most $m$ (\emph{polynomial processes}, \citealp{cuchiero12}), reducing all moments up to order $m$ to $\exp[T\bL]\bm{p}(\bx)$.
 
 \begin{workedexample}{Exact Moments of CIR via a $3\times 3$ Triangular Matrix Exponential}\label{wex:v2ch1-poly-cir}
 Consider the Cox--Ingersoll--Ross (CIR) diffusion $\dd r_t = \alpha_r(\bar{r} - r_t)\,\dd t + \xi_r\sqrt{r_t}\,\dd W_t$ with $M \equiv 1$ and $\cL f(r) = \alpha_r(\bar{r} - r)f'(r) + \frac{1}{2}\xi_r^2 r f''(r)$. Acting on $\bm{p}(r) = (1, r, r^2)^\top$ gives $\cL(1) = 0$, $\cL(r) = \alpha_r\bar{r} - \alpha_r r$, and $\cL(r^2) = (2\alpha_r\bar{r} + \xi_r^2)r - 2\alpha_r r^2$, so $\cL \bm{p} = \bL \bm{p}$ with

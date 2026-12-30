@@ -158,15 +158,15 @@ where $\sigma(\theta) \defeq \theta + (\theta\cot\theta - 1)\cot\theta$ (Figure~
 \end{figure}
 
 \begin{proposition}[Geometric convergence of Fixed Talbot quadrature \citep{abate04}]\label{prop:v2-talbot-conv}
-Assume $\widehat{h}(q)$ is analytic in $\C \setminus (-\infty, 0]$ and satisfies $|\widehat{h}(q)| \le C |q|^{-\alpha}$ ($\alpha > 0$) outside a sector around $(-\infty, 0]$. Then in exact arithmetic,
+Assume $\widehat{h}(q)$ is analytic in $\C \setminus (-\infty, 0]$ and satisfies $|\widehat{h}(q)| \le C |q|^{-\alpha}$ ($\alpha > 0$) outside a half-strip $\{\Re q \le \delta,\ |\Im q| \le \delta\}$ around the cut. Then, in exact arithmetic, the saddle-point estimate of the error is
 \[
-  \bigl|h_N^{\mathrm{T}}(T) - h(T)\bigr| = O\bigl(10^{-0.6 N}\bigr)
+  \bigl|h_N^{\mathrm{T}}(T) - h(T)\bigr| = O\bigl(10^{-0.58 N}\bigr)
 \]
 as $N \to \infty$ (in IEEE double precision, balancing discretization error against $e^{r_{\mathrm{T}}} = e^{0.4N}$ round-off leaves an error of about $10^{-13}$ at $N = 20$).
 \end{proposition}
 
 \begin{proof}[Derivation sketch]
-Along \eqref{eq:v2-talbot-contour}, $\Re(q(\theta)T) = r_{\mathrm{T}}\theta\cot\theta \to -\infty$ as $|\theta| \to \pi$, keeping $\Talbot$ strictly away from $(-\infty, 0]$. Under $q = q(\theta)$, the deformed Bromwich integral becomes $\frac{1}{2\pi}\int_{-\pi}^{\pi} g(\theta)\,\dd\theta$ for an integrand analytic in a strip $|\Im\theta| < a$ and vanishing faster than any power at $\pm\pi$. By Poisson summation (as in Chapter~\ref{ch:v2-transforms}), the trapezoidal rule error decays geometrically as $O(e^{-a N})$, with $r_{\mathrm{T}} = 2N/5$ balancing discretization and round-off at roughly $0.6N$ digits.
+Along \eqref{eq:v2-talbot-contour}, $\Re(q(\theta)T) = r_{\mathrm{T}}\theta\cot\theta \to -\infty$ as $|\theta| \to \pi$, keeping $\Talbot$ strictly away from $(-\infty, 0]$. Under $q = q(\theta)$, the deformed Bromwich integral becomes $\frac{1}{2\pi}\int_{-\pi}^{\pi} g(\theta)\,\dd\theta$ for an integrand analytic in a strip $|\Im\theta| < a$ and vanishing faster than any power at $\pm\pi$. By Poisson summation (as in Chapter~\ref{ch:v2-transforms}), the trapezoidal rule error decays geometrically. With $r_{\mathrm{T}} = 2N/5$, its leading term is an integral of $e^{N F(\theta)}$ with $F(\theta) = \frac{2}{5}\theta(\cot\theta + \mathrm{i}) - 2\mathrm{i}\theta$. At the saddle points $\theta^* \approx \pm 2.553 - 0.705\,\mathrm{i}$ one has $\Re F(\theta^*) \approx -1.352$, that is, a rate $10^{-0.587N}$. This is an estimate, not a proof with explicit constants; the value $0.6$ is often quoted as a rule of thumb.
 \end{proof}
 
 \section{Illustration: Brownian First-Passage Survival Probability}\label{sec:v2-ch3-illust}

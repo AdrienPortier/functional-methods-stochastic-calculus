@@ -115,6 +115,9 @@ Under Proposition~\ref{prop:gen}, let $\bvarphi : \R^m \to \R^m$ be a diffeomorp
 By Theorems~\ref{th:ito} and~\ref{th:comp}, $\dd\bm{Z}$ has germ $\bvarphi(\bY_s + \bg(\bY_s, \bx)) - \bvarphi(\bY_s) = \tilde{\bg}(\bm{Z}_s, \bx)$. Applying the chain rule up to second derivatives in $\bx$ shows that $\tilde{\bg}$ inherits \eqref{eq:lip} from $\bg$ and the $C^3_b$ bounds on $\bvarphi, \bvarphi^{-1}$.
 \end{proof}
 
+\paragraph{Local versions.}
+Below, Propositions~\ref{prop:gen} and~\ref{prop:conj} are also used for coefficients that are unbounded in $\by$ and for maps such as $\ln y$, $\sqrt{y}$ or $1/y$, which are diffeomorphisms only on an open set $D$. Suppose that $\bY$ and its left limits stay in $D$, let $K_n \subset D$ be compact sets whose interiors increase to $D$, and let $\tau_n$ be the first exit time of $\bY$ from $K_n$. The path up to $\tau_n$ depends on $\bg(\by, \cdot)$ only for $\by \in K_n$. If the hypotheses hold after modification outside $K_n$, both conclusions therefore hold for the process stopped at $\tau_n$. Since $\tau_n$ exceeds $T$ for large $n$, \eqref{eq:conj} holds on $[0,T]$, and $f(\bY_t) - \int_0^t \cL f(\bY_s)\,\dd s$ is a local martingale. It is a martingale when its supremum over $[0,T]$ is integrable.
+
 Writing $\bJ_{\bx}(\by) = \by + \bg(\by, \bx)$ for the local increment map, \eqref{eq:conj} states simply
 \[
   \tilde{\bJ}_{\bx} = \bvarphi \circ \bJ_{\bx} \circ \bvarphi^{-1}.
@@ -346,6 +349,7 @@ Let $\bW_t = (W^1_t, W^2_t, W^3_t)^\top$ be a standard $3$-dimensional Brownian 
 \end{enumerate}
 \end{exercise}
 
+\enlargethispage{3\baselineskip}
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}
 Nonlinear equations $\dd\bY = \bg(\bY, \dX)$ driven by semimartingales were studied by \cite{emery78}; deterministic nonlinear sewing for approximate flows is developed in \cite{brault19}. The weighted backward equation \eqref{eq:retro} generalizes the classical Feynman--Kac formula to simultaneous jump weights via $\cL^M$.

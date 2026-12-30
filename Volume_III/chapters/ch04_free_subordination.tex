@@ -69,7 +69,18 @@ We verify the algebraic equivalence between Voiculescu's $R$-transform additivit
 \end{align*}
 proving \eqref{eq:subord}. Substituting $F_{\mu_j}(w) = w + h_{\mu_j}(w)$ isolates $\omega_2(z) = z + h_{\mu_1}(\omega_1(z))$ and $\omega_1(z) = z + h_{\mu_2}(\omega_2(z))$, so $\omega_1(z) = f_z(\omega_1(z))$.
 
-Now fix $z \in \Cplus$ ($\Im z = \varepsilon > 0$). Because neither $\mu_1$ nor $\mu_2$ is a Dirac mass, the Nevanlinna representation $h_{\mu_j}(w) = a_j + \int_{\R} \frac{1 + xw}{x - w}\,\rho_j(\dd x)$ with non-zero finite positive measure $\rho_j$ forces $\Im h_{\mu_j}(w) > 0$ on $\Cplus$, hence $\Im f_z(w) > \varepsilon$ strictly. Moreover, as $|w| \to \infty$ inside $\Cplus$, $|h_{\mu_1}(w)| = o(|w|)$ implies that $f_z$ maps the closed disk $D_R \defeq \{w \in \Cplus : |w - \mathrm{i}R| \le R - \varepsilon/2\}$ strictly inside its interior for sufficiently large $R$. By the Earle--Hamilton / Denjoy--Wolff theorem on the hyperbolic Poincar\'e metric of $\Cplus$ \citep{belinschi07}, $f_z$ is a strict hyperbolic contraction on $D_R$, possessing a unique attracting fixed point $\omega_1(z) \in \Cplus$ to which $f_z^{\circ k}(w_0)$ converges geometrically from every $w_0 \in \Cplus$. Analytic continuation in $z$ extends \eqref{eq:subord} to all of $\Cplus$.
+Now fix $z \in \Cplus$ ($\Im z = \varepsilon > 0$). Because neither $\mu_1$ nor $\mu_2$ is a Dirac mass, the Nevanlinna representation $h_{\mu_j}(w) = a_j + \int_{\R} \frac{1 + xw}{x - w}\,\rho_j(\dd x)$ with non-zero finite positive measure $\rho_j$ forces $\Im h_{\mu_j}(w) > 0$ on $\Cplus$, hence $\Im f_z(w) > \varepsilon$ strictly. Hence $f_z$ is not an automorphism of $\Cplus$, and by the Denjoy--Wolff theorem its iterates converge, locally uniformly, to one point of $\Cplus \cup \R \cup \{\infty\}$ \citep{belinschi07}. This point is not real, because all iterates satisfy $\Im w > \varepsilon$. If it were $\infty$, Julia's lemma would give $\Im f_z(w) \ge \Im w$ on $\Cplus$; we exclude this by showing that $\Im f_z(\mathrm{i}y) = o(y)$ as $y \to \infty$.
+
+Put $w_y \defeq z + h_{\mu_1}(\mathrm{i}y)$. Then $\Im w_y \ge \varepsilon$, and $\Im w_y = o(y)$ by dominated convergence. For $y \ge 1$ and $T > 0$, bound the part $|x| \le T$ of $\Re h_{\mu_1}(\mathrm{i}y)$ by a constant and the part $|x| > T$ by the Cauchy--Schwarz inequality:
+\[
+  (\Re w_y)^2 \le 2C_T^2 + 2y\,\rho_1(|x| > T)\,\Im w_y.
+\]
+Since $\frac{1 + x^2}{|x - w|^2} \le \frac{1 + 4|w|^2}{(\Im w)^2}$ for real $x$, it follows that
+\[
+  \Im h_{\mu_2}(w_y) \le \rho_2(\R)\,\frac{1 + 4|w_y|^2}{\Im w_y}
+  \le \rho_2(\R)\biggl(\frac{1 + 8C_T^2}{\varepsilon} + 4\,\Im w_y + 8y\,\rho_1(|x| > T)\biggr).
+\]
+Dividing by $y$ and letting $y \to \infty$, then $T \to \infty$, proves the claim. The limit is therefore a fixed point $\omega_1(z) \in \Cplus$. By the Schwarz--Pick lemma it is unique and $|f_z'(\omega_1(z))| < 1$, so $f_z^{\circ k}(w_0)$ converges to it geometrically from every $w_0 \in \Cplus$. Analytic continuation in $z$ extends \eqref{eq:subord} to all of $\Cplus$.
 \end{proof}
 
 Figure~\ref{fig:v3-subord-geom} illustrates the geometric power of Theorem~\ref{thm:bb-subord}: for any $z = x + \mathrm{i}\varepsilon \in \Cplus$, the iterates $\omega_1^{(k)}$ spiral directly into the unique attracting fixed point inside nested hyperbolic contraction disks, requiring \emph{zero} root-finding, \emph{zero} branch tracking, and \emph{zero} knowledge of the support endpoints of $\mu_1 \boxplusfree \mu_2$. Recovering the spectral density $\rho_{\mu_1 \boxplusfree \mu_2}(x)$ along the real axis requires only Stieltjes--Perron inversion at small $\varepsilon > 0$:
@@ -112,7 +123,7 @@ and the alternating fixed-point scheme
   \Omega_2^{(k+1)} = z\,h_{\mu_1}^\times\bigl(\Omega_1^{(k)}\bigr), \qquad
   \Omega_1^{(k+1)} = z\,h_{\mu_2}^\times\bigl(\Omega_2^{(k+1)}\bigr)
 \end{equation}
-converges geometrically on $\C \setminus [0, \infty)$ to $(\Omega_1(z), \Omega_2(z))$.
+converges geometrically to $(\Omega_1(z), \Omega_2(z))$ from $\Omega_1^{(0)} = z$. More generally, it converges from every $\Omega_1^{(0)}$ with $\arg z \le \arg\Omega_1^{(0)} < \pi$ if $z \in \Cplus$, and from every $\Omega_1^{(0)} \in \C \setminus [0, \infty)$ if $z < 0$; the case $z \in \Cminus$ follows by conjugation.
 \end{proposition}
 
 \begin{proof}
@@ -122,7 +133,17 @@ Recall that Voiculescu's $S$-transform satisfies $S_\mu(u) = \frac{1 + u}{u}\,\p
   \quad\Longleftrightarrow\quad
   \Omega_1(z)\,\Omega_2(z) = z\,u = z\,\eta_{\mu_1 \boxtimesfree \mu_2}(z),
 \]
-proving \eqref{eq:subord-mult}. Rewriting $\Omega_2 = z\,\eta_{\mu_1}(\Omega_1)/\Omega_1 = z\,h_{\mu_1}^\times(\Omega_1)$ and symmetrically for $\Omega_1$ produces \eqref{eq:bb-mult-iter}, whose hyperbolic contraction on $\Cplus$ follows identically from the Earle--Hamilton theorem \citep{belinschi07}.
+proving \eqref{eq:subord-mult}. Rewriting $\Omega_2 = z\,\eta_{\mu_1}(\Omega_1)/\Omega_1 = z\,h_{\mu_1}^\times(\Omega_1)$ and symmetrically for $\Omega_1$ produces \eqref{eq:bb-mult-iter}. The extension of $\Omega_1, \Omega_2$ to $\C \setminus [0, \infty)$, with $\Omega_j(\Cplus) \subset \Cplus$ and $\Omega_j(\overline{z}) = \overline{\Omega_j(z)}$, is proved in \citet{biane98b,belinschi07}. We prove the convergence.
+
+\emph{An angle estimate.} For $\Omega \in \Cplus$ and $j = 1, 2$,
+\begin{equation}\label{eq:angle}
+  0 < \arg h_{\mu_j}^\times(\Omega) < \pi - \arg\Omega .
+\end{equation}
+Indeed $h_\mu^\times(\Omega) = \int \frac{x}{1 - \Omega x}\,\mu(\dd x) \big/ \int \frac{1}{1 - \Omega x}\,\mu(\dd x)$. With $m_i = \int \frac{x^i}{|1 - \Omega x|^2}\,\mu(\dd x)$, its imaginary part has the sign of $\Im[(m_1 - \overline{\Omega}m_2)(m_0 - \Omega m_1)] = (m_0 m_2 - m_1^2)\Im\Omega$, which is positive by the Cauchy--Schwarz inequality since $\mu$ is not a Dirac mass. Moreover $\eta_\mu = \Omega\,h_\mu^\times$ maps $\Cplus$ into $\Cplus$, so the sum of the two arguments, which lies in $(0, 2\pi)$, is less than $\pi$.
+
+\emph{Case $z \in \Cplus$.} Put $\theta = \arg z$ and $\mathcal{S} = \{\theta < \arg\Omega < \pi\}$. By \eqref{eq:angle}, $B_j(\Omega) \defeq z\,h_{\mu_j}^\times(\Omega)$ satisfies $\theta < \arg B_j(\Omega) < \theta + \pi - \arg\Omega$. Hence $B_1$, $B_2$ and $T \defeq B_2 \circ B_1$ map $\mathcal{S}$, and also its boundary ray $\{\arg\Omega = \theta\}$, into $\mathcal{S}$. So $T$ is a holomorphic self-map of the simply connected domain $\mathcal{S}$, continuous up to the boundary ray. It is not an automorphism of $\mathcal{S}$: under an automorphism, the images of points tending to the boundary leave every compact subset of $\mathcal{S}$, whereas here they tend to a point of $\mathcal{S}$. Finally $T(\Omega_1(z)) = \Omega_1(z)$, and $\Omega_1(z) = B_2(\Omega_2(z)) \in \mathcal{S}$ by \eqref{eq:angle}. By the Schwarz--Pick lemma, a holomorphic self-map that is not an automorphism and has a fixed point in the domain has $|T'| < 1$ there, and its iterates converge to it geometrically from every starting point.
+
+\emph{Case $z < 0$.} Now $T$ maps $\C \setminus [0, \infty) = \{0 < \arg\Omega < 2\pi\}$ into itself, and by \eqref{eq:angle} and conjugation $|\arg B_j(\Omega) - \pi| < |\arg\Omega - \pi|$ unless $\Omega < 0$, while $B_j$ preserves $(-\infty, 0)$. An automorphism of this domain that preserves $(-\infty, 0)$ has the form $\Omega \mapsto r\Omega$ or $\Omega \mapsto r/\Omega$ with $r > 0$, and leaves $|\arg\Omega - \pi|$ unchanged. So $T$ is not an automorphism. It has the fixed point $\Omega_1(z) < 0$, and the same conclusion holds.
 \end{proof}
 
 Both \eqref{eq:bb-iter} and \eqref{eq:bb-mult-iter} apply directly when $\mu_1$ or $\mu_2$ is an \emph{empirical eigenvalue histogram} $\widehat{\mu} = \frac{1}{p}\sum_{i=1}^p \delta_{\lambda_i}$: its Cauchy transform is the exact rational sum $G_{\widehat{\mu}}(w) = \frac{1}{p}\sum_{i=1}^p (w - \lambda_i)^{-1}$, evaluated in $O(p)$ floating-point operations per iteration without fitting a parametric density.
@@ -144,7 +165,7 @@ In signal processing and spectral denoising, one observes a noisy spectrum $\mu_
   \omega_2(z) = F_{\mu_{\mathrm{obs}}}(z) - h_{\mu_{\mathrm{noise}}}\bigl(\omega_2(z)\bigr).
 \end{gathered}
 \]
-Because $G_{\mu_{\mathrm{obs}}}(z)$ and $h_{\mu_{\mathrm{noise}}}$ are known, iterating the scalar fixed point for $\omega_2(z)$ recovers $\omega_1(z)$ and hence $G_{\mu_{\mathrm{sig}}}(\omega_1(z))$ directly without inverting $R$-transforms, although recovering $\rho_{\mu_{\mathrm{sig}}}$ on $\R$ remains an ill-posed analytic continuation problem (Exercise~\ref{ex:v3ch4-4}).
+When the noise is freely infinitely divisible, as for $\mathrm{SC}(\sigma^2)$ and $\mathrm{MP}(q)$, no iteration is needed: $\omega_1(z) = z - R_{\mu_{\mathrm{noise}}}\bigl(G_{\mu_{\mathrm{obs}}}(z)\bigr)$. For other noise distributions, the equation for $\omega_2(z)$ can have several solutions in $\Cplus$ (for $\mu_{\mathrm{noise}} = \frac{1}{2}(\delta_{-1} + \delta_1)$ and $\mu_{\mathrm{sig}} = \delta_0$, both $\omega_2 = z$ and $\omega_2 = -1/z$ solve it), and iterating it is justified only for $\Im z$ large enough. In both cases $G_{\mu_{\mathrm{sig}}}(\omega_1(z))$ is recovered, although recovering $\rho_{\mu_{\mathrm{sig}}}$ on $\R$ remains an ill-posed analytic continuation problem (Exercise~\ref{ex:v3ch4-4}).
 \end{remark}
 
 \section{Machine-Precision and $400\times 400$ Random-Matrix Benchmarks}\label{sec:subord-bench}

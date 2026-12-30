@@ -54,7 +54,7 @@ Choosing $\beta \defeq 4L^2 + 2$ gives $\beta - 4L^2 = 2 \ge 1$, so $\norm{(\Del
 \end{proof}
 
 \paragraph{Role of the hypotheses.}
-Uniform Lipschitz continuity in $(y, \bz)$ is what enables the exponential time-weighting $e^{\beta s}$ to absorb $4L^2|\Delta Y_s|^2$ globally on $[0, T]$. Quadratic growth in $\bz$ (as in Worked Example~\ref{wex:v2ch9-warmup}) violates the global Lipschitz hypothesis and requires bounded terminal data $\xi \in L^\infty$ (or BMO martingale estimates) for well-posedness.
+Uniform Lipschitz continuity in $(y, \bz)$ is what enables the exponential time-weighting $e^{\beta s}$ to absorb $4L^2|\Delta Y_s|^2$ globally on $[0, T]$. Quadratic growth in $\bz$ (as in Worked Example~\ref{wex:v2ch9-warmup}) violates the global Lipschitz hypothesis and requires stronger integrability of $\xi$ for well-posedness: $\xi \in L^\infty$, with BMO martingale estimates, or suitable exponential moments, as for the unbounded $\xi$ of that example.
 
 \begin{proposition}[Linear BSDE closed form and comparison theorem]\label{prop:v2-bsde-comp}
 \leavevmode
@@ -79,7 +79,7 @@ Whenever a Lipschitz driver satisfies $g(s, y, \bzero) \equiv 0$, defining $\mat
   \item \emph{Monotonicity:} $\xi_1 \le \xi_2$ a.s.\ implies $\mathcal{E}_t^g[\xi_1] \le \mathcal{E}_t^g[\xi_2]$;
   \item \emph{Dynamic consistency (tower property):} $\mathcal{E}_s^g\bigl[\mathcal{E}_t^g[\xi]\bigr] = \mathcal{E}_s^g[\xi]$ for $0 \le s \le t \le T$;
   \item \emph{Translation invariance} (when $g$ is independent of $y$): $\mathcal{E}_t^g[\xi + c] = \mathcal{E}_t^g[\xi] + c$ for $c \in L^2(\cF_t)$;
-  \item \emph{Convexity / sublinearity:} if $g(s, \cdot)$ is convex (or sublinear) in $\bz$, then $\xi \mapsto \mathcal{E}_t^g[\xi]$ is a dynamic convex (or coherent) risk operator.
+  \item \emph{Convexity / sublinearity:} if $g$ is independent of $y$ and convex (or sublinear) in $\bz$, then $\xi \mapsto \mathcal{E}_t^g[\xi]$ is a dynamic convex (or coherent) risk operator.
 \end{enumerate}
 In the Markovian case where $\xi = h(\bX_T)$ for a diffusion $\dd\bX_t = \bb(\bX_t)\,\dd t + \bSigma(\bX_t)\,\dd\bW_t$, It\^o's formula identifies $Y_t = u(t, \bX_t)$ and $\bm{Z}_t = \bSigma(\bX_t)^\top\nabla u(t, \bX_t)$, where $u$ solves the \emph{semilinear Feynman--Kac PDE}
 \begin{equation}\label{eq:v2-semilinear-pde}
@@ -133,7 +133,7 @@ Equivalently, the valuation adjustment $\mathrm{XVA}_t \defeq V_t - U_t$ ($\math
 Because $u \mapsto u^\pm$ are $1$-Lipschitz and all rates are bounded, $g_{\mathrm{XVA}}$ is uniformly Lipschitz in $u$, so Theorem~\ref{th:v2-bsde} guarantees a unique solution $(U, \bm{Z})$. Subtracting the risky equation from the risk-free linear BSDE $-\dd V_t = -r_t V_t\,\dd t - \bm{Z}_t^V\cdot\dd\bW_t$ and simplifying $\lambda_C(g_C - U) = \lambda_C(\mathrm{XVA} - (1 - R_C)V^+)$ yields \eqref{eq:v2-xva-adj}.
 \end{proof}
 
-Figure~\ref{fig:v2-bsde-kink} displays the structural kink of \eqref{eq:v2-xva-driver} whenever $s_f^+ \ne s_f^-$: because the slope jumps from $-(r + s_f^-)$ for $u < 0$ to $-(r + s_f^+)$ for $u > 0$, valuation fails additivity strictly ($U_0(+1) + U_0(-1) = e^{-(r+s_f^+)T} - e^{-(r+s_f^-)T} < 0 = U_0(0)$; Exercise~\ref{ex:v2ch9-3}). Neglecting the second-order $O((s_f T)^2)$ feedback of $\mathrm{XVA}_t$ inside $(V_t - \mathrm{XVA}_t)^\pm$ linearizes \eqref{eq:v2-xva-adj} into Proposition~\ref{prop:v2-bsde-comp}(i), recovering the standard first-order integral decomposition with joint survival weight $S_{\mathrm{joint}}(0, t) = \exp[-\int_0^t (\lambda_C + \lambda_I)\,\dd u]$:
+Figure~\ref{fig:v2-bsde-kink} displays the structural kink of \eqref{eq:v2-xva-driver} whenever $s_f^+ \ne s_f^-$: because the slope jumps from $-(r + s_f^-)$ for $u < 0$ to $-(r + s_f^+)$ for $u > 0$, valuation fails additivity strictly ($U_0(+1) + U_0(-1) = e^{-(r+s_f^+)T} - e^{-(r+s_f^-)T} < 0 = U_0(0)$; Exercise~\ref{ex:v2ch9-3}). Neglecting the second-order $O((s_f T)^2)$ feedback of $\mathrm{XVA}_t$ inside $(V_t - \mathrm{XVA}_t)^\pm$ linearizes \eqref{eq:v2-xva-adj} into Proposition~\ref{prop:v2-bsde-comp}(i), recovering the standard first-order integral decomposition with (for deterministic intensities) joint survival weight $S_{\mathrm{joint}}(0, t) = \exp[-\int_0^t (\lambda_C + \lambda_I)\,\dd u]$:
 \[
   \mathrm{XVA}_0 \approx \int_0^T S_{\mathrm{joint}}(0, t)\Bigl[\bigl(\lambda_C(1 - R_C) + s_f^+\bigr)\Ex{M_t V_t^+} - \bigl(\lambda_I(1 - R_I) + s_f^-\bigr)\Ex{M_t V_t^-}\Bigr]\dd t.
 \]

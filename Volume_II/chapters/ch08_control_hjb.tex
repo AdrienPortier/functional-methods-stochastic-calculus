@@ -89,7 +89,7 @@ In~(i), a local maximum of $v - \varphi$ at $(t_0, \bx_0)$ forces $\partial_t\va
 \end{proof}
 
 \paragraph{Impulse control and quasi-variational inequalities.}
-When every state adjustment incurs a fixed cost $c_{\mathrm{fix}} > 0$, continuous control is suboptimal: the agent waits inside a continuation region and applies discrete jumps $\xi_k$ at stopping times $\tau_k$. The HJB PDE becomes a \emph{quasi-variational inequality} (QVI):
+When every state adjustment incurs a fixed cost $c_{\mathrm{fix}} > 0$, continuous control is suboptimal: the agent waits inside a continuation region and applies discrete jumps $\xi_k$ at stopping times $\tau_k$. For a discounted cost to be \emph{minimized}, the HJB PDE becomes a \emph{quasi-variational inequality} (QVI):
 \begin{equation}\label{eq:v2-qvi}
   \max\Bigl\{\rho v - \cL[v] - f,\; v - \mathcal{M}[v]\Bigr\} = 0,
   \qquad \mathcal{M}[v](x) \defeq \inf_{\xi \in \R}\bigl(v(x + \xi) + c_{\mathrm{fix}}\bigr).

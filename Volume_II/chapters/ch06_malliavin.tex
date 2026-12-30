@@ -116,10 +116,10 @@ Consider a uniformly elliptic $d$-dimensional diffusion
 \begin{equation}\label{eq:v2-mall-sde}
   \dd\bX_t = \bb(\bX_t)\,\dd t + \bSigma(\bX_t)\,\dd\bW_t, \qquad \bX_0 = \bx \in \R^d,
 \end{equation}
-with $\bb, \bSigma \in C_b^1$ and invertible $\bSigma(\bx)$ with bounded inverse. Let $\mathbf{Y}_t \defeq \nabla_{\bx}\bX_t \in \R^{d\times d}$ be the tangent matrix solving $\dd\mathbf{Y}_t = \nabla\bb(\bX_t)\mathbf{Y}_t\,\dd t + \sum_{j=1}^d \nabla\bSigma_{\cdot j}(\bX_t)\mathbf{Y}_t\,\dd W_t^j$, $\mathbf{Y}_0 = \bI$.
+with $\bb, \bSigma \in C^1$ having bounded derivatives, and $\bSigma(\bx)$ bounded and invertible with bounded inverse. Geometric Brownian motion is covered in the coordinate $\ln S$. Let $\mathbf{Y}_t \defeq \nabla_{\bx}\bX_t \in \R^{d\times d}$ be the tangent matrix solving $\dd\mathbf{Y}_t = \nabla\bb(\bX_t)\mathbf{Y}_t\,\dd t + \sum_{j=1}^d \nabla\bSigma_{\cdot j}(\bX_t)\mathbf{Y}_t\,\dd W_t^j$, $\mathbf{Y}_0 = \bI$.
 
 \begin{theorem}[Bismut--Elworthy--Li differentiation formula \citep{bismut84,elworthy94}]\label{th:v2-bel}
-Under \eqref{eq:v2-mall-sde}, let $f : \R^d \to \R$ be measurable with $f(\bX_T) \in L^2(\Omega)$, and let $a \in L^2([0, T]; \R)$ satisfy $\int_0^T a(t)\,\dd t = 1$. Then $\bx \mapsto \Ex[_{\bx}]{f(\bX_T)}$ is differentiable and
+Under \eqref{eq:v2-mall-sde}, let $f : \R^d \to \R$ be measurable with $|f(\by)| \le C e^{c|\by|}$ for some constants $c, C$, and let $a \in L^2([0, T]; \R)$ satisfy $\int_0^T a(t)\,\dd t = 1$. Then $\bx \mapsto \Ex[_{\bx}]{f(\bX_T)}$ is differentiable and
 \begin{equation}\label{eq:v2-bel}
   \nabla_{\bx}\,\Ex[_{\bx}]{f(\bX_T)}
   = \Ex[_{\bx}]<Bigg>{f(\bX_T)\,\int_0^T a(t)\,\bigl(\bSigma(\bX_t)^{-1}\mathbf{Y}_t\bigr)^\top \dd\bW_t}.
@@ -127,12 +127,14 @@ Under \eqref{eq:v2-mall-sde}, let $f : \R^d \to \R$ be measurable with $f(\bX_T)
 \end{theorem}
 
 \begin{proof}
-First assume $f \in C_b^1(\R^d)$. Differentiating \eqref{eq:v2-mall-sde} in the Malliavin direction at time $t$ shows that $s \mapsto D_t\bX_s$ ($s \ge t$) solves the exact same linear SDE as $\mathbf{Y}_s$ started at $D_t\bX_t = \bSigma(\bX_t)$. Hence $D_t\bX_T = \mathbf{Y}_T \mathbf{Y}_t^{-1}\bSigma(\bX_t)$, or equivalently $\mathbf{Y}_T = (D_t\bX_T)\bSigma(\bX_t)^{-1}\mathbf{Y}_t$ for all $t \in [0, T]$. Multiplying by $a(t)$ and integrating over $[0, T]$ gives
+First assume that $f$ is bounded and $C^1$ with bounded derivatives. Differentiating \eqref{eq:v2-mall-sde} in the Malliavin direction at time $t$ shows that $s \mapsto D_t\bX_s$ ($s \ge t$) solves the exact same linear SDE as $\mathbf{Y}_s$ started at $D_t\bX_t = \bSigma(\bX_t)$. Hence $D_t\bX_T = \mathbf{Y}_T \mathbf{Y}_t^{-1}\bSigma(\bX_t)$, or equivalently $\mathbf{Y}_T = (D_t\bX_T)\bSigma(\bX_t)^{-1}\mathbf{Y}_t$ for all $t \in [0, T]$. Multiplying by $a(t)$ and integrating over $[0, T]$ gives
 \[
   \nabla_{\bx} f(\bX_T) = \mathbf{Y}_T^\top \nabla f(\bX_T)
   = \int_0^T a(t)\,\bigl(\bSigma(\bX_t)^{-1}\mathbf{Y}_t\bigr)^\top (D_t f(\bX_T))\,\dd t.
 \]
-Taking expectations and invoking Theorem~\ref{th:v2-mall-ibp}(ii) (as $\bu_t = a(t)\bSigma(\bX_t)^{-1}\mathbf{Y}_t$ is adapted and square-integrable) proves \eqref{eq:v2-bel}. Continuity of the right-hand side in $f(\bX_T) \in L^2(\Omega)$ extends \eqref{eq:v2-bel} from $C_b^1$ to all $f$ with $f(\bX_T) \in L^2(\Omega)$.
+Taking expectations and invoking Theorem~\ref{th:v2-mall-ibp}(ii) (as $\bu_t = a(t)\bSigma(\bX_t)^{-1}\mathbf{Y}_t$ is adapted and square-integrable) proves \eqref{eq:v2-bel}.
+
+For general $f$, write $\mu_{\bx}$ for the distribution of $\bX_T$ and $\pi$ for the stochastic integral in \eqref{eq:v2-bel}, whose $L^2$ norm is bounded for $\bx$ in a compact set $\mathcal{K}$. By the first step, $|\int f\,\dd\mu_{\bx} - \int f\,\dd\mu_{\bx'}| \le C|\bx - \bx'|\sup|f|$ for smooth bounded $f$, so $\bx \mapsto \mu_{\bx}$ is continuous in total variation, and $\{\mu_{\bx} : \bx \in \mathcal{K}\}$ is uniformly absolutely continuous with respect to one probability measure $\mu$. Moreover $\sup_{\bx \in \mathcal{K}}\int e^{4c|\by|}\,\mu_{\bx}(\dd\by) < \infty$, since $\bSigma$ is bounded and $\bb$ is Lipschitz. Choose functions $f_n$ as in the first step with $|f_n| \le C e^{c|\by|} + 1$ and $f_n \to f$ $\mu$-a.e. Then $\sup_{\bx \in \mathcal{K}}\int |f_n - f|^2\,\dd\mu_{\bx} \to 0$, so $\Ex[_{\bx}]{f_n(\bX_T)}$ and its gradient $\Ex[_{\bx}]{f_n(\bX_T)\,\pi}$ converge uniformly on $\mathcal{K}$. The limit is therefore differentiable and satisfies \eqref{eq:v2-bel}.
 \end{proof}
 
 \paragraph{Role of the hypotheses.}
@@ -145,7 +147,7 @@ For geometric Brownian motion $\dd S_t = r S_t\,\dd t + \sigma S_t\,\dd W_t$ wit
   \Delta \defeq e^{-rT}\frac{\partial}{\partial S_0}\Ex{f(S_T)}
   = e^{-rT}\,\Ex<bigg>{f(S_T)\,\frac{W_T}{S_0 \sigma T}}.
 \end{equation}
-Differentiating \eqref{eq:v2-bs-mall-delta} a second time and applying \eqref{eq:v2-mall-ibp} to the anticipating integrand $u_t = W_T\one_{[0, T]}$ ($\delta(u) = W_T^2 - T$ from Worked Example~\ref{wex:v2ch6-clark}) yields the unbiased second-derivative weight valid for arbitrary $f(S_T) \in L^2$:
+Differentiating \eqref{eq:v2-bs-mall-delta} a second time and applying \eqref{eq:v2-mall-ibp} to the anticipating integrand $u_t = W_T\one_{[0, T]}$ ($\delta(u) = W_T^2 - T$ from Worked Example~\ref{wex:v2ch6-clark}) yields the unbiased second-derivative weight, valid for every measurable $f$ of polynomial growth:
 \[
   \Gamma \defeq \partial_{S_0}\Delta = e^{-rT}\,\Ex<bigg>{f(S_T)\,\frac{W_T^2 - \sigma T W_T - T}{S_0^2 \sigma^2 T^2}}.
 \]

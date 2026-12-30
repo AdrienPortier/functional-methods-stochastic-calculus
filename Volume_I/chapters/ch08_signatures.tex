@@ -99,7 +99,7 @@ Let $\sigX$ be the Stratonovich signature of a continuous semimartingale $\wideh
     \langle \ba, \sigX_{s,t} \rangle\,\langle \bb, \sigX_{s,t} \rangle
     = \langle \ba \shuf \bb,\, \sigX_{s,t} \rangle.
   \end{equation}
-  \item \emph{Universal approximation}: for any compact subset $\mathcal{K}$ of time-augmented paths on $[0, T]$ (in rough-path topology) and any continuous functional $F : \mathcal{K} \to \R$, for every $\varepsilon > 0$ there exists a finite linear functional $\bl \in T(\R^{d+1})$ such that
+  \item \emph{Universal approximation}: for any compact set $\mathcal{K}$ (in rough-path topology) of time-augmented paths on $[0, T]$ with a common starting point, and any continuous functional $F : \mathcal{K} \to \R$, for every $\varepsilon > 0$ there exists a finite linear functional $\bl \in T(\R^{d+1})$ such that
   \begin{equation}\label{eq:sig-uat}
     \sup_{\widehat{\bX} \in \mathcal{K}} \bigl|F(\widehat{\bX}) - \langle \bl, \sigX_{0,T} \rangle\bigr| < \varepsilon.
   \end{equation}
@@ -117,10 +117,10 @@ For (ii), we proceed by induction on $|w| + |z|$ for words $w = u i$ and $z = v 
 \]
 Applying the induction hypothesis to $\sigX_{s,r}^{ui}\sigX_{s,r}^v = \langle \be_{ui} \shuf \be_v, \sigX_{s,r}\rangle$ and $\sigX_{s,r}^u\sigX_{s,r}^{vj} = \langle \be_u \shuf \be_{vj}, \sigX_{s,r}\rangle$ and comparing with \eqref{eq:shuffle-def} proves \eqref{eq:shuffle-id}.
 
-For (iii), the family $\mathcal{A} = \{\widehat{\bX} \mapsto \langle \bl, \sigX_{0,T}\rangle : \bl \in T(\R^{d+1})\}$ contains constants (via $\be_\emptyset$), is a subalgebra of $C(\mathcal{K}, \R)$ by \eqref{eq:shuffle-id}, and separates points on $\mathcal{K}$ because the strictly increasing time component $t$ prevents tree-like cancellations (Hambly--Lyons uniqueness theorem; see \citealp{friz20}). The Stone--Weierstrass theorem then implies uniform density \eqref{eq:sig-uat}.
+For (iii), the family $\mathcal{A} = \{\widehat{\bX} \mapsto \langle \bl, \sigX_{0,T}\rangle : \bl \in T(\R^{d+1})\}$ contains constants (via $\be_\emptyset$), is a subalgebra of $C(\mathcal{K}, \R)$ by \eqref{eq:shuffle-id}, and separates points on $\mathcal{K}$ because the strictly increasing time component $t$ prevents tree-like cancellations (Hambly--Lyons uniqueness theorem; see \citealp{friz20}) and all paths of $\mathcal{K}$ start at the same point, which the signature does not record. The Stone--Weierstrass theorem then implies uniform density \eqref{eq:sig-uat}.
 \end{proof}
 
-Equation \eqref{eq:shuffle-id} is the algebraic engine of path-space linearization: in standard calculus, squaring a path-dependent process $Y_t$ creates a quadratic nonlinearity; on the signature space, squaring a linear functional $Y_t = \langle \bl, \sigX_{0,t}\rangle$ returns another \emph{linear} functional $Y_t^2 = \langle \bl \shuf \bl, \sigX_{0,t}\rangle$. Figure~\ref{fig:levy-area-marcus} illustrates the two geometric mechanisms underlying Stratonovich and Marcus signatures: the antisymmetric level-2 L\'evy area swept out by a continuous 2D path relative to its chord, and the canonical curved Marcus ODE flow across a jump discontinuity.
+Equation \eqref{eq:shuffle-id} is the algebraic engine of path-space linearization: in standard calculus, squaring a path-dependent process $Y_t$ creates a quadratic nonlinearity; on the signature space, squaring a linear functional $Y_t = \langle \bl, \sigX_{0,t}\rangle$ returns another \emph{linear} functional $Y_t^2 = \langle \bl \shuf \bl, \sigX_{0,t}\rangle$. Figure~\ref{fig:levy-area-marcus} illustrates the two geometric mechanisms underlying Stratonovich and Marcus signatures: the antisymmetric level-2 L\'evy area swept out by a continuous 2D path relative to its chord, and the Marcus rule at a jump, which replaces the jump of the driving path by a straight segment traversed in fictitious time. The segment contributes $\exp_\otimes[\Delta\widehat{\bX}_\tau]$ to the signature; the solution $\bY$ of an SDE driven by $\bX$ then follows a curved flow line and ends at a different point from the It\^o jump.
 
 \begin{workedexample}{Stratonovich vs.\ It\^o Coordinates on Time-Augmented Brownian Motion}\label{wex:ch8-shuffle-brown}
 For the 1D time-augmented Brownian path $\widehat{W}_t = (t, W_t)$ ($W_0 = 0$), let us evaluate all level-1 and level-2 Stratonovich signature entries explicitly and check why the shuffle product requires Stratonovich rather than It\^o integration.
@@ -144,7 +144,7 @@ At level $3$, applying \eqref{eq:shuffle-def} gives $\be_1 \shuf \be_{01} = (\be
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig15_levy_area_marcus.pdf}
-\caption{Geometric anatomy of a path signature with jumps: left, the signed level-2 L\'evy area $\frac{1}{2}(\sigX_{0,T}^{12} - \sigX_{0,T}^{21})$ swept relative to the straight increment chord; right, the canonical Marcus flow $\varphi_{\Delta\bX}$ following the vector field streamlines across a jump versus the straight It\^o chord (Chapters~\ref{ch:calculus} and~\ref{ch:signatures}).}
+\caption{Geometric anatomy of a path signature with jumps: left, the signed level-2 L\'evy area $\frac{1}{2}(\sigX_{0,T}^{12} - \sigX_{0,T}^{21})$ swept relative to the straight increment chord; right, a jump $\Delta\bX_\tau$ of the driving path (inset, a straight segment) and the two jumps of the solution $\bY$ of $\dd\bY = \boldsymbol{\sigma}(\bY)\,\dX$ for a rotation field: the Marcus jump follows the flow line, the It\^o jump $\boldsymbol{\sigma}(\bY_{\tau-})\Delta\bX_\tau$ follows its tangent, and the end points differ (Chapters~\ref{ch:calculus} and~\ref{ch:signatures}).}
 \label{fig:levy-area-marcus}
 \end{figure}
 

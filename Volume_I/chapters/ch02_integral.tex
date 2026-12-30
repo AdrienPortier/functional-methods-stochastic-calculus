@@ -325,7 +325,7 @@ and repeating Proposition~\ref{prop:iso} under $\PP(\cdot \mid G)$ for arbitrary
 The same functional determines both the drift $\Lambda[g]$ and the variance $\Lambda[g^2]$. Henceforth we take c\`adl\`ag modifications of $M^g$ and $\int g(\dX)$.
 
 \begin{example}[Explicit drift and variance on a Gaussian-jump L\'evy process]\label{ex:merton-int}
-Let $X$ be the Gaussian-jump compound Poisson diffusion of Example~\ref{ex:four-models}(ii) with $\mu = 0$, $\sigma = 0.2$, $\lambda = 1$, $m_J = -0.1$, $s_J = 0.15$, and let $g(y) = e^y - 1$ (localized away from $\infty$). Direct evaluation of $\Lambda[g]$ and $\Lambda[g^2]$ yields:
+Let $X$ be the Gaussian-jump compound Poisson diffusion of Example~\ref{ex:four-models}(ii) with $\mu = 0$, $\sigma = 0.2$, $\lambda = 1$, $m_J = -0.1$, $s_J = 0.15$, and let $g(y) = e^y - 1$. This $g$ is unbounded, but $\int_{|y|>1} g^2\,\dd\nu < \infty$, so Theorem~\ref{th:iso} still applies (see \eqref{eq:unbdd}). Direct evaluation of $\Lambda[g]$ and $\Lambda[g^2]$ yields:
 \begin{align*}
   \Lambda[e^y - 1] &= \frac{1}{2}\sigma^2 + \lambda\bigl(e^{m_J + s_J^2/2} - 1\bigr)
   = 0.02 + (e^{-0.08875} - 1) = -0.06493, \\
@@ -336,7 +336,7 @@ Thus on $[0,T]$, the nonlinear integral $I_T = \int_0^T (e^{\dd X_s} - 1)$ has e
 \end{example}
 
 \begin{workedexample}{Mean and Variance of a State-Dependent Nonlinear Integral}\label{wex:ch2-state-dep}
-Theorem~\ref{th:iso} gives the variance of the \emph{compensated martingale} $M^g_T = I_T - \int_0^T \Lambda_s[g_s]\,\dd s$. When $g_s$ depends on the state, the drift integral is itself random, so $\Var(I_T)$ differs from $\Var(M^g_T)$. Let us compute both explicitly on $X_t = \sigma W_t + a N_t$ ($W \perp N$, intensity $\lambda > 0$) with the state-dependent family $g_s(y) = W_s\,(e^y - 1)$ (locally admissible by Section~\ref{sec:loc}).
+Theorem~\ref{th:iso} gives the variance of the \emph{compensated martingale} $M^g_T = I_T - \int_0^T \Lambda_s[g_s]\,\dd s$. When $g_s$ depends on the state, the drift integral is itself random, so $\Var(I_T)$ differs from $\Var(M^g_T)$. Let us compute both explicitly on $X_t = \sigma W_t + a N_t$ ($W \perp N$, intensity $\lambda > 0$) with the state-dependent family $g_s(y) = W_s\,(e^y - 1)$ (locally admissible by Section~\ref{sec:loc}, and \eqref{eq:unbdd} holds when $W_s$ is truncated smoothly at level $n$).
 
 \emph{Step 1: Evaluate $\Lambda[g_s]$ and $\Lambda[g_s^2]$.} Since $W_s$ is $\cF_s$-measurable, it pulls out of the spatial functional $\Lambda$:
 \[
@@ -448,6 +448,13 @@ Every increment of $\bX$ on $[0,T]$ has norm at most $2\sup_{r \le T}|\bX_r|$, s
 \end{proof}
 
 For example, if $f \in C^3(\R^d)$ without any boundedness condition, $g_s(\bx) = f(\bX_s + \bx) - f(\bX_s)$ is locally admissible via $\Omega_n = \{\sup_{r \le T}|\bX_r| \le n\}$ and smooth compactly supported cutoffs equal to $1$ on the ball of radius $3n$.
+
+\paragraph{Moments of unbounded integrands.}
+Theorem~\ref{th:iso} also holds for many unbounded functions, such as $y$ and $e^y - 1$. Let $g$ be locally admissible through admissible families $g^n$ and the process $\bX^n = \bX$ itself, and suppose that
+\begin{equation}\label{eq:unbdd}
+  \Ex<Bigg>{\int_0^T \bigl(\Lambda_s\bigl[(g_s - g^n_s)^2\bigr] + \bigl|\Lambda_s[g_s - g^n_s]\bigr|\bigr)\,\dd s} \longrightarrow 0.
+\end{equation}
+By \eqref{eq:iso}, the martingales $M^{g^n}$ are Cauchy in $L^2$; since $\int g^n(\dX) = \int g(\dX)$ on $\Omega_n$, their limit is $M^g$, and all the conclusions of Theorem~\ref{th:iso} pass to $g$. For a L\'evy process and a deterministic $g$ whose truncations $g\,(1 - \chi_{\mathrm{cut}}(\cdot/n))$ belong to $\cC_\alpha$, dominated convergence shows that \eqref{eq:unbdd} holds as soon as $\int_{|\by| > 1} g(\by)^2\,\nu(\dd\by) < \infty$.
 
 Finally, the $L^2$-isometry \eqref{eq:iso} depends on $g_s$ solely through $\nabla g_s(\bzero)$ and its values away from $\bzero$. This extends the compensated integral to general measurable predictable integrands, yielding the full $L^2$ stochastic integral against continuous martingales and compensated Poisson random measures.
 

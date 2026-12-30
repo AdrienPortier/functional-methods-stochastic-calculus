@@ -31,7 +31,7 @@ Let $(W_t)_{t \ge 0}$ be a standard Brownian motion on $(\Omega, \cF, (\cF_t), \
 \end{equation}
 \end{definition}
 
-Because the integrand $s \mapsto K(t-s)$ is deterministic and square-integrable on $[0, t]$, $W_t^H$ is a well-defined Wiener integral for each fixed $t \ge 0$, yet $t \mapsto W_t^H$ is \emph{not} a semimartingale when $H \neq 1/2$ (its $p$-variation is infinite for $p < 1/H$ and zero for $p > 1/H$; see Exercise~\ref{ex:ch7-3}). Its exact finite-dimensional Gaussian law is given next.
+Because the integrand $s \mapsto K(t-s)$ is deterministic and square-integrable on $[0, t]$, $W_t^H$ is a well-defined Wiener integral for each fixed $t \ge 0$, yet for $0 < H < 1$ the process $t \mapsto W_t^H$ is \emph{not} a semimartingale when $H \neq 1/2$ (its $p$-variation is infinite for $p < 1/H$ and zero for $p > 1/H$; see Exercise~\ref{ex:ch7-3}). Its exact finite-dimensional Gaussian law is given next.
 
 \begin{proposition}[Exact mean, variance, covariance, and H\"older regularity of $W^H$]\label{prop:rl-fbm-law}
 For every $H > 0$, $(W_t^H)_{t \ge 0}$ is a centered Gaussian process ($\Ex{W_t^H} = 0$) with exact variance and covariance for $0 < s \le t$:
@@ -39,11 +39,11 @@ For every $H > 0$, $(W_t^H)_{t \ge 0}$ is a centered Gaussian process ($\Ex{W_t^
   \Var(W_t^H) &= \frac{t^{2H}}{2H\,\Gamma(H + 1/2)^2}, \nonumber \\
   \Cov(W_s^H, W_t^H) &= \frac{1}{\Gamma(H + 1/2)^2}\int_0^s (s - u)^{H - 1/2}(t - u)^{H - 1/2}\,\dd u.
 \end{align}
-Under the singularity-free substitution $s - u = s\,z^{1/(H + 1/2)}$ ($z \in [0, 1]$), the covariance integral becomes bounded and smooth on $[0, 1]$ for all $H > 0$:
+Under the singularity-free substitution $s - u = s\,z^{1/(H + 1/2)}$ ($z \in [0, 1]$), the integrand becomes bounded and continuous on $[0, 1]$ for all $H > 0$ and $s < t$:
 \begin{equation}\label{eq:rl-fbm-cov-smooth}
   \Cov(W_s^H, W_t^H) = \frac{s^{H + 1/2}}{(H + 1/2)\,\Gamma(H + 1/2)^2}\int_0^1 \bigl(t - s + s\,z^{1/(H+1/2)}\bigr)^{H - 1/2}\,\dd z.
 \end{equation}
-In addition, $W^H$ has a continuous modification whose sample paths are almost surely locally $\gamma$-H\"older continuous for every $\gamma \in (0, H)$ and nowhere $H$-H\"older continuous.
+If moreover $H < 1$, then $W^H$ has a continuous modification whose sample paths are almost surely locally $\gamma$-H\"older continuous for every $0 < \gamma < H$, and $H$-H\"older continuous on no interval of positive length.
 \end{proposition}
 
 \begin{proof}
@@ -55,6 +55,8 @@ It\^o's isometry directly gives $\Cov(W_s^H, W_t^H) = \int_0^s K(s-u) K(t-u)\,\d
   &\le C_H\,(t - s)^{2H},
 \end{align*}
 because the improper integral $\int_0^\infty ((1+w)^{H-1/2} - w^{H-1/2})^2\,\dd w$ converges for every $H \in (0, 1)$. Because $W_t^H - W_s^H$ is Gaussian, $\Ex{|W_t^H - W_s^H|^{2m}} \le C_{H,m} |t - s|^{2mH}$ for every $m \ge 1$, so the Kolmogorov continuity theorem gives $\gamma$-H\"older sample paths for every $\gamma < H$.
+
+For the exponent $H$ itself, divide an interval into $n$ steps of length $h$ with end points $t_i$. Given $\cF_{t_i}$, the normalized increment $h^{-H}(W_{t_{i+1}}^H - W_{t_i}^H)$ is Gaussian with variance $c_1 = \frac{1}{2H\,\Gamma(\alpha)^2}$, whatever its mean. It therefore lies in $[-M, M]$ with conditional probability at most $q_M \defeq \PP(\sqrt{c_1}\,|Z| \le M) < 1$, where $Z$ is standard normal, and all $n$ of them do with probability at most $q_M^n \to 0$. Almost surely, no $M$ bounds all these ratios on any interval with rational end points.
 \end{proof}
 
 Notice an important quantitative feature of the normalization \eqref{eq:rl-fbm} that appears in Table~\ref{tab:ch7-fbm}: as $H \downarrow 0$, the denominator $2H\,\Gamma(H+1/2)^2$ shrinks toward zero, so $\Var(W_1^H)$ grows (from $1.0$ at $H = 0.5$ to $2.2546$ at $H = 0.1$) while the temporal correlation $\Corr(W_{0.5}^H, W_1^H)$ drops sharply from $0.7071$ down to $0.2774$, reflecting rapid anti-persistent fluctuation of increments.
@@ -132,10 +134,10 @@ For each fixed $t \in (0, T]$, define the two-parameter subinterval defect on $0
 The following theorem is a stochastic version, in the spirit of \citet{le20} and in the $L^p$-filtered setting of Chapter~\ref{ch:sewing}, of the deterministic Volterra sewing lemma of \citet{harang21}.
 
 \begin{theorem}[Volterra stochastic sewing lemma]\label{thm:volterra-sewing}
-Fix $T > 0$, $p \ge 2$, and a filtered probability space $(\Omega, \cF, (\cF_t)_{t \in [0,T]}, \PP)$. For each fixed $t \in (0, T]$, let $(A_{s,r}^t)_{0 \le s \le r \le t}$ be an $L^p$-integrable family such that $A_{s,r}^t$ is $\cF_r$-measurable and $A_{s,s}^t = 0$. Suppose there exist constants $\varepsilon_1, \varepsilon_2 > 0$, $\beta_1, \beta_2 \ge 0$ with $\beta_1 < \frac{1}{2} + \varepsilon_1$, $\beta_2 < 1 + \varepsilon_2$, and $C_1, C_2 \ge 0$ such that for all $0 \le s \le u \le r < t$:
+Fix $T > 0$, $p \ge 2$, and a filtered probability space $(\Omega, \cF, (\cF_t)_{t \in [0,T]}, \PP)$. For each fixed $t \in (0, T]$, let $(A_{s,r}^t)_{0 \le s \le r \le t}$ be an $L^p$-integrable family such that $A_{s,r}^t$ is $\cF_r$-measurable and $A_{s,s}^t = 0$. Suppose there exist constants $\varepsilon_1, \varepsilon_2 > 0$, $\beta_1, \beta_2 \ge 0$ with $\beta_1 < \frac{1}{2} + \varepsilon_1$, $\beta_2 < 1 + \varepsilon_2$, and $C_1, C_2 \ge 0$ such that for all $0 \le s \le u \le r \le t$ with $s < t$ (where $0^{-\beta} = +\infty$ if $\beta > 0$, and $0^0 = 1$):
 \begin{align}
-  \norm{\delta^t A_{s,u,r}}_{L^p} &\le C_2\,(t - r)^{-\beta_1}\,|r - s|^{1/2 + \varepsilon_1}, \label{eq:vsew-1} \\
-  \norm{\Ex[_s]{\delta^t A_{s,u,r}}}_{L^p} &\le C_1\,(t - r)^{-\beta_2}\,|r - s|^{1 + \varepsilon_2}. \label{eq:vsew-2}
+  \norm{\delta^t A_{s,u,r}}_{L^p} &\le C_2\,\min\Bigl[(t - r)^{-\beta_1}(r - s)^{1/2 + \varepsilon_1},\; (t - s)^{1/2 + \varepsilon_1 - \beta_1}\Bigr], \label{eq:vsew-1} \\
+  \norm{\Ex[_s]{\delta^t A_{s,u,r}}}_{L^p} &\le C_1\,\min\Bigl[(t - r)^{-\beta_2}(r - s)^{1 + \varepsilon_2},\; (t - s)^{1 + \varepsilon_2 - \beta_2}\Bigr]. \label{eq:vsew-2}
 \end{align}
 Then for every $t \in (0, T]$, the Riemann sums $\sum_{[s_i, s_{i+1}] \in \pi} A_{s_i, s_{i+1}}^t$ converge in $L^p(\Omega)$ as the mesh $|\pi| \to 0$ on $[0, t]$ to a unique limit $\mathcal{V}_t \in L^p(\Omega)$ satisfying
 \begin{equation}\label{eq:vsew-bound}
@@ -145,13 +147,21 @@ Then for every $t \in (0, T]$, the Riemann sums $\sum_{[s_i, s_{i+1}] \in \pi} A
 where $K = K(p, \varepsilon_1, \varepsilon_2, \beta_1, \beta_2)$ depends only on the exponents and the Burkholder--Davis--Gundy constant.
 \end{theorem}
 
+The second entry of each minimum is needed on the last subinterval, where $r = t$ and the first entry is infinite. Without it the theorem is false: if $A_{s,r}^t = 0$ for $r < t$ and $A_{s,t}^t = \sin\bigl(1/(t-s)\bigr)$ for $s < t$, then all defects with $r < t$ vanish, but the Riemann sum equals $\sin\bigl(1/(t - s_{n-1})\bigr)$, where $s_{n-1}$ is the last interior partition point, and has no limit.
+
 \begin{proof}
-Fix $t \in (0, T]$ and consider the dyadic partitions $\pi_n = \{t_k^n = k 2^{-n} t : 0 \le k \le 2^n\}$ of $[0, t]$. Put $S_n \defeq \sum_{k=0}^{2^n - 1} A_{t_k^n, t_{k+1}^n}^t$ and let $u_k^n = \frac{1}{2}(t_k^n + t_{k+1}^n)$ be the midpoint of $[t_k^n, t_{k+1}^n]$. Then
+Fix $t \in (0, T]$ and set $a_1 = \frac{1}{2} + \varepsilon_1$ and $a_2 = 1 + \varepsilon_2$, so that $a_j > \beta_j$. The minima in \eqref{eq:vsew-1}--\eqref{eq:vsew-2} satisfy
+\begin{equation}\label{eq:vsew-min}
+  \min\bigl[(t - r)^{-\beta_j}(r - s)^{a_j},\; (t - s)^{a_j - \beta_j}\bigr] \le 2^{a_j - \beta_j}(r - s)^{a_j - \beta_j}:
+\end{equation}
+use the second entry if $r - s \ge t - r$, and the first one otherwise.
+
+\emph{Dyadic partitions.} Consider the dyadic partitions $\pi_n = \{t_k^n = k 2^{-n} t : 0 \le k \le 2^n\}$ of $[0, t]$. Put $S_n \defeq \sum_{k=0}^{2^n - 1} A_{t_k^n, t_{k+1}^n}^t$ and let $u_k^n = \frac{1}{2}(t_k^n + t_{k+1}^n)$ be the midpoint of $[t_k^n, t_{k+1}^n]$. Then
 \[
   S_n - S_{n+1} = \sum_{k=0}^{2^n - 1} \delta^t A_{t_k^n, u_k^n, t_{k+1}^n}
   = \sum_{k=0}^{2^n - 1} Z_k^n + \sum_{k=0}^{2^n - 1} \Ex[_{t_k^n}]{\delta^t A_{t_k^n, u_k^n, t_{k+1}^n}},
 \]
-where $Z_k^n \defeq \delta^t A_{t_k^n, u_k^n, t_{k+1}^n} - \Ex[_{t_k^n}]{\delta^t A_{t_k^n, u_k^n, t_{k+1}^n}}$ is a martingale difference sequence with respect to $(\cF_{t_{k+1}^n})_{k \ge 0}$. Isolate the terminal subinterval $k = 2^n - 1$ (where $t - t_{k+1}^n = 0$): on $[t_{2^n-1}^n, t]$, we split further or absorb the integrable singular weight by replacing $(t - r)^{-\beta}$ with the interval average $\int_{t_k^n}^{t_{k+1}^n} (t - v)^{-\beta}\,\dd v / \Delta_n$ (with $\Delta_n = 2^{-n} t$). For $k \le 2^n - 2$, $t - t_{k+1}^n = (2^n - 1 - k)\Delta_n \ge \Delta_n$, so the Burkholder--Davis--Gundy inequality (for $p \ge 2$) gives
+where $Z_k^n \defeq \delta^t A_{t_k^n, u_k^n, t_{k+1}^n} - \Ex[_{t_k^n}]{\delta^t A_{t_k^n, u_k^n, t_{k+1}^n}}$ is a martingale difference sequence with respect to $(\cF_{t_{k+1}^n})_{k \ge 0}$. Put $\Delta_n = 2^{-n} t$. By \eqref{eq:vsew-min}, the terminal terms $k = 2^n - 1$ have norms at most $K C_2 \Delta_n^{a_1 - \beta_1}$ and $K C_1 \Delta_n^{a_2 - \beta_2}$, which are summable in $n$. For $k \le 2^n - 2$, $t - t_{k+1}^n = (2^n - 1 - k)\Delta_n \ge \Delta_n$, so the Burkholder--Davis--Gundy inequality (for $p \ge 2$) gives
 \begin{align*}
   \Biggl\lVert \sum_{k=0}^{2^n - 2} Z_k^n \Biggr\rVert_{L^p}
   &\le c_p \Biggl(\sum_{k=0}^{2^n - 2} \norm{Z_k^n}_{L^p}^2\Biggr)^{1/2}
@@ -163,7 +173,22 @@ If $2\beta_1 < 1$, the sum behaves as $(2^n)^{1 - 2\beta_1}$, which gives $(2^n)
   &\le C_1\,\Delta_n^{1 + \varepsilon_2 - \beta_2}\sum_{j=1}^{2^n - 1} j^{-\beta_2} \\
   &\le C C_1\,t^{1 + \varepsilon_2 - \beta_2}\,2^{-n\min(\varepsilon_2,\, 1+\varepsilon_2-\beta_2)},
 \end{align*}
-(up to a factor $n$ when $\beta_2 = 1$), which is also geometrically summable because $\beta_2 < 1 + \varepsilon_2$. Summing over $n \ge 0$ proves that $(S_n)$ is Cauchy in $L^p(\Omega)$ and satisfies \eqref{eq:vsew-bound}; independence of the partition sequence follows exactly as in Theorem~\ref{th:sewing}.
+(up to a factor $n$ when $\beta_2 = 1$), which is also geometrically summable because $\beta_2 < 1 + \varepsilon_2$. Summing over $n \ge 0$ proves that $(S_n)$ is Cauchy in $L^p(\Omega)$ and that its limit $I_{0,t}$ satisfies \eqref{eq:vsew-bound}.
+
+\emph{Subintervals.} The same computation on the dyadic partitions of $[s, r] \subseteq [0, t]$ gives a limit $I_{s,r}$, and $D_{s,r} \defeq I_{s,r} - A_{s,r}^t$ satisfies
+\begin{equation}\label{eq:vsew-loc}
+  \norm{\Ex[_s]{D_{s,r}}}_{L^p} \le K C_1 m_2(s,r), \qquad
+  \norm{D_{s,r}}_{L^p} \le K\bigl(C_2 m_1(s,r) + C_1 m_2(s,r)\bigr),
+\end{equation}
+with $m_j(s,r) \defeq \min\bigl[(t-r)^{-\beta_j}(r-s)^{a_j},\, (r-s)^{a_j - \beta_j}\bigr]$. For the first entry, bound every weight $(t - t_{k+1}^n)^{-\beta_j}$ by $(t-r)^{-\beta_j}$. On $[0, t']$ with $t' < t$, the weights are bounded, so $A^t$ satisfies the hypotheses of the ordinary stochastic sewing lemma in $L^p$ \citep{le20}, and $I$ is additive there. Splitting the dyadic sums of $[0,t]$ at $r_m = t - 2^{-m}t$ also gives $I_{0,t} = I_{0,r_m} + I_{r_m,t}$.
+
+\emph{Arbitrary partitions.} Let $\pi = \{0 = s_0 < \dots < s_N = t\}$, $h_i = s_{i+1} - s_i$, and $q = s_{N-1}$. Choose $m$ with $q \le r_m$ and $t - r_m \ge \frac{1}{2}(t-q)$. Then
+\[
+  I_{0,t} - \sum_{i=0}^{N-1} A_{s_i,s_{i+1}}^t
+  = \sum_{i=0}^{N-2} D_{s_i,s_{i+1}} + \bigl(D_{q,r_m} + D_{r_m,t} - \delta^t A_{q,r_m,t}\bigr),
+\]
+and by \eqref{eq:vsew-min} and \eqref{eq:vsew-loc} the last bracket tends to $0$ with $t - q \le |\pi|$. By the Burkholder--Davis--Gundy inequality, the sum tends to $0$ if $\sum_i m_2(s_i,s_{i+1})$ and $\sum_i m_1(s_i,s_{i+1})^2$ do. We treat the first; the second is identical with $(2a_1, 2\beta_1)$ in place of $(a_2,\beta_2)$.
+If $h_i \le t - s_{i+1}$, then $t - v \le 2(t - s_{i+1})$ for $v \in [s_i, s_{i+1}]$. Hence, for $0 < \kappa < \min(\varepsilon_2, a_2 - \beta_2)$, these terms contribute at most $K|\pi|^\kappa \int_0^t (t-v)^{\varepsilon_2 - \kappa - \beta_2}\,\dd v$, and the integral is finite. If $h_i > t - s_{i+1}$, then $t - s_{i+1} < \frac{1}{2}(t - s_i)$ and $t - s_i < 2h_i \le 2|\pi|$. Along these indices $t - s_i$ is at least halved each time, so the terms $h_i^{a_2 - \beta_2} \le (t - s_i)^{a_2 - \beta_2}$ are dominated by a geometric series of sum at most $K|\pi|^{a_2 - \beta_2}$.
 \end{proof}
 
 \begin{remark}[Regularization by rough noise]
@@ -198,7 +223,7 @@ Since $H - \frac{1}{2} < 0$ and $t - v \ge t - r$ for every $v \in [u, r]$, the 
   &\le \frac{C_Y}{\Gamma(H + 1/2)}\,(t - r)^{-(1/2 - H)}\,|u - s|^\gamma |r - u|^{1/2} \\
   &\le C_2\,(t - r)^{-(1/2 - H)}\,|r - s|^{1/2 + \gamma}.
 \end{align*}
-Reading off $\beta_1 = \frac{1}{2} - H$ and $\varepsilon_1 = \gamma > 0$, the threshold $\beta_1 < \frac{1}{2} + \varepsilon_1$ becomes $\frac{1}{2} - H < \frac{1}{2} + \gamma$, which holds strictly for \emph{every} $H > 0$ and $\gamma > 0$. Theorem~\ref{thm:volterra-sewing} therefore constructs $\int_0^t K(t-s) Y_s\,\dd W_s$ cleanly even when $H = 0.10$.
+This is the first entry of the minimum in \eqref{eq:vsew-1}, with $\beta_1 = \frac{1}{2} - H$ and $\varepsilon_1 = \gamma > 0$. For the second entry, $\int_u^r K(t-v)^2\,\dd v \le \frac{(t-u)^{2H}}{2H\,\Gamma(H+1/2)^2}$ gives $\norm{\delta^t A_{s,u,r}}_{L^2} \le C_2 (t-s)^{\gamma + H} = C_2 (t-s)^{1/2 + \varepsilon_1 - \beta_1}$, up to and including $r = t$. The threshold $\beta_1 < \frac{1}{2} + \varepsilon_1$ becomes $\frac{1}{2} - H < \frac{1}{2} + \gamma$, which holds strictly for \emph{every} $H > 0$ and $\gamma > 0$. Theorem~\ref{thm:volterra-sewing} therefore constructs $\int_0^t K(t-s) Y_s\,\dd W_s$ cleanly even when $H = 0.10$.
 \end{workedexample}
 
 \section{Sample-Path Geometry and the Bernstein--Laplace Markovian Lift}\label{sec:rough-paths}

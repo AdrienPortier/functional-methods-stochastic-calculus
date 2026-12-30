@@ -9,9 +9,9 @@ Three interconnected volumes of working notes built around three analytical prim
 
 | Volume | Title (PDF) | Chapters | Pages |
 | :---: | :--- | :---: | ---: |
-| [I](PDFs/Volume%20I%20-%20Foundations.pdf) | [Foundations](PDFs/Volume%20I%20-%20Foundations.pdf) | 8 | 114 |
-| [II](PDFs/Volume%20II%20-%20Operators%2C%20Duality%2C%20and%20Nonlinear%20Analysis.pdf) | [Operators, Duality, and Nonlinear Analysis](PDFs/Volume%20II%20-%20Operators%2C%20Duality%2C%20and%20Nonlinear%20Analysis.pdf) | 10 | 100 |
-| [III](PDFs/Volume%20III%20-%20Noncommutative%20Calculus%20and%20Random%20Matrices.pdf) | [Noncommutative Calculus and Random Matrices](PDFs/Volume%20III%20-%20Noncommutative%20Calculus%20and%20Random%20Matrices.pdf) | 5 | 68 |
+| [I](PDFs/Volume%20I%20-%20Foundations.pdf) | [Foundations](PDFs/Volume%20I%20-%20Foundations.pdf) | 8 | 116 |
+| [II](PDFs/Volume%20II%20-%20Operators%2C%20Duality%2C%20and%20Nonlinear%20Analysis.pdf) | [Operators, Duality, and Nonlinear Analysis](PDFs/Volume%20II%20-%20Operators%2C%20Duality%2C%20and%20Nonlinear%20Analysis.pdf) | 10 | 104 |
+| [III](PDFs/Volume%20III%20-%20Noncommutative%20Calculus%20and%20Random%20Matrices.pdf) | [Noncommutative Calculus and Random Matrices](PDFs/Volume%20III%20-%20Noncommutative%20Calculus%20and%20Random%20Matrices.pdf) | 5 | 72 |
 
 ## [Volume I](PDFs/Volume%20I%20-%20Foundations.pdf)
 
@@ -23,7 +23,7 @@ Hilbert-space stochastic sewing ($A_{s,t}$), the increment functional $\Lambda$ 
   <picture><img src="docs/covers/volume-1.png" width="820" alt="Volume I: front and back cover"></picture>
 </p>
 
-[Read the PDF](PDFs/Volume%20I%20-%20Foundations.pdf) · 114 pages
+[Read the PDF](PDFs/Volume%20I%20-%20Foundations.pdf) · 116 pages
 
 ## [Volume II](PDFs/Volume%20II%20-%20Operators%2C%20Duality%2C%20and%20Nonlinear%20Analysis.pdf)
 
@@ -35,7 +35,7 @@ Operator duality and affine regime-switching systems, universal Mellin–Fourier
   <picture><img src="docs/covers/volume-2.png" width="820" alt="Volume II: front and back cover"></picture>
 </p>
 
-[Read the PDF](PDFs/Volume%20II%20-%20Operators%2C%20Duality%2C%20and%20Nonlinear%20Analysis.pdf) · 100 pages
+[Read the PDF](PDFs/Volume%20II%20-%20Operators%2C%20Duality%2C%20and%20Nonlinear%20Analysis.pdf) · 104 pages
 
 ## [Volume III](PDFs/Volume%20III%20-%20Noncommutative%20Calculus%20and%20Random%20Matrices.pdf)
 
@@ -47,7 +47,7 @@ Multilinear increment functionals $\Lambda^n$ unifying $N = 1$, finite $N$, and 
   <picture><img src="docs/covers/volume-3.png" width="820" alt="Volume III: front and back cover"></picture>
 </p>
 
-[Read the PDF](PDFs/Volume%20III%20-%20Noncommutative%20Calculus%20and%20Random%20Matrices.pdf) · 68 pages
+[Read the PDF](PDFs/Volume%20III%20-%20Noncommutative%20Calculus%20and%20Random%20Matrices.pdf) · 72 pages
 
 ## What You Can Build with This Framework
 
