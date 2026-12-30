@@ -89,7 +89,7 @@ The growth bound $\norm{\cP_t^M} \le C e^{\omega t}$ ensures absolute convergenc
   \draw[->, thick, diagrust] (res.south) |- (tal.east);
   \draw[->, thick, diagrust] (tal.west) -| node[pos=0.75, left=3pt, font=\scriptsize, align=right] {Linear\\inversion} (parab.south);
 \end{tikzpicture}
-\caption{Two-route resolvent bridge: linear resolvents invert along the complex Fixed Talbot contour $\Talbot$ to machine precision; nonlinear obstacle problems invert along the real axis by iterating $n$ Erlang stages.}
+\caption{Two-route resolvent bridge: linear resolvents invert along the complex Fixed Talbot contour $\Talbot$ to about thirteen digits; nonlinear obstacle problems invert along the real axis by iterating $n$ Erlang stages.}
 \label{fig:v2-resolvent-bridge}
 \end{figure}
 
@@ -141,7 +141,7 @@ Whenever $\widehat{h}(q) = (\cR_q^M f)(\bx)$ extends analytically to $\C \setmin
 \begin{equation}\label{eq:v2-talbot-contour}
   q(\theta) = \frac{r_{\mathrm{T}}}{T}\,\theta\,(\cot\theta + \mathrm{i}), \qquad r_{\mathrm{T}} \defeq \frac{2N}{5}.
 \end{equation}
-For real-valued $h$, conjugate symmetry $\widehat{h}(\overline{q}) = \overline{\widehat{h}(q)}$ halves the $N$-node midpoint rule to $\theta_k \defeq \frac{k\pi}{N}$ ($0 \le k \le N-1$):
+For real-valued $h$, conjugate symmetry $\widehat{h}(\overline{q}) = \overline{\widehat{h}(q)}$ reduces the trapezoidal rule with step $\pi/N$ to the nodes $\theta_k \defeq \frac{k\pi}{N}$ ($0 \le k \le N-1$):
 \begin{equation}\label{eq:v2-talbot-rule}
   h_N^{\mathrm{T}}(T) = \frac{r_{\mathrm{T}}}{N\,T}\Biggl[
     \frac{1}{2}\,e^{r_{\mathrm{T}}}\,\widehat{h}\Bigl(\frac{r_{\mathrm{T}}}{T}\Bigr)
@@ -162,11 +162,11 @@ Assume $\widehat{h}(q)$ is analytic in $\C \setminus (-\infty, 0]$ and satisfies
 \[
   \bigl|h_N^{\mathrm{T}}(T) - h(T)\bigr| = O\bigl(10^{-0.6 N}\bigr)
 \]
-as $N \to \infty$ (in IEEE double precision, balancing discretization error against $e^{r_{\mathrm{T}}} = e^{0.4N}$ round-off reaches near-machine accuracy at $N = 18$--$20$).
+as $N \to \infty$ (in IEEE double precision, balancing discretization error against $e^{r_{\mathrm{T}}} = e^{0.4N}$ round-off leaves an error of about $10^{-13}$ at $N = 20$).
 \end{proposition}
 
 \begin{proof}[Derivation sketch]
-Along \eqref{eq:v2-talbot-contour}, $\Re(q(\theta)T) = r_{\mathrm{T}}\theta\cot\theta \to -\infty$ as $|\theta| \to \pi$, keeping $\Talbot$ strictly away from $(-\infty, 0]$. Under $q = q(\theta)$, the deformed Bromwich integral becomes $\frac{1}{2\pi}\int_{-\pi}^{\pi} g(\theta)\,\dd\theta$ for an integrand analytic in a strip $|\Im\theta| < a$ and vanishing faster than any power at $\pm\pi$. By Poisson summation (as in Chapter~\ref{ch:v2-transforms}), the midpoint rule error decays geometrically as $O(e^{-a N})$, with $r_{\mathrm{T}} = 2N/5$ balancing discretization and round-off at roughly $0.6N$ digits.
+Along \eqref{eq:v2-talbot-contour}, $\Re(q(\theta)T) = r_{\mathrm{T}}\theta\cot\theta \to -\infty$ as $|\theta| \to \pi$, keeping $\Talbot$ strictly away from $(-\infty, 0]$. Under $q = q(\theta)$, the deformed Bromwich integral becomes $\frac{1}{2\pi}\int_{-\pi}^{\pi} g(\theta)\,\dd\theta$ for an integrand analytic in a strip $|\Im\theta| < a$ and vanishing faster than any power at $\pm\pi$. By Poisson summation (as in Chapter~\ref{ch:v2-transforms}), the trapezoidal rule error decays geometrically as $O(e^{-a N})$, with $r_{\mathrm{T}} = 2N/5$ balancing discretization and round-off at roughly $0.6N$ digits.
 \end{proof}
 
 \section{Illustration: Brownian First-Passage Survival Probability}\label{sec:v2-ch3-illust}
@@ -176,7 +176,7 @@ Let $\tau_x \defeq \inf\{t > 0 : \sigma W_t \ge x\}$ ($x, \sigma > 0$). By the r
   \widehat{h}(q) = \int_0^\infty e^{-qt}\,\PP(\tau_x > t)\,\dd t
   = \frac{1 - \exp\!\left[-x\sqrt{2q}/\sigma\right]}{q},
 \end{equation}
-which is analytic on $\C \setminus (-\infty, 0]$. Table~\ref{tab:v2-ch3-laplace} and Figure~\ref{fig:v2-erlang-talbot} compare real-axis Erlangization \eqref{eq:v2-erlang-power}, Richardson extrapolation \eqref{eq:v2-rich-34}, and Fixed Talbot inversion \eqref{eq:v2-talbot-rule} at $x = 0.35$, $\sigma = 0.25$, $T = 1$ (exact $h(1) = 0.838486681532$). Raw Erlangization halves its error whenever $n$ doubles ($O(n^{-1})$), $\mathrm{Rich}_4$ reaches $5.20\times 10^{-7}$, and Fixed Talbot reaches $2.33\times 10^{-15}$ in $N = 20$ complex resolvent evaluations.
+which is analytic on $\C \setminus (-\infty, 0]$. Table~\ref{tab:v2-ch3-laplace} and Figure~\ref{fig:v2-erlang-talbot} compare real-axis Erlangization \eqref{eq:v2-erlang-power}, Richardson extrapolation \eqref{eq:v2-rich-34}, and Fixed Talbot inversion \eqref{eq:v2-talbot-rule} at $x = 0.35$, $\sigma = 0.25$, $T = 1$ (exact $h(1) = 0.838486681532$). Raw Erlangization halves its error whenever $n$ doubles ($O(n^{-1})$), $\mathrm{Rich}_4$ reaches $5.20\times 10^{-7}$, and Fixed Talbot reaches $1.43\times 10^{-13}$ in $N = 20$ complex resolvent evaluations.
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -193,8 +193,8 @@ $n$ & Raw error & $\mathrm{Rich}_3$ error & $\mathrm{Rich}_4$ error & Nodes $N$ 
 $1$  & $2.34 \times 10^{-2}$ & $2.85 \times 10^{-3}$ & $5.21 \times 10^{-4}$ & $6$  & $4.13 \times 10^{-6}$ \\
 $2$  & $1.56 \times 10^{-2}$ & $8.12 \times 10^{-4}$ & $4.50 \times 10^{-5}$ & $8$  & $1.54 \times 10^{-6}$ \\
 $4$  & $9.82 \times 10^{-3}$ & $1.41 \times 10^{-4}$ & $5.20 \times 10^{-7}$ & $12$ & $9.97 \times 10^{-9}$ \\
-$8$  & $5.72 \times 10^{-3}$ & $1.72 \times 10^{-5}$ & --                    & $16$ & $4.37 \times 10^{-12}$ \\
-$16$ & $3.12 \times 10^{-3}$ & --                    & --                    & $20$ & $2.33 \times 10^{-15}$ \\
+$8$  & $5.72 \times 10^{-3}$ & $1.72 \times 10^{-5}$ & --                    & $16$ & $4.40 \times 10^{-12}$ \\
+$16$ & $3.12 \times 10^{-3}$ & --                    & --                    & $20$ & $1.43 \times 10^{-13}$ \\
 $32$ & $1.63 \times 10^{-3}$ & --                    & --                    & \multicolumn{2}{c}{Runtime ($N=20$): $0.08\,\mathrm{ms}$} \\
 \bottomrule
 \end{tabular}
@@ -203,7 +203,7 @@ $32$ & $1.63 \times 10^{-3}$ & --                    & --                    & \
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig01_erlang_and_talbot.pdf}
-\caption{Left: Erlang-$n$ densities $f_{E_n(1)}$ concentrating around $T = 1$ with variance $1/n$. Right: log--log error comparison for $\PP(\tau_x > 1)$ contrasting $O(n^{-1})$ Erlangization, Richardson extrapolation, and Fixed Talbot ($2.33\times 10^{-15}$ at $N = 20$).}
+\caption{Left: Erlang-$n$ densities $f_{E_n(1)}$ concentrating around $T = 1$ with variance $1/n$. Right: log--log error comparison for $\PP(\tau_x > 1)$ contrasting $O(n^{-1})$ Erlangization, Richardson extrapolation, and Fixed Talbot ($1.43\times 10^{-13}$ at $N = 20$).}
 \label{fig:v2-erlang-talbot}
 \end{figure}
 

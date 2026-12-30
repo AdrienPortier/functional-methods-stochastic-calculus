@@ -125,7 +125,7 @@ Suppose selling $\dd u_t \ge 0$ ($\int_{[0, T]}\dd u_t = X_0$) incurs expected t
 \end{proposition}
 
 \begin{proof}
-Because $e^{-\rho|t - s|}$ is strictly positive definite (Fourier transform $\frac{2\rho}{\rho^2 + \omega^2} > 0$), $C(u)$ is strictly convex. Its Fredholm optimality condition requires $\int_{[0, T]} e^{-\rho|t - s|}\,\dd u_s^*$ to be constant on $[0, T]$. Substituting \eqref{eq:v2-ow-opt} gives $\frac{X_0}{2 + \rho T}\bigl(e^{-\rho t} + e^{-\rho(T-t)} + \rho\int_0^T e^{-\rho|t-s|}\,\dd s\bigr) = \frac{2X_0}{2 + \rho T}$ identically for all $t \in [0, T]$, and integrating $\frac{1}{2}\kappa_{\mathrm{ow}}\mu\,\dd u_t^*$ yields $C(u^*)$.
+Because $e^{-\rho|t - s|}$ is strictly positive definite (Fourier transform $\frac{2\rho}{\rho^2 + \omega^2} > 0$), $C(u)$ is strictly convex. Its Fredholm optimality condition requires $\int_{[0, T]} e^{-\rho|t - s|}\,\dd u_s^*$ to be constant on $[0, T]$. Substituting \eqref{eq:v2-ow-opt} gives $\frac{X_0}{2 + \rho T}\bigl(e^{-\rho t} + e^{-\rho(T-t)} + \rho\int_0^T e^{-\rho|t-s|}\,\dd s\bigr) = \frac{2X_0}{2 + \rho T}$ identically for all $t \in [0, T]$, and integrating this constant against $\frac{1}{2}\kappa_{\mathrm{ow}}\,\dd u_t^*$ yields $C(u^*)$.
 \end{proof}
 
 Similarly, under proportional transaction costs $\varepsilon S_t |\dd\phi_t|$ ($\varepsilon > 0$), singular HJB control \citep{whalley97} restricts trading to minimal Skorokhod reflection at the edges of a \emph{no-trade wedge} $[\Delta_t^{\mathrm{BS}} - w_t, \Delta_t^{\mathrm{BS}} + w_t]$ whose half-width exhibits the exact same cube-root friction scaling as the Miller--Orr QVI:

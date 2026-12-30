@@ -157,7 +157,7 @@ Since $\tr_N \bX^N_t = \gamma t + \sigma \tr_N \bG_t + \frac{1}{N}\sum_{i \le J_
 \end{proof}
 
 \begin{remark}[Spectral concentration and common scalar factors]
-Because $\tr_N f(\bX^N_T)$ concentrates around $\int f\,\dd\mu_T$ with fluctuations $O(N^{-1/2})$ (or $O(N^{-1})$ without jumps), any non-trivial randomness in a large-dimensional linear spectral functional must enter through a common scalar factor $C_T > 0$ independent of $\bX^N$ (for example, a common stochastic scale or random time change):
+Because $\tr_N f(\bX^N_T)$ concentrates around $\int f\,\dd\mu_T$ with fluctuations $O(N^{-1/2})$ (or $O(N^{-1})$ without jumps), any randomness that survives in a large-dimensional linear spectral functional must come from variables common to all coordinates. The simplest case is a common scalar factor $C_T > 0$ independent of $\bX^N$ (a stochastic scale or a random time change):
 \[
   \tr_N f(C_T \bX^N_T) \xrightarrow[N \to \infty]{} \int_{\R} f(C_T x)\,\mu_T(\dd x).
 \]
@@ -168,7 +168,7 @@ In such composite models, the limiting spectral law $\mu_T$ determines the effec
 
 In high-dimensional statistics, signal processing, and factor models, population covariance matrices rarely reduce to pure isotropic noise $\bI_p$: a finite number of common factors create isolated population eigenvalues (\emph{spikes}) $\lambda_1 \ge \dots \ge \lambda_r > 1$ sitting above a unit idiosyncratic bulk. When $p$ coordinates are observed over $n$ independent samples with aspect ratio $c \defeq p/n \in (0, 1)$, \citet{baik05} uncovered a sharp spectral phase transition governing whether a true factor signal detaches from the Mar\v{c}enko--Pastur noise bulk $[(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$ (Figure~\ref{fig:v3-bbp-geom}).
 
-\begin{proposition}[Baik--Ben Arous--P\'ech\'e (BBP) phase transition \citep{baik05}]\label{prop:bbp}
+\begin{proposition}[Baik--Ben Arous--P\'ech\'e (BBP) phase transition \citep{baik05,baik06,paul07}]\label{prop:bbp}
 Let $\bSigma_p = \mathrm{diag}(\lambda_1, 1, \dots, 1)$ with a single spike $\lambda_1 \ge 1$, and let $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top \mathbf{X}$ be the sample covariance matrix of $n$ i.i.d.\ $\mathcal{N}(\bzero, \bSigma_p)$ draws as $p, n \to \infty$ with $p/n \to c \in (0, 1)$. Set $\lambda_{\mathrm{crit}} \defeq 1 + \sqrt{c}$ (equivalently, excess spike threshold $\theta_c \defeq \lambda_{\mathrm{crit}} - 1 = \sqrt{c}$) and $\lambda_+ \defeq (1 + \sqrt{c})^2$. Then:
 \begin{enumerate}
   \item \emph{Subcritical regime ($\lambda_1 \le \lambda_{\mathrm{crit}}$):} the largest sample eigenvalue sticks to the noise edge $\hat{\lambda}_1 \to \lambda_+$ with $O(p^{-2/3})$ Tracy--Widom fluctuations, and the sample eigenvector $\hat{\bv}_1$ becomes asymptotically orthogonal to the true factor ($\langle \hat{\bv}_1, \bv_1\rangle^2 \to 0$).

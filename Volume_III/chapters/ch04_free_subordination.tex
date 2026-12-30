@@ -16,7 +16,7 @@ In classical probability, sums of independent variables are linearized by the lo
 For an empirical spectrum $\widehat{\mu} = \frac{1}{p}\sum_{i=1}^p \delta_{\lambda_i}$, $G_{\widehat{\mu}}$ is a degree-$p$ rational function whose inverse $G_{\widehat{\mu}}^{\langle -1\rangle}$ has $p$ competing branches. Analytic subordination eliminates inversion completely by keeping every evaluation strictly in the forward upper half-plane $\Cplus$.
 \end{primer}
 
-For any Borel probability measure $\mu$ on $\R$, recall its Cauchy transform $G_\mu(z) \defeq \int_{\R} (z - x)^{-1}\,\mu(\dd x)$ mapping $\Cplus \to \Cminus$ with asymptotic expansion $G_\mu(z) = z^{-1} + m_1 z^{-2} + m_2 z^{-3} + \dots$ as $\Im z \to +\infty$. Define the \emph{reciprocal Cauchy transform} and the \emph{Herglotz shift function}
+For any Borel probability measure $\mu$ on $\R$, recall its Cauchy transform $G_\mu(z) \defeq \int_{\R} (z - x)^{-1}\,\mu(\dd x)$ mapping $\Cplus \to \Cminus$ with $z\,G_\mu(z) \to 1$ as $z \to \infty$ along the imaginary axis, and $G_\mu(z) = z^{-1} + m_1 z^{-2} + m_2 z^{-3} + \dots$ there when the moments exist. Define the \emph{reciprocal Cauchy transform} and the \emph{Herglotz shift function}
 \begin{equation}\label{eq:F-h-def}
   F_\mu(z) \defeq \frac{1}{G_\mu(z)}, \qquad
   h_\mu(z) \defeq F_\mu(z) - z \qquad (z \in \Cplus).
@@ -88,7 +88,7 @@ Trace the first three steps of \eqref{eq:bb-iter} on Row~1 of Table~\ref{tab:v3-
   k = 2:&\quad \omega_2^{(2)} = 1.7375 + 0.8812\mathrm{i},\quad \omega_1^{(2)} = 1.4402 + 1.2983\mathrm{i}\quad (\text{err } 1.78\times 10^{-3}), \\
   k = 3:&\quad \omega_2^{(3)} = 1.7253 + 0.9003\mathrm{i},\quad \omega_1^{(3)} = 1.4487 + 1.2970\mathrm{i}\quad (\text{err } 1.43\times 10^{-4}).
 \end{align*}
-Each iteration shrinks the error by a steady contraction factor $\approx 0.08$, locking onto the exact fixed point $\omega_1^* = 1.4486 + 1.2977\mathrm{i}$ to $10^{-16}$ in $15$ iterations.
+Here $\mathrm{err} \defeq |G_{\mu_1}(\omega_1^{(k)}) - G_{\mathrm{SC}(3)}(z)|$. Each iteration shrinks it by a steady factor $\approx 0.08$, locking onto the exact fixed point $\omega_1^* = 1.4486 + 1.2977\mathrm{i}$ to $10^{-16}$ in $15$ iterations.
 \end{workedexample}
 
 \begin{figure}[tbp]
@@ -167,7 +167,7 @@ $\mathrm{MP}(0.5) \boxplusfree \mathrm{SC}(0.5)$ & $400\times 400$ RMT (mean $1.
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:v3-subord} and Figure~\ref{fig:v3-subord-conv} confirm every theoretical prediction: both analytic benchmarks reach IEEE double precision ($1.11\times 10^{-16}$ and bit-exact $0.0$) in under $20$ scalar evaluations, and on the asymmetric sum $\mathrm{MP}(0.5) \boxplusfree \mathrm{SC}(0.5)$ (exact mean $1.0$, variance $1.0$, corresponding to a Wishart covariance matrix corrupted by independent additive GUE noise), the subordination density \eqref{eq:stieltjes-perron} tracks the $400\times 400$ empirical eigenvalue histogram across its entire support.
+Table~\ref{tab:v3-subord} and Figure~\ref{fig:v3-subord-conv} confirm every theoretical prediction: both analytic benchmarks reach IEEE double precision ($1.11\times 10^{-16}$ and bit-exact $0.0$) in fewer than $20$ iterations, and on the asymmetric sum $\mathrm{MP}(0.5) \boxplusfree \mathrm{SC}(0.5)$ (exact mean $1.0$, variance $1.0$, corresponding to a Wishart covariance matrix corrupted by independent additive GUE noise), the subordination density \eqref{eq:stieltjes-perron} tracks the $400\times 400$ empirical eigenvalue histogram across its entire support.
 
 \begin{figure}[tbp]
 \centering
@@ -226,4 +226,4 @@ Suppose one observes the noisy spectrum $\mu_{\mathrm{obs}} = \mu_{\mathrm{sig}}
 
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}
-Analytic subordination for free convolution was discovered by Voiculescu and given its clean Denjoy--Wolff fixed-point proof by \citet{belinschi07}; see \citet{nica06} for the combinatorial backdrop.
+Analytic subordination for free convolution was discovered by \citet{voiculescu93}, extended by \citet{biane98b}, and given its Denjoy--Wolff fixed-point proof by \citet{belinschi07}; see \citet{nica06} for the combinatorial backdrop.

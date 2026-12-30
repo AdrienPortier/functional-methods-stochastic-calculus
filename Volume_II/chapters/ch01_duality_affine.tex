@@ -91,7 +91,7 @@ matching \eqref{eq:v2-flow} with $\beta(a) = \frac{1}{2}q^2 - 2a^2$ and $\gamma(
   \Ex[_x]<Bigg>{\exp\!\left[-\frac{1}{2}q^2\int_0^T W_s^2\,\dd s\right]}
   = \frac{1}{\sqrt{\cosh(qT)}}\exp\!\left[-\frac{1}{2}q x^2 \tanh(qT)\right].
 \end{equation}
-Differentiating at $q = 0$ (for $x = 0$) yields the exact moments of $I_T = \int_0^T W_s^2\,\dd s$: $\Ex{I_T} = T^2/2$ and $\Var(I_T) = T^4/3$. Figure~\ref{fig:v2-duality-flow} illustrates the dual Riccati flow collapsing the spatial PDE onto the orbit $a_t = \frac{q}{2}\tanh(qt)$.
+Differentiating with respect to $\frac{1}{2}q^2$ at $q = 0$ (for $x = 0$) yields the exact moments of $I_T = \int_0^T W_s^2\,\dd s$: $\Ex{I_T} = T^2/2$ and $\Var(I_T) = T^4/3$. Figure~\ref{fig:v2-duality-flow} illustrates the dual Riccati flow collapsing the spatial PDE onto the orbit $a_t = \frac{q}{2}\tanh(qt)$.
 \end{example}
 
 \begin{figure}[tbp]
@@ -258,7 +258,7 @@ Because $\bL$ is lower-triangular with eigenvalues $0, -\alpha_r, -2\alpha_r$, s
 Reading rows~$2$ and~$3$ of $\exp[t\bL]\bm{p}(r_0)$ delivers $\Ex{r_t}$ and $\Var(r_t)$ without touching the non-central $\chi^2$ density.
 \end{workedexample}
 
-The exact same matrix-exponential closure computes every integer moment of the exponential L\'evy functional $A_T \defeq \int_0^T e^{X_s}\,\dd s$ (central to arithmetic Asian averages and perpetual perpetuities).
+The exact same matrix-exponential closure computes every integer moment of the exponential L\'evy functional $A_T \defeq \int_0^T e^{X_s}\,\dd s$ (central to arithmetic Asian averages and perpetuities).
 
 \begin{proposition}[Exact moments of exponential L\'evy functionals]\label{prop:v2-asian}
 Let $X$ be a real L\'evy process started at $0$ with constant-parameter weighting $(k, m)$ and exponent $\kappa_M(\zeta) \defeq \Lambda[m(y)e^{\zeta y} - 1] - k$. Put $A_T = \int_0^T e^{X_s}\,\dd s$, and assume $\sup_{t \le T} M_t A_t^j e^{(\zeta + n - j)X_t}$ is integrable for $0 \le j \le n$. Let $\bL$ be the $(n+1)\times(n+1)$ lower-bidiagonal matrix with $L_{j,j} = \kappa_M(\zeta + n - j)$ ($0 \le j \le n$) and $L_{j,j-1} = j$ ($1 \le j \le n$). Then

@@ -118,7 +118,7 @@ Consider a uniformly elliptic $d$-dimensional diffusion
 \end{equation}
 with $\bb, \bSigma \in C_b^1$ and invertible $\bSigma(\bx)$ with bounded inverse. Let $\mathbf{Y}_t \defeq \nabla_{\bx}\bX_t \in \R^{d\times d}$ be the tangent matrix solving $\dd\mathbf{Y}_t = \nabla\bb(\bX_t)\mathbf{Y}_t\,\dd t + \sum_{j=1}^d \nabla\bSigma_{\cdot j}(\bX_t)\mathbf{Y}_t\,\dd W_t^j$, $\mathbf{Y}_0 = \bI$.
 
-\begin{theorem}[Bismut--Elworthy--Li differentiation formula \citep{fournie99}]\label{th:v2-bel}
+\begin{theorem}[Bismut--Elworthy--Li differentiation formula \citep{bismut84,elworthy94}]\label{th:v2-bel}
 Under \eqref{eq:v2-mall-sde}, let $f : \R^d \to \R$ be measurable with $f(\bX_T) \in L^2(\Omega)$, and let $a \in L^2([0, T]; \R)$ satisfy $\int_0^T a(t)\,\dd t = 1$. Then $\bx \mapsto \Ex[_{\bx}]{f(\bX_T)}$ is differentiable and
 \begin{equation}\label{eq:v2-bel}
   \nabla_{\bx}\,\Ex[_{\bx}]{f(\bX_T)}
@@ -219,4 +219,4 @@ Malliavin calculus applied infinitesimal Cameron--Martin shifts $\varepsilon \to
 
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}
-The complete Wiener-space calculus is treated in \citet{nualart06}; Bismut--Elworthy--Li sensitivity weights and optimal kernels originate in \citet{fournie99}.
+Wiener-space calculus is treated in \citet{nualart06}. The differentiation formula is due to \citet{bismut84} and \citet{elworthy94}, its use in finance to \citet{fournie99}.

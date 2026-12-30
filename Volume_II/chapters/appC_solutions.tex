@@ -151,7 +151,7 @@ This appendix provides concise solution outlines for all forty guided exercises 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch6-4}.}
 (a)~$Y_t = e^{-\kappa t}$ gives $\pi_a = \sigma^{-1}\int_0^T a(t) e^{-\kappa t}\,\dd W_t$ with $\Var(\pi_a) = \sigma^{-2}\int_0^T a(t)^2 e^{-2\kappa t}\,\dd t$.
 (b)~Cauchy--Schwarz yields $1 \le \bigl(\int_0^T a(t)^2 e^{-2\kappa t}\,\dd t\bigr)\bigl(\int_0^T e^{2\kappa t}\,\dd t\bigr)$, with equality iff $a^*(t) = \frac{2\kappa e^{2\kappa t}}{e^{2\kappa T} - 1}$, giving $\Var(\pi_{a^*}) = \frac{2\kappa}{\sigma^2(e^{2\kappa T} - 1)}$.
-(c)~As $\kappa T \to \infty$, $\Var(\pi_{a^*}) \sim 2\kappa\sigma^{-2} e^{-2\kappa T}$ decays exponentially whereas $\Var(\pi_{1/T}) \sim (2\kappa\sigma^2 T^2)^{-1}$ decays only polynomially: early shocks are damped by $e^{-\kappa t}$, so optimal weighting concentrates near $T$.
+(c)~As $\kappa T \to \infty$, $\Var(\pi_{a^*}) \sim 2\kappa\sigma^{-2} e^{-2\kappa T}$ decays exponentially whereas $\Var(\pi_{1/T}) \sim (2\kappa\sigma^2 T^2)^{-1}$ decays only polynomially: a shock at time $t$ reaches $T$ with the factor $e^{-\kappa(T-t)}$, so optimal weighting concentrates near $T$.
 
 \section*{Chapter~\ref{ch:v2-ldp}: Large Deviations and Short-Time Geometry}
 

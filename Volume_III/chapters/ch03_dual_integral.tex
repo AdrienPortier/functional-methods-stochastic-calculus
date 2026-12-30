@@ -61,7 +61,7 @@ oriented in the direction of increasing $x = K_\mu(w)$. Figure~\ref{fig:pullback
     \fill[covernavy] (3.8, 0.3) circle (1.5pt) node[below=2pt] {$a_+$};
     \draw[->, diagblue] (3.15, 1.98) -- (2.95, 1.12);
     \node[font=\scriptsize, text=diagblue, above] at (3.15, 1.98) {$\int_K^{a_+} f(x)\rho_\mu(x)\,\dd x$};
-    \node[font=\scriptsize, text=black!65, align=center] at (2.15, -0.45) {No closed form in $x$};
+    \node[font=\scriptsize, text=black!65, align=center] at (2.15, -0.45) {Implicit in $x$};
   \end{scope}
 
   % Central Pullback arrows (cleanly raised above x-axis)
@@ -253,7 +253,7 @@ Take $c = 2\sigma^2 t = 0.50$ and threshold $K = 1$ (equal to the mean $\tau(\bS
 and plugging $u(1)$ into \eqref{eq:fbs-call} gives $\int_0^\infty (x - 1)_+\,\mu_t(\dd x) = 0.2864$. By contrast, a classical log-normal law with identical mean $1$ and variance $0.50$ ($\sigma_{\mathrm{cl}} = \sqrt{\ln 1.5} = 0.6368$) yields $2\Phi\bigl(\frac{1}{2}\sigma_{\mathrm{cl}}\bigr) - 1 = 0.2498$: noncommutativity raises the central truncated expectation by $+14.6\%$ while confining the entire distribution inside $[0.1839, 3.2974]$.
 \end{workedexample}
 
-Figure~\ref{fig:dual-breakthroughs} verifies Theorems~\ref{th:free-stable}--\ref{th:free-prod} against high-precision quadrature (agreement to $10^{-15}$) and against $400 \times 400$ random Wishart matrix differences and products.
+Figure~\ref{fig:dual-breakthroughs} illustrates Theorem~\ref{th:free-stable} and compares Theorems~\ref{th:free-spread} and~\ref{th:free-prod} with $400 \times 400$ random Wishart matrix differences and products.
 
 \begin{figure}[tbp]
   \centering
@@ -279,12 +279,12 @@ For Wigner's semicircle ($\sigma = 1$, support $[-2, 2]$), solving $\arccos z_p 
 When $\mu$ represents a loss distribution in actuarial science or banking regulation (Basel~III / Solvency~II), $q_p(\mu)$ and $e_p(\mu)$ are respectively Value-at-Risk ($\mathrm{VaR}_p$) and Expected Shortfall ($\mathrm{ES}_p$), while $\int_{\R} (x - K)_+\,\mu(\dd x)$ is a call payoff. Formula \eqref{eq:es-dual} therefore evaluates $\mathrm{ES}_p$ directly from a single complex resolvent root.
 \end{remark}
 
-Table~\ref{tab:var-es} and Figure~\ref{fig:fbs-risk} compare $q_p$ ($\mathrm{VaR}_p$) and $e_p$ ($\mathrm{ES}_p$) across classical and free laws matched to identical mean and variance. At $c = 0.5$, the upper-tail expectation at $p = 99.5\%$ remains bounded in the free log-normal law ($e_{99.5\%} = 3.182 < a_+ = 3.30$) compared to $5.249$ in the variance-matched classical log-normal law, whereas free $\alpha$-stable jumps ($\alpha = 1.5$) yield $e_{99.5\%} = 29.141$ while remaining completely elementary.
+Table~\ref{tab:var-es} and Figure~\ref{fig:fbs-risk} compare $q_p$ ($\mathrm{VaR}_p$) and $e_p$ ($\mathrm{ES}_p$) across classical and free laws, matched pairwise in mean and variance (semicircle and Gaussian, free and classical log-normal); the free $1.5$-stable law has infinite variance and is listed for contrast. At $c = 0.5$, the upper-tail expectation at $p = 99.5\%$ remains bounded in the free log-normal law ($e_{99.5\%} = 3.182 < a_+ = 3.30$) compared to $5.249$ in the variance-matched classical log-normal law, whereas free $\alpha$-stable jumps ($\alpha = 1.5$) yield $e_{99.5\%} = 29.141$ while remaining completely elementary.
 
 \begin{table}[tbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3.8pt}
-\caption{Exact spectral quantiles $q_p$ ($\mathrm{VaR}_p$) and upper-tail expectations $e_p$ ($\mathrm{ES}_p$) via the Voiculescu--Stieltjes dual integral vs.\ classical variance-matched laws (accurate to $10^{-14}$).}
+\caption{Exact spectral quantiles $q_p$ ($\mathrm{VaR}_p$) and upper-tail expectations $e_p$ ($\mathrm{ES}_p$) via the Voiculescu--Stieltjes dual integral vs.\ classical laws (semicircle/Gaussian and free/classical log-normal pairs matched in mean and variance).}
 \label{tab:var-es}
 \begin{tabular}{@{}ccccccccccc@{}}
 \toprule
@@ -352,4 +352,4 @@ Apply Theorem~\ref{th:free-prod} to the free multiplicative product of two unit 
 
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}
-Voiculescu's $R$- and $S$-transforms are introduced in \cite{voiculescu86} and surveyed in \cite{nica06}; free $\alpha$-stable laws are characterized in \cite{bercovici99} and free multiplicative Brownian motion in \cite{biane97}. Formalizing the complex resolvent pullback into the universal additive/multiplicative antiderivatives \eqref{eq:P0}--\eqref{eq:vs-mult-tail} unifies free $\alpha$-stable laws, Mar\v{c}enko--Pastur combinations, Wishart products, positive free exponentials, and exact upper-tail expectations \eqref{eq:es-dual} within one elementary calculus.
+Voiculescu's $R$- and $S$-transforms are introduced in \cite{voiculescu86} and \cite{voiculescu87} and surveyed in \cite{nica06}; free $\alpha$-stable laws are characterized in \cite{bercovici99} and free multiplicative Brownian motion in \cite{biane97}. Formalizing the complex resolvent pullback into the universal additive/multiplicative antiderivatives \eqref{eq:P0}--\eqref{eq:vs-mult-tail} unifies free $\alpha$-stable laws, Mar\v{c}enko--Pastur combinations, Wishart products, positive free exponentials, and exact upper-tail expectations \eqref{eq:es-dual} within one elementary calculus.

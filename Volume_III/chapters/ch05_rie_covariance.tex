@@ -90,7 +90,7 @@ Because the estimator must retain the noisy sample eigenvector $\bu_1$, the opti
 Tested at $p = 80$, $n = 200$ ($c = 0.40$), the plug-in RIE \eqref{eq:rie} cuts Frobenius error $\norm{\widehat{\bSigma} - \bSigma}_F$ by $79.49\%$ ($5.6994 \to 1.1688$) on an isotropic population $\bSigma = \bI_{80}$, and by $16.03\%$ to $17.63\%$ ($7.5367 \to 6.3289$) on a $5$-factor spiked covariance $\bSigma = \mathrm{diag}(10, 7, 5, 3.5, 2.5, 1, \dots, 1)$ (Figure~\ref{fig:v3-rie-markowitz}(a)), pulling back BBP-inflated spikes and compressing the noisy bulk simultaneously.
 
 \begin{remark}[Isotonic regularization and the singular $p > n$ extension]
-When $p$ approaches or exceeds $n$ ($c \ge 1$), $\mathbf{S}$ acquires $p - n$ exact zero eigenvalues and $\mathbf{S}^{-1}$ ceases to exist. In the singular regime $c > 1$, \citet{ledoit11} extend \eqref{eq:rie-limit} cleanly: every positive sample eigenvalue $\hat{\lambda}_i > 0$ shrinks via \eqref{eq:rie-limit}, while the $p - n$ zero eigenvalues lift to the strictly positive constant
+When $p$ exceeds $n$ ($c > 1$), $\mathbf{S}$ has at least $p - n$ zero eigenvalues and $\mathbf{S}^{-1}$ ceases to exist. In the singular regime $c > 1$, \citet{ledoit11} extend \eqref{eq:rie-limit} cleanly: every positive sample eigenvalue $\hat{\lambda}_i > 0$ shrinks via \eqref{eq:rie-limit}, while the $p - n$ zero eigenvalues lift to the strictly positive constant
 \[
   \xi_0^{\mathrm{RIE}} = \frac{1}{(c - 1)\,\underline{m}(0)} > 0,
 \]

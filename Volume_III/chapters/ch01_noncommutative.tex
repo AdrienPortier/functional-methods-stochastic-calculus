@@ -32,7 +32,7 @@ For $N = 1$, this reduces to $A t$; for every $N \ge 2$, the middle matrix $\bA$
 \section{Noncommutative Probability and Free Independence}
 
 \begin{primer}{Tracial von Neumann algebras and Voiculescu's freeness}
-A \emph{tracial noncommutative probability space} $(\cM, \tau)$ consists of a von Neumann algebra $\cM$ of bounded operators on a Hilbert space (with $N \times N$ bounded random matrices as the concrete finite-dimensional prototype) equipped with a faithful, normal linear functional $\tau : \cM \to \C$ satisfying $\tau(1) = 1$, $\tau(a^*a) \ge 0$, and the \emph{tracial property} $\tau(ab) = \tau(ba)$. For $N \times N$ random matrices, $\tau(\bA) = \Ex{\tr_N(\bA)}$. The noncommutative $L^p$-norm is $\norm{a}_p \defeq \tau(|a|^p)^{1/p}$, and $\Lp(\cM) \defeq \bigcap_{p < \infty} L^p(\cM)$ is an algebra by H\"older's inequality. Given a filtration of subalgebras $(\cM_t)_{0 \le t \le T}$, the orthogonal projection $\EE_t$ of $L^2(\cM, \tau)$ onto $L^2(\cM_t, \tau)$ satisfies $\tau \circ \EE_t = \tau$ and the bimodule property
+A \emph{tracial noncommutative probability space} $(\cM, \tau)$ consists of a von Neumann algebra $\cM$ of bounded operators on a Hilbert space (with bounded $N \times N$ random matrices as the concrete prototype) equipped with a faithful, normal linear functional $\tau : \cM \to \C$ satisfying $\tau(1) = 1$, $\tau(a^*a) \ge 0$, and the \emph{tracial property} $\tau(ab) = \tau(ba)$. For $N \times N$ random matrices, $\tau(\bA) = \Ex{\tr_N(\bA)}$. The noncommutative $L^p$-norm is $\norm{a}_p \defeq \tau(|a|^p)^{1/p}$, and $\Lp(\cM) \defeq \bigcap_{p < \infty} L^p(\cM)$ is an algebra by H\"older's inequality. Given a filtration of subalgebras $(\cM_t)_{0 \le t \le T}$, the orthogonal projection $\EE_t$ of $L^2(\cM, \tau)$ onto $L^2(\cM_t, \tau)$ satisfies $\tau \circ \EE_t = \tau$ and the bimodule property
 \begin{equation}\label{eq:bimod}
   \Ex[_t]{a\,x\,b} = a\,\Ex[_t]{x}\,b, \qquad a, b \in \Lp(\cM_t).
 \end{equation}
@@ -180,7 +180,7 @@ Let $X$ satisfy Definition~\ref{def:K}, let $n \ge 1$, and let $a_0, \dots, a_n$
 \end{theorem}
 
 \begin{proof}
-Splitting $x = y + z$ ($y = X_u - X_s$, $z = X_t - X_u$), every term of $\delta\Gamma_{sut}$ is a word $w = c_0 z c_1 z\cdots z c_k$ ($k \ge 1$) with $c_j \in \Lp(\cM_u)$ at least one of which contains $y$ or $a_i(s) - a_i(u)$, hence has $L^p$-norm $O((t-s)^{\varepsilon_p})$. By \eqref{eq:bimod} and \eqref{eq:K2}, $\norm{\Ex[_s]{w}}_2 \le C(t-s)^{1+\varepsilon'}$ and $\norm{w}_2^2 = \tau(w^*w) \le C(t-s)^{1+\varepsilon'}$, verifying Theorem~\ref{th:sewing}. Propositions~\ref{prop:comp} and~\ref{prop:iso} yield the compensator and \eqref{eq:isonc}.
+Splitting $x = y + z$ ($y = X_u - X_s$, $z = X_t - X_u$), every term of $\delta\Gamma_{sut}$ is a word $w = c_0 z c_1 z\cdots z c_k$ ($k \ge 1$) with $c_j \in \Lp(\cM_u)$ at least one of which contains $y$ or $a_i(s) - a_i(u)$, hence has $L^p$-norm $O((t-s)^{\varepsilon_p})$. By \eqref{eq:bimod} and \eqref{eq:K2}, $\norm{\Ex[_s]{w}}_2 \le C(t-s)^{1+\varepsilon'}$ and $\norm{w}_2^2 = \tau(w^*w) \le C(t-s)^{1+\varepsilon'}$, verifying the hypotheses of Volume~I, Theorem~\ref{th:sewing}. Volume~I, Propositions~\ref{prop:comp} and~\ref{prop:iso} yield the compensator and \eqref{eq:isonc}.
 \end{proof}
 
 When $\kappa_2 = 1$, substituting Theorem~\ref{th:forms} into \eqref{eq:isonc} yields both $\int_0^T \norm{a_s b_s}_2^2\,\dd s$ (classical It\^o isometry) and $\int_0^T \norm{a_s}_2^2\norm{b_s}_2^2\,\dd s$ (Biane--Speicher free isometry) from one formula.
@@ -262,7 +262,7 @@ Set $\sigma = 0.50$ and $t = 1$ so the variance parameter is $c = 2\sigma^2 t = 
   a_-(1) &= \left(1 - \frac{1}{2}\right)e^{0.5(-2)} = \frac{1}{2}e^{-1} = 0.1839, \\
   a_+(1) &= \left(1 + \frac{1}{1}\right)e^{0.5(1)} = 2\,e^{0.5} = 3.2974,
 \end{align*}
-with geometric-mean check $a_-(1) a_+(1) = e^{-0.5} = 0.6065$ identically.
+with the exact check $a_-(1)\,a_+(1) = e^{-0.5} = 0.6065$.
 
 \emph{Step 2: Compare variance against the classical exponential martingale ($N = 1$).} In \eqref{eq:free-bs-sde} at $N = 1$, $\Sigma_t^{(1)} = \exp\!\left[2\sigma W_t - 2\sigma^2 t\right]$ has exponential variance $\Var(\Sigma_1^{(1)}) = e^{2c} - 1 = e^1 - 1 = 1.7183$ and unbounded support $(0, \infty)$. In the free limit $N \to \infty$, eigenvalue repulsion suppresses exponential variance blow-up to linear $\Var(\bSigma_1) = c = 0.5000$ ($3.44\times$ smaller) and confines the entire spectrum to $[0.1839, 3.2974]$.
 \end{workedexample}
@@ -309,7 +309,7 @@ Let $X_t$ be standard free Brownian motion ($\Lambda^2(a) = \tau(a)\,1$, all oth
 Consider the positive free exponential martingale $\bSigma_t$ with variance parameter $c = 2\sigma^2 t > 0$ and support edges $a_\pm(t) = (1 + u_\pm^{-1})e^{c u_\pm}$, where $u_\pm = -\frac{1}{2} \pm \sqrt{\frac{1}{4} + \frac{1}{c}}$ (Theorem~\ref{th:free-bs}).
 \begin{enumerate}
   \item Expand $u_\pm = \pm c^{-1/2} - \frac{1}{2} + O(c^{1/2})$ as $c \downarrow 0$ and substitute into \eqref{eq:fbs-edges} to prove that $a_\pm(t) = 1 \pm 2\sqrt{c} + \frac{3}{2}c + O(c^{3/2})$---matching the support edges $1 \pm 2\sqrt{c}$ of a Wigner semicircle centered at $1$ with variance $c$ up to a positive $O(c)$ skewness shift.
-  \item Verify directly from $u_- + u_+ = -1$ and $u_- u_+ = -1/c$ that $(1 + u_-^{-1})(1 + u_+^{-1}) = 1$, proving the geometric-mean identity $a_-(t) a_+(t) = e^{-c}$ for every $c > 0$.
+  \item Verify directly from $u_- + u_+ = -1$ and $u_- u_+ = -1/c$ that $(1 + u_-^{-1})(1 + u_+^{-1}) = 1$, proving the product identity $a_-(t)\,a_+(t) = e^{-c}$ for every $c > 0$.
   \item Introduce the standardized variable $Y_c \defeq (\bSigma_t - 1)/\sqrt{c}$, whose Cauchy transform is $G_{Y_c}(\zeta) = \sqrt{c}\,G_{\mu_t}(1 + \sqrt{c}\,\zeta)$ for $\zeta \in \Cplus$. Using Theorem~\ref{th:free-bs}(ii) ($G_{\mu_t}(z) = (1 + u)/z$ and $z = (1 + u^{-1})e^{cu}$ at $z = 1 + \sqrt{c}\,\zeta$), show that $w_c \defeq \sqrt{c}\,u = G_{Y_c}(\zeta) + O(\sqrt{c})$ and expand $1 + \sqrt{c}\,\zeta = (1 + \sqrt{c}/w_c)\exp[\sqrt{c}\,w_c]$ to order $O(\sqrt{c})$ to prove that $G_{Y_c}(\zeta)$ converges as $\sigma \downarrow 0$ to the standard Wigner semicircle Cauchy transform solving $G(\zeta)^2 - \zeta G(\zeta) + 1 = 0$.
 \end{enumerate}
 \end{exercise}
