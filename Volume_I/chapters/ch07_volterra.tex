@@ -47,7 +47,7 @@ In addition, $W^H$ has a continuous modification whose sample paths are almost s
 \end{proposition}
 
 \begin{proof}
-It\^o's isometry directly gives $\Cov(W_s^H, W_t^H) = \int_0^s K(s-u) K(t-u)\,\dd u$, which yields \eqref{eq:rl-fbm-cov} immediately; setting $s = t$ gives $\int_0^t (t-u)^{2H-1}\,\dd u = t^{2H}/(2H)$. Setting $s - u = s\,z^{1/\alpha}$ with $\alpha = H + 1/2$ gives $-\dd u = \frac{s}{\alpha} z^{\frac{1}{\alpha}-1}\,\dd z$, while $(s-u)^{\alpha-1} = s^{\alpha-1} z^{1 - \frac{1}{\alpha}}$, so the singular factor $z^{1-1/\alpha}$ cancels identically with $z^{1/\alpha - 1}$ and produces \eqref{eq:rl-fbm-cov-smooth}. For H\"older regularity, by It\^o's isometry and scaling $u = s + (t-s)v$,
+It\^o's isometry directly gives $\Cov(W_s^H, W_t^H) = \int_0^s K(s-u) K(t-u)\,\dd u$, which yields \eqref{eq:rl-fbm-cov} immediately; setting $s = t$ gives $\int_0^t (t-u)^{2H-1}\,\dd u = t^{2H}/(2H)$. Setting $s - u = s\,z^{1/\alpha}$ with $\alpha = H + 1/2$ gives $-\dd u = \frac{s}{\alpha} z^{\frac{1}{\alpha}-1}\,\dd z$, while $(s-u)^{\alpha-1} = s^{\alpha-1} z^{1 - \frac{1}{\alpha}}$, so the singular factor $z^{1-1/\alpha}$ cancels identically with $z^{1/\alpha - 1}$ and produces \eqref{eq:rl-fbm-cov-smooth}. For H\"older regularity, by It\^o's isometry and the scalings $u = s + (t-s)v$ in the first integral and $u = s - (t-s)w$ in the second,
 \begin{align*}
   \Ex{(W_t^H - W_s^H)^2}
   &= \int_s^t K(t-u)^2\,\dd u + \int_0^s \bigl(K(t-u) - K(s-u)\bigr)^2\,\dd u \\
