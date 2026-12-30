@@ -3,7 +3,7 @@
 \markboth{Overview and Conceptual Arc}{Overview and Conceptual Arc}
 \label{ch:v3-overview}
 
-This volume is self-contained. No prior background in von Neumann algebras or free probability is assumed: freeness, non-crossing partitions, and the minimal complex-analysis facts needed for Stieltjes--Perron inversion are introduced as they arise.
+No prior background in von Neumann algebras or free probability is assumed: freeness, non-crossing partitions, and the minimal complex-analysis facts needed for Stieltjes--Perron inversion are introduced as they arise.
 
 \begin{prerequisites}{Three Primitives Imported from Volumes~I and~II}
 \begin{enumerate}[itemsep=1pt, parsep=0pt, topsep=2pt]
@@ -17,7 +17,7 @@ This volume is self-contained. No prior background in von Neumann algebras or fr
 The five chapters form a single progression in which each chapter resolves the mathematical obstruction left open by the previous one:
 \begin{enumerate}[itemsep=1pt, parsep=0pt, topsep=2pt]
   \item \emph{Chapter~\ref{ch:noncom} (Multilinear sewing $\Lambda^n$):} lifts Volume~I's scalar increment functional $\Lambda$ to multilinear maps $\Lambda^n(a_1, \dots, a_{n-1})$, unifying $N = 1$, finite-$N$ random matrices, and $N = \infty$ free processes in one sewing framework.
-  \item \emph{Chapter~\ref{ch:largeN} (Large-$N$ concentration and BBP outliers):} proves that empirical spectra of $N\times N$ Hermitian jump-diffusions concentrate at rate $O(N^{-1/2})$ onto deterministic laws governed by Voiculescu's free Burgers PDE; finitely many factor spikes do not change this limit, but each spike beyond the BBP threshold $\theta > \sqrt{q}$ produces an isolated outlier.
+  \item \emph{Chapter~\ref{ch:largeN} (Large-$N$ concentration and BBP outliers):} proves that empirical spectra of $N\times N$ Hermitian jump-diffusions concentrate at rate $O(N^{-1/2})$ onto deterministic distributions governed by Voiculescu's free Burgers PDE; finitely many factor spikes do not change this limit, but each spike beyond the BBP threshold $\theta > \sqrt{q}$ produces an isolated outlier.
   \item \emph{Chapters~\ref{ch:dualint}--\ref{ch:free-sub} (Dual resolvent calculus and subordination):} because limiting spectral densities rarely admit closed forms in real $x$-coordinates, switching to dual resolvent coordinates $w = G_\mu(z)$ linearizes $\boxplusfree$ and $\boxtimesfree$ into elementary holomorphic $1$-forms (Chapter~\ref{ch:dualint}) and globally convergent hyperbolic fixed-point maps in $\Cplus$ (Chapter~\ref{ch:free-sub}).
   \item \emph{Chapter~\ref{ch:rie} (Inverse spectral cleaning):} applies the same empirical resolvent in reverse to invert sampling-noise distortion on large covariance matrices via the Oracle RIE and the Ledoit--P\'ech\'e nonlinear shrinkage formula.
 \end{enumerate}
@@ -40,6 +40,29 @@ Large-$N$ spectral limits & $O(N^3)$ matrix simulation & \ref{ch:largeN} & $O(N^
 Spectral tails \& moments & Numerical quadrature / Meijer-$G$ & \ref{ch:dualint} & Voiculescu--Stieltjes dual primitives \\
 General free convolution & Branch-cut root inversion & \ref{ch:free-sub} & Belinschi--Bercovici fixed point in $\Cplus$ \\
 Large covariance inversion & Sample $\mathbf{S}$, linear shrinkage & \ref{ch:rie} & Oracle RIE \& Ledoit--P\'ech\'e resolvent cleaning \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Known Results and What This Volume Adds}
+
+Most theorems of this volume are known. The table below gives the main sources and says what is specific to the presentation. The last column does not claim priority: no systematic search of earlier work was made for the points that it lists.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Sources of the main results of Volume~III and specific points of the presentation.}
+\label{tab:v3-sources}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Ch. & Known results and sources & Specific to this volume \\
+\midrule
+\ref{ch:noncom} & Free stochastic calculus \citep{biane98,nikitopoulos22}; free L\'evy processes \citep{biane98b,anshelevich02} & Construction by sewing, with one functional $\Lambda^n$ for $N = 1$, finite $N$, and $N = \infty$ \\
+\ref{ch:largeN} & Free convolution and free Burgers equation \citep{voiculescu86,voiculescu93}; matrix L\'evy processes \citep{benaych05,cabanal05}; outliers \citep{baik05,baik06,paul07} & Explicit $O(N^{-1/2})$ bound for the moments \\
+\ref{ch:dualint} & $R$- and $S$-transforms \citep{voiculescu86,voiculescu87,nica06}; free stable distributions \citep{bercovici99} & Explicit antiderivatives for tails and truncated expectations \\
+\ref{ch:free-sub} & Subordination and its fixed point \citep{belinschi07} & --- \\
+\ref{ch:rie} & Sample covariance spectra \citep{marchenko67}; nonlinear shrinkage \citep{ledoit11,ledoit17,bun17} & Regularization width proportional to the eigenvalue \\
 \bottomrule
 \end{tabular}
 \end{table}

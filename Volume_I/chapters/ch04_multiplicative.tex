@@ -15,7 +15,7 @@ Fix a matrix dimension $q \ge 1$. Let $|\cdot|$ denote the Hilbert--Schmidt norm
 \]
 
 \begin{theorem}[Multiplicative stochastic sewing]\label{th:mult}
-Let $\bA$ be an $\mathrm{M}_q(\C)$-valued germ, $\bU_{s,t} = \bI + \bA_{s,t}$, and $\delta^\times \bU_{s,u,t} = \bU_{s,t} - \bU_{s,u}\bU_{u,t}$. Suppose there exist $C \ge 0$ and $\varepsilon \in (0,1]$ such that, almost surely for all $0 \le s \le u \le t \le T$,
+Let $\bA$ be an $\mathrm{M}_q(\C)$-valued germ, $\bU_{s,t} = \bI + \bA_{s,t}$, and $\delta^\times \bU_{s,u,t} = \bU_{s,t} - \bU_{s,u}\bU_{u,t}$. Suppose there exist $C \ge 0$ and $\varepsilon \in \mathopen{]}0,1]$ such that, almost surely for all $0 \le s \le u \le t \le T$,
 \begin{align}
   \abs{\Ex[_s]{\bA_{s,t}}} &\le C(t-s), &
   \Ex[_s]{\abs{\bA_{s,t}}^2} &\le C(t-s), \label{eq:m1} \\
@@ -77,7 +77,7 @@ Let $X^1_t = \sigma_1 W^1_t + a_1 N_t$ and $X^2_t = \sigma_2 W^2_t + a_2 N_t$, w
   E^j_t = \exp\!\left[\int_0^t \ln(1 + \dd X^j_s)\right]
   = \exp\!\left[\sigma_j W^j_t - \frac{1}{2}\sigma_j^2 t\right] (1 + a_j)^{N_t}.
 \]
-By \eqref{eq:expmat}, its expectation requires no integration against the Gaussian or Poisson laws: since $\Lambda[y_j] = \lambda a_j$, we read off $\Ex{E^j_T} = e^{\lambda a_j T}$ immediately.
+By \eqref{eq:expmat}, its expectation requires no integration against the Gaussian or Poisson distributions: since $\Lambda[y_j] = \lambda a_j$, we read off $\Ex{E^j_T} = e^{\lambda a_j T}$ immediately.
 
 \emph{Step 2: Multiply two exponentials via Yor's formula.} By Proposition~\ref{prop:regmult}(ii),
 \[
@@ -192,7 +192,7 @@ Taking the transpose gives the generator $\bK_2^\top = \bA \otimes \bI + \bI \ot
 \end{figure}
 
 \begin{perspective}{Non-Commuting Matrix Products vs.\ Monte Carlo and Magnus Series}
-Without \eqref{eq:tensor}, two classical options exist. The Magnus expansion \citep{magnus54} expresses $\ln \bM_T$ via nested iterated integrals and commutators, converging only for short time horizons. Direct Monte Carlo costs $O(N_{\mathrm{paths}} \cdot N_{\mathrm{steps}} \cdot q^3)$ and can fail silently. In Figure~\ref{fig:oscill} ($\sigma^2 = 0.8$, $t = 100$), $100\,000$ paths of $4\,000$ exact-drift steps take $5.94\,\mathrm{s}$ yet underestimate the exact mean energy ($1.688 \times 10^8$) by a factor of $38.5$, because the mean is dominated by rare explosive trajectories while the median decays to $0.217$. Equation~\eqref{eq:tensor} evaluates a single $3\times 3$ matrix exponential in $0.3\,\mathrm{ms}$ to $16$-digit accuracy. As a limitation, \eqref{eq:tensor} gives exact moments rather than the full distribution, and the symmetric tensor dimension $\binom{q+p-1}{p}$ grows rapidly with $q$ and $p$ (e.g., $715$ for $q=10, p=4$).
+Without \eqref{eq:tensor}, two classical options exist. The Magnus expansion \citep{magnus54} expresses $\ln \bM_T$ via nested iterated integrals and commutators, converging only for short time horizons. Direct Monte Carlo costs $O(N_{\mathrm{paths}} \cdot N_{\mathrm{steps}} \cdot q^3)$ and can fail silently. In Figure~\ref{fig:oscill} ($\sigma^2 = 0.8$, $t = 100$), $100\,000$ paths of $4\,000$ exact-drift steps underestimate the exact mean energy ($1.688 \times 10^8$) by a factor of $38.5$, because the mean is dominated by rare explosive trajectories while the median decays to $0.217$. Equation~\eqref{eq:tensor} needs a single $3\times 3$ matrix exponential. As a limitation, \eqref{eq:tensor} gives exact moments rather than the full distribution, and the symmetric tensor dimension $\binom{q+p-1}{p}$ grows rapidly with $q$ and $p$ (e.g., $715$ for $q=10, p=4$).
 \end{perspective}
 
 \section{Stochastic Weightings and Girsanov's Theorem}
@@ -236,8 +236,10 @@ up to $O((t-s)^{1+\varepsilon'})$. Proposition~\ref{prop:comp} concludes.
 
 \emph{(ii)} Taking $f \equiv 1$ gives $\cL^M 1 = \Lambda[m-1] - k = 0$, so $M$ is a martingale. Setting $M_{s,t} = M_t / M_s$, the conditional version of Theorem~\ref{th:mult} yields $\Ex[_s]{|M_{s,t} - U_{s,t}|^2} \le K(t-s)^{1+\varepsilon}$ a.s. For any $g \in \cC_\alpha$,
 \[
-  \Ex[^{\QQ}]{g(\bX_t - \bX_s) \mid \cF_s} = \Ex[_s]{M_{s,t} g(\bX_t - \bX_s)}
-  = \Ex[_s]{(m_s g)(\bX_t - \bX_s)} + O\bigl(\norm{g}_{2,\alpha}(t-s)^{1+\varepsilon/2}\bigr).
+  \begin{aligned}
+  \Ex[^{\QQ}]{g(\bX_t - \bX_s) \mid \cF_s} &= \Ex[_s]{M_{s,t} g(\bX_t - \bX_s)}\\
+  &= \Ex[_s]{(m_s g)(\bX_t - \bX_s)} + O\bigl(\norm{g}_{2,\alpha}(t-s)^{1+\varepsilon/2}\bigr).
+  \end{aligned}
 \]
 By \eqref{eq:H}, this equals
 \[
@@ -259,20 +261,20 @@ More generally, rewriting \eqref{eq:LM} as $\cL^M_s f(\bx) = \Lambda_s\bigl[m_s(
   cbox/.style={draw=black!50, sharp corners, fill=white, minimum height=9mm, inner xsep=5pt, align=center},
   ubox/.style={draw=covernavy, thick, sharp corners, fill=covernavy!9, minimum height=15mm, inner xsep=7pt, align=center}]
   % Top row: Sequential measure-change and killing route
-  \node[font=\scriptsize\scshape, text=diagrust, anchor=west] at (-0.15, 1.68) {Measure-change and killing route (sequential transforms)};
-  \node[cbox] (p1) at (0.85, 0.85) {Base law $\PP$};
-  \node[cbox] (p2) at (3.75, 0.85) {Tilted $\QQ$};
-  \node[cbox] (p3) at (7.05, 0.85) {Sub-Markov $\QQ^k$};
-  \node[cbox] (p4) at (10.75, 0.85) {$h$-transform\\[-1pt]\scriptsize(new PDE per $T$)};
+  \node[font=\scriptsize\scshape, text=diagrust, anchor=west, inner xsep=0pt] at (0, 1.68) {Measure-change and killing route (sequential transforms)};
+  \node[cbox, minimum width=1.7cm] (p1) at (0.85, 0.85) {Base $\PP$};
+  \node[cbox, minimum width=1.7cm] (p2) at (4.55, 0.85) {Tilted $\QQ$};
+  \node[cbox, minimum width=2.4cm] (p3) at (8.10, 0.85) {Sub-Markov $\QQ^k$};
+  \node[cbox, minimum width=2.9cm] (p4) at (12.25, 0.85) {$h$-transform\\[-1pt]\scriptsize(new PDE per $T$)};
   \draw[->, diagrust, thick] (p1) -- node[above, font=\scriptsize] {Girsanov $m$} (p2);
   \draw[->, diagrust, thick] (p2) -- node[above, font=\scriptsize] {killing $k_t$} (p3);
   \draw[->, diagrust, thick] (p3) -- node[above, font=\scriptsize] {Doob $h$} (p4);
 
   % Bottom row: Single weighted operator
-  \node[font=\scriptsize\scshape, text=covernavy, anchor=west] at (-0.15, -0.25) {Single weighted operator $\cL^M$ (Theorem~\ref{th:weights})};
-  \node[cbox, draw=diagblue, minimum height=15mm, inner ysep=3pt] (u1) at (1.55, -1.42) {Killing $e^{-\int k_s\,\dd s}$\\[2pt]Weight $\prodo m(\dX)$};
-  \node[ubox] (u2) at (6.20, -1.42) {Single operator $\cL^M f(\bx)$\\[2pt]\scriptsize$\Lambda[m(f(\bx+\cdot)-f(\bx))] - k_{\mathrm{eff}} f(\bx)$};
-  \node[cbox, draw=diagteal, fill=diagteal!8, minimum height=15mm] (u3) at (10.85, -1.42) {Autonomous evolution\\[-1pt]\scriptsize all $T$ in one pass};
+  \node[font=\scriptsize\scshape, text=covernavy, anchor=west, inner xsep=0pt] at (0, -0.25) {Single weighted operator $\cL^M$ (Theorem~\ref{th:weights})};
+  \node[cbox, draw=diagblue, minimum width=3.2cm, minimum height=15mm, inner ysep=3pt] (u1) at (1.60, -1.42) {Killing $e^{-\int k_s\,\dd s}$\\[2pt]Weight $\prodo m(\dX)$};
+  \node[ubox, minimum width=5.0cm] (u2) at (6.95, -1.42) {Single operator $\cL^M f(\bx)$\\[2pt]\scriptsize$\Lambda[m(f(\bx+\cdot)-f(\bx))] - k_{\mathrm{eff}} f(\bx)$};
+  \node[cbox, draw=diagteal, fill=diagteal!8, minimum width=3.4cm, minimum height=15mm] (u3) at (12.00, -1.42) {Autonomous evolution\\[-1pt]\scriptsize all $T$ in one pass};
   \draw[->, covernavy, thick] (u1) -- (u2);
   \draw[->, diagteal, thick] (u2) -- (u3);
 \end{tikzpicture}
@@ -294,7 +296,7 @@ Then the weighting $M$ with rate $k_s = \Lambda_s[m_s - 1]$ and weight $m$ is a 
 Let $M^n$ be the martingale associated with $m^n$. By Proposition~\ref{prop:regmult}(ii), $(M^n)^2$ has parameters $(2\Lambda[m^n-1], (m^n)^2)$, and $\Lambda[(m^n)^2 - 1] - 2\Lambda[m^n - 1] = \Lambda[(m^n - 1)^2] \le C$, so $\Ex{(M^n_t)^2} \le e^{Ct}$. On $\{\sup|\bX| \le n/2\}$, the products for $m^n$ and $m$ coincide and $\Lambda[m^n-1] \to \Lambda[m-1]$, so $M^n_t \to M_t$ in probability and in $L^1$ by uniform integrability; both the martingale property and \eqref{eq:LM} pass to the limit. For (ii), the triplet \eqref{eq:girsanov} is bounded by \eqref{eq:crit} and the Cauchy--Schwarz inequality. Applying (i) to $f = g(\cdot - \bX_s)$ gives \eqref{eq:H1} under $\QQ$ with $\Lambda^m$; for $g = \psi_2$ this is \eqref{eq:small}, and the two together give \eqref{eq:H}.
 \end{proof}
 
-The exact same proof applies to complex-valued $m, k$ upon replacing $(m_s - 1)^2$ by $|m_s - 1|^2$ and $(M^n)^2$ by $|M^n|^2$.
+Except for the change of measure in Theorem~\ref{th:weights}(ii), the same proof applies to complex-valued $m, k$ upon replacing $(m_s - 1)^2$ by $|m_s - 1|^2$ and $(M^n)^2$ by $|M^n|^2$.
 
 \begin{example}[Explicit Esscher weighting on a Gaussian-jump L\'evy process]\label{ex:esscher-merton}
 Let $X$ be the Gaussian-jump compound Poisson diffusion of Example~\ref{ex:four-models}(ii) ($\mu, \sigma, \lambda, m_J, s_J$), and choose the Esscher weight $m(y) = e^{\theta y}$ ($\theta \in \R$) with rate $k = \Lambda[e^{\theta y} - 1] = \mu\theta + \frac{1}{2}\sigma^2\theta^2 + \lambda\bigl(e^{\theta m_J + \frac{1}{2}\theta^2 s_J^2} - 1\bigr)$. Then

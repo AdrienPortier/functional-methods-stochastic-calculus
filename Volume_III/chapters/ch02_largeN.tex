@@ -22,7 +22,7 @@ For any $N \times N$ Hermitian random matrix $\bX^N$ with real eigenvalues $\lam
     \dd\lambda_i(t) = \frac{1}{\sqrt{N}}\,\dd W_i(t) + \frac{1}{N}\sum_{j \ne i} \frac{\dd t}{\lambda_i(t) - \lambda_j(t)},
   \]
   where $W_1, \dots, W_N$ are independent standard Brownian motions. The singular drift $(\lambda_i - \lambda_j)^{-1}$ creates strong Coulomb repulsion between neighboring eigenvalues, preventing collisions and making eigenvalues far more rigid than i.i.d.\ random samples (shrinking linear spectral variance from classical $O(N^{-1})$ to $O(N^{-2})$ in Proposition~\ref{prop:fluct}).
-  \item \emph{Two universal limiting laws:} symmetric Gaussian noise converges to \emph{Wigner's semicircle law} on $[-2\sigma\sqrt{t}, 2\sigma\sqrt{t}]$, while sample covariance matrices $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top \mathbf{X}$ ($p/n \to q \in (0, 1]$) converge to the \emph{Mar\v{c}enko--Pastur law} on $[(1 - \sqrt{q})^2, (1 + \sqrt{q})^2]$ \citep{marchenko67}.
+  \item \emph{Two universal limiting distributions:} symmetric Gaussian noise converges to \emph{Wigner's semicircle law} on $[-2\sigma\sqrt{t}, 2\sigma\sqrt{t}]$, while sample covariance matrices $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top \mathbf{X}$ ($p/n \to q \in \mathopen{]}0, 1]$) converge to the \emph{Mar\v{c}enko--Pastur law} on $[(1 - \sqrt{q})^2, (1 + \sqrt{q})^2]$ \citep{marchenko67}.
 \end{enumerate}
 \end{primer}
 
@@ -75,7 +75,7 @@ Replacing each $\bu^*\bX^j\bu$ by $m^N_j$ therefore incurs error $O(N^{-1/2})$ i
 Summing the moment hierarchy \eqref{eq:edomom} into the Cauchy transform $G(t, z) \defeq \int_{\R} \frac{\mu_t(\dd x)}{z - x}$ ($\Im z > 0$) yields Voiculescu's free Burgers PDE.
 
 \begin{proposition}[Free Burgers equation and Voiculescu's $R$-transform]\label{prop:burgers}
-Let $\mu_t$ be the compactly supported law with moments $m_p(t)$ from Theorem~\ref{th:largeN}, and define its \emph{$R$-transform}
+Let $\mu_t$ be the compactly supported distribution with moments $m_p(t)$ from Theorem~\ref{th:largeN}, and define its \emph{$R$-transform}
 \begin{equation}\label{eq:Rtrans}
   R(w) \defeq \sum_{n=1}^\infty \kappa_n w^{n-1} = \gamma + \sigma^2 w + \int_{\R \setminus \{0\}} \frac{x}{1 - xw}\,\nu(\dd x).
 \end{equation}
@@ -104,7 +104,7 @@ Compare \eqref{eq:Rtrans} with the derivative of the classical L\'evy exponent $
     \Ex{X_t} = 0, \qquad \Var(X_t) = \sigma^2 t, \qquad \tau(X_t^4) = 2\sigma^4 t^2.
   \end{gathered}
   \]
-  \item \emph{Mar\v{c}enko--Pastur / free Poisson ($\gamma = 0, \sigma = 0, \nu = \lambda\delta_1$):} setting $q \defeq (\lambda t)^{-1} \in (0, 1]$ and rescaling by $q$ yields the sample covariance spectrum of $n = p/q$ i.i.d.\ observations on $[\lambda_-, \lambda_+]$ with $\lambda_\pm = (1 \pm \sqrt{q})^2$:
+  \item \emph{Mar\v{c}enko--Pastur / free Poisson ($\gamma = 0, \sigma = 0, \nu = \lambda\delta_1$):} setting $q \defeq (\lambda t)^{-1} \in \mathopen{]}0, 1]$ and rescaling by $q$ yields the sample covariance spectrum of $n = p/q$ i.i.d.\ observations on $[\lambda_-, \lambda_+]$ with $\lambda_\pm = (1 \pm \sqrt{q})^2$:
   \[
     \rho_{\mathrm{MP}(q)}(x) = \frac{\sqrt{(\lambda_+ - x)(x - \lambda_-)}}{2\pi q x}, \qquad
     \Ex{X} = 1, \qquad \Var(X) = q.
@@ -113,7 +113,7 @@ Compare \eqref{eq:Rtrans} with the derivative of the classical L\'evy exponent $
 \end{example}
 
 \begin{workedexample}{Deriving the Mar\v{c}enko--Pastur Density and Mode Directly from \eqref{eq:burgers-subord}}\label{wex:v3ch2-mp-invert}
-Consider a unit-mean Mar\v{c}enko--Pastur covariance spectrum with aspect ratio $q \in (0, 1]$, whose $R$-transform is $R_{\mathrm{MP}(q)}(w) = \frac{1}{1 - qw}$ (obtained by rescaling $\lambda t = 1/q$ and jump size $x = q$ in \eqref{eq:Rtrans}).
+Consider a unit-mean Mar\v{c}enko--Pastur covariance spectrum with aspect ratio $q \in \mathopen{]}0, 1]$, whose $R$-transform is $R_{\mathrm{MP}(q)}(w) = \frac{1}{1 - qw}$ (obtained by rescaling $\lambda t = 1/q$ and jump size $x = q$ in \eqref{eq:Rtrans}).
 
 \emph{Step 1: Solve Voiculescu's algebraic equation $z = w^{-1} + (1 - qw)^{-1}$.} Multiplying by $w(1 - qw)$ produces the quadratic
 \[
@@ -121,7 +121,7 @@ Consider a unit-mean Mar\v{c}enko--Pastur covariance spectrum with aspect ratio 
 \]
 whose discriminant is $\Delta(z) = (z + q - 1)^2 - 4 q z = (z - \lambda_+)(z - \lambda_-)$ with exact spectral edges $\lambda_\pm = (1 \pm \sqrt{q})^2$.
 
-\emph{Step 2: Apply Stieltjes--Perron inversion on $(\lambda_-, \lambda_+)$.} Selecting the unique root with $\Im w < 0$ for $z = x + \mathrm{i}0^+$ gives
+\emph{Step 2: Apply Stieltjes--Perron inversion on $\mathopen{]}\lambda_-, \lambda_+\mathclose{[}$.} Selecting the unique root with $\Im w < 0$ for $z = x + \mathrm{i}0^+$ gives
 \[
   G_{\mathrm{MP}(q)}(x + \mathrm{i}0^+) = \frac{x + q - 1 - \mathrm{i}\sqrt{(\lambda_+ - x)(x - \lambda_-)}}{2 q x},
 \]
@@ -135,7 +135,7 @@ Figure~\ref{fig:matrix-free} illustrates Theorems~\ref{th:forms} and~\ref{th:lar
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig09_matrix_to_free.pdf}
-  \caption{(a)~Interpolation of the spectral density of $\bX^N_1$ ($\gamma=0, \sigma=0.3, \nu=\delta_1$) from classical L\'evy ($N=1$) through $N=5$ and a single $N=500$ matrix realization to the exact free L\'evy limit ($N=\infty$). (b)~Empirical verification of the $O(N^{-1/2})$ moment convergence rate with rank-one jumps vs.\ $O(N^{-1})$ for pure GUE.}
+  \caption{(a)~Interpolation of the spectral density of $\bX^N_1$ ($\gamma=0, \sigma=0.3, \nu=\delta_1$) from classical L\'evy ($N=1$) through $N=5$ and a single $N=500$ matrix realization to the exact free L\'evy limit ($N=\infty$). (b)~Observed $O(N^{-1/2})$ moment convergence rate with rank-one jumps vs.\ $O(N^{-1})$ for pure GUE.}
   \label{fig:matrix-free}
 \end{figure}
 
@@ -161,29 +161,29 @@ Because $\tr_N f(\bX^N_T)$ concentrates around $\int f\,\dd\mu_T$ with fluctuati
 \[
   \tr_N f(C_T \bX^N_T) \xrightarrow[N \to \infty]{} \int_{\R} f(C_T x)\,\mu_T(\dd x).
 \]
-In such composite models, the limiting spectral law $\mu_T$ determines the effective map $c \mapsto \int f(cx)\,\mu_T(\dd x)$ in closed form (Chapter~\ref{ch:dualint}), reducing the remaining expectation over $C_T$ to a one-dimensional scalar integral.
+In such composite models, the limiting spectral distribution $\mu_T$ determines the effective map $c \mapsto \int f(cx)\,\mu_T(\dd x)$ in closed form (Chapter~\ref{ch:dualint}), reducing the remaining expectation over $C_T$ to a one-dimensional scalar integral.
 \end{remark}
 
 \section{Spiked Covariance Matrices and the BBP Phase Transition}\label{sec:bbp}
 
-In high-dimensional statistics, signal processing, and factor models, population covariance matrices rarely reduce to pure isotropic noise $\bI_p$: a finite number of common factors create isolated population eigenvalues (\emph{spikes}) $\lambda_1 \ge \dots \ge \lambda_r > 1$ sitting above a unit idiosyncratic bulk. When $p$ coordinates are observed over $n$ independent samples with aspect ratio $c \defeq p/n \in (0, 1)$, \citet{baik05} uncovered a sharp spectral phase transition governing whether a true factor signal detaches from the Mar\v{c}enko--Pastur noise bulk $[(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$ (Figure~\ref{fig:v3-bbp-geom}).
+In high-dimensional statistics, signal processing, and factor models, population covariance matrices rarely reduce to pure isotropic noise $\bI_p$: a finite number of common factors create isolated population eigenvalues (\emph{spikes}) $\lambda_1 \ge \dots \ge \lambda_r > 1$ sitting above a unit idiosyncratic bulk. When $p$ coordinates are observed over $n$ independent samples with aspect ratio $c \defeq p/n \in \mathopen{]}0, 1\mathclose{[}$, \citet{baik05} uncovered a sharp spectral phase transition governing whether a true factor signal detaches from the Mar\v{c}enko--Pastur noise bulk $[(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$ (Figure~\ref{fig:v3-bbp-geom}).
 
 \begin{proposition}[Baik--Ben Arous--P\'ech\'e (BBP) phase transition \citep{baik05,baik06,paul07}]\label{prop:bbp}
-Let $\bSigma_p = \mathrm{diag}(\lambda_1, 1, \dots, 1)$ with a single spike $\lambda_1 \ge 1$, and let $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top \mathbf{X}$ be the sample covariance matrix of $n$ i.i.d.\ $\mathcal{N}(\bzero, \bSigma_p)$ draws as $p, n \to \infty$ with $p/n \to c \in (0, 1)$. Set $\lambda_{\mathrm{crit}} \defeq 1 + \sqrt{c}$ (equivalently, excess spike threshold $\theta_c \defeq \lambda_{\mathrm{crit}} - 1 = \sqrt{c}$) and $\lambda_+ \defeq (1 + \sqrt{c})^2$. Then:
+Let $\bSigma_p = \mathrm{diag}(\lambda_1, 1, \dots, 1)$ with a single spike $\lambda_1 \ge 1$, and let $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top \mathbf{X}$ be the sample covariance matrix of $n$ i.i.d.\ $\mathcal{N}(\bzero, \bSigma_p)$ draws as $p, n \to \infty$ with $p/n \to c \in \mathopen{]}0, 1\mathclose{[}$. Set $\lambda_{\mathrm{crit}} \defeq 1 + \sqrt{c}$ (equivalently, excess spike threshold $\theta_c \defeq \lambda_{\mathrm{crit}} - 1 = \sqrt{c}$) and $\lambda_+ \defeq (1 + \sqrt{c})^2$. Then:
 \begin{enumerate}
-  \item \emph{Subcritical regime ($\lambda_1 \le \lambda_{\mathrm{crit}}$):} the largest sample eigenvalue sticks to the noise edge $\hat{\lambda}_1 \to \lambda_+$ with fluctuations of order $p^{-2/3}$ (Tracy--Widom for $\lambda_1 < \lambda_{\mathrm{crit}}$, a different limit distribution at $\lambda_1 = \lambda_{\mathrm{crit}}$), and the sample eigenvector $\hat{\bv}_1$ becomes asymptotically orthogonal to the true factor ($\langle \hat{\bv}_1, \bv_1\rangle^2 \to 0$).
+  \item \emph{Subcritical regime ($\lambda_1 \le \lambda_{\mathrm{crit}}$):} the largest sample eigenvalue sticks to the noise edge, $\hat{\lambda}_1 \to \lambda_+$. Its fluctuations around the finite-size edge $\bigl(1 + \sqrt{p/n}\bigr)^2$ are of order $p^{-2/3}$ (Tracy--Widom for $\lambda_1 < \lambda_{\mathrm{crit}}$, and a different limit distribution at $\lambda_1 = \lambda_{\mathrm{crit}}$ provided $p^{1/3}(p/n - c)$ converges), and the sample eigenvector $\hat{\bv}_1$ becomes asymptotically orthogonal to the true factor ($\langle \hat{\bv}_1, \bv_1\rangle^2 \to 0$).
   \item \emph{Supercritical regime ($\lambda_1 > \lambda_{\mathrm{crit}}$):} the spike detaches cleanly above the bulk with an explicit \emph{upward bias} and strictly partial eigenvector overlap:
   \begin{equation}\label{eq:bbp-spike}
     \hat{\lambda}_1 \;\xrightarrow{\mathrm{a.s.}}\; \lambda_1 + \frac{c\,\lambda_1}{\lambda_1 - 1} > \lambda_1,
     \qquad
     \bigl|\langle \hat{\bv}_1, \bv_1\rangle\bigr|^2 \;\xrightarrow{\mathrm{a.s.}}\;
-    \frac{1 - c/(\lambda_1 - 1)^2}{1 + c/(\lambda_1 - 1)} \in (0, 1).
+    \frac{1 - c/(\lambda_1 - 1)^2}{1 + c/(\lambda_1 - 1)} \in \mathopen{]}0, 1\mathclose{[}.
   \end{equation}
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}
-Write $\bSigma_p = \bI_p + (\lambda_1 - 1)\bv_1\bv_1^\top$ and separate the matrix determinant $\det(z\bI_p - \mathbf{S}) = 0$ for an outlier $z > \lambda_+$ outside the null MP spectrum $\mathbf{S}_0$. By Sylvester's rank-one determinant identity, $z$ is an outlier eigenvalue iff $1 = \frac{\lambda_1 - 1}{\lambda_1}\,z\,\bv_1^\top (z\bI_p - \mathbf{S}_0)^{-1}\bv_1$ (Exercise~\ref{ex:v3ch2-3}), which concentrates via the isotropic local law around the null Stieltjes transform $m_{\mathrm{MP}}(z)$ to give the master equation $z\bigl(1 - c - c z m_{\mathrm{MP}}(z)\bigr)^{-1} = \lambda_1$ (equivalently $1/\lambda_1 = 1 + 1/(z m_{\mathrm{MP}}(z))$). Solving for $z$ using $c z m_{\mathrm{MP}}(z)^2 + (z + c - 1)m_{\mathrm{MP}}(z) + 1 = 0$ yields $z = \lambda_1 + \frac{c\lambda_1}{\lambda_1 - 1}$, valid precisely when $z'(\lambda_1) = 1 - c/(\lambda_1 - 1)^2 > 0$, i.e.\ $\lambda_1 > 1 + \sqrt{c}$. Differentiating the secular equation via the residue of the resolvent yields the squared eigenvector overlap in \eqref{eq:bbp-spike}.
+\begin{proof}[Sketch of proof]
+Write $\bSigma_p = \bI_p + (\lambda_1 - 1)\bv_1\bv_1^\top$ and separate the matrix determinant $\det(z\bI_p - \mathbf{S}) = 0$ for an outlier $z > \lambda_+$ outside the null MP spectrum $\mathbf{S}_0$. By Sylvester's rank-one determinant identity, $z$ is an outlier eigenvalue iff $1 = \frac{\lambda_1 - 1}{\lambda_1}\,z\,\bv_1^\top (z\bI_p - \mathbf{S}_0)^{-1}\bv_1$ (Exercise~\ref{ex:v3ch2-3}), which concentrates via the isotropic local law around the null Stieltjes transform $m_{\mathrm{MP}}(z)$ to give the master equation $z\bigl(1 - c - c z m_{\mathrm{MP}}(z)\bigr)^{-1} = \lambda_1$ (equivalently $1/\lambda_1 = 1 + 1/(z m_{\mathrm{MP}}(z))$). Solving for $z$ using $c z m_{\mathrm{MP}}(z)^2 + (z + c - 1)m_{\mathrm{MP}}(z) + 1 = 0$ yields $z = \lambda_1 + \frac{c\lambda_1}{\lambda_1 - 1}$, valid precisely when $z'(\lambda_1) = 1 - c/(\lambda_1 - 1)^2 > 0$, i.e.\ $\lambda_1 > 1 + \sqrt{c}$. Differentiating the secular equation via the residue of the resolvent yields the squared eigenvector overlap in \eqref{eq:bbp-spike}. The almost sure convergence and the subcritical statements are proved in \citet{baik06,paul07}; the fluctuations are due to \citet{baik05} in the complex case.
 \end{proof}
 
 \begin{figure}[tbp]
@@ -212,11 +212,11 @@ Even a strong $5\times$ leading factor loses $11.4\%$ of its squared eigenvector
 \end{workedexample}
 
 \begin{perspective}{Diagonalizing $1\,400$ Matrices vs.\ One Scalar Root}
-Estimating $\tr_N f(\bX^N_T)$ by direct random matrix simulation requires $O(N^3)$ operations per diagonalization. With $t\int x^2\,\dd\nu = 1$, reaching $10^{-3}$ accuracy requires about $1\,400$ draws of $700 \times 700$ matrices. Solving the scalar algebraic equation \eqref{eq:burgers-subord} and evaluating the closed-form dual antiderivatives of Chapter~\ref{ch:dualint} achieves $10^{-15}$ accuracy in under $0.1\,\mathrm{ms}$, while keeping in mind that for any fixed finite $N$ the finite-$N$ deviation remains $O(N^{-1/2})$.
+Estimating $\tr_N f(\bX^N_T)$ by direct random matrix simulation requires $O(N^3)$ operations per diagonalization. With $t\int x^2\,\dd\nu = 1$, reaching $10^{-3}$ accuracy requires about $1\,400$ draws of $700 \times 700$ matrices. Solving the scalar algebraic equation \eqref{eq:burgers-subord} and evaluating the closed-form dual antiderivatives of Chapter~\ref{ch:dualint} gives the limit without simulation. For a fixed finite $N$, the deviation from this limit remains $O(N^{-1/2})$.
 \end{perspective}
 
 \paragraph{Bridge to Chapter~\ref{ch:dualint}.}
-Proposition~\ref{prop:burgers} characterizes every limiting free L\'evy law through the implicit resolvent relation $z = w^{-1} + t R(w)$. Outside the quadratic cases of Wigner's semicircle and Mar\v{c}enko--Pastur (Example~\ref{ex:sc-mp}), however, inverting this relation for $w = G_\mu(z)$ in closed form as a function of real $x$ is not possible in general: apart from a few algebraic cases of low degree, free $\alpha$-stable laws, Wishart combinations and products, and the positive free exponential of Theorem~\ref{th:free-bs} have no elementary density in $x$-coordinates. Chapter~\ref{ch:dualint} removes this obstruction by changing variables from real spectral coordinates $x$ to dual resolvent coordinates $w = G_\mu(z)$, turning tail probabilities and truncated expectations into elementary contour antiderivatives.
+Proposition~\ref{prop:burgers} characterizes every limiting free L\'evy distribution through the implicit resolvent relation $z = w^{-1} + t R(w)$. Outside the quadratic cases of Wigner's semicircle and Mar\v{c}enko--Pastur (Example~\ref{ex:sc-mp}), however, inverting this relation for $w = G_\mu(z)$ in closed form as a function of real $x$ is not possible in general: apart from a few algebraic cases of low degree, free $\alpha$-stable distributions, Wishart combinations and products, and the positive free exponential of Theorem~\ref{th:free-bs} have no elementary density in $x$-coordinates. Chapter~\ref{ch:dualint} removes this obstruction by changing variables from real spectral coordinates $x$ to dual resolvent coordinates $w = G_\mu(z)$, turning tail probabilities and truncated expectations into elementary contour antiderivatives.
 
 \section{Guided Exercises}
 
@@ -226,7 +226,7 @@ Proposition~\ref{prop:burgers} characterizes every limiting free L\'evy law thro
 Start from \eqref{eq:burgers-subord} for free Brownian motion ($\gamma = 0, \nu = 0, \sigma = 1, t = 1$): $w^2 - zw + 1 = 0$.
 \begin{enumerate}
   \item Solve for $w_\pm(z) = \frac{1}{2}\bigl(z \pm \sqrt{z^2 - 4}\bigr)$ and use the required asymptotic behavior $G(z) = z^{-1} + O(z^{-2})$ as $|z| \to \infty$ to prove that $G_{\mathrm{sc}}(z) = \frac{1}{2}\bigl(z - \sqrt{z^2 - 4}\bigr)$ (with the branch cut along $[-2, 2]$).
-  \item Take $z = x + \mathrm{i}\varepsilon$ with $x \in (-2, 2)$ and let $\varepsilon \downarrow 0$ to recover $\rho_{\mathrm{sc}}(x) = \frac{1}{2\pi}\sqrt{4 - x^2}$.
+  \item Take $z = x + \mathrm{i}\varepsilon$ with $x \in \mathopen{]}-2, 2\mathclose{[}$ and let $\varepsilon \downarrow 0$ to recover $\rho_{\mathrm{sc}}(x) = \frac{1}{2\pi}\sqrt{4 - x^2}$.
   \item Expand $\frac{1}{2}\bigl(z - z\sqrt{1 - 4/z^2}\bigr)$ as a binomial power series in $z^{-1}$ to confirm that the $2k$-th moment of the semicircle equals the Catalan number $C_k = \frac{1}{k+1}\binom{2k}{k}$.
 \end{enumerate}
 \end{exercise}
@@ -244,7 +244,7 @@ Consider the free Poisson process ($\kappa_n = \lambda > 0$ for all $n \ge 1$) w
 \end{exercise}
 
 \begin{exercise}[Deriving the BBP phase transition from the Mar\v{c}enko--Pastur Stieltjes transform]\label{ex:v3ch2-3}
-Consider a rank-one spiked covariance $\bSigma_p = \bI_p + \theta\,\bv_1\bv_1^\top$ ($\lambda_1 = 1 + \theta$ with excess spike strength $\theta > 0$ and unit vector $\bv_1 \in \R^p$) and sample matrix $\mathbf{S} = \bSigma_p^{1/2}\mathbf{S}_0\bSigma_p^{1/2}$, where $\mathbf{S}_0 \sim \frac{1}{n}\mathcal{W}_p(\bI_p, n)$ has aspect ratio $p/n \to q \in (0, 1)$ and limiting Mar\v{c}enko--Pastur Cauchy transform $w = G_{\mathrm{MP}(q)}(z)$ solving $z = \frac{1}{w} + \frac{1}{1 - qw}$ (Worked Example~\ref{wex:v3ch2-mp-invert}), with upper bulk edge $\lambda_+ = (1 + \sqrt{q})^2$.
+Consider a rank-one spiked covariance $\bSigma_p = \bI_p + \theta\,\bv_1\bv_1^\top$ ($\lambda_1 = 1 + \theta$ with excess spike strength $\theta > 0$ and unit vector $\bv_1 \in \R^p$) and sample matrix $\mathbf{S} = \bSigma_p^{1/2}\mathbf{S}_0\bSigma_p^{1/2}$, where $\mathbf{S}_0 \sim \frac{1}{n}\mathcal{W}_p(\bI_p, n)$ has aspect ratio $p/n \to q \in \mathopen{]}0, 1\mathclose{[}$ and limiting Mar\v{c}enko--Pastur Cauchy transform $w = G_{\mathrm{MP}(q)}(z)$ solving $z = \frac{1}{w} + \frac{1}{1 - qw}$ (Worked Example~\ref{wex:v3ch2-mp-invert}), with upper bulk edge $\lambda_+ = (1 + \sqrt{q})^2$.
 \begin{enumerate}
   \item Using $\bSigma_p^{-1} = \bI_p - \frac{\theta}{1 + \theta}\bv_1\bv_1^\top$ and $\det(z\bI_p - \mathbf{S}) = 0 \iff \det(z\bSigma_p^{-1} - \mathbf{S}_0) = 0$ for $z > \lambda_+$, apply Sylvester's rank-one determinant identity and replace $\bv_1^\top (z\bI_p - \mathbf{S}_0)^{-1}\bv_1$ by its large-$p$ limit $G_{\mathrm{MP}(q)}(z)$ to derive the outlier secular equation
   \[

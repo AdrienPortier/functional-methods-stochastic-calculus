@@ -73,7 +73,7 @@ Let $X$ be the double-exponential L\'evy process of Example~\ref{ex:four-models}
 \emph{Step 2: Read off the triplet of $Y$ from \eqref{eq:carY}.} Since $g_s'(0) = Y_s$, we immediately obtain:
 \begin{itemize}
   \item diffusive variance rate $C^Y_s = (g_s'(0))^2 \sigma^2 = Y_s^2 \sigma^2$;
-  \item jump measure $\nu^Y_s$, the pushforward of $\nu$ under $x \mapsto Y_s(e^x - 1)$ (supported on $(-Y_s, \infty)$ so $Y$ stays strictly positive);
+  \item jump measure $\nu^Y_s$, the pushforward of $\nu$ under $x \mapsto Y_s(e^x - 1)$ (supported on $\mathopen{]}-Y_s, \infty\mathclose{[}$ so $Y$ stays strictly positive);
   \item instantaneous drift rate $\Lambda^Y_s[y] = \Lambda[g_s] = Y_s\,\Lambda[e^x - 1]$.
 \end{itemize}
 
@@ -361,7 +361,7 @@ Consider two strictly positive unit-mean martingales started at $X_0 = 1$: the c
     \Ex{\ln X^{(1)}_T} = -\frac{1}{2}\sigma^2 T, \qquad
     \Ex{\ln X^{(2)}_T} = \lambda T\bigl(\ln(1 + a) - a\bigr).
   \]
-  \item Explain the strict negativity of $\ln(1 + a) - a$ for all $a \in (-1, \infty)\setminus\{0\}$ via Jensen's inequality, and verify that in the diffusion limit $\lambda \to \infty$, $a \to 0$ with $\lambda a^2 = \sigma^2$, the jump correction $\lambda\bigl(\ln(1 + a) - a\bigr)$ converges to $-\frac{1}{2}\sigma^2$.
+  \item Explain the strict negativity of $\ln(1 + a) - a$ for all $a \in \mathopen{]}-1, \infty\mathclose{[}\setminus\{0\}$ via Jensen's inequality, and verify that in the diffusion limit $\lambda \to \infty$, $a \to 0$ with $\lambda a^2 = \sigma^2$, the jump correction $\lambda\bigl(\ln(1 + a) - a\bigr)$ converges to $-\frac{1}{2}\sigma^2$.
 \end{enumerate}
 \end{exercise}
 

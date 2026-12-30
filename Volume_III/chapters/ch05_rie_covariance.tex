@@ -1,7 +1,7 @@
 \chapter{Optimal Spectral Cleaning of Large Covariance Matrices (RIE)}\label{ch:rie}
 \chaptermark{Optimal Spectral Cleaning of Covariance (RIE)}
 
-Estimating a $p \times p$ population covariance matrix $\bSigma_p$ from $n$ independent observations $\mathbf{X} \in \R^{n \times p}$ is a canonical inverse problem of high-dimensional statistics and random matrix theory. In the classical low-dimensional regime ($p$ fixed, $n \to \infty$), the sample covariance matrix $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top \mathbf{X}$ is consistent. Whenever the dimension $p$ is comparable to the sample size $n$ (aspect ratio $c \defeq p/n \in (0, 1)$), however, $\mathbf{S}$ fails structurally: as shown in Chapters~\ref{ch:largeN} and~\ref{ch:free-sub}, its limiting empirical spectrum is the multiplicative free convolution $F = H \boxtimesfree \mathrm{MP}(c)$, which smears bulk eigenvalues across $[(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$ even when $\bSigma_p = \bI_p$, biases supercritical factor spikes upward via the BBP transition (Proposition~\ref{prop:bbp}), and tilts every sample eigenvector away from its population counterpart.
+Estimating a $p \times p$ population covariance matrix $\bSigma_p$ from $n$ independent observations $\mathbf{X} \in \R^{n \times p}$ is a canonical inverse problem of high-dimensional statistics and random matrix theory. In the classical low-dimensional regime ($p$ fixed, $n \to \infty$), the sample covariance matrix $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top \mathbf{X}$ is consistent. Whenever the dimension $p$ is comparable to the sample size $n$ (aspect ratio $c \defeq p/n \in \mathopen{]}0, 1\mathclose{[}$), however, $\mathbf{S}$ fails structurally: as shown in Chapters~\ref{ch:largeN} and~\ref{ch:free-sub}, its limiting empirical spectrum is the multiplicative free convolution $F = H \boxtimesfree \mathrm{MP}(c)$, which smears bulk eigenvalues across $[(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$ even when $\bSigma_p = \bI_p$, biases supercritical factor spikes upward via the BBP transition (Proposition~\ref{prop:bbp}), and tilts every sample eigenvector away from its population counterpart.
 
 This final chapter turns the resolvent machinery of Chapters~\ref{ch:largeN}--\ref{ch:free-sub} into an explicit statistical inversion engine. Section~\ref{sec:rie-theory} derives the finite-sample Frobenius \emph{Oracle Rotation-Invariant Estimator (RIE)} $\xi_i^* = \bu_i^\top \bSigma_p \bu_i$ and the oracle-free \emph{Ledoit--P\'ech\'e nonlinear shrinkage formula} \citep{ledoit11}, verifying that the empirical Stieltjes transform inverts sampling-noise distortion without assuming any parametric factor structure. Section~\ref{sec:rie-markowitz} illustrates the practical impact on a concise closing application: minimum-variance quadratic optimization (Markowitz portfolios), where sample inversion inflates out-of-sample risk by $(1 - c)^{-1/2}$ while Stieltjes RIE tracks the unattainable oracle.
 
@@ -24,15 +24,15 @@ Let $\mathbf{S} = \sum_{i=1}^p \hat{\lambda}_i \bu_i \bu_i^\top$ be the spectral
 \end{primer}
 
 \begin{theorem}[Oracle RIE and Ledoit--P\'ech\'e nonlinear shrinkage \citep{ledoit11}]\label{thm:rie}
-Let $\mathbf{X} = \mathbf{Z}\bSigma_p^{1/2}$, where $\mathbf{Z} \in \R^{n \times p}$ has i.i.d.\ entries with mean $0$, variance $1$ and bounded twelfth moment, and $\bSigma_p$ is a positive definite population covariance whose empirical spectral distribution converges weakly to a measure $H$ with compact support in $(0, \infty)$ as $p, n \to \infty$ with $p/n \to c \in (0, 1)$.
+Let $\mathbf{X} = \mathbf{Z}\bSigma_p^{1/2}$, where $\mathbf{Z} \in \R^{n \times p}$ has i.i.d.\ entries with mean $0$, variance $1$ and bounded twelfth moment, and $\bSigma_p$ is a deterministic positive definite population covariance whose eigenvalues lie, for all large $p$, in a fixed compact interval $[h_1, h_2] \subset \mathopen{]}0, \infty\mathclose{[}$, and whose empirical spectral distribution converges weakly to a measure $H$ as $p, n \to \infty$ with $p/n \to c \in \mathopen{]}0, 1\mathclose{[}$.
 \begin{enumerate}
   \item \emph{Finite-sample Frobenius oracle:} the unique vector $\bxi^* \in \R^p$ minimizing the Frobenius loss $\norm{\widehat{\bSigma}(\bxi) - \bSigma_p}_F^2$ over \eqref{eq:rie-class} is the eigenvector projection
   \begin{equation}\label{eq:rie-oracle}
     \xi_i^* = \bu_i^\top \bSigma_p \bu_i \qquad (i = 1, \dots, p).
   \end{equation}
-  \item \emph{Oracle-free Stieltjes limit:} let $m_F(z) \defeq \int (x - z)^{-1}\,\dd F(x) = -G_F(z)$ be the limiting Stieltjes transform of the sample spectral law $F$ ($\Im m_F(z) > 0$ for $\Im z > 0$), with boundary limit $\breve{m}_F(\lambda) \defeq \lim_{\varepsilon \downarrow 0} m_F(\lambda + \mathrm{i}\varepsilon)$. Then the oracle values have deterministic local averages: for every $x \in \R$, almost surely,
+  \item \emph{Oracle-free Stieltjes limit:} let $m_F(z) \defeq \int (x - z)^{-1}\,\dd F(x) = -G_F(z)$ be the limiting Stieltjes transform of the sample spectral distribution $F$ ($\Im m_F(z) > 0$ for $\Im z > 0$), with boundary limit $\breve{m}_F(\lambda) \defeq \lim_{\varepsilon \downarrow 0} m_F(\lambda + \mathrm{i}\varepsilon)$. Then the oracle values have deterministic local averages: for every $x \in \R$, almost surely,
   \[
-    \frac{1}{p}\sum_{i\,:\,\hat{\lambda}_i \le x} \xi_i^* \;\longrightarrow\; \int_{(-\infty, x]} \varphi_{\mathrm{LP}}(\lambda)\,\dd F(\lambda),
+    \frac{1}{p}\sum_{i\,:\,\hat{\lambda}_i \le x} \xi_i^* \;\longrightarrow\; \int_{\mathopen{]}-\infty, x]} \varphi_{\mathrm{LP}}(\lambda)\,\dd F(\lambda),
   \]
   where $\varphi_{\mathrm{LP}}$ is the nonlinear shrinkage map
   \begin{equation}\label{eq:rie-limit}
@@ -63,10 +63,10 @@ for the companion Stieltjes transform $\underline{m}(z) \defeq c m_F(z) - (1 - c
   \Im\bigl(-z\underline{m}(z)\bigr)^{-1}\Big|_{z = \lambda + \mathrm{i}0^+}
   = \frac{c\lambda\,\Im \breve{m}_F(\lambda)}{\bigl|1 - c - c\lambda\breve{m}_F(\lambda)\bigr|^2}.
 \]
-Because $\Im\breve{m}_F(\lambda) = \pi f(\lambda)$, dividing both sides by $c\,\pi f(\lambda)$ cancels the sample density $f(\lambda)$ and identifies the limit of the measures $\frac{1}{p}\sum_i \xi_i^*\,\delta_{\hat{\lambda}_i}$ as $\varphi_{\mathrm{LP}}\,\dd F$, with $\varphi_{\mathrm{LP}}$ given by \eqref{eq:rie-limit}.
+Because $\Im\breve{m}_F(\lambda) = \pi f(\lambda)$, dividing both sides by $c\,\pi f(\lambda)$ cancels the sample density $f(\lambda)$ and identifies the limit of the measures $\frac{1}{p}\sum_i \xi_i^*\,\delta_{\hat{\lambda}_i}$ as $\varphi_{\mathrm{LP}}\,\dd F$, with $\varphi_{\mathrm{LP}}$ given by \eqref{eq:rie-limit}. There is no singular part: $\underline{m}$ has no zero at finite $z$ by the fixed-point equation, so $\Theta$ has finite boundary values on $\mathopen{]}0, \infty\mathclose{[}$, and $F$ has no mass near $0$.
 \end{proof}
 
-Independent and identically distributed rows would not be enough. If the rows are $r_i\bm{g}_i$ with a random scale $r_i$, $\Ex{r_i^2} = 1$, and $\bm{g}_i$ standard Gaussian, then $\bSigma_p = \bI_p$ and every $\xi_i^*$ equals $1$, but \eqref{eq:rie-limit} is not identically $1$.
+Independent and identically distributed rows would not be enough. If the rows are $r_i\bm{g}_i$ with independent random scales $r_i$ independent of $\bm{g}_i$, $\Ex{r_i^2} = 1$ and $r_i^2$ not constant, and $\bm{g}_i$ standard Gaussian, then $\bSigma_p = \bI_p$ and every $\xi_i^*$ equals $1$, but \eqref{eq:rie-limit} is not identically $1$.
 
 \paragraph{Exact inversion check on isotropic noise ($\bSigma_p = \bI_p$).}
 When $\bSigma_p = \bI_p$, the sample spectrum follows Mar\v{c}enko--Pastur with $c z m_F(z)^2 + (z + c - 1)m_F(z) + 1 = 0$, so for every $\lambda \in [(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]$, solving the quadratic yields $1 - c - c\lambda\breve{m}_F(\lambda) = \frac{1 - c + \lambda - \mathrm{i}\sqrt{(\lambda_+ - \lambda)(\lambda - \lambda_-)}}{2}$, whose squared modulus equals
@@ -109,7 +109,7 @@ yielding an invertible estimator $\widehat{\bSigma}^{\mathrm{RIE}}$ even when $p
 A classic downstream setting where spectral distortion has immediate quantitative consequences is constrained quadratic minimization $\min_{\mathbf{1}^\top \bw = 1} \frac{1}{2}\bw^\top \bSigma \bw$---known in portfolio theory as the Markowitz Global Minimum Variance Portfolio (GMVP). Its exact solution is $\bw^* \defeq \bSigma^{-1}\mathbf{1}/(\mathbf{1}^\top \bSigma^{-1}\mathbf{1})$ with oracle variance $\sigma_{\mathrm{oracle}}^2 = (\mathbf{1}^\top \bSigma^{-1}\mathbf{1})^{-1}$. Because $\bSigma^{-1} = \sum_{i=1}^p \lambda_i^{-1}\bv_i\bv_i^\top$ weights each eigenvector by the \emph{reciprocal} of its eigenvalue, substituting the raw sample inverse $\mathbf{S}^{-1}$ amplifies spurious near-zero Mar\v{c}enko--Pastur eigenvalues dramatically.
 
 \begin{proposition}[Exact high-dimensional variance inflation under sample inversion]\label{prop:gmvp-explosion}
-Let $\mathbf{X} \in \R^{n \times p}$ have i.i.d.\ $\mathcal{N}(\bzero, \bSigma)$ rows with $n > p$ ($c = p/n < 1$), and let $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top\mathbf{X}$. Then the sample plug-in minimizer $\widehat{\bw}_{\mathrm{S}} \defeq \mathbf{S}^{-1}\mathbf{1}/(\mathbf{1}^\top \mathbf{S}^{-1}\mathbf{1})$ has expected out-of-sample variance strictly inflated above $\sigma_{\mathrm{oracle}}^2$ by the exact factor
+Let $\mathbf{X} \in \R^{n \times p}$ have i.i.d.\ $\mathcal{N}(\bzero, \bSigma)$ rows with $n > p \ge 2$ ($c = p/n < 1$), and let $\mathbf{S} = \frac{1}{n}\mathbf{X}^\top\mathbf{X}$. Then the sample plug-in minimizer $\widehat{\bw}_{\mathrm{S}} \defeq \mathbf{S}^{-1}\mathbf{1}/(\mathbf{1}^\top \mathbf{S}^{-1}\mathbf{1})$ has expected out-of-sample variance strictly inflated above $\sigma_{\mathrm{oracle}}^2$ by the exact factor
 \begin{equation}\label{eq:gmvp-blowup}
   \frac{\Ex{\widehat{\bw}_{\mathrm{S}}^\top \bSigma\,\widehat{\bw}_{\mathrm{S}}}}{\sigma_{\mathrm{oracle}}^2}
   = \frac{n - 1}{n - p}
@@ -119,10 +119,10 @@ while the in-sample estimated variance $\widehat{\bw}_{\mathrm{S}}^\top \mathbf{
 \end{proposition}
 
 \begin{proof}
-Set $\bu \defeq \bSigma^{-1/2}\mathbf{1} / |\bSigma^{-1/2}\mathbf{1}|$ (unit vector) and transform to white coordinates $\mathbf{M} \defeq \bSigma^{-1/2}(n\mathbf{S})\bSigma^{-1/2} \sim \mathcal{W}_p(\bI_p, n)$. By orthogonal invariance of the standard Wishart law, rotate so $\bu = \be_1$. Partitioning $\mathbf{M}^{-1}$ into its $(1, 1)$ entry $a_{11}$ and first-column tail $\ba_{21} \in \R^{p-1}$ gives the ratio $\frac{\widehat{\bw}_{\mathrm{S}}^\top \bSigma\,\widehat{\bw}_{\mathrm{S}}}{\sigma_{\mathrm{oracle}}^2} = \frac{(\mathbf{M}^{-1}\be_1)^\top(\mathbf{M}^{-1}\be_1)}{(\be_1^\top \mathbf{M}^{-1}\be_1)^2} = 1 + |\ba_{21}/a_{11}|^2$. Write $\mathbf{M} = \mathbf{Z}^\top\mathbf{Z}$ with $\mathbf{Z} = [\bz_1, \mathbf{Z}_2] \in \R^{n \times p}$ standard Gaussian. Then $\ba_{21}/a_{11} = -(\mathbf{Z}_2^\top\mathbf{Z}_2)^{-1}\mathbf{Z}_2^\top\bz_1$ is, conditionally on $\mathbf{Z}_2$, a centered Gaussian vector with covariance $(\mathbf{Z}_2^\top\mathbf{Z}_2)^{-1}$, so its squared norm has expectation $\Ex{\Tr(\mathbf{Z}_2^\top\mathbf{Z}_2)^{-1}} = \frac{p - 1}{n - p}$; adding $1$ yields $\frac{n - 1}{n - p}$, proving \eqref{eq:gmvp-blowup}. Similarly, $(\be_1^\top\mathbf{M}^{-1}\be_1)^{-1} \sim \chi^2_{n - p + 1}$ gives $\Ex{(\be_1^\top (n\mathbf{M}^{-1})\be_1)^{-1}} = \frac{n - p + 1}{n} \to 1 - c$, establishing the $(1 - c)^{-2}$ gap.
+Set $\bu \defeq \bSigma^{-1/2}\mathbf{1} / |\bSigma^{-1/2}\mathbf{1}|$ (unit vector) and transform to white coordinates $\mathbf{M} \defeq \bSigma^{-1/2}(n\mathbf{S})\bSigma^{-1/2} \sim \mathcal{W}_p(\bI_p, n)$. By orthogonal invariance of the standard Wishart distribution, rotate so $\bu = \be_1$. Partitioning $\mathbf{M}^{-1}$ into its $(1, 1)$ entry $a_{11}$ and first-column tail $\ba_{21} \in \R^{p-1}$ gives the ratio $\frac{\widehat{\bw}_{\mathrm{S}}^\top \bSigma\,\widehat{\bw}_{\mathrm{S}}}{\sigma_{\mathrm{oracle}}^2} = \frac{(\mathbf{M}^{-1}\be_1)^\top(\mathbf{M}^{-1}\be_1)}{(\be_1^\top \mathbf{M}^{-1}\be_1)^2} = 1 + |\ba_{21}/a_{11}|^2$. Write $\mathbf{M} = \mathbf{Z}^\top\mathbf{Z}$ with $\mathbf{Z} = [\bz_1, \mathbf{Z}_2] \in \R^{n \times p}$ standard Gaussian. Then $\ba_{21}/a_{11} = -(\mathbf{Z}_2^\top\mathbf{Z}_2)^{-1}\mathbf{Z}_2^\top\bz_1$ is, conditionally on $\mathbf{Z}_2$, a centered Gaussian vector with covariance $(\mathbf{Z}_2^\top\mathbf{Z}_2)^{-1}$, so its squared norm has expectation $\Ex{\Tr(\mathbf{Z}_2^\top\mathbf{Z}_2)^{-1}} = \frac{p - 1}{n - p}$; adding $1$ yields $\frac{n - 1}{n - p}$, proving \eqref{eq:gmvp-blowup}. Similarly, $(\be_1^\top\mathbf{M}^{-1}\be_1)^{-1} \sim \chi^2_{n - p + 1}$ gives $\Ex{(\be_1^\top (n\mathbf{M}^{-1})\be_1)^{-1}} = \frac{n - p + 1}{n} \to 1 - c$, establishing the $(1 - c)^{-2}$ gap.
 \end{proof}
 
-Crucially, \citet{ledoit17} prove that replacing Frobenius loss $\norm{\widehat{\bSigma} - \bSigma}_F^2$ by out-of-sample minimum-variance loss $\widehat{\bw}^\top \bSigma \widehat{\bw}$ yields the same asymptotic shrinkage curve \eqref{eq:rie-limit} when the constraint vector has no preferred direction relative to the eigenvectors of $\bSigma$, for instance a direction drawn uniformly and independently of $\mathbf{S}$. Stieltjes RIE is then both Frobenius-optimal and minimum-variance-optimal. The conclusion fails when $\mathbf{1}$ is aligned with a spike.
+Crucially, \citet{ledoit17} prove that replacing Frobenius loss $\norm{\widehat{\bSigma} - \bSigma}_F^2$ by out-of-sample minimum-variance loss $\widehat{\bw}^\top \bSigma \widehat{\bw}$ yields the same asymptotic shrinkage curve \eqref{eq:rie-limit}, up to an arbitrary positive factor that does not change $\widehat{\bw}$, when the constraint vector has no preferred direction relative to the eigenvectors of $\bSigma$, for instance a direction drawn uniformly and independently of $\mathbf{S}$. Stieltjes RIE is then both Frobenius-optimal and minimum-variance-optimal. The conclusion fails when $\mathbf{1}$ is aligned with a spike.
 
 \begin{workedexample}{Quantifying In-Sample vs.\ Out-of-Sample Variance Inflation}\label{wex:v3ch5-gmvp-blowup}
 Apply the exact finite-sample Wishart formulas of Proposition~\ref{prop:gmvp-explosion} to Table~\ref{tab:v3-markowitz} ($p = 60$ coordinates, oracle floor $\sigma_{\mathrm{oracle}} = 0.1376$).
@@ -141,7 +141,7 @@ Table~\ref{tab:v3-markowitz} and Figure~\ref{fig:v3-rie-markowitz}(b) benchmark 
 \begin{table}[tbp]
 \centering\scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\caption{Out-of-sample minimum-variance volatility ($p = 60$, $5$-factor spiked $\bSigma$, oracle floor $0.1376$, averages over $2\,000$ trials). Linear shrinkage uses $\delta = c/(1 + c)$. Standard errors are at most $0.0015$ for the sample column and $0.0003$ elsewhere.}
+\caption{Out-of-sample minimum-variance volatility ($p = 60$, eigenvalues of $\bSigma$ equal to $12, 7.5, 5, 3.5, 2.5, 1, \dots, 1$ in a fixed rotated basis, oracle floor $0.1376$, averages over $2\,000$ trials). Linear shrinkage uses $\delta = c/(1 + c)$. Standard errors are at most $0.0015$ for the sample column and $0.0003$ elsewhere.}
 \label{tab:v3-markowitz}
 \begin{tabular}{@{}ccccccc@{}}
 \toprule
@@ -168,7 +168,7 @@ $0.85$ & $71$  & $0.1376$ & $0.3380$ & $\mathbf{0.1502}$ & $0.1560$ & $-53.8\%$ 
 \noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol3-hints}; selected solution outlines appear in Appendix~\ref{app:vol3-solutions}.}
 
 \begin{exercise}[Two-coordinate minimum-variance instability as $\rho \to 1$]\label{ex:v3ch5-1}
-Consider two correlated coordinates with covariance matrix $\bSigma = \begin{pmatrix} \sigma_1^2 & \rho\sigma_1\sigma_2 \\ \rho\sigma_1\sigma_2 & \sigma_2^2 \end{pmatrix}$, where $0 < \sigma_1 \le \sigma_2$ and $\rho \in (-1, 1)$.
+Consider two correlated coordinates with covariance matrix $\bSigma = \begin{pmatrix} \sigma_1^2 & \rho\sigma_1\sigma_2 \\ \rho\sigma_1\sigma_2 & \sigma_2^2 \end{pmatrix}$, where $0 < \sigma_1 \le \sigma_2$ and $\rho \in \mathopen{]}-1, 1\mathclose{[}$.
 \begin{enumerate}
   \item Minimize $\frac{1}{2}\bw^\top \bSigma \bw$ subject to $\mathbf{1}^\top \bw = w_1 + w_2 = 1$ via a Lagrange multiplier to derive $\bw^* = \frac{\bSigma^{-1}\mathbf{1}}{\mathbf{1}^\top \bSigma^{-1}\mathbf{1}}$, and express $w_1^*$, $w_2^*$, and $\sigma_{\mathrm{GMVP}}^2$ symbolically in terms of $(\sigma_1, \sigma_2, \rho)$. Show that for $\sigma_1 < \sigma_2$, $w_2^* = 0$ at $\rho = \sigma_1/\sigma_2$ and turns negative for $\rho > \sigma_1/\sigma_2$.
   \item Now take equal true volatilities $\sigma_1 = \sigma_2 = \sigma$, so the true minimizer coincides with equal weighting $\bw_{\mathrm{EW}} = \bigl(\frac{1}{2}, \frac{1}{2}\bigr)^\top$ with variance $\sigma_{\mathrm{EW}}^2 = \frac{1}{2}\sigma^2(1 + \rho)$. Suppose estimation noise perturbs the sample volatilities slightly to $\hat{\sigma}_1 = \sigma(1 - \varepsilon)$ and $\hat{\sigma}_2 = \sigma(1 + \varepsilon)$ ($0 < |\varepsilon| < 1$, same $\rho$). Derive the exact plug-in weights
@@ -189,7 +189,7 @@ Let $\mathbf{S} = \sum_{i=1}^p \hat{\lambda}_i \bu_i \bu_i^\top$ be the spectral
   \]
   with Pythagorean decomposition $\norm{\widehat{\bSigma}(\bxi) - \bSigma}_F^2 = \sum_{i=1}^p (\xi_i - \xi_i^*)^2 + \sum_{i \ne j}(\bu_i^\top \bSigma \bu_j)^2$ and trace conservation $\sum_{i=1}^p \xi_i^* = \Tr(\bSigma)$.
   \item Expand $\xi_i^* = \sum_{k=1}^p p_{ik}\lambda_k$ with $p_{ik} \defeq |\langle \bu_i, \bv_k\rangle|^2$ to show that $(p_{ik})$ is doubly stochastic, proving $\lambda_{\min} \le \xi_i^* \le \lambda_{\max}$ and $\sum_{i=1}^p (\xi_i^* - \bar{\lambda})^2 \le \sum_{k=1}^p (\lambda_k - \bar{\lambda})^2$. Combine this with the variational bounds $\Ex{\hat{\lambda}_1} \le \lambda_{\min}$ and $\Ex{\hat{\lambda}_p} \ge \lambda_{\max}$ to explain why $\xi_i^*$ shrinks extreme sample eigenvalues inward toward the mean $\bar{\lambda}$.
-  \item Restrict $\widehat{\bSigma}(\bxi)$ to the affine (linear shrinkage) family $\widehat{\bSigma}(a, b) = a\mathbf{S} + b\bI_p$ ($\xi_i = a\hat{\lambda}_i + b$). Using the Pythagorean decomposition from~(a), prove that minimizing $\norm{a\mathbf{S} + b\bI_p - \bSigma}_F^2$ over $(a, b) \in \R^2$ is equivalent to ordinary least-squares regression of $\xi_i^*$ on $\hat{\lambda}_i$, yielding
+  \item Restrict $\widehat{\bSigma}(\bxi)$ to the affine (linear shrinkage) family $\widehat{\bSigma}(a, b) = a\mathbf{S} + b\bI_p$ ($\xi_i = a\hat{\lambda}_i + b$). Using the Pythagorean decomposition from~(a), prove that minimizing $\norm{a\mathbf{S} + b\bI_p - \bSigma}_F^2$ over $\mathopen{]}a, b\mathclose{[} \in \R^2$ is equivalent to ordinary least-squares regression of $\xi_i^*$ on $\hat{\lambda}_i$, yielding
   \[
     a^* = \frac{\sum_{i=1}^p \bigl(\hat{\lambda}_i - \bar{\hat{\lambda}}\bigr)(\xi_i^* - \bar{\lambda})}{\sum_{i=1}^p \bigl(\hat{\lambda}_i - \bar{\hat{\lambda}}\bigr)^2}
     = \frac{\bigl\langle \mathbf{S} - \bar{\hat{\lambda}}\bI_p,\, \bSigma - \bar{\lambda}\bI_p\bigr\rangle_F}{\norm<big>{\mathbf{S} - \bar{\hat{\lambda}}\bI_p}_F^2},
@@ -200,22 +200,22 @@ Let $\mathbf{S} = \sum_{i=1}^p \hat{\lambda}_i \bu_i \bu_i^\top$ be the spectral
 \end{exercise}
 
 \begin{exercise}[Checking exact MP bulk collapse $\varphi_{\mathrm{LP}}(\lambda) \equiv 1$]\label{ex:v3ch5-3}
-Suppose $\bSigma_p = \bI_p$, so the limiting sample Stieltjes transform $m_F(z) = \int (x - z)^{-1}\,\dd F(x) = -G_{\mathrm{MP}(c)}(z)$ solves $c z m_F(z)^2 + (z + c - 1)m_F(z) + 1 = 0$ ($c \in (0, 1)$).
+Suppose $\bSigma_p = \bI_p$, so the limiting sample Stieltjes transform $m_F(z) = \int (x - z)^{-1}\,\dd F(x) = -G_{\mathrm{MP}(c)}(z)$ solves $c z m_F(z)^2 + (z + c - 1)m_F(z) + 1 = 0$ ($c \in \mathopen{]}0, 1\mathclose{[}$).
 \begin{enumerate}
-  \item Solve the quadratic on the bulk $\lambda \in (\lambda_-, \lambda_+)$ ($\lambda_\pm = (1 \pm \sqrt{c})^2$) for $\breve{m}_F(\lambda) = \lim_{\varepsilon \downarrow 0} m_F(\lambda + \mathrm{i}\varepsilon)$ (remembering $\Im\breve{m}_F(\lambda) > 0$).
-  \item Compute $1 - c - c\lambda\breve{m}_F(\lambda)$ explicitly and verify that its squared modulus equals $\lambda$ identically for every $\lambda \in (\lambda_-, \lambda_+)$.
+  \item Solve the quadratic on the bulk $\lambda \in \mathopen{]}\lambda_-, \lambda_+\mathclose{[}$ ($\lambda_\pm = (1 \pm \sqrt{c})^2$) for $\breve{m}_F(\lambda) = \lim_{\varepsilon \downarrow 0} m_F(\lambda + \mathrm{i}\varepsilon)$ (remembering $\Im\breve{m}_F(\lambda) > 0$).
+  \item Compute $1 - c - c\lambda\breve{m}_F(\lambda)$ explicitly and verify that its squared modulus equals $\lambda$ identically for every $\lambda \in \mathopen{]}\lambda_-, \lambda_+\mathclose{[}$.
   \item Conclude that $\varphi_{\mathrm{LP}}(\lambda) \equiv 1$ recovers the exact identity matrix $\bI_p$ without knowing in advance that $\bSigma_p = \bI_p$.
 \end{enumerate}
 \end{exercise}
 
 \begin{exercise}[Continuous BBP spike shrinkage at the phase-transition edge]\label{ex:v3ch5-4}
-Consider a single-spike covariance $\bSigma_p = \mathrm{diag}(\lambda_1, 1, \dots, 1)$ ($\lambda_1 > 1 + \sqrt{c}$, $c \in (0, 1)$) as in Worked Example~\ref{wex:v3ch5-rie-spike-bulk}, where the index $1$ denotes the top sample pair.
+Consider a single-spike covariance $\bSigma_p = \mathrm{diag}(\lambda_1, 1, \dots, 1)$ ($\lambda_1 > 1 + \sqrt{c}$, $c \in \mathopen{]}0, 1\mathclose{[}$) as in Worked Example~\ref{wex:v3ch5-rie-spike-bulk}, where the index $1$ denotes the top sample pair.
 \begin{enumerate}
-  \item Combine Theorem~\ref{thm:rie}(i) ($\xi_1^* = \bu_1^\top \bSigma_p \bu_1$) with Proposition~\ref{prop:bbp} to prove the exact supercritical spike shrinkage law
+  \item Combine Theorem~\ref{thm:rie}(i) ($\xi_1^* = \bu_1^\top \bSigma_p \bu_1$) with Proposition~\ref{prop:bbp} to prove the exact supercritical spike shrinkage distribution
   \[
     \xi_1^*(\lambda_1) = 1 + (\lambda_1 - 1)\,\frac{1 - c/(\lambda_1 - 1)^2}{1 + c/(\lambda_1 - 1)}.
   \]
-  \item Verify that $1 < \xi_1^*(\lambda_1) < \lambda_1 < \hat{\lambda}_1$ for every supercritical spike, and prove that $\xi_1^*(\lambda_1) \downarrow 1$ continuously as $\lambda_1 \downarrow 1 + \sqrt{c}$ (joining smoothly onto the bulk value $\varphi_{\mathrm{LP}}(\lambda_+) = 1$ with zero jump).
+  \item Verify that $1 < \xi_1^*(\lambda_1) < \lambda_1 < \hat{\lambda}_1$ for every supercritical spike, and prove that $\xi_1^*(\lambda_1) \downarrow 1$ continuously as $\lambda_1 \downarrow 1 + \sqrt{c}$ (joining continuously onto the bulk value $\varphi_{\mathrm{LP}}(\lambda_+) = 1$ with zero jump).
   \item Evaluate $\hat{\lambda}_1$, the squared overlap $|\langle \bu_1, \bv_1\rangle|^2$, and $\xi_1^*$ for $\lambda_1 = 3.0$ and $c = 0.40$.
 \end{enumerate}
 \end{exercise}
@@ -249,6 +249,6 @@ Volume~III \newline \emph{Noncommutative \& RMT} & Multilinear increment functio
 \end{tabular}
 \end{table}
 
-In Volume~I, removing the martingale-versus-semimartingale fragmentation via Hilbert-space sewing placed It\^o, Stratonovich, Marcus, multiplicative, Volterra, and rough signature integrals inside one analytic estimate. In Volume~II, shifting from sample paths to linear and nonlinear operators turned transition laws, extrema, sensitivities, and mean-field interactions into resolvent, duality, and PDE/BSDE problems. In Volume~III, dropping commutativity altogether required no new integration lemma: the exact same Hilbert-space sewing theorem lifted $\Lambda$ to $\Lambda^n$, while the exact same resolvent principle lifted $\cR_q$ to $G_\mu(z)$---connecting tracial von Neumann algebras directly to the empirical spectral estimation of high-dimensional data.
+In Volume~I, removing the martingale-versus-semimartingale fragmentation via Hilbert-space sewing placed It\^o, Stratonovich, Marcus, multiplicative, Volterra, and rough signature integrals inside one analytic estimate. In Volume~II, shifting from sample paths to linear and nonlinear operators turned transition distributions, extrema, sensitivities, and mean-field interactions into resolvent, duality, and PDE/BSDE problems. In Volume~III, dropping commutativity altogether required no new integration lemma: the exact same Hilbert-space sewing theorem lifted $\Lambda$ to $\Lambda^n$, while the exact same resolvent principle lifted $\cR_q$ to $G_\mu(z)$---connecting tracial von Neumann algebras directly to the empirical spectral estimation of high-dimensional data.
 
 Viewed together, the three volumes emphasize a single methodological lesson: when a stochastic problem resists direct coordinate computation---whether through rough paths, singular drifts, boundary extrema, noncommuting matrix increments, or high-dimensional sampling noise---lifting the problem into the appropriate functional or resolvent space restores linearity, contraction, and exact structure.

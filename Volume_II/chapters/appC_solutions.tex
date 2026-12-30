@@ -18,7 +18,7 @@ This appendix provides concise solution outlines for all forty guided exercises 
 (c)~Integrating $\gamma(a_t) = -\sigma^2 a_t = -\frac{1}{2}\frac{\dot{w}}{w}$ from $0$ to $T$ gives $\exp\!\left[\int_0^T \gamma(a_t)\,\dd t\right] = w(T)^{-1/2} = \left(\frac{\gamma_q e^{\kappa T}}{\gamma_q\cosh(\gamma_q T) + \kappa\sinh(\gamma_q T)}\right)^{1/2}$. At $\kappa = 0, \sigma = 1$, $\gamma_q = q$, $a_T = \frac{q}{2}\tanh(qT)$, and $w(T)^{-1/2} = (\cosh(qT))^{-1/2}$, recovering \eqref{eq:v2-CM}.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch1-2}.}
-(a)~Integrating by parts in $x$ on $(y, \infty)$ gives $\iint (\frac{1}{2}f''(x))\one_{\{x\ge y\}} g(y)\,\dd x\,\dd y = -\frac{1}{2}\int_0^\infty f'(y) g(y)\,\dd y$. Starting from the right-hand side and integrating by parts in $y$ on $(0, x)$ using $g'(0^+) = 0$ gives $\int_0^\infty f(x)\bigl(\frac{1}{2}g'(x)\bigr)\dd x$; one more integration by parts with $f(0) = 0$ equals $-\frac{1}{2}\int_0^\infty f'(y) g(y)\,\dd y$.
+(a)~Integrating by parts in $x$ on $\mathopen{]}y, \infty\mathclose{[}$ gives $\iint (\frac{1}{2}f''(x))\one_{\{x\ge y\}} g(y)\,\dd x\,\dd y = -\frac{1}{2}\int_0^\infty f'(y) g(y)\,\dd y$. Starting from the right-hand side and integrating by parts in $y$ on $\mathopen{]}0, x\mathclose{[}$ using $g'(0^+) = 0$ gives $\int_0^\infty f(x)\bigl(\frac{1}{2}g'(x)\bigr)\dd x$; one more integration by parts with $f(0) = 0$ equals $-\frac{1}{2}\int_0^\infty f'(y) g(y)\,\dd y$.
 (b)~Direct integration of the Gaussian kernels yields
 \begin{align*}
   \PP_x(X_t \ge y)
@@ -41,7 +41,7 @@ This appendix provides concise solution outlines for all forty guided exercises 
 
 \noindent\textbf{Exercise~\ref{ex:v2ch2-1}.}
 (a)~$\int_0^G s^{-\zeta}\,\dd s = \frac{G^{1-\zeta}}{1 - \zeta}$ converges absolutely iff $\Re\zeta < 1$, and $G\int_G^\infty s^{-\zeta - 1}\,\dd s = \frac{G^{1-\zeta}}{\zeta}$ iff $\Re\zeta > 0$; adding gives $\frac{G^{1-\zeta}}{\zeta(1-\zeta)}$ on $0 < \Re\zeta < 1$.
-(b)~The upward jump transform $\frac{\eta_+}{\eta_+ - (1 + \alpha)}$ diverges for $1 + \alpha \ge \eta_+$ ($\alpha \ge \eta_+ - 1$), whereas $R = \frac{1}{2} \in (0, 1) \subset (0, \eta_+)$ always yields $\Phi(\frac{1}{2}) \le \Phi(0)^{1/2}\Phi(1)^{1/2} < \infty$.
+(b)~The upward jump transform $\frac{\eta_+}{\eta_+ - (1 + \alpha)}$ diverges for $1 + \alpha \ge \eta_+$ ($\alpha \ge \eta_+ - 1$), whereas $R = \frac{1}{2} \in \mathopen{]}0, 1\mathclose{[} \subset \mathopen{]}0, \eta_+\mathclose{[}$ always yields $\Phi(\frac{1}{2}) \le \Phi(0)^{1/2}\Phi(1)^{1/2} < \infty$.
 (c)~Call $= \Phi(1) - I(\min)$ and Put $= G\Phi(0) - I(\min)$; subtracting gives Call $-$ Put $= \Phi(1) - G\Phi(0)$.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch2-2}.}
@@ -90,7 +90,7 @@ This appendix provides concise solution outlines for all forty guided exercises 
 
 \noindent\textbf{Exercise~\ref{ex:v2ch4-1}.}
 (a)~$\lim_{q\downarrow 0}\gamma_-(q) = (\mu + |\mu|)/\sigma^2$, which equals $2\mu/\sigma^2$ for $\mu > 0$ and $0$ for $\mu \le 0$; the final-value theorem gives $\PP(\underline{X}_\infty > -x) = (1 - e^{-2\mu x/\sigma^2})\one_{\{\mu > 0\}}$.
-(b)~For $0 < y \le k_H$, $(\cE_Q^+ \one_{(k_H,\infty)})(y) = \PP(\overline{X}_{e_Q} > k_H - y) = e^{-\beta_+(k_H - y)}$. Applying $\cE_Q^-$ for $0 < x \le k_H$ gives
+(b)~For $0 < y \le k_H$, $(\cE_Q^+ \one_{\mathopen{]}k_H,\infty\mathclose{[}})(y) = \PP(\overline{X}_{e_Q} > k_H - y) = e^{-\beta_+(k_H - y)}$. Applying $\cE_Q^-$ for $0 < x \le k_H$ gives
 \[
   \widehat{V}_{\mathrm{DO}}(q, x)
   = \frac{\gamma_-}{Q}\int_0^x e^{-\gamma_-(x - y)} e^{-\beta_+(k_H - y)}\,\dd y
@@ -99,8 +99,8 @@ This appendix provides concise solution outlines for all forty guided exercises 
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch4-2}.}
 (a)~Clearing denominators gives $(\eta_- + \beta)(\frac{1}{2}\sigma^2\beta^2 + \mu\beta - q) - \lambda\beta = 0$, a cubic with leading term $\frac{1}{2}\sigma^2\beta^3$. Checking signs at $-\infty$ ($-$), $-\eta_-^+$ ($+$), $0$ ($-$), and $+\infty$ ($+$) locates three roots $-\gamma_2 < -\eta_- < -\gamma_1 < 0 < \beta_1$.
-(b)~Factoring $\frac{q}{q - \Psi(\beta)} = \frac{\beta_1}{\beta_1 - \beta}\cdot\frac{\eta_- + \beta}{\eta_-}\frac{\gamma_1\gamma_2}{(\gamma_1 + \beta)(\gamma_2 + \beta)}$ separates upper and lower half-plane analytic factors; Liouville uniqueness identifies both laws.
-(c)~Because $X$ has no upward jumps, it crosses any positive threshold continuously without overshoot, so $\overline{X}_{e_q}$ has the memoryless single-exponential law $\mathrm{Exp}(\beta_1)$. As $\sigma \downarrow 0$ and $q \downarrow 0$, $\gamma_2 \to \infty$ and $\gamma_1 \to R = \frac{\theta\eta_-}{1+\theta}$, recovering the Cram\'er--Lundberg transform.
+(b)~Factoring $\frac{q}{q - \Psi(\beta)} = \frac{\beta_1}{\beta_1 - \beta}\cdot\frac{\eta_- + \beta}{\eta_-}\frac{\gamma_1\gamma_2}{(\gamma_1 + \beta)(\gamma_2 + \beta)}$ separates upper and lower half-plane analytic factors; Liouville uniqueness identifies both distributions.
+(c)~Because $X$ has no upward jumps, it crosses any positive threshold continuously without overshoot, so $\overline{X}_{e_q}$ has the memoryless single-exponential distribution $\mathrm{Exp}(\beta_1)$. As $\sigma \downarrow 0$ and $q \downarrow 0$, $\gamma_2 \to \infty$ and $\gamma_1 \to R = \frac{\theta\eta_-}{1+\theta}$, recovering the Cram\'er--Lundberg transform.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch4-3}.}
 (a)~$\PP(O > u \mid -J > y) = \frac{\PP(-J > y + u)}{\PP(-J > y)} = \frac{e^{-\eta_-(y + u)}}{e^{-\eta_- y}} = e^{-\eta_- u}$, independent of $y$.
@@ -121,7 +121,7 @@ This appendix provides concise solution outlines for all forty guided exercises 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch5-2}.}
 (a)~Integrating by parts with $f(l) = f(u) = g(l) = g(u) = 0$ kills the boundary term $[s^{-1} f' g]_l^u = 0$ and gives $\langle -\cL f, g\rangle_m = \int_I f' g' s^{-1}\,\dd x$. For $f \not\equiv 0$ vanishing at $l, u$, $f'$ cannot vanish identically, so $\langle -\cL f, f\rangle_m > 0$.
 (b)~Symmetry implies real eigenvalues ($\lambda_n = \langle -\cL\psi_n, \psi_n\rangle_m / \norm{\psi_n}_m^2 > 0$), and $(\lambda_m - \lambda_n)\langle\psi_m, \psi_n\rangle_m = 0$ implies orthogonality.
-(c)~Expanding $f = \sum c_n\psi_n$ gives $\langle -\cL f, f\rangle_m / \norm{f}_m^2 = (\sum \lambda_n c_n^2)/(\sum c_n^2) \ge \lambda_1$, with equality at $\psi_1$. For $f(x) = x(L - x)$ on $(0, L)$, $\int_0^L (L - 2x)^2\,\dd x / (2\int_0^L x^2(L-x)^2\,\dd x) = (L^3/3)/(L^5/15) = 5/L^2$, within $1.3\%$ of $\pi^2/(2L^2) \approx 4.9348/L^2$.
+(c)~Expanding $f = \sum c_n\psi_n$ gives $\langle -\cL f, f\rangle_m / \norm{f}_m^2 = (\sum \lambda_n c_n^2)/(\sum c_n^2) \ge \lambda_1$, with equality at $\psi_1$. For $f(x) = x(L - x)$ on $\mathopen{]}0, L\mathclose{[}$, $\int_0^L (L - 2x)^2\,\dd x / (2\int_0^L x^2(L-x)^2\,\dd x) = (L^3/3)/(L^5/15) = 5/L^2$, within $1.3\%$ of $\pi^2/(2L^2) \approx 4.9348/L^2$.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch5-3}.}
 (a)~With $f = m^{-1/2} g$ and $h(y) \defeq (\sqrt{m})'/\sqrt{m} = -\kappa(y - \theta)/\sigma_y^2$, computing $f' = m^{-1/2}(g' - h g)$ and $f'' = m^{-1/2}(g'' - 2h g' + (h^2 - h')g)$ cancels the first derivative $g'$ identically and gives $\sqrt{m}(-\cL^M f) = -\frac{1}{2}\sigma_y^2 g'' + \bigl(e^y + \frac{1}{2}\sigma_y^2(h^2 + h')\bigr)g = \cH g$ with $U(y) = e^y + \frac{\kappa^2(y-\theta)^2}{2\sigma_y^2} - \frac{\kappa}{2}$.
@@ -164,7 +164,7 @@ This appendix provides concise solution outlines for all forty guided exercises 
 (b)~Solving $\ddot{\varphi} = \kappa^2\varphi$ with $\varphi(0) = 0, \varphi(1) = a$ yields $\varphi^*(t) = a\frac{\sinh(\kappa t)}{\sinh(\kappa)}$. Since $\dot{\varphi}^* + \kappa\varphi^* = \frac{a\kappa e^{\kappa t}}{\sinh(\kappa)}$, $I(\varphi^*) = \frac{a^2\kappa^2}{2\sinh^2(\kappa)}\frac{e^{2\kappa} - 1}{2\kappa} = \frac{\kappa a^2}{1 - e^{-2\kappa}}$, matching $\frac{a^2}{2\Var(X_1^\varepsilon)/\varepsilon}$ identically.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch7-3}.}
-(a)~Any continuous $\varphi$ with $\varphi(0) = 0$ and $\sup_{[0,1]}\varphi = a > 0$ hits $a$ at some $\tau \in (0, 1]$; Cauchy--Schwarz on $[0, \tau]$ gives $I(\varphi) \ge \frac{1}{2}\int_0^\tau \dot{\varphi}^2\,\dd t \ge \frac{a^2}{2\tau} \ge \frac{1}{2}a^2$, attained uniquely by $\varphi^*(t) = at$ ($\tau = 1$).
+(a)~Any continuous $\varphi$ with $\varphi(0) = 0$ and $\sup_{[0,1]}\varphi = a > 0$ hits $a$ at some $\tau \in \mathopen{]}0, 1]$; Cauchy--Schwarz on $[0, \tau]$ gives $I(\varphi) \ge \frac{1}{2}\int_0^\tau \dot{\varphi}^2\,\dd t \ge \frac{a^2}{2\tau} \ge \frac{1}{2}a^2$, attained uniquely by $\varphi^*(t) = at$ ($\tau = 1$).
 (b)~Corollary~\ref{cor:v2-contraction} yields $J(a) = \frac{1}{2}a^2$; by the reflection principle, $\varepsilon\ln(2\Phi(-a/\sqrt{\varepsilon})) \to -\frac{1}{2}a^2$ as $\varepsilon \downarrow 0$.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch7-4}.}
@@ -185,7 +185,7 @@ Integrating over $[t, T]$ and taking $\EE_{t,x}$ gives $J(t, x; \alpha) = w(t, x
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-2}.}
 (a)~For $n \ge 1$, the $n$-tooth sawtooth wave of period $2/n$ and slope $\pm 1$ on $[-1, 1]$ satisfies $v_n(\pm 1) = 0$ and $|v_n'(x)| = 1$ a.e.
 (b)~If $v$ has an interior local minimum at $x_0$, $\varphi(x) \equiv v(x_0)$ touches $v$ from below with $|\varphi'(x_0)| - 1 = -1 < 0$, violating the supersolution condition.
-(c)~Suppose $v - \psi_\varepsilon^+$ attains a positive maximum at $x_0 \in (-1, 1)$; subsolution requires $|(\psi_\varepsilon^+)'(x_0)| = 1 + \varepsilon \le 1$, impossible. Hence the maximum occurs on $\{-1, 1\}$ where $v - \psi_\varepsilon^+ \le 0$, giving $v \le (1 + \varepsilon)(1 - x)$ and symmetrically $v \le 1 - |x|$. Conversely, $\varphi_{\varepsilon,\delta}$ satisfies $|\varphi_{\varepsilon,\delta}'(x)| \le 1 - \varepsilon < 1$, so $v - \varphi_{\varepsilon,\delta}$ cannot attain an interior minimum; boundary comparison gives $v \ge \varphi_{\varepsilon,\delta} \to 1 - |x|$.
+(c)~Suppose $v - \psi_\varepsilon^+$ attains a positive maximum at $x_0 \in \mathopen{]}-1, 1\mathclose{[}$; subsolution requires $|(\psi_\varepsilon^+)'(x_0)| = 1 + \varepsilon \le 1$, impossible. Hence the maximum occurs on $\{-1, 1\}$ where $v - \psi_\varepsilon^+ \le 0$, giving $v \le (1 + \varepsilon)(1 - x)$ and symmetrically $v \le 1 - |x|$. Conversely, $\varphi_{\varepsilon,\delta}$ satisfies $|\varphi_{\varepsilon,\delta}'(x)| \le 1 - \varepsilon < 1$, so $v - \varphi_{\varepsilon,\delta}$ cannot attain an interior minimum; boundary comparison gives $v \ge \varphi_{\varepsilon,\delta} \to 1 - |x|$.
 
 \smallskip\noindent\textbf{Exercise~\ref{ex:v2ch8-3}.}
 (a)~Optional stopping on $X_t^2 - \sigma^2 t$ at $\tau_h$ yields $h^2 - \sigma^2\Ex[_0]{\tau_h} = 0$, so $\Ex[_0]{\tau_h} = h^2/\sigma^2$.

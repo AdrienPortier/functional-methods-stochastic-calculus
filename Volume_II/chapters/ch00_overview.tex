@@ -3,7 +3,7 @@
 \markboth{Overview}{Overview}
 \label{ch:v2-overview}
 
-This volume is self-contained. Every operator reduction, path-space adjoint, asymptotic expansion, and nonlinear evolution equation in Chapters~\ref{ch:v2-duality}--\ref{ch:v2-mckean} builds on three analytical primitives established in Volume~I.
+The operator reductions, path-space adjoints, asymptotic expansions, and nonlinear evolution equations of Chapters~\ref{ch:v2-duality}--\ref{ch:v2-mckean} use three analytical primitives established in Volume~I and recalled here.
 
 \section*{Three Primitives Imported from Volume~I}
 \begin{enumerate}
@@ -44,7 +44,7 @@ Table~\ref{tab:v2-obstruction} traces the precise analytical obstruction opening
 Ch. & Topic & Obstruction & Resolving mechanism \\
 \midrule
 \ref{ch:v2-duality} & Duality, affine \& regimes & $\partial_\tau u = \cL^M u$ is an infinite-dimensional PIDE & Algebraic invariance collapses $\cL^M$ to $\dot{\bb}=\bbeta(\bb)$, $\dot{\bv}=\bA(\bb)\bv$, $\exp[t\bL]$ \\
-\ref{ch:v2-transforms} & Mellin transforms \& aliasing & Damped Fourier fails at moment explosion $\Phi(1+\alpha)=\infty$ & Capped kernel on $R\in(0,1)$ and Poisson bracket $I_{\Delta u}^c \le I \le I_{\Delta u}$ \\
+\ref{ch:v2-transforms} & Mellin transforms \& aliasing & Damped Fourier fails at moment explosion $\Phi(1+\alpha)=\infty$ & Capped kernel on $R\in\mathopen{]}0,1\mathclose{[}$ and Poisson bracket $I_{\Delta u}^c \le I \le I_{\Delta u}$ \\
 \ref{ch:v2-resolvent} & Resolvents \& inversion & Boundaries/kills block direct fixed-$T$ closure & Laplace lift $\cR_q^M = (q-\cL^M)^{-1}$, Erlangization, Fixed Talbot $\Talbot$ \\
 \ref{ch:v2-wh} & Operator Wiener--Hopf & Two-sided jumps overshoot barriers and couple extrema & Clock $e_q$ splits $q\cR_q = \cE_q^+\cE_q^-$; rational Kou factors \\
 \ref{ch:v2-spectral} & Sturm--Liouville spectra & Non-affine 1D diffusions break exponential closure & Liouville map to self-adjoint $\cH = -\frac{1}{2}\partial_{yy} + V(y)$ \\
@@ -54,7 +54,31 @@ Ch. & Topic & Obstruction & Resolving mechanism \\
 \midrule
 \ref{ch:v2-control} & Control, HJB \& QVI & Nonlinearity \#1: $\sup_{\ba}\cL^{\ba}$ and impulse kinks & HJB verification, Crandall--Lions viscosity solutions, impulse QVI \\
 \ref{ch:v2-bsde} & BSDEs \& $g$-expectations & Nonlinearity \#2: killing rate depends on $(Y_t, \bm{Z}_t)$ & Pardoux--Peng $(Y, \bm{Z})$ contraction, comparison, $g$-expectations \\
-\ref{ch:v2-mckean} & McKean--Vlasov \& MOT & Nonlinearity \#3: law $\mu_t$ enters $\cL^{\mu_t}$ or coupling & Propagation of chaos, Gy\"ongy projection, Strassen/MOT duality \\
+\ref{ch:v2-mckean} & McKean--Vlasov \& MOT & Nonlinearity \#3: distribution $\mu_t$ enters $\cL^{\mu_t}$ or coupling & Propagation of chaos, Gy\"ongy projection, Strassen/MOT duality \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Known Results and What This Volume Adds}
+
+Most theorems of this volume are known. The table below gives the main sources and says what is specific to the presentation. The last column does not claim priority: no systematic search of earlier work was made for the points that it lists.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Sources of the main results of Volume~II and specific points of the presentation.}
+\label{tab:v2-sources}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Ch. & Known results and sources & Specific to this volume \\
+\midrule
+\ref{ch:v2-duality} & Affine and polynomial processes \citep{duffie00,duffie03,cuchiero12}; coupon-bond decomposition \citep{jamshidian89}; reserve moments \citep{norberg95} & Regimes, transition jumps, weights, and additive functionals in one linear system \\
+\ref{ch:v2-transforms} & Fourier pricing and its discretization error \citep{carr99,lee04,fang08}; trapezoidal rule \citep{trefethen14} & Closed-form subtraction and the two-sided bracket \eqref{eq:v2-bracket} \\
+\ref{ch:v2-resolvent}--\ref{ch:v2-wh} & Numerical Laplace inversion \citep{talbot79,abate04}; Wiener--Hopf methods and exponential stages \citep{carr98,boyarchenko02,kou02} & Proof of the free-boundary step of Theorem~\ref{thm:v2-canadization} from the two factors \\
+\ref{ch:v2-spectral} & Spectral expansions \citep{davydov01,linetsky04} & --- \\
+\ref{ch:v2-malliavin}--\ref{ch:v2-ldp} & Malliavin calculus \citep{nualart06}; derivative formulas \citep{bismut84,elworthy94,fournie99}; large deviations \citep{varadhan67}; short-time expansions \citep{berestycki02,henry08} & --- \\
+\ref{ch:v2-control}--\ref{ch:v2-mckean} & Execution \citep{almgren01,obizhaeva13}; BSDEs and $g$-expectations \citep{pardoux90,peng19}; projection of marginals \citep{gyongy86,brunick13}; martingale transport \citep{beiglbock13} & Hedging ratio written with $\Lambda$; an example of non-uniqueness for the calibrated equation \\
 \bottomrule
 \end{tabular}
 \end{table}

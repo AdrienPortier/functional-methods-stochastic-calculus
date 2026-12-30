@@ -2,18 +2,18 @@
 \chaptermark{Transform Calculus and Exact Aliasing Brackets}
 
 \paragraph{Obstruction and guiding idea.}
-Chapter~\ref{ch:v2-duality} delivers the weighted exponential transform $\Phi(\zeta) \defeq \Ex{M_T S_T^\zeta}$ of an affine or L\'evy model by solving a low-dimensional ODE. Passing from $\Phi(\zeta)$ to the expectation $\Ex{M_T f(S_T)}$ of an unbounded payoff such as $(S_T - G)^+$ encounters two obstructions: classical damped Fourier inversion \citep{carr99} shifts the contour to $\Re\zeta = 1 + \alpha$ ($\alpha > 0$), which fails whenever higher exponential moments explode ($\Phi(1 + \alpha) = +\infty$); and uniform trapezoidal discretization introduces periodic aliasing error that typically requires fine meshes or ad hoc truncation intervals \citep{fang08}. The guiding idea is to rewrite piecewise-linear payoffs through the \emph{capped kernel} $\min(s, G)$, whose Mellin strip is the universal interval $R = \Re\zeta \in (0, 1)$ where $\Phi(R)$ is always finite. Applying Poisson summation to the capped kernel reveals that every aliasing copy is strictly positive and subtracts out in closed form, yielding a model-free two-sided bracket $I_{\Delta u}^c \le I \le I_{\Delta u}$ at machine precision.
+Chapter~\ref{ch:v2-duality} delivers the weighted exponential transform $\Phi(\zeta) \defeq \Ex{M_T S_T^\zeta}$ of an affine or L\'evy model by solving a low-dimensional ODE. Passing from $\Phi(\zeta)$ to the expectation $\Ex{M_T f(S_T)}$ of an unbounded payoff such as $(S_T - G)^+$ encounters two obstructions: classical damped Fourier inversion \citep{carr99} shifts the contour to $\Re\zeta = 1 + \alpha$ ($\alpha > 0$), which fails whenever higher exponential moments explode ($\Phi(1 + \alpha) = +\infty$); and uniform trapezoidal discretization introduces periodic aliasing error that typically requires fine meshes or ad hoc truncation intervals \citep{fang08}. The guiding idea is to rewrite piecewise-linear payoffs through the \emph{capped kernel} $\min(s, G)$, whose Mellin strip is the fixed interval $R = \Re\zeta \in \mathopen{]}0, 1\mathclose{[}$ where $\Phi(R)$ is always finite. Applying Poisson summation to the capped kernel reveals that every aliasing copy is strictly positive and subtracts out in closed form, yielding a model-free two-sided bracket $I_{\Delta u}^c \le I \le I_{\Delta u}$ at machine precision.
 
-\section{Universal Mellin Valuation on the Strip $R \in (0, 1)$}\label{sec:v2-ch2-mellin}
+\section{Universal Mellin Valuation on the Strip $R \in \mathopen{]}0, 1\mathclose{[}$}\label{sec:v2-ch2-mellin}
 
-Let $S_T = e^{L_T} > 0$ be a strictly positive terminal variable and $M_T \ge 0$ a stochastic weighting satisfying $\Phi(0) = \Ex{M_T} < \infty$ and $\Phi(1) = \Ex{M_T S_T} < \infty$. By H\"older's inequality, for every $R \in (0, 1)$,
+Let $S_T = e^{L_T} > 0$ be a strictly positive terminal variable and $M_T \ge 0$ a stochastic weighting satisfying $\Phi(0) = \Ex{M_T} < \infty$ and $\Phi(1) = \Ex{M_T S_T} < \infty$. By H\"older's inequality, for every $R \in \mathopen{]}0, 1\mathclose{[}$,
 \[
   \Phi(R) = \Ex<big>{M_T^{1-R} (M_T S_T)^R} \le \Phi(0)^{1-R}\,\Phi(1)^R < \infty,
 \]
 so the entire open strip $0 < \Re\zeta < 1$ is automatically free of moment explosion for \emph{every} model with finite zeroth and first weighted moments.
 
-\begin{theorem}[Universal Mellin valuation]\label{th:v2-price}
-Let $f : (0, \infty) \to \R$ admit a Mellin representation $f(s) = \frac{1}{2\pi}\int_{\R} \hat{f}(\zeta)\,s^\zeta\,\dd u$ along $\zeta = R + \mathrm{i}u$ with $\hat{f}(R + \mathrm{i}\cdot) \in L^1(\R)$ and $\Phi(R) < \infty$. Then
+\begin{theorem}[Mellin valuation on a common strip]\label{th:v2-price}
+Let $f : \mathopen{]}0, \infty\mathclose{[} \to \R$ admit a Mellin representation $f(s) = \frac{1}{2\pi}\int_{\R} \hat{f}(\zeta)\,s^\zeta\,\dd u$ along $\zeta = R + \mathrm{i}u$ with $\hat{f}(R + \mathrm{i}\cdot) \in L^1(\R)$ and $\Phi(R) < \infty$. Then
 \begin{equation}\label{eq:v2-price}
   \Ex{M_T f(S_T)} = \frac{1}{2\pi}\int_{\R} \hat{f}(\zeta)\,\Phi(\zeta)\,\dd u.
 \end{equation}
@@ -29,7 +29,7 @@ Integrability $\hat{f}(R + \mathrm{i}\cdot) \in L^1(\R)$ requires $\hat{f}(\zeta
   \min(s, G) &= \frac{1}{2\pi}\int_{\R} \frac{G^{1-\zeta}}{\zeta(1 - \zeta)}\,s^\zeta\,\dd u \qquad (0 < R < 1), \\
   (s - G)^+ &= s - \min(s, G), \qquad (G - s)^+ = G - \min(s, G),
 \end{align*}
-which evaluates calls, puts, and capped payoffs strictly inside the universal strip $R \in (0, 1)$ (Table~\ref{tab:v2-payoffs}).
+which evaluates calls, puts, and capped payoffs strictly inside the common strip $R \in \mathopen{]}0, 1\mathclose{[}$ (Table~\ref{tab:v2-payoffs}).
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -50,9 +50,9 @@ Logarithm & $\ln s$ & direct: $\Phi'(0)$ & no integral needed \\
 
 \section{Warm-Up and the Exact Trapezoidal Aliasing Theorem}\label{sec:v2-ch2-trapezoid}
 
-Before proving the general Poisson summation bracket, we observe the aliasing phenomenon directly on a one-dimensional lognormal law.
+Before proving the general Poisson summation bracket, we observe the aliasing phenomenon directly on a one-dimensional lognormal distribution.
 
-\begin{workedexample}{Eliminating $+52.49$ Aliasing Bias on a Lognormal Law in One Line}\label{wex:v2ch2-bs-mellin}
+\begin{workedexample}{Eliminating $+52.49$ Aliasing Bias on a Lognormal Distribution in One Line}\label{wex:v2ch2-bs-mellin}
 Let $S_T = S_0 \exp\!\left[-\frac{1}{2}\sigma^2 T + \sigma W_T\right]$ with $S_0 = G = 100$, $\sigma = 0.20$, $T = 1$, and $M \equiv 1$. The exact expectation is $I \defeq \Ex{\min(S_T, 100)} = 100 - 100\bigl(2\Phi(0.10) - 1\bigr) = 92.034433$.
 
 Along the symmetric line $R = \frac{1}{2}$ ($\zeta = \frac{1}{2} + \mathrm{i}u$), $\Phi(\zeta) = 100^\zeta \exp\!\left[-\frac{1}{2}\sigma^2 T\bigl(\frac{1}{4} + u^2\bigr)\right]$, so the Mellin integrand is real and even:
@@ -72,7 +72,7 @@ yields $I_{2.0}^c = 144.521294 - 52.486862 = 92.034433$, hitting the exact value
 The mechanism behind this ten-order-of-magnitude collapse is completely model-independent.
 
 \begin{theorem}[Exact trapezoidal aliasing error and two-sided bracket]\label{th:v2-trapezoid}
-Let $S_T > 0$, $M_T \ge 0$, $G > 0$, and $\Phi(\zeta) = \Ex{M_T S_T^\zeta}$ with $\Phi(0), \Phi(1) < \infty$. Fix $R \in (0, 1)$ and step $\Delta u > 0$, set $\Tper \defeq 2\pi / \Delta u$, and define
+Let $S_T > 0$, $M_T \ge 0$, $G > 0$, and $\Phi(\zeta) = \Ex{M_T S_T^\zeta}$ with $\Phi(0), \Phi(1) < \infty$. Fix $R \in \mathopen{]}0, 1\mathclose{[}$ and step $\Delta u > 0$, set $\Tper \defeq 2\pi / \Delta u$, and define
 \begin{equation}\label{eq:v2-trapezoid}
   I \defeq \Ex{M_T \min(S_T, G)}, \qquad
   I_{\Delta u} \defeq \frac{\Delta u}{2\pi}\sum_{k \in \Z} \frac{G^{1-\zeta_k}\,\Phi(\zeta_k)}{\zeta_k(1 - \zeta_k)},
@@ -120,7 +120,7 @@ Set $y = \ln(S_T / G)$, multiply by $G e^{Ry} M_T$, and take expectations (justi
 proving \eqref{eq:v2-bracket}. Applying the Markov bounds $(G - x)^+ \le G^{1+\varpi} x^{-\varpi}$ and $(x - G)^+ \le G^{-\varpi} x^{1+\varpi}$ at $R = \frac{1}{2}$ yields \eqref{eq:v2-errbound}.
 \end{proof}
 
-Each shifted copy $\min(e^{\pm j\Tper} S_T, G)$ sits on a flat plateau across the bulk of the distribution of $S_T$, producing $O(e^{-\Tper/2})$ raw bias; subtracting the two asymptotes $G\Phi(0)$ and $\Phi(1)$ cancels that plateau identically and leaves only extreme tail events requiring moves of $e^{\pm 2\pi/\Delta u}$. Table~\ref{tab:v2-step-errors} and Figure~\ref{fig:v2-aliasing} verify this error collapse on a 3-factor affine jump-diffusion benchmark: at $\Delta u = 1.5$, raw error drops from $2.37\times 10^{-1}$ to $1.22\times 10^{-15}$, attaining $10^{-8}$ accuracy in $22$ transform evaluations compared with $64$ for \citet{fang08} COS and $220$ for damped \citet{carr99} FFT.
+Each shifted copy $\min(e^{\pm j\Tper} S_T, G)$ sits on a flat plateau across the bulk of the distribution of $S_T$, producing $O(e^{-\Tper/2})$ raw bias; subtracting the two asymptotes $G\Phi(0)$ and $\Phi(1)$ cancels that plateau identically and leaves only extreme tail events requiring moves of $e^{\pm 2\pi/\Delta u}$. Table~\ref{tab:v2-step-errors} and Figure~\ref{fig:v2-aliasing} show this error collapse on a 3-factor affine jump-diffusion benchmark: at $\Delta u = 1.5$, the raw error drops from $2.37\times 10^{-1}$ to about $10^{-15}$. Panel~(b) compares the work with that of the COS method of \citet{fang08} and the damped inversion of \citet{carr99}. For each number of evaluations of $\Phi$, the parameters of each method (step, interval, damping) are chosen to minimize its largest error over $G \in \{0.8, 1, 1.2\}$. An error of $10^{-8}$ then takes $8$ evaluations for the corrected rule, counting $\Phi(0)$ and $\Phi(1)$, against $11$ for damped inversion and $19$ for COS. The gain over well-tuned methods is therefore moderate on this example. The main advantage of the corrected rule is the two-sided bracket \eqref{eq:v2-bracket}, which controls the discretization error without a reference value.
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -131,7 +131,7 @@ Each shifted copy $\min(e^{\pm j\Tper} S_T, G)$ sits on a flat plateau across th
 Frequency step $\Delta u$ & $3.0$ & $2.0$ & $1.5$ & $1.0$ & $0.5$ \\
 \midrule
 Raw error $I_{\Delta u} - I$ & $9.11\times 10^{-1}$ & $4.42\times 10^{-1}$ & $2.37\times 10^{-1}$ & $7.61\times 10^{-2}$ & $3.15\times 10^{-3}$ \\
-Corrected error $I - I_{\Delta u}^c$ & $4.54\times 10^{-7}$ & $4.83\times 10^{-11}$ & $1.22\times 10^{-15}$ & $< 10^{-15}$ & $< 10^{-15}$ \\
+Corrected error $I - I_{\Delta u}^c$ & $4.54\times 10^{-7}$ & $4.83\times 10^{-11}$ & $\approx 10^{-15}$ & $< 10^{-15}$ & $< 10^{-15}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -139,7 +139,7 @@ Corrected error $I - I_{\Delta u}^c$ & $4.54\times 10^{-7}$ & $4.83\times 10^{-1
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig01_aliasing_bracket.pdf}
-\caption{(a)~Ten-order-of-magnitude reduction from raw aliasing error $I_{\Delta u} - I$ to corrected error $I - I_{\Delta u}^c$ (Theorem~\ref{th:v2-trapezoid}). (b)~Transform evaluations required for $10^{-8}$ accuracy on a multi-factor affine benchmark: corrected bracket $I_{\Delta u}^c$ ($22$) vs.\ COS ($64$) vs.\ damped FFT ($220$).}
+\caption{(a)~Ten-order-of-magnitude reduction from raw aliasing error $I_{\Delta u} - I$ to corrected error $I - I_{\Delta u}^c$ (Theorem~\ref{th:v2-trapezoid}). (b)~Largest error over $G \in \{0.8, 1, 1.2\}$ against the number of evaluations of $\Phi$, with the parameters of each method tuned for each number of evaluations.}
 \label{fig:v2-aliasing}
 \end{figure}
 
@@ -178,7 +178,7 @@ For a continuous positive martingale $\dd S_t / S_t = \sigma_t\,\dd W_t$ ($M \eq
 \[
   K_{\mathrm{var}} \defeq \Ex<Bigg>{\frac{Q_T}{T}} = -\frac{2}{T}\,\Ex<bigg>{\ln\frac{S_T}{S_0}} = -\frac{2}{T}\bigl(\Phi'(0) - \ln S_0\bigr).
 \]
-By contrast, the expectation of realized volatility $K_{\mathrm{vol}} \defeq \Ex{\sqrt{Q_T/T}}$ depends on the full law of $Q_T$ through \eqref{eq:v2-volswap}. Expanding the strictly concave function $\sqrt{V}$ around $\bar{V} = K_{\mathrm{var}}$ ($V \defeq Q_T / T$) yields the second-order concavity discount
+By contrast, the expectation of realized volatility $K_{\mathrm{vol}} \defeq \Ex{\sqrt{Q_T/T}}$ depends on the full distribution of $Q_T$ through \eqref{eq:v2-volswap}. Expanding the strictly concave function $\sqrt{V}$ around $\bar{V} = K_{\mathrm{var}}$ ($V \defeq Q_T / T$) yields the second-order concavity discount
 \[
   \Ex{\sqrt{V}} \approx \sqrt{K_{\mathrm{var}}} - \frac{\Var(V)}{8\,K_{\mathrm{var}}^{3/2}}.
 \]
@@ -188,7 +188,7 @@ At $K_{\mathrm{var}} = 0.04$ ($\sqrt{K_{\mathrm{var}}} = 20.00\%$) and $\mathrm{
 
 \noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
 
-\begin{exercise}[Mellin strip $R \in (0, 1)$ vs.\ moment explosion]\label{ex:v2ch2-1}
+\begin{exercise}[Mellin strip $R \in \mathopen{]}0, 1\mathclose{[}$ vs.\ moment explosion]\label{ex:v2ch2-1}
 Let $f(s) = \min(s, G)$ for $G > 0$.
 \begin{enumerate}
   \item Compute $\hat{f}(\zeta) = \int_0^\infty s^{-\zeta - 1}\min(s, G)\,\dd s$ by splitting at $s = G$, proving absolute convergence iff $0 < \Re\zeta < 1$ with $\hat{f}(\zeta) = G^{1-\zeta}/(\zeta(1 - \zeta))$.

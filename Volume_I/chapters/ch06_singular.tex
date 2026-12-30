@@ -21,8 +21,8 @@ It remains only to verify the $L^2$-norm bound $\norm{\delta A_{s,u,t}}_2 \le C(
 \begin{tikzpicture}[font=\footnotesize, >=Stealth,
   bx/.style={draw=covernavy!75, sharp corners, fill=diagtint, minimum height=9mm, inner xsep=6pt, align=center}]
   \node[bx, fill=diagrust!10, draw=diagrust] (s1) at (0, 0) {\textbf{Singular target}\\$\delta_a$, $\Delta f$ ($f' \in C^\theta$),\\or $C^\theta$ drift};
-  \node[bx] (s2) at (4.75, 0) {\textbf{Semigroup smoothing}\\$\cP_r f(\bx) = (p_r * f)(\bx)$\\blow-up $\le C r^{-\gamma/2}$};
-  \node[bx, fill=diagteal!10, draw=diagteal] (s3) at (9.45, 0) {\textbf{Sewing integral}\\$p = \infty$ (or $1+\theta/2$)\\$q = 1 - \gamma/2 > \frac{1}{2}$};
+  \node[bx] (s2) at (5.10, 0) {\textbf{Semigroup smoothing}\\$\cP_r f(\bx) = (p_r * f)(\bx)$\\blow-up $\le C r^{-\gamma/2}$};
+  \node[bx, fill=diagteal!10, draw=diagteal] (s3) at (10.20, 0) {\textbf{Sewing integral}\\$p = \infty$ (or $1+\theta/2$)\\$q = 1 - \gamma/2 > \frac{1}{2}$};
   \draw[->, thick, covernavy] (s1) -- node[above, font=\scriptsize] {cond.\ $\cF_s$} (s2);
   \draw[->, thick, diagteal] (s2) -- node[above, font=\scriptsize] {Thm.~\ref{th:rate}} (s3);
 \end{tikzpicture}
@@ -33,7 +33,7 @@ It remains only to verify the $L^2$-norm bound $\norm{\delta A_{s,u,t}}_2 \le C(
 \section{Occupation Measures and Local Times of \texorpdfstring{$\alpha$}{alpha}-Stable Processes}
 
 \begin{theorem}[Additive functional of a measure]\label{th:local}
-Let $\bX$ be an $\R^d$-valued L\'evy process whose initial law has a bounded density. Suppose that for every $r \in (0,T]$, the increment $\bX_r - \bX_0$ has a density $p_r$ satisfying, for some $C \ge 0$ and $\gamma \in [0,1)$,
+Let $\bX$ be an $\R^d$-valued L\'evy process whose initial distribution has a bounded density. Suppose that for every $r \in \mathopen{]}0,T]$, the increment $\bX_r - \bX_0$ has a density $p_r$ satisfying, for some $C \ge 0$ and $\gamma \in [0,1\mathclose{[}$,
 \begin{equation}\label{eq:gammadens}
   \sup_{\bx \in \R^d} p_r(\bx) \le C\,r^{-\gamma}, \qquad 0 < r \le T.
 \end{equation}
@@ -54,10 +54,10 @@ Write $\cP_r\mu(\bx) = \int p_r(\by - \bx)\,\mu(\dd\by)$. The density $\rho_s$ o
 \[
   \Ex{\cP_r\mu(\bX_s)^2} \le \norm{\cP_r\mu}_\infty \iint p_r(\by - \bx)\rho_s(\bx)\,\dd\bx\,\mu(\dd\by) \le C r^{-\gamma},
 \]
-hence $\norm{\cP_r\mu(\bX_s)}_2 \le C r^{-\gamma/2}$. Both terms of $\delta A_{s,u,t} = \int_{u-s}^{t-s}\cP_r\mu(\bX_s)\,\dd r - \int_0^{t-u}\cP_r\mu(\bX_u)\,\dd r$ therefore have $L^2$-norm at most $C(t-u)^{1-\gamma/2}$. Since $q = 1 - \gamma/2 > 1/2$ and $\Ex[_s]{\delta A_{s,u,t}} = 0$ ($C_1 = 0$), Theorem~\ref{th:rate} constructs $\cA^\mu$ with convergence rate $|\cS|^{(1-\gamma)/2}$. Positivity of $A$ implies $\cA^\mu$ is non-decreasing. When $\mu = f\,\dd\bx$, $B_t = \int_0^t f(\bX_s)\,\dd s$ satisfies $\Ex[_s]{B_t - B_s - A_{s,t}} = 0$ and $\norm{B_t - B_s - A_{s,t}}_2 \le 2\norm{f}_\infty (t-s)$, so $B = \cA^\mu$ by uniqueness.
+hence $\norm{\cP_r\mu(\bX_s)}_2 \le C r^{-\gamma/2}$. Both terms of $\delta A_{s,u,t} = \int_{u-s}^{t-s}\cP_r\mu(\bX_s)\,\dd r - \int_0^{t-u}\cP_r\mu(\bX_u)\,\dd r$ therefore have $L^2$-norm at most $C(t-u)^{1-\gamma/2}$. Since $q = 1 - \gamma/2 > 1/2$ and $\Ex[_s]{\delta A_{s,u,t}} = 0$ ($C_1 = 0$), Theorem~\ref{th:rate} constructs $\cA^\mu$ with convergence rate $|\cS|^{(1-\gamma)/2}$. Positivity of $A$ implies $\cA^\mu$ is non-decreasing. Since $\Ex{|\cA^\mu_t - \cA^\mu_s|^2} \le K^2(t-s)^{2-\gamma}$ with $2 - \gamma > 1$, the Kolmogorov continuity theorem gives a modification with continuous paths. (The germ is continuous in $L^2$: for $r > 0$ the function $\cP_r\mu = \cP_{r/2}(\cP_{r/2}\mu)$ is bounded and continuous, $\bX$ is continuous in probability, and $r^{-\gamma/2}$ is integrable.) When $\mu = f\,\dd\bx$, $B_t = \int_0^t f(\bX_s)\,\dd s$ satisfies $\Ex[_s]{B_t - B_s - A_{s,t}} = 0$ and $\norm{B_t - B_s - A_{s,t}}_2 \le 2\norm{f}_\infty (t-s)$, so $B = \cA^\mu$ by uniqueness.
 \end{proof}
 
-When $\mu = \delta_{\ba}$ is a Dirac mass at $\ba$, $L^{\ba}_t \defeq \cA^{\delta_{\ba}}_t$ is the \emph{local time} of $\bX$ at $\ba$. By $L^2$-continuity of translations, $\ba \mapsto L^{\ba}_t$ is continuous in $L^2(\Omega)$, which yields the occupation-time formula $\int_0^t f(\bX_s)\,\dd s = \int f(\ba) L^{\ba}_t\,\dd\ba$ for every compactly supported continuous $f$. The bounded initial-density hypothesis is not essential: for a deterministic start $\bX_0 = \bx_0$, the density of $\bX_s$ satisfies $\rho_s \le C s^{-\gamma}$, so summing the sewing bound dyadically over $[2^{-k-1}t, 2^{-k}t]$ still converges whenever $\gamma < 1$ and gives $\norm{\cA^\mu_t}_2 \le C t^{1-\gamma}$.
+When $\mu = \delta_{\ba}$ is a Dirac mass at $\ba$, $L^{\ba}_t \defeq \cA^{\delta_{\ba}}_t$ is the \emph{local time} of $\bX$ at $\ba$. By $L^2$-continuity of translations, $\ba \mapsto L^{\ba}_t$ is continuous in $L^2(\Omega)$, which yields the occupation-time formula $\int_0^t f(\bX_s)\,\dd s = \int f(\ba) L^{\ba}_t\,\dd\ba$ for every compactly supported continuous $f$. The bounded initial-density hypothesis is not essential: for a deterministic start $\bX_0 = \bx_0$, the density of $\bX_s$ satisfies $\rho_s \le C s^{-\gamma}$, so summing the sewing bound dyadically over $[2^{-k-1}t, 2^{-k}t]$ still converges whenever $\gamma < 1$ and gives $\norm{\cA^\mu_t}_2 \le C t^{1-\gamma}$. The rate $|\cS|^{(1-\gamma)/2}$ also persists: the errors of the steps are orthogonal, those with $t_{i+1} - t_i \le t_i$ have squared norm at most $C t_i^{-\gamma}(t_{i+1}-t_i)^{2-\gamma}$, and the others at most $C t_{i+1}^{2-2\gamma}$, where $t_{i+1} \le 2|\cS|$ at least doubles from one such step to the next.
 
 \begin{corollary}[Exact existence threshold for $\alpha$-stable local time]\label{cor:stable}
 Let $X$ be a real strictly $\alpha$-stable L\'evy process whose initial distribution and increments have bounded densities. Whenever $\alpha > 1$, $X$ possesses a local time $L^a$ at every point $a \in \R$ satisfying $\norm{L^a_t - L^a_s}_2 \le K(t-s)^{1 - 1/(2\alpha)}$. For Brownian motion ($\alpha = 2$), the exponent equals $3/4$. For a deterministic start the local time still exists, with $\norm{L^a_t}_2 \le K t^{1 - 1/\alpha}$.
@@ -120,7 +120,7 @@ Multiplying by $|x|/\sqrt{\pi}$ and substituting $v_0 = |x|/\sqrt{2r}$ recovers 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig04_local_time_and_stable.pdf}
-  \caption{(a)~Standard symmetric $\alpha$-stable densities $p_1(x)$ for $\alpha \in \{0.7, 1.1, 1.5, 2.0\}$; local time exists if and only if $\alpha > 1$ ($q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$). (b)~Brownian local time $L^0_1$: exact $L^2$ error of the window-free sewing sum $\sum \ell(W_{t_i}, \Delta t_i)$ vs.\ step count $n$, which approaches the reference slope $n^{-1/4}$, and inset comparing its simulated distribution ($512$ steps) against the exact folded-normal density $\sqrt{2/\pi}\,e^{-z^2/2}$.}
+  \caption{(a)~Standard symmetric $\alpha$-stable densities $p_1(x)$ for $\alpha \in \{0.7, 1.1, 1.5, 2.0\}$; local time exists if and only if $\alpha > 1$ ($q = 1 - \frac{1}{2\alpha} > \frac{1}{2}$). (b)~Brownian local time $L^0_1$: exact $L^2$ error of the window-free sewing sum $\sum \ell(W_{t_i}, \Delta t_i)$ vs.\ step count $n$, which approaches the reference slope $n^{-1/4}$.}
   \label{fig:lt-stable}
 \end{figure}
 
@@ -134,11 +134,11 @@ Let $W$ be a real Brownian motion (started at any $W_0$), $a \in \R$, and $L^a$ 
 \end{proposition}
 
 \begin{proof}
-First assume $W_0$ has a bounded density $\rho_0$. Since $\partial_r \cP_r |\cdot - a|(x) = \frac{1}{2}\partial_{xx}\cP_r|\cdot - a|(x) = p_r(a-x)$, integrating over $r \in [0, t-s]$ gives $\Ex[_s]{|W_t - a|} - |W_s - a| = A_{s,t} = \Ex[_s]{L^a_t - L^a_s}$, so $M_t \defeq |W_t - a| - |W_0 - a| - L^a_t$ is a martingale. Setting $x = W_t - W_s$, the discrepancy $|W_t - a| - |W_s - a| - \mathrm{sgn}(W_s - a)x$ vanishes unless $|W_s - a| \le |x|$, where it is at most $2|x|$. Its squared expectation is bounded by $4\,\Ex{x^2 \cdot 2|x|\norm{\rho_s}_\infty} \le C(t-s)^{3/2}$. Since $\norm{L^a_t - L^a_s}_2 \le C(t-s)^{3/4}$, we obtain $M_t - M_s \doteq \mathrm{sgn}(W_s - a)(W_t - W_s)$, which proves the identity by Proposition~\ref{prop:equiv}. For deterministic $W_0$, apply the identity on $[s,t]$ and let $s \downarrow 0$.
+First assume $W_0$ has a bounded density $\rho_0$. Since $\partial_r \cP_r |\cdot - a|(x) = \frac{1}{2}\partial_{xx}\cP_r|\cdot - a|(x) = p_r(a-x)$, integrating over $r \in [0, t-s]$ gives $\Ex[_s]{|W_t - a|} - |W_s - a| = A_{s,t} = \Ex[_s]{L^a_t - L^a_s}$, so $M_t \defeq |W_t - a| - |W_0 - a| - L^a_t$ is a martingale. Setting $x = W_t - W_s$, the discrepancy $|W_t - a| - |W_s - a| - \mathrm{sgn}(W_s - a)x$ vanishes unless $|W_s - a| \le |x|$, where it is at most $2|x|$. Its squared expectation is bounded by $4\,\Ex{x^2 \cdot 2|x|\norm{\rho_s}_\infty} \le C(t-s)^{3/2}$. Since $\norm{L^a_t - L^a_s}_2 \le C(t-s)^{3/4}$, we obtain $M_t - M_s \doteq \mathrm{sgn}(W_s - a)(W_t - W_s)$, which proves the identity by Proposition~\ref{prop:equiv}. For arbitrary $W_0$, the density of $W_s$ is bounded by $(2\pi s)^{-1/2}$ for every $s > 0$; apply the identity on $[s,t]$ and let $s \downarrow 0$.
 \end{proof}
 
 \begin{theorem}[Weak It\^o formula for $C^{1,\theta}$ functions]\label{th:weakito}
-Let $\bW$ be a Brownian motion in $\R^d$ and let $f : \R^d \to \R$ be of class $C^1$ with bounded $\theta$-H\"older gradient ($\theta \in (0,1]$). Let $\cP_r$ be the heat semigroup. Then the germ
+Let $\bW$ be a Brownian motion in $\R^d$ and let $f : \R^d \to \R$ be of class $C^1$ with bounded $\theta$-H\"older gradient ($\theta \in \mathopen{]}0,1]$). Let $\cP_r$ be the heat semigroup. Then the germ
 \[
   A_{s,t} \defeq \frac{1}{2}\int_0^{t-s} \cP_r(\Delta f)(\bW_s)\,\dd r, \qquad \cP_r(\Delta f) \defeq \operatorname{div}(\cP_r \nabla f),
 \]
@@ -177,7 +177,7 @@ Let $W$ be a standard real Brownian motion started at $W_0 = 0$, and fix a thres
 The deterministic ODE $\dot{y} = \sqrt{|y|}$, $y_0 = 0$, admits infinitely many solutions ($y \equiv 0$, $y(t) = t^2/4$, and delayed versions). Adding Brownian noise restores pathwise uniqueness.
 
 \begin{theorem}[Regularization by noise]\label{th:regul}
-Let $\bW$ be an $\R^d$-valued Brownian motion and let $\mathbf{f} : \R^d \to \R^d$ be bounded and $\theta$-H\"older ($\theta \in (0,1]$). For every $\cF_0$-measurable $\bY_0$, the SDE
+Let $\bW$ be an $\R^d$-valued Brownian motion and let $\mathbf{f} : \R^d \to \R^d$ be bounded and $\theta$-H\"older ($\theta \in \mathopen{]}0,1]$). For every $\cF_0$-measurable $\bY_0$, the SDE
 \[
   \bY_t = \bY_0 + \int_0^t \mathbf{f}(\bY_s)\,\dd s + \bW_t - \bW_0, \qquad 0 \le t \le T,
 \]
@@ -228,7 +228,7 @@ The classical proof of \cite{zvonkin74} solves a parabolic PDE with right-hand s
 \end{perspective}
 
 \begin{workedexample}{Computing Heat-Kernel Smoothing Explicitly on $f(x) = \mathrm{sgn}(x)|x|^\theta$}\label{wex:ch6-heat-smooth}
-The proof of Theorem~\ref{th:regul} hinges on the estimate $\norm{(\cP_r f)'}_\infty \le C r^{(\theta - 1)/2}$. Let us compute $(\cP_r f)'(0)$ in closed form for the singular power drift $f(x) = \mathrm{sgn}(x)|x|^\theta$ ($\theta \in (0, 1)$, matching Figure~\ref{fig:reg-noise} when $\theta = 1/2$).
+The proof of Theorem~\ref{th:regul} hinges on the estimate $\norm{(\cP_r f)'}_\infty \le C r^{(\theta - 1)/2}$. Let us compute $(\cP_r f)'(0)$ in closed form for the singular power drift $f(x) = \mathrm{sgn}(x)|x|^\theta$ ($\theta \in \mathopen{]}0, 1\mathclose{[}$, matching Figure~\ref{fig:reg-noise} when $\theta = 1/2$).
 
 \emph{Step 1: Differentiate the convolution kernel.} Since $\cP_r f(x) = \int_\R f(y)\,p_r(y - x)\,\dd y$ with $p_r(z) = (2\pi r)^{-1/2} e^{-z^2/(2r)}$ and $\partial_x p_r(y - x) = \frac{y-x}{r} p_r(y - x)$, evaluating at $x = 0$ gives
 \[
@@ -255,7 +255,7 @@ Semigroup smoothing \eqref{eq:cond-germ} broke the smoothness barrier while stil
 \begin{exercise}[Occupation-time formula and singular negative moments of Brownian motion]\label{ex:ch6-1}
 Let $W$ be a standard real Brownian motion started at $W_0 = 0$ with local time $L^a_t$.
 \begin{enumerate}
-  \item For $f(x) = |x|^{-\beta}$ with $\beta \in (0, 1)$, apply the occupation-time formula $\int_0^T f(W_s)\,\dd s = \int_\R f(a) L^a_T\,\dd a$ and take expectations to write
+  \item For $f(x) = |x|^{-\beta}$ with $\beta \in \mathopen{]}0, 1\mathclose{[}$, apply the occupation-time formula $\int_0^T f(W_s)\,\dd s = \int_\R f(a) L^a_T\,\dd a$ and take expectations to write
 \[
   \Ex<Bigg>{\int_0^T |W_s|^{-\beta}\,\dd s} = \int_\R |a|^{-\beta}\,\ell(a, T)\,\dd a.
 \]
@@ -268,7 +268,7 @@ Let $W$ be a standard real Brownian motion started at $W_0 = 0$ with local time 
 \end{exercise}
 
 \begin{exercise}[Exact threshold for $\alpha$-stable local time: Cauchy ($\alpha = 1$) vs.\ $\alpha = 3/2$]\label{ex:ch6-2}
-Let $X$ be a real symmetric $\alpha$-stable L\'evy process ($\alpha \in (0, 2]$) with density $p_r(x) = r^{-1/\alpha} p_1(x r^{-1/\alpha})$.
+Let $X$ be a real symmetric $\alpha$-stable L\'evy process ($\alpha \in \mathopen{]}0, 2]$) with density $p_r(x) = r^{-1/\alpha} p_1(x r^{-1/\alpha})$.
 \begin{enumerate}
   \item For the Cauchy process ($\alpha = 1$, $p_r(x) = \frac{r}{\pi(r^2 + x^2)}$), compute $\sup_x p_r(x)$ and identify $\gamma$ in \eqref{eq:gammadens}. Show directly that the formal second moment $2\iint_{0 \le s < t \le T} \rho_s(0)\,p_{t-s}(0)\,\dd s\,\dd t$ diverges logarithmically (assuming $\rho_s(0) \ge c > 0$).
   \item Now take $\alpha = 3/2$. Determine $\gamma$ in Theorem~\ref{th:local}, the sewing norm exponent $q = 1 - \gamma/2$, and the $L^2$ convergence rate $|\cS|^{(1-\gamma)/2}$ of the Riemann sewing sums for $L^a_T$.
@@ -292,7 +292,7 @@ Let $W$ be a standard real Brownian motion started at $W_0 = 0$ with local time 
 \end{exercise}
 
 \begin{exercise}[Heat-kernel gradient bounds and the $\alpha$-stable uniqueness threshold]\label{ex:ch6-4}
-Let $f : \R \to \R$ be bounded and $\theta$-H\"older ($\theta \in (0, 1]$) with seminorm $[f]_\theta = \sup_{x \ne y} |f(y) - f(x)|/|y - x|^\theta$, and let $\cP_r f(x) = \int_\R f(x + y)\,p_r(y)\,\dd y$ be the Brownian heat semigroup.
+Let $f : \R \to \R$ be bounded and $\theta$-H\"older ($\theta \in \mathopen{]}0, 1]$) with seminorm $[f]_\theta = \sup_{x \ne y} |f(y) - f(x)|/|y - x|^\theta$, and let $\cP_r f(x) = \int_\R f(x + y)\,p_r(y)\,\dd y$ be the Brownian heat semigroup.
 \begin{enumerate}
   \item Using $\int_\R p_r'(y)\,\dd y = 0$ to write $(\cP_r f)'(x) = -\int_\R (f(x+y) - f(x))\,p_r'(y)\,\dd y$, prove the sharp scaling bound
   \[

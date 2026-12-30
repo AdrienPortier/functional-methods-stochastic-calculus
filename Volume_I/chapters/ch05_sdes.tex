@@ -10,7 +10,7 @@ Taking $\bg(\by, \bx) = \boldsymbol{\sigma}(\by)\bx$ recovers the classical It\^
 \section{Existence, Uniqueness, and Euler Approximation}
 
 \begin{theorem}[Existence, uniqueness, and Euler convergence]\label{th:sde}
-Let $\bX \in \cX$ be $\R^d$-valued and let $\bg : \R^m \times \R^d \to \R^m$ satisfy $\bg(\by, \bzero) = \bzero$. Suppose there exist $C \ge 0$ and $\alpha \in (0,1]$ such that, for all $\by, \by' \in \R^m$,
+Let $\bX \in \cX$ be $\R^d$-valued and let $\bg : \R^m \times \R^d \to \R^m$ satisfy $\bg(\by, \bzero) = \bzero$. Suppose there exist $C \ge 0$ and $\alpha \in \mathopen{]}0,1]$ such that, for all $\by, \by' \in \R^m$,
 \begin{equation}\label{eq:lip}
   \norm{\bg(\by, \cdot)}_{2,\alpha} \le C(1 + |\by|), \qquad
   \norm{\bg(\by, \cdot) - \bg(\by', \cdot)}_2 \le C|\by - \by'|.
@@ -57,7 +57,7 @@ Let $\bX \in \cX$, $\bY_0 \in L^2(\cF_0)$, and $\bg : \R^m \times \R^d \to \R^m$
 On $\Omega_n$, every increment of $\bX$ has norm at most $n$, so the Euler schemes for $\bg$ and $\bg_n$ coincide identically and converge to $\bY^n$. Since $\PP(\Omega_n) \to 1$, the limits glue consistently.
 \end{proof}
 
-For $\bg(\by, \bx) = \boldsymbol{\sigma}(\by)\bx$, Corollary~\ref{cor:sdeloc} requires only Lipschitz continuity of $\boldsymbol{\sigma}$, and $\bX$ needs no finite moments (it may be $\alpha$-stable with $\alpha \in (0,1)$).
+For $\bg(\by, \bx) = \boldsymbol{\sigma}(\by)\bx$, Corollary~\ref{cor:sdeloc} requires only Lipschitz continuity of $\boldsymbol{\sigma}$, and $\bX$ needs no finite moments (it may be $\alpha$-stable with $\alpha \in \mathopen{]}0,1\mathclose{[}$).
 
 \begin{proposition}[Markov generator of an SDE solution]\label{prop:gen}
 Under Theorem~\ref{th:sde}, suppose also $\sup_{\by} \norm{\bg(\by,\cdot)}_{2,\alpha} < \infty$. Then $\bY \in \cX$ with increment functional $\Lambda^{\bY}_s[f] = \Lambda_s[f \circ \bg(\bY_s, \cdot)]$. If $\bX$ is a L\'evy process with functional $\Lambda$, then $\bY$ is Markovian and, for every $f \in C^2_b(\R^m)$ with H\"older second derivative, $f(\bY_t) - \int_0^t \cL f(\bY_s)\,\dd s$ is a martingale, where
@@ -98,7 +98,7 @@ By It\^o's isometry (Theorem~\ref{th:iso}), its mean and variance are
   \Ex{Y_t} = \theta + (y_0 - \theta)e^{-\kappa t}, \qquad
   \Var(Y_t) = \sigma^2 \int_0^t e^{-2\kappa(t-s)}\,\dd s = \frac{\sigma^2}{2\kappa}\bigl(1 - e^{-2\kappa t}\bigr).
 \]
-As $t \to \infty$, $Y_t$ converges in distribution to the stationary law $\mathcal{N}\bigl(\theta, \frac{\sigma^2}{2\kappa}\bigr)$. Notice also that the Euler recursion $Y^h_{i+1} = (1 - \kappa h)Y^h_i + \dots$ is stable only when $\kappa h < 2$, and free of oscillations only when $\kappa h \le 1$.
+As $t \to \infty$, $Y_t$ converges in distribution to the stationary distribution $\mathcal{N}\bigl(\theta, \frac{\sigma^2}{2\kappa}\bigr)$. Notice also that the Euler recursion $Y^h_{i+1} = (1 - \kappa h)Y^h_i + \dots$ is stable only when $\kappa h < 2$, and free of oscillations only when $\kappa h \le 1$.
 \end{workedexample}
 
 \section{Change of Variables as Flow Conjugation}
@@ -116,7 +116,7 @@ By Theorems~\ref{th:ito} and~\ref{th:comp}, $\dd\bm{Z}$ has germ $\bvarphi(\bY_s
 \end{proof}
 
 \paragraph{Local versions.}
-Below, Propositions~\ref{prop:gen} and~\ref{prop:conj} are also used for coefficients that are unbounded in $\by$ and for maps such as $\ln y$, $\sqrt{y}$ or $1/y$, which are diffeomorphisms only on an open set $D$. Suppose that $\bY$ and its left limits stay in $D$, let $K_n \subset D$ be compact sets whose interiors increase to $D$, and let $\tau_n$ be the first exit time of $\bY$ from $K_n$. The path up to $\tau_n$ depends on $\bg(\by, \cdot)$ only for $\by \in K_n$. If the hypotheses hold after modification outside $K_n$, both conclusions therefore hold for the process stopped at $\tau_n$. Since $\tau_n$ exceeds $T$ for large $n$, \eqref{eq:conj} holds on $[0,T]$, and $f(\bY_t) - \int_0^t \cL f(\bY_s)\,\dd s$ is a local martingale. It is a martingale when its supremum over $[0,T]$ is integrable.
+Below, Propositions~\ref{prop:gen} and~\ref{prop:conj} are also used for coefficients that are unbounded in $\by$ and for maps such as $\ln y$, $\sqrt{y}$ or $1/y$, which are diffeomorphisms only on an open set $D$. Suppose that $\bY$ and its left limits stay in $D$, let $K_n \subset D$ be compact sets whose interiors increase to $D$, and let $\tau_n$ be the first exit time of $\bY$ from $K_n$. The path up to $\tau_n$ depends on $\bg(\by, \cdot)$ only for $\by \in K_n$. Replace $\bg(\by, \bx)$ by $\bg(\by, \bx)\bigl(1 - \chi_{\mathrm{cut}}(\bx/N)\bigr)$, which changes nothing on $\Omega_N = \{\sup_{s \le T}|\bX_s| \le N/2\}$ (Corollary~\ref{cor:sdeloc}), and suppose that for all $n$ and $N$ the hypotheses then hold after modification of $\bg$ and $\bvarphi$ outside $K_n$. By Theorem~\ref{th:decomp}, a nonlinear integral depends on its increment function only through the first two derivatives at $\bx = \bzero$ and the values at the jumps of $\bX$. On $\Omega_N \cap \{\tau_n > T\}$ these are the same before and after modification, and the probability of this event tends to $1$ as $n, N \to \infty$. Hence \eqref{eq:conj} holds on $[0,T]$, where $\tilde{\bg}(\bz, \bx)$ is needed only for small $\bx$ and at the jumps. Let now $\bX$ be a L\'evy process and $f \in C^2_b(\R^m)$ with H\"older second derivative. The truncation in $\bx$ changes $\cL f$ by at most $2\norm{f}_\infty\,\nu(|\bx| > N)$, so letting $N \to \infty$ shows that $f(\bY_t) - \int_0^t \cL f(\bY_s)\,\dd s$, stopped at $\tau_n$, is a martingale for every $n$; it is therefore a local martingale. If $\bY$ is continuous, $f$ may be modified outside $K_n$ as well, and every $f \in C^3(D)$ is allowed. The local martingale is a martingale when its supremum over $[0,T]$ is integrable.
 
 Writing $\bJ_{\bx}(\by) = \by + \bg(\by, \bx)$ for the local increment map, \eqref{eq:conj} states simply
 \[
@@ -127,18 +127,18 @@ Changing coordinates in a nonlinear SDE conjugates the increment map (Figure~\re
 \begin{figure}[tbp]
 \centering
 \begin{tikzpicture}[font=\footnotesize, >=Stealth,
-  nd/.style={draw=covernavy!75, sharp corners, fill=diagtint, minimum width=2.9cm, minimum height=7.5mm, align=center}]
+  nd/.style={draw=covernavy!75, sharp corners, fill=diagtint, minimum width=3.2cm, minimum height=7.5mm, align=center}]
   \node[nd] (y0) at (0, 1.55) {State $\by = \bY_s$};
-  \node[nd] (y1) at (5.35, 1.55) {$\bJ_{\bx}(\by) = \by + \bg(\by,\bx)$};
+  \node[nd] (y1) at (5.90, 1.55) {$\bJ_{\bx}(\by) = \by + \bg(\by,\bx)$};
   \node[nd] (z0) at (0, 0) {Transformed $\bz = \bvarphi(\by)$};
-  \node[nd] (z1) at (5.35, 0) {$\tilde{\bJ}_{\bx}(\bz) = \bz + \tilde{\bg}(\bz,\bx)$};
+  \node[nd] (z1) at (5.90, 0) {$\tilde{\bJ}_{\bx}(\bz) = \bz + \tilde{\bg}(\bz,\bx)$};
 
-  \draw[->, covernavy, thick] (y0) -- node[above] {increment map $\bJ_{\bx}$} (y1);
+  \draw[->, covernavy, thick] (y0) -- node[above, font=\scriptsize] {increment map $\bJ_{\bx}$} (y1);
   \draw[->, diagblue, thick] (y0) -- node[left] {$\bvarphi$} (z0);
   \draw[->, diagblue, thick] (y1) -- node[right] {$\bvarphi$} (z1);
-  \draw[->, diagrust, thick] (z0) -- node[below] {$\tilde{\bJ}_{\bx} = \bvarphi \circ \bJ_{\bx} \circ \bvarphi^{-1}$} (z1);
+  \draw[->, diagrust, thick] (z0) -- node[below, font=\scriptsize] {$\tilde{\bJ}_{\bx} = \bvarphi \circ \bJ_{\bx} \circ \bvarphi^{-1}$} (z1);
 
-  \node[anchor=west, text width=3.95cm, font=\scriptsize, align=left] at (7.25, 0.78)
+  \node[anchor=west, text width=3.75cm, font=\scriptsize, align=left] at (7.65, 0.78)
     {\emph{Marcus invariance.}\\
      If $\bJ_x = \phi_x$ is the flow of a vector field $\boldsymbol{\sigma}$, then $\bvarphi \circ \phi_x \circ \bvarphi^{-1}$ is the flow of the pushforward field $\bvarphi_*\boldsymbol{\sigma}$, so the ordinary chain rule holds with jumps.};
 \end{tikzpicture}
@@ -196,7 +196,7 @@ with killing weighting
 \[
   M_t = \exp\left[-\int_0^t X_s\,\dd s\right]
 \]
-($k(x) = x$, $m \equiv 1$). Although $\sqrt{x}$ is not Lipschitz at $0$, Yamada--Watanabe uniqueness \citep{yamada71} gives a unique strong non-negative solution. Its exact transition law is a scaled non-central $\chi^2$ distribution with $\nu_{\mathrm{df}} = 4\alpha \bar{x}/\xi^2$ degrees of freedom (strictly positive for all $t$ under the Feller condition $2\alpha \bar{x} \ge \xi^2$), exact first two moments
+($k(x) = x$, $m \equiv 1$). Although $\sqrt{x}$ is not Lipschitz at $0$, Yamada--Watanabe uniqueness \citep{yamada71} gives a unique strong non-negative solution. Its exact transition distribution is a scaled non-central $\chi^2$ distribution with $\nu_{\mathrm{df}} = 4\alpha \bar{x}/\xi^2$ degrees of freedom (strictly positive for all $t$ under the Feller condition $2\alpha \bar{x} \ge \xi^2$), exact first two moments
 \[
   \Ex{X_t} = \bar{x} + (x_0 - \bar{x})e^{-\alpha t}, \qquad
   \Var(X_t) = x_0 \frac{\xi^2}{\alpha}(e^{-\alpha t} - e^{-2\alpha t}) + \frac{\bar{x}\xi^2}{2\alpha}(1 - e^{-\alpha t})^2,
@@ -209,7 +209,7 @@ Let $(\bX, k, m)$ be locally regular Markov data with weighted operator
 \begin{equation}\label{eq:LMx}
   \cL^M f(\bx) \defeq \Lambda_{\bx}\bigl[m(\bx, \cdot)f(\bx + \cdot) - f(\bx)\bigr] - k(\bx)f(\bx).
 \end{equation}
-Let $f : \R^d \to \C$ be continuous and let $u : [0,T] \times \R^d \to \C$ be continuous, with continuous $\partial_t u$ and spatial derivatives up to order $3$ on $(0,T] \times \R^d$. Suppose the jump integral in $\cL^M u$ converges absolutely and uniformly on compacts, and that
+Let $f : \R^d \to \C$ be continuous and let $u : [0,T] \times \R^d \to \C$ be continuous, with continuous $\partial_t u$ and spatial derivatives up to order $3$ on $\mathopen{]}0,T] \times \R^d$. Suppose the jump integral in $\cL^M u$ converges absolutely and uniformly on compacts, and that
 \begin{equation}\label{eq:retro}
   \partial_t u(t, \bx) = \cL^M u(t, \cdot)(\bx) \quad (0 < t \le T), \qquad u(0, \bx) = f(\bx).
 \end{equation}
@@ -299,7 +299,7 @@ Let $N$ be a Poisson process of intensity $\lambda > 0$, $a > 0$, and consider $
 \end{enumerate}
 \end{exercise}
 
-\begin{exercise}[Semigroup property from weighted Feynman--Kac and exact Ornstein--Uhlenbeck transition law]\label{ex:ch5-2}
+\begin{exercise}[Semigroup property from weighted Feynman--Kac and exact Ornstein--Uhlenbeck transition distribution]\label{ex:ch5-2}
 Let $(\bX, k, m)$ be locally regular Markov data and define $(\cP_t^M f)(\bx) \defeq \Ex[_{\bx}]{M_t f(\bX_t)}$ for bounded continuous $f$.
 \begin{enumerate}
   \item Assuming that for every bounded continuous $f$, $u(t, \bx) \defeq (\cP_t^M f)(\bx)$ is the unique regular solution of the backward equation $\partial_t u = \cL^M u$ with $u(0, \cdot) = f$ satisfying \eqref{eq:ui}, prove the semigroup property $\cP_{t+s}^M f = \cP_t^M(\cP_s^M f)$ for all $s, t \ge 0$ by applying Theorem~\ref{th:FK} to $v(t, \bx) \defeq (\cP_{t+s}^M f)(\bx)$ with initial datum $g(\bx) = (\cP_s^M f)(\bx)$.
@@ -313,7 +313,7 @@ Let $(\bX, k, m)$ be locally regular Markov data and define $(\cP_t^M f)(\bx) \d
   \[
     \int_\R p_t(y_0, z)\,p_s(z, y)\,\dd z = p_{t+s}(y_0, y)
   \]
-  holds via the mean and variance identities $e^{-\kappa(t+s)} = e^{-\kappa t} e^{-\kappa s}$ and $v(t+s) = e^{-2\kappa s} v(t) + v(s)$, and identify the stationary Gaussian law as $t \to \infty$.
+  holds via the mean and variance identities $e^{-\kappa(t+s)} = e^{-\kappa t} e^{-\kappa s}$ and $v(t+s) = e^{-2\kappa s} v(t) + v(s)$, and identify the stationary Gaussian distribution as $t \to \infty$.
 \end{enumerate}
 \end{exercise}
 

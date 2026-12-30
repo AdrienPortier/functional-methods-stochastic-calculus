@@ -2,14 +2,14 @@
 \chaptermark{McKean--Vlasov, Gy\"ongy, and Martingale OT}
 
 \paragraph{Obstruction and guiding idea.}
-Every forward evolution studied in Chapters~\ref{ch:v2-duality}--\ref{ch:v2-bsde} had coefficients depending only on the state $\bX_t$, so the transition law $\mu_t = \mathrm{Law}(\bX_t)$ obeyed a linear Fokker--Planck equation. The third fundamental breakdown of linearity arises when the generator $\cL^{\mu_t}$ depends directly on the probability distribution $\mu_t$ itself (mean-field interaction or marginal-matching calibration), or when one abandons parametric dynamics altogether to optimize an expectation $\sup_{\pi \in \mathcal{M}(\mu_1, \mu_2)} \Ex[_\pi]{c(X, Y)}$ over all martingale couplings linking two fixed marginals. The guiding idea combines three analytical pillars: Wasserstein contraction and $O(N^{-1/2})$ propagation of chaos for McKean--Vlasov SDEs, conditional-expectation projection via Gy\"ongy's mimicking theorem and $\Lambda$-minimum-variance projection, and convex-order duality in Martingale Optimal Transport with entropic Sinkhorn regularization.
+Every forward evolution studied in Chapters~\ref{ch:v2-duality}--\ref{ch:v2-bsde} had coefficients depending only on the state $\bX_t$, so the transition distribution $\mu_t = \mathrm{Law}(\bX_t)$ obeyed a linear Fokker--Planck equation. The third fundamental breakdown of linearity arises when the generator $\cL^{\mu_t}$ depends directly on the probability distribution $\mu_t$ itself (mean-field interaction or marginal-matching calibration), or when one abandons parametric dynamics altogether to optimize an expectation $\sup_{\pi \in \mathcal{M}(\mu_1, \mu_2)} \Ex[_\pi]{c(X, Y)}$ over all martingale couplings linking two fixed marginals. The guiding idea combines three analytical pillars: Wasserstein contraction and $O(N^{-1/2})$ propagation of chaos for McKean--Vlasov SDEs, conditional-expectation projection via Gy\"ongy's mimicking theorem and $\Lambda$-minimum-variance projection, and convex-order duality in Martingale Optimal Transport with entropic Sinkhorn regularization.
 
 \section{Warm-Up: Exact Mean-Field Ornstein--Uhlenbeck System}\label{sec:v2-ch10-warmup}
 
 Before general Wasserstein theory, we solve a linear scalar McKean--Vlasov SDE and its $N$-particle approximation in closed form \citep{carmona15}.
 
 \begin{workedexample}{Exact Propagation of Chaos for Mean-Field Ornstein--Uhlenbeck}\label{wex:v2ch10-ou-chaos}
-Consider the law-dependent SDE $\dd X_t = \kappa(\Ex{X_t} - X_t)\,\dd t + \sigma\,\dd W_t$ ($X_0 = x_0$, $\kappa, \sigma > 0$). Taking expectations gives $\frac{\dd}{\dd t}\Ex{X_t} = 0$, so $\Ex{X_t} \equiv x_0$ and $X_t$ reduces to an Ornstein--Uhlenbeck process reverting to $x_0$ with $\Var(X_T) = \frac{\sigma^2}{2\kappa}(1 - e^{-2\kappa T})$ (for $\kappa = 1.5, \sigma = 0.4, T = 1$: $\Var(X_1) = 0.050678$).
+Consider the distribution-dependent SDE $\dd X_t = \kappa(\Ex{X_t} - X_t)\,\dd t + \sigma\,\dd W_t$ ($X_0 = x_0$, $\kappa, \sigma > 0$). Taking expectations gives $\frac{\dd}{\dd t}\Ex{X_t} = 0$, so $\Ex{X_t} \equiv x_0$ and $X_t$ reduces to an Ornstein--Uhlenbeck process reverting to $x_0$ with $\Var(X_T) = \frac{\sigma^2}{2\kappa}(1 - e^{-2\kappa T})$ (for $\kappa = 1.5, \sigma = 0.4, T = 1$: $\Var(X_1) = 0.050678$).
 
 Now consider the interacting $N$-particle system $\dd X_t^{i,N} = \kappa(\bar{X}_t^N - X_t^{i,N})\,\dd t + \sigma\,\dd W_t^i$ ($X_0^{i,N} = x_0$, $\bar{X}_t^N \defeq \frac{1}{N}\sum_{j=1}^N X_t^{j,N}$, independent $W^i$). Averaging over $i$ cancels the drift identically: $\bar{X}_t^N = x_0 + \frac{\sigma}{N}\sum_{j=1}^N W_t^j$, so $\Ex{(\bar{X}_t^N - x_0)^2} = \sigma^2 t / N$. Subtracting the synchronous limit $\dd\bar{X}_t^i = \kappa(x_0 - \bar{X}_t^i)\,\dd t + \sigma\,\dd W_t^i$ cancels $\sigma\,\dd W_t^i$: $\Delta_t^i \defeq X_t^{i,N} - \bar{X}_t^i$ obeys the random ODE $\dot{\Delta}_t^i = -\kappa\Delta_t^i + \kappa(\bar{X}_t^N - x_0)$, yielding $\Delta_t^i = \kappa\int_0^t e^{-\kappa(t-s)}(\bar{X}_s^N - x_0)\,\dd s$ and $\Ex{(\Delta_t^i)^2} = O(N^{-1})$ directly.
 \end{workedexample}
@@ -20,7 +20,7 @@ Let $\mathcal{P}_2(\R^d)$ denote probability measures on $\R^d$ with finite seco
 \[
   W_2(\mu, \nu) \defeq \inf_{\pi \in \Pi(\mu, \nu)} \biggl(\int_{\R^d \times \R^d} |\bx - \by|^2\,\pi(\dd\bx, \dd\by)\biggr)^{1/2}.
 \]
-A \emph{McKean--Vlasov SDE} couples the dynamics to its own marginal law $\mu_t \defeq \mathrm{Law}(\bX_t)$:
+A \emph{McKean--Vlasov SDE} couples the dynamics to its own marginal distribution $\mu_t \defeq \mathrm{Law}(\bX_t)$:
 \begin{equation}\label{eq:v2-mv-sde}
   \dd\bX_t = \bb(\bX_t, \mu_t)\,\dd t + \bSigma(\bX_t, \mu_t)\,\dd\bW_t, \qquad \bX_0 \sim \mu_0 \in \mathcal{P}_2(\R^d),
 \end{equation}
@@ -58,7 +58,7 @@ Let $\dd S_t = r S_t\,\dd t + \sigma_t S_t\,\dd W_t$, $S_0 > 0$, with adapted vo
 \begin{equation}\label{eq:v2-gyongy}
   \sigma_{\mathrm{loc}}^2(t, K) = \Ex{\sigma_t^2 \mid S_t = K} \qquad \text{for } \mathrm{Law}(S_t)(\dd K)\,\dd t\text{-a.e.\ } (t, K).
 \end{equation}
-This solution is unique in law when $c \le \sigma_{\mathrm{loc}} \le C$ for constants $c, C > 0$, but not in general. In particular, if $\sigma_{\mathrm{Dup}}$ gives uniqueness in law, for instance under such bounds, a stochastic-local volatility diffusion $\dd S_t = r S_t\,\dd t + L(t, S_t)\sqrt{V_t}\,S_t\,\dd W_t^1$ has the marginals of the Dupire diffusion with local volatility $\sigma_{\mathrm{Dup}}(t, K)$ iff $L(t, K)^2 = \sigma_{\mathrm{Dup}}^2(t, K) / \Ex{V_t \mid S_t = K}$, turning the calibrated system into the McKean--Vlasov SDE
+This solution is unique in distribution when $c \le \sigma_{\mathrm{loc}} \le C$ for constants $c, C > 0$, but not in general. In particular, if $\sigma_{\mathrm{Dup}}$ gives uniqueness in distribution, for instance under such bounds, and if $V_t > 0$, then a stochastic-local volatility diffusion $\dd S_t = r S_t\,\dd t + L(t, S_t)\sqrt{V_t}\,S_t\,\dd W_t^1$ has the marginals of the Dupire diffusion with local volatility $\sigma_{\mathrm{Dup}}(t, K)$ iff $L(t, K)^2 = \sigma_{\mathrm{Dup}}^2(t, K) / \Ex{V_t \mid S_t = K}$ for almost every $t$ and almost every $K$ under the distribution of $S_t$, turning the calibrated system into the McKean--Vlasov SDE
 \begin{equation}\label{eq:v2-mv-slv}
   \frac{\dd S_t}{S_t} = r\,\dd t + \frac{\sigma_{\mathrm{Dup}}(t, S_t)}{\sqrt{\Ex{V_t \mid S_t}}}\,\sqrt{V_t}\,\dd W_t^1.
 \end{equation}
@@ -77,23 +77,23 @@ Draw $\sigma \in \{\sigma_1, \sigma_2\} = \{15\%, 35\%\}$ at $t = 0$ with probab
 In an incomplete jump-diffusion model, the exact $L^2$-isometry of Volume~I's increment functional $\Lambda_t$ provides an analogous pointwise Hilbert projection for variance-optimal hedging.
 
 \begin{theorem}[$\Lambda$-minimum-variance projection \citep{hubalek06,kallsen09}]\label{th:v2-hedging}
-Let $(\bX, Z)$ have increment functional $\Lambda_t$ and continuous discount factor $M_t$, and let $M_t u_t, M_t S_t$ be square-integrable martingales with increment responses $f_t(\by) \defeq u(t, \bX_{t-} + \by) - u(t, \bX_{t-})$ and $s_t(\by) \defeq S(t, \bX_{t-} + \by) - S(t, \bX_{t-})$. Over all predictable $\phi$ with $\int \phi\,\dd(MS) \in L^2$, the terminal squared error $\Ex<big>{(M_T u_T - u_0 - \int_0^T \phi_t\,\dd(M_t S_t))^2}$ is minimized uniquely by
+Let $(\bX, Z)$ have increment functional $\Lambda_t$ and discount factor $M_t = \exp[-\int_0^t k_s\,\dd s]$, and let $M_t u_t, M_t S_t$ be square-integrable martingales, $u_t = u(t, \bX_t, Z_t)$ and $S_t = S(t, \bX_t, Z_t)$, with increment responses $f_t(\by, j) \defeq u(t, \bX_{t-} + \by, j) - u(t, \bX_{t-}, Z_{t-})$ and $s_t(\by, j) \defeq S(t, \bX_{t-} + \by, j) - S(t, \bX_{t-}, Z_{t-})$. Over all predictable $\phi$ with $\Ex{\int_0^T \phi_t^2 M_t^2 \Lambda_t[s_t^2]\,\dd t} < \infty$, the terminal squared error $\Ex<big>{(M_T u_T - u_0 - \int_0^T \phi_t\,\dd(M_t S_t))^2}$ is minimized by
 \begin{equation}\label{eq:v2-mv-ratio}
   \phi_t^{\mathrm{mv}} = \frac{\Lambda_t[f_t s_t]}{\Lambda_t[s_t^2]}
   \qquad (= 0 \text{ if } \Lambda_t[s_t^2] = 0),
 \end{equation}
-with irreducible residual variance $\Ex{\int_0^T M_t^2(\Lambda_t[f_t^2] - \Lambda_t[f_t s_t]^2/\Lambda_t[s_t^2])\,\dd t}$.
+with irreducible residual variance $\Ex{\int_0^T M_t^2(\Lambda_t[f_t^2] - \phi_t^{\mathrm{mv}}\Lambda_t[f_t s_t])\,\dd t}$. The minimizer is unique up to $\dd t\otimes\dd\PP$-null sets on $\{\Lambda_t[s_t^2] > 0\}$, and arbitrary elsewhere.
 \end{theorem}
 
 \begin{proof}
-By the $L^2$-isometry of $\Lambda_t$ (Volume~I, Chapter~2), the squared hedging error equals $\Ex{\int_0^T M_t^2 \Lambda_t[(f_t - \phi_t s_t)^2]\,\dd t}$. Minimizing the non-negative quadratic $\Lambda_t[f_t^2] - 2\phi\Lambda_t[f_t s_t] + \phi^2\Lambda_t[s_t^2]$ pointwise gives \eqref{eq:v2-mv-ratio}.
+By the $L^2$-isometry of $\Lambda_t$ (Volume~I, Chapter~2), the squared hedging error equals $\Ex{\int_0^T M_t^2 \Lambda_t[(f_t - \phi_t s_t)^2]\,\dd t}$. Minimizing the non-negative quadratic $\Lambda_t[f_t^2] - 2\phi\Lambda_t[f_t s_t] + \phi^2\Lambda_t[s_t^2]$ pointwise gives \eqref{eq:v2-mv-ratio}; this $\phi^{\mathrm{mv}}$ is admissible, since $(\phi_t^{\mathrm{mv}})^2\Lambda_t[s_t^2] \le \Lambda_t[f_t^2]$ by Cauchy--Schwarz.
 \end{proof}
 
 For a jump-diffusion with volatility $\sigma$ and deterministic crash jump $J < 0$ (intensity $\lambda$), \eqref{eq:v2-mv-ratio} evaluates to the variance-weighted blend $\phi^{\mathrm{mv}} = \frac{\sigma^2 \partial_S u + \lambda(e^J - 1)^2 \Delta_{\mathrm{jump}}}{\sigma^2 + \lambda(e^J - 1)^2}$ of tangent slope $\partial_S u$ and crash secant slope $\Delta_{\mathrm{jump}} = \frac{u(S e^J) - u(S)}{S(e^J - 1)} < \partial_S u$ (for $u$ strictly convex), explaining why optimal jump hedging sits strictly below naive partial derivative $\partial_S u$.
 
 \section{Strassen Convex Order, MOT Duality, and Martingale Sinkhorn}\label{sec:v2-ch10-mot}
 
-Let $\mu_1, \mu_2 \in \mathcal{P}_1(\R)$ be two marginal laws with finite first moments, and let $\mathcal{M}(\mu_1, \mu_2)$ be the set of all \emph{martingale couplings} $\pi$ on $\R^2$ having marginals $\mu_1, \mu_2$ and satisfying $\int_{\R} y\,\pi(\dd y \mid x) = x$ for $\mu_1$-a.e.\ $x$. By \citet{strassen65}, $\mathcal{M}(\mu_1, \mu_2) \ne \emptyset$ iff $\mu_1$ precedes $\mu_2$ in \emph{convex order} ($\mu_1 \preceq_{\mathrm{cx}} \mu_2$: $\int \phi\,\dd\mu_1 \le \int \phi\,\dd\mu_2$ for every convex $\phi$).
+Let $\mu_1, \mu_2 \in \mathcal{P}_1(\R)$ be two marginal distributions with finite first moments, and let $\mathcal{M}(\mu_1, \mu_2)$ be the set of all \emph{martingale couplings} $\pi$ on $\R^2$ having marginals $\mu_1, \mu_2$ and satisfying $\int_{\R} y\,\pi(\dd y \mid x) = x$ for $\mu_1$-a.e.\ $x$. By \citet{strassen65}, $\mathcal{M}(\mu_1, \mu_2) \ne \emptyset$ iff $\mu_1$ precedes $\mu_2$ in \emph{convex order} ($\mu_1 \preceq_{\mathrm{cx}} \mu_2$: $\int \phi\,\dd\mu_1 \le \int \phi\,\dd\mu_2$ for every convex $\phi$).
 
 \begin{theorem}[Martingale Optimal Transport duality \citep{beiglbock13}]\label{thm:v2-mot}
 Let $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ in $\mathcal{P}_1(\R)$ and let $c : \R^2 \to \R$ be upper semicontinuous with linear growth $|c(x, y)| \le C(1 + |x| + |y|)$. Let $\mathcal{D}(c)$ be the set of triplets $(\varphi, \psi, h)$ ($\varphi \in L^1(\mu_1)$, $\psi \in L^1(\mu_2)$, $h$ bounded measurable) satisfying
@@ -143,7 +143,7 @@ Rows with $\mu_{1,i} = 0$ vanish. On the others the optimizer is strictly positi
 Approximating the McKean--Vlasov SDE \eqref{eq:v2-mv-slv} by $N = 30\,000$ interacting particles estimating $\Ex{V_{t_k} \mid S_{t_k} = s}$ via kernel regression or adaptive quantile bins recovers a skewed CEV local-volatility smile $\sigma_{\mathrm{Dup}}(S) = 0.22(S/100)^{-0.45}$ ($T = 0.5$, $S_0 = 100$) within $-2.2$ to $+5.0\,\mathrm{bps}$ across $K \in [85, 115]$ (Figure~\ref{fig:v2-slv-mot}(a)), while empirical trials on Worked Example~\ref{wex:v2ch10-ou-chaos} confirm the exact $O(N^{-1/2})$ chaos slope (Table~\ref{tab:v2-chaos-mot}, left).
 
 \paragraph{2. Model-free MOT bounds and convex-order inversion.}
-On a $45$-point grid with $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ ($\Var(\mu_1) = 0.4899 < \Var(\mu_2) = 1.4367$), Martingale Sinkhorn ($\varepsilon = 0.25$, $120$ iterations; Table~\ref{tab:v2-chaos-mot}, right, and Figure~\ref{fig:v2-slv-mot}(b)) drives marginal error to $6.56\times 10^{-11}$ and conditional drift below $1.11\times 10^{-5}$, valuing $\Ex{(X_2 - X_1)^+}$ at $0.4008$ versus $0.2577$ for standard non-martingale OT ($+55.5\%$ drift bias). Geometrically, whereas classical Brenier OT shifts each $x$ deterministically (creating drift arbitrage), a martingale coupling splits mass around $x$ with conditional barycenter $x$ (Figure~\ref{fig:v2-mot-geom}(a)). Furthermore, convex order explains why matching fixed marginals does not pin down forward variance dispersion: under steep negative equity skew, Dupire local volatility induces excess variance dispersion across spot levels and pushes the concave expectation $\Ex{\mathrm{VIX}_{T_1}} \le \sqrt{\Ex{\mathrm{VIX}_{T_1}^2}}$ \emph{below} market quotes---the \emph{inversion of convex ordering} \citep{acciaio20,guyon20a} illustrated in Figure~\ref{fig:v2-mot-geom}(b).
+On a $45$-point grid with $\mu_1 \preceq_{\mathrm{cx}} \mu_2$ ($\Var(\mu_1) = 0.4899 < \Var(\mu_2) = 1.4367$), Martingale Sinkhorn ($\varepsilon = 0.25$, $120$ iterations; Table~\ref{tab:v2-chaos-mot}, right, and Figure~\ref{fig:v2-slv-mot}(b)) drives marginal error to $6.56\times 10^{-11}$ and conditional drift below $1.11\times 10^{-5}$, valuing $\Ex{(X_2 - X_1)^+}$ at $0.4008$ versus $0.2577$ for standard non-martingale OT ($+55.5\%$ drift bias). Geometrically, whereas classical Brenier OT shifts each $x$ deterministically (creating drift arbitrage), a martingale coupling splits mass around $x$ with conditional barycenter $x$ (Figure~\ref{fig:v2-mot-geom}). Furthermore, convex order explains why matching fixed marginals does not pin down forward variance dispersion: under steep negative equity skew, Dupire local volatility induces excess variance dispersion across spot levels and pushes the concave expectation $\Ex{\mathrm{VIX}_{T_1}} \le \sqrt{\Ex{\mathrm{VIX}_{T_1}^2}}$ \emph{below} market quotes---the \emph{inversion of convex ordering} \citep{acciaio20,guyon20a}.
 
 \begin{table}[tbp]
 \centering\footnotesize
@@ -170,8 +170,8 @@ $1\,280$ & $0.00224$ & Mart.\ Sinkhorn ($120$ it.) & $0.25$ & $6.56\times 10^{-1
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig07_mot_convex_order_geom.pdf}
-\caption{(a)~Martingale Optimal Transport splits mass around $x$ with barycenter $x$, whereas Brenier OT shifts $x$ deterministically. (b)~Convex-order inversion \citep{acciaio20,guyon20a}: steep skew raises Dupire local-volatility dispersion, pushing $\Ex{\mathrm{VIX}}$ below observed quotes.}
+\includegraphics[width=0.66\textwidth]{figures/fig07_mot_convex_order_geom.pdf}
+\caption{Martingale optimal transport splits the mass at $x$ into parts with barycenter $x$, whereas the Brenier map shifts $x$ deterministically.}
 \label{fig:v2-mot-geom}
 \end{figure}
 

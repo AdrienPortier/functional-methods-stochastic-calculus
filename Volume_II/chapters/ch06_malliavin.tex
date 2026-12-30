@@ -2,7 +2,7 @@
 \chaptermark{Malliavin Calculus on Path Space}
 
 \paragraph{Obstruction and guiding idea.}
-Two central problems of stochastic analysis resist direct differentiation: computing parameter sensitivities $\nabla_{\bx}\Ex[_{\bx}]{f(\bX_T)}$ when $f$ is discontinuous (so $\nabla f$ collapses to a Dirac mass and the standard error of central finite differences grows like $h^{-1/2}$ as the bump size $h \downarrow 0$), and proving that the law of a nonlinear Wiener functional $F$ admits a smooth density without solving a parabolic PDE. The guiding idea of \emph{Malliavin calculus} is an infinite-dimensional adjoint duality on Wiener space,
+Two central problems of stochastic analysis resist direct differentiation: computing parameter sensitivities $\nabla_{\bx}\Ex[_{\bx}]{f(\bX_T)}$ when $f$ is discontinuous (so $\nabla f$ collapses to a Dirac mass and the standard error of central finite differences grows like $h^{-1/2}$ as the bump size $h \downarrow 0$), and proving that the distribution of a nonlinear Wiener functional $F$ admits a smooth density without solving a parabolic PDE. The guiding idea of \emph{Malliavin calculus} is an infinite-dimensional adjoint duality on Wiener space,
 \[
   \Ex{\langle DF, \bu \rangle_H} = \Ex{F\,\delta(\bu)},
 \]
@@ -70,7 +70,7 @@ Then:
 \begin{proof}
 \emph{Step 1.} For $F \in \mathcal{S}$ and deterministic $\bh \in H$, Girsanov's theorem (Volume~I, Chapter~4) gives $\Ex{F(\bW + \varepsilon\int_0^\cdot \bh)} = \Ex{F(\bW)\exp[\varepsilon W(\bh) - \frac{1}{2}\varepsilon^2\norm{\bh}_H^2]}$. Differentiating at $\varepsilon = 0$ yields $\Ex{\langle DF, \bh\rangle_H} = \Ex{F\,W(\bh)}$. Applying this to $FG$ ($F, G \in \mathcal{S}$) gives $\Ex{G\langle DF, \bh\rangle_H} = \Ex{FG\,W(\bh)} - \Ex{F\langle DG, \bh\rangle_H}$. If $F_n \to 0$ in $L^2$ and $DF_n \to \boldsymbol{\eta}$ in $L^2(\Omega; H)$, testing against dense combinations $\{G\bh\}$ forces $\boldsymbol{\eta} = \bzero$, proving~(i).
 
-\emph{Step 2.} For $G \in \mathcal{S}$, $F \in \mathbb{D}^{1,2}$, and $\bu \in \operatorname{Dom}(\delta)$, $D(GF) = G\,DF + F\,DG$ yields $\Ex{\langle DG, F\bu\rangle_H} = \Ex{\langle D(GF), \bu\rangle_H} - \Ex{G\langle DF, \bu\rangle_H} = \Ex{G(F\delta(\bu) - \langle DF, \bu\rangle_H)}$, proving~(iii). For an elementary adapted process $\bu_t = \sum_{j=0}^{n-1} \bm{F}_j\one_{(t_j, t_{j+1}]}(t)$ with $\bm{F}_j \in (\mathcal{S} \cap \cF_{t_j})^d$, causality forces $D_t\bm{F}_j = \bzero$ on $(t_j, t_{j+1}]$, so \eqref{eq:v2-skorokhod-pullout} gives $\delta(\bu) = \sum_j \bm{F}_j\cdot(\bW_{t_{j+1}} - \bW_{t_j}) = \int_0^T \bu_t\cdot\dd\bW_t$. Closedness of $\delta$ and density of elementary adapted processes prove~(ii).
+\emph{Step 2.} For $G \in \mathcal{S}$, $F \in \mathbb{D}^{1,2}$, and $\bu \in \operatorname{Dom}(\delta)$, $D(GF) = G\,DF + F\,DG$ yields $\Ex{\langle DG, F\bu\rangle_H} = \Ex{\langle D(GF), \bu\rangle_H} - \Ex{G\langle DF, \bu\rangle_H} = \Ex{G(F\delta(\bu) - \langle DF, \bu\rangle_H)}$, proving~(iii). For an elementary adapted process $\bu_t = \sum_{j=0}^{n-1} \bm{F}_j\one_{\mathopen{]}t_j, t_{j+1}]}(t)$ with $\bm{F}_j \in (\mathcal{S} \cap \cF_{t_j})^d$, causality forces $D_t\bm{F}_j = \bzero$ on $\mathopen{]}t_j, t_{j+1}]$, so \eqref{eq:v2-skorokhod-pullout} gives $\delta(\bu) = \sum_j \bm{F}_j\cdot(\bW_{t_{j+1}} - \bW_{t_j}) = \int_0^T \bu_t\cdot\dd\bW_t$. Closedness of $\delta$ and density of elementary adapted processes prove~(ii).
 \end{proof}
 
 \begin{corollary}[Clark--Ocone martingale representation]\label{cor:v2-clark-ocone}
@@ -99,7 +99,7 @@ Let $F \in \mathbb{D}^{1,2}$ and suppose there exists a covering vector $\bu \in
 \begin{equation}\label{eq:v2-density-ibp}
   \Ex{\varphi'(F)} = \Ex{\varphi(F)\,\delta(\bu)},
 \end{equation}
-and the law of $F$ admits a bounded continuous probability density given explicitly by $p_F(y) = \Ex{\one_{\{F > y\}}\,\delta(\bu)}$.
+and the distribution of $F$ admits a bounded continuous probability density given explicitly by $p_F(y) = \Ex{\one_{\{F > y\}}\,\delta(\bu)}$.
 \end{proposition}
 
 \begin{proof}
@@ -107,7 +107,7 @@ By Lemma~\ref{lem:v2-mall-chain}, $\langle D\varphi(F), \bu\rangle_H = \varphi'(
 \[
   \Ex{\psi(F)} = \Ex{\Phi(F)\,\delta(\bu)} = \int_{\R} \psi(y)\,\Ex{\one_{\{F > y\}}\,\delta(\bu)}\,\dd y,
 \]
-identifying $p_F(y) = \Ex{\one_{\{F > y\}}\,\delta(\bu)}$, which is bounded by $\Ex{|\delta(\bu)|}$ and continuous in $y$ because $\PP(F = y) = 0$ (integrating $\one_{(y-\varepsilon, y+\varepsilon)}$ shows $\PP(|F - y| < \varepsilon) \le 2\varepsilon\,\Ex{|\delta(\bu)|} \to 0$).
+identifying $p_F(y) = \Ex{\one_{\{F > y\}}\,\delta(\bu)}$, which is bounded by $\Ex{|\delta(\bu)|}$ and continuous in $y$ because $\PP(F = y) = 0$ (integrating $\one_{\mathopen{]}y-\varepsilon, y+\varepsilon\mathclose{[}}$ shows $\PP(|F - y| < \varepsilon) \le 2\varepsilon\,\Ex{|\delta(\bu)|} \to 0$).
 \end{proof}
 
 \section{Bismut--Elworthy--Li Formula and Discontinuous Sensitivities}\label{sec:v2-ch6-bel}
@@ -134,7 +134,7 @@ First assume that $f$ is bounded and $C^1$ with bounded derivatives. Differentia
 \]
 Taking expectations and invoking Theorem~\ref{th:v2-mall-ibp}(ii) (as $\bu_t = a(t)\bSigma(\bX_t)^{-1}\mathbf{Y}_t$ is adapted and square-integrable) proves \eqref{eq:v2-bel}.
 
-For general $f$, write $\mu_{\bx}$ for the distribution of $\bX_T$ and $\pi$ for the stochastic integral in \eqref{eq:v2-bel}, whose $L^2$ norm is bounded for $\bx$ in a compact set $\mathcal{K}$. By the first step, $|\int f\,\dd\mu_{\bx} - \int f\,\dd\mu_{\bx'}| \le C|\bx - \bx'|\sup|f|$ for smooth bounded $f$, so $\bx \mapsto \mu_{\bx}$ is continuous in total variation, and $\{\mu_{\bx} : \bx \in \mathcal{K}\}$ is uniformly absolutely continuous with respect to one probability measure $\mu$. Moreover $\sup_{\bx \in \mathcal{K}}\int e^{4c|\by|}\,\mu_{\bx}(\dd\by) < \infty$, since $\bSigma$ is bounded and $\bb$ is Lipschitz. Choose functions $f_n$ as in the first step with $|f_n| \le C e^{c|\by|} + 1$ and $f_n \to f$ $\mu$-a.e. Then $\sup_{\bx \in \mathcal{K}}\int |f_n - f|^2\,\dd\mu_{\bx} \to 0$, so $\Ex[_{\bx}]{f_n(\bX_T)}$ and its gradient $\Ex[_{\bx}]{f_n(\bX_T)\,\pi}$ converge uniformly on $\mathcal{K}$. The limit is therefore differentiable and satisfies \eqref{eq:v2-bel}.
+For general $f$, write $\mu_{\bx}$ for the distribution of $\bX_T$ and $\pi$ for the stochastic integral in \eqref{eq:v2-bel}, whose $L^2$ norm is bounded for $\bx$ in a closed ball $\mathcal{K}$. By the first step, $|\int f\,\dd\mu_{\bx} - \int f\,\dd\mu_{\bx'}| \le C|\bx - \bx'|\sup|f|$ for smooth bounded $f$, so $\bx \mapsto \mu_{\bx}$ is continuous in total variation, and $\{\mu_{\bx} : \bx \in \mathcal{K}\}$ is uniformly absolutely continuous with respect to one probability measure $\mu$. Moreover $\sup_{\bx \in \mathcal{K}}\int e^{4c|\by|}\,\mu_{\bx}(\dd\by) < \infty$, since $\bSigma$ is bounded and $\bb$ is Lipschitz. Choose functions $f_n$ as in the first step with $|f_n| \le C e^{c|\by|} + 1$ and $f_n \to f$ $\mu$-a.e. Then $\sup_{\bx \in \mathcal{K}}\int |f_n - f|^2\,\dd\mu_{\bx} \to 0$, so $\Ex[_{\bx}]{f_n(\bX_T)}$ and its gradient $\Ex[_{\bx}]{f_n(\bX_T)\,\pi}$ converge uniformly on $\mathcal{K}$. The limit is therefore differentiable and satisfies \eqref{eq:v2-bel}.
 \end{proof}
 
 \paragraph{Role of the hypotheses.}
@@ -147,7 +147,7 @@ For geometric Brownian motion $\dd S_t = r S_t\,\dd t + \sigma S_t\,\dd W_t$ wit
   \Delta \defeq e^{-rT}\frac{\partial}{\partial S_0}\Ex{f(S_T)}
   = e^{-rT}\,\Ex<bigg>{f(S_T)\,\frac{W_T}{S_0 \sigma T}}.
 \end{equation}
-Differentiating \eqref{eq:v2-bs-mall-delta} a second time and applying \eqref{eq:v2-mall-ibp} to the anticipating integrand $u_t = W_T\one_{[0, T]}$ ($\delta(u) = W_T^2 - T$ from Worked Example~\ref{wex:v2ch6-clark}) yields the unbiased second-derivative weight, valid for every measurable $f$ of polynomial growth:
+Differentiating \eqref{eq:v2-bs-mall-delta} a second time and applying \eqref{eq:v2-mall-ibp} to the anticipating integrand $u_t = W_T\one_{[0, T]}$ ($\delta(u) = W_T^2 - T$ from Worked Example~\ref{wex:v2ch6-clark}) yields the unbiased second-derivative weight, valid for every measurable $f$ of polynomial growth (for smooth $f$ by this computation, then in general by the approximation in the proof of Theorem~\ref{th:v2-bel}, or by differentiating the lognormal density):
 \[
   \Gamma \defeq \partial_{S_0}\Delta = e^{-rT}\,\Ex<bigg>{f(S_T)\,\frac{W_T^2 - \sigma T W_T - T}{S_0^2 \sigma^2 T^2}}.
 \]

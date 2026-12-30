@@ -7,7 +7,7 @@ All three volumes of \emph{Functional Methods in Stochastic Calculus} adhere to 
 \begin{enumerate}[itemsep=0pt, parsep=0pt, topsep=1.5pt]
   \item \textbf{Scalars, vectors, and matrices:} scalars (random or deterministic) are italic or Greek ($x, r, \sigma, X_t, W_t$); vectors are bold italic ($\bx, \by, \bX_t, \bW_t, \bb(\tau), \bv(\tau)$); matrices are upright bold ($\bA, \bC, \bI, \bL, \bQ, \bG_t, \bSigma$).
   \item \textbf{Time dependence:} subscripts ($X_t, \bX_t, Z_t, \cF_t$) denote stochastic processes and filtrations; parentheses ($b(\tau), \bb(\tau), \bv(\tau)$) denote deterministic functions of time.
-  \item \textbf{Operators, definitions, and exponentials:} probability operators are upright ($\EE, \PP, \QQ, \Var, \Cov$); operators are calligraphic ($\cL, \cP_t, \cR_q, \cH, \cE_q^\pm$) or script ($\VSprim_0, \VSprim_1$ for Voiculescu--Stieltjes primitives, distinct from $\cF_t$). We write plain $\cL$ for an unweighted Markov generator ($M \equiv 1$) and $\cL^M$ only when a non-trivial stochastic weighting $M$ is present. Definitions use $\defeq$ (reserving $\doteq$ for first-order equivalence of sewing germs), indicators use $\one_A$ or $\one_{\{\cdot\}}$ (reserving $\mathbf{1}$ for $(1, \dots, 1)^\top$), and multi-term exponentials use square brackets $\exp\left[\,\cdot\,\right]$.
+  \item \sloppy\textbf{Operators, definitions, and exponentials:} probability operators are upright ($\EE, \PP, \QQ, \Var, \Cov$); operators are calligraphic ($\cL, \cP_t, \cR_q, \cH, \cE_q^\pm$) or script ($\VSprim_0, \VSprim_1$ for Voiculescu--Stieltjes primitives, distinct from $\cF_t$). We write plain $\cL$ for an unweighted Markov generator ($M \equiv 1$) and $\cL^M$ only when a non-trivial stochastic weighting $M$ is present. Definitions use $\defeq$ (reserving $\doteq$ for first-order equivalence of sewing germs), indicators use $\one_A$ or $\one_{\{\cdot\}}$ (reserving $\mathbf{1}$ for $(1, \dots, 1)^\top$), and multi-term exponentials use square brackets $\exp\left[\,\cdot\,\right]$.
   \item \textbf{Standard variables:} $W_t / \bW_t$ for standard Brownian motion; $A_{s,t}$ and $\delta A_{s,u,t} \defeq A_{s,t} - A_{s,u} - A_{u,t}$ for two-parameter sewing germs; $q > 0$ for the resolvent Laplace parameter and $e_q \sim \mathrm{Exp}(q)$ for an independent exponential clock; $\zeta \in \C$ for spatial Fourier--Mellin transforms; $q_{ij}$ for finite-state Markov transition rates.
 \end{enumerate}
 }
@@ -41,7 +41,7 @@ Cauchy transform $G_\mu(z)$ & Noncommutative resolvent & $G_\mu(z) = \tau[(z - X
 \begin{center}\scriptsize
 \renewcommand{\arraystretch}{0.98}
 \setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}ll@{\hspace{6pt}}ll@{}}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}ll@{\hspace{6pt}}ll@{}}
 \toprule
 Symbol / Abbr. & Meaning & Symbol / Abbr. & Meaning \\
 \midrule
@@ -55,5 +55,5 @@ ODE / PDE / PIDE & (Partial) integro-diff.\ eq. & SDE / BSDE & (Backward) stocha
 LDP / HJB / QVI & Large dev.\ / HJB / QVI & MOT / CTMC & Martingale OT / Markov chain \\
 GUE / MP / BBP & GUE / Mar\v{c}enko--Pastur / BBP & RIE & Rotation-invariant spectral estimator \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{center}

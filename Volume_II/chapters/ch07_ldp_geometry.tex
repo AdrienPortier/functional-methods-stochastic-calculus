@@ -6,7 +6,7 @@ Central limit theorems describe typical $O(\sqrt{\varepsilon})$ fluctuations aro
 
 \section{Warm-Up: Cram\'er Rate Functions and Varadhan's Lemma in 1D}\label{sec:v2-ch7-warmup}
 
-Before abstract Polish spaces, we compute $I(x) = \Lambda^*(x) \defeq \sup_{z \in \R}\{z x - \psi(z)\}$ explicitly for two scalar laws with log-cumulant $\psi(z) \defeq \Lambda[e^{zy} - 1] = \ln\Ex{e^{z X_1}}$.
+Before abstract Polish spaces, we compute $I(x) = \Lambda^*(x) \defeq \sup_{z \in \R}\{z x - \psi(z)\}$ explicitly for two scalar distributions with log-cumulant $\psi(z) \defeq \Lambda[e^{zy} - 1] = \ln\Ex{e^{z X_1}}$.
 
 \begin{workedexample}{Gaussian and Poisson Rate Functions and Varadhan Check}\label{wex:v2ch7-cramer}
 \begin{enumerate}
@@ -23,7 +23,7 @@ For $X^\varepsilon \sim \mathcal{N}(0, \varepsilon)$ ($I(x) = \frac{1}{2}x^2$) a
 \section{Large Deviation Principle, Varadhan's Lemma, and Contraction}\label{sec:v2-ch7-ldp}
 
 \begin{definition}[Large deviation principle (LDP)]\label{def:v2-ldp}
-Let $\cX$ be a Polish space. A lower semicontinuous function $I : \cX \to [0, \infty]$ is a \emph{good rate function} if its sublevel sets $\{x \in \cX : I(x) \le c\}$ are compact for every $c < \infty$. A family of laws $(\mu_\varepsilon)_{\varepsilon > 0}$ satisfies an \emph{LDP} with speed $\varepsilon^{-1}$ and rate function $I$ if, for every Borel set $A \subset \cX$,
+Let $\cX$ be a Polish space. A lower semicontinuous function $I : \cX \to [0, \infty]$ is a \emph{good rate function} if its sublevel sets $\{x \in \cX : I(x) \le c\}$ are compact for every $c < \infty$. A family of distributions $(\mu_\varepsilon)_{\varepsilon > 0}$ satisfies an \emph{LDP} with speed $\varepsilon^{-1}$ and rate function $I$ if, for every Borel set $A \subset \cX$,
 \begin{equation}\label{eq:v2-ldp}
   -\inf_{x \in A^\circ} I(x)
   \le \liminf_{\varepsilon \downarrow 0} \varepsilon \ln \mu_\varepsilon(A)
@@ -32,7 +32,7 @@ Let $\cX$ be a Polish space. A lower semicontinuous function $I : \cX \to [0, \i
 \end{equation}
 \end{definition}
 
-For a L\'evy process $\bX_t \in \R^d$ whose log-cumulant $\psi(\bz) \defeq \Lambda[e^{\bz\cdot\by} - 1]$ is finite on $\R^d$, the rescaled process $\bX^\varepsilon \defeq \varepsilon \bX_{1/\varepsilon}$ has scaled log-cumulant $\varepsilon\ln\Ex{e^{(\bz/\varepsilon)\cdot\bX^\varepsilon}} = \psi(\bz)$. Cram\'er's theorem (and G\"artner--Ellis for general $\varepsilon$-dependent laws whose limiting scaled log-cumulant $\psi(\bz)$ is finite and differentiable on $\R^d$) yields an LDP with good convex rate function
+For a L\'evy process $\bX_t \in \R^d$ whose log-cumulant $\psi(\bz) \defeq \Lambda[e^{\bz\cdot\by} - 1]$ is finite on $\R^d$, the rescaled process $\bX^\varepsilon \defeq \varepsilon \bX_{1/\varepsilon}$ has scaled log-cumulant $\varepsilon\ln\Ex{e^{(\bz/\varepsilon)\cdot\bX^\varepsilon}} = \psi(\bz)$. Cram\'er's theorem (and G\"artner--Ellis for general $\varepsilon$-dependent distributions whose limiting scaled log-cumulant $\psi(\bz)$ is finite and differentiable on $\R^d$) yields an LDP with good convex rate function
 \begin{equation}\label{eq:v2-cramer-rate}
   I(\bx) = \Lambda^*(\bx) \defeq \sup_{\bz \in \R^d} \bigl\{\bz \cdot \bx - \psi(\bz)\bigr\}.
 \end{equation}
@@ -79,7 +79,7 @@ Consider a uniformly elliptic small-noise diffusion on $[0, 1]$ (an unscaled dif
 with globally Lipschitz coefficients and uniformly positive definite covariance $\bC(\bx) \defeq \bSigma(\bx)\bSigma(\bx)^\top$.
 
 \begin{theorem}[Freidlin--Wentzell sample-path LDP]\label{th:v2-fw}
-The laws of $(\bX^\varepsilon)_{\varepsilon > 0}$ in $C([0, 1]; \R^d)$ satisfy an LDP with speed $\varepsilon^{-1}$ and good rate function
+The distributions of $(\bX^\varepsilon)_{\varepsilon > 0}$ in $C([0, 1]; \R^d)$ satisfy an LDP with speed $\varepsilon^{-1}$ and good rate function
 \begin{equation}\label{eq:v2-fw-rate}
   I(\bvarphi) =
   \begin{cases}
@@ -149,6 +149,7 @@ For a two-dimensional correlated stochastic-volatility diffusion $\dd F_t = \alp
 \centering\footnotesize
 \caption{CEV ($\beta = 0.5$, $S_0 = 100$, $\sigma_0 = 25\%$) heat-kernel geodesic IV \eqref{eq:v2-gatheral} vs.\ exact non-central $\chi^2$ values (errors in bps).}
 \label{tab:v2-geodesic}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}rrrrrrr@{}}
 \toprule
 $T$ (yr) & Strike $K$ & Exact IV (\%) & Geod.\ 0th (\%) & Geod.\ 1st (\%) & Err 0th (bps) & Err 1st (bps) \\
@@ -167,9 +168,9 @@ $1.00$ & $120$ & $23.8918$ & $23.8778$ & $23.8920$ & $-1.404$ & $+0.01361$ \\
 \noindent\emph{Hints and check formulas are collected in Appendix~\ref{app:vol2-hints}; full solution outlines appear in Appendix~\ref{app:vol2-solutions}.}
 
 \begin{exercise}[Bernoulli Cram\'er rate function and Kullback--Leibler divergence]\label{ex:v2ch7-1}
-Let $X_1, X_2, \dots \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Bernoulli}(p)$ ($p \in (0, 1)$).
+Let $X_1, X_2, \dots \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Bernoulli}(p)$ ($p \in \mathopen{]}0, 1\mathclose{[}$).
 \begin{enumerate}
-  \item Compute $\psi(z) = \ln(1 - p + p e^z)$ and maximize $z x - \psi(z)$ for $x \in (0, 1)$ to obtain $z^* = \ln\bigl(\frac{x(1-p)}{p(1-x)}\bigr)$ and $I(x) = x\ln\frac{x}{p} + (1 - x)\ln\frac{1-x}{1-p} = D_{\mathrm{KL}}(\mathrm{Ber}(x)\,\|\,\mathrm{Ber}(p))$.
+  \item Compute $\psi(z) = \ln(1 - p + p e^z)$ and maximize $z x - \psi(z)$ for $x \in \mathopen{]}0, 1\mathclose{[}$ to obtain $z^* = \ln\bigl(\frac{x(1-p)}{p(1-x)}\bigr)$ and $I(x) = x\ln\frac{x}{p} + (1 - x)\ln\frac{1-x}{1-p} = D_{\mathrm{KL}}(\mathrm{Ber}(x)\,\|\,\mathrm{Ber}(p))$.
   \item Verify that tilting $\mathrm{Bernoulli}(p)$ by $m(y) = e^{z^* y - \psi(z^*)}$ produces $\mathrm{Bernoulli}(x)$, shifting the mean directly to $x$.
 \end{enumerate}
 \end{exercise}
@@ -185,13 +186,13 @@ Minimize the Freidlin--Wentzell action \eqref{eq:v2-fw-rate} over $\varphi \in H
 \begin{exercise}[Contraction principle for the Brownian running maximum]\label{ex:v2ch7-3}
 Let $X_t^\varepsilon = \sqrt{\varepsilon}\,W_t$ on $[0, 1]$ and $\Phi(\varphi) \defeq \sup_{t \in [0, 1]}\varphi(t)$.
 \begin{enumerate}
-  \item For $a \ge 0$, show that any $\varphi \in H^1_0$ with $\Phi(\varphi) = a$ hits $a$ at some $\tau \in (0, 1]$, and prove $I(\varphi) \ge \frac{a^2}{2\tau} \ge \frac{1}{2}a^2$.
+  \item For $a \ge 0$, show that any $\varphi \in H^1_0$ with $\Phi(\varphi) = a$ hits $a$ at some $\tau \in \mathopen{]}0, 1]$, and prove $I(\varphi) \ge \frac{a^2}{2\tau} \ge \frac{1}{2}a^2$.
   \item Apply Corollary~\ref{cor:v2-contraction} to deduce the rate function $J(a) = \frac{1}{2}a^2$ ($a \ge 0$), and check it directly against the reflection principle $\PP(\sup_{t \le 1}\sqrt{\varepsilon} W_t \ge a) = 2\Phi(-a/\sqrt{\varepsilon})$.
 \end{enumerate}
 \end{exercise}
 
 \begin{exercise}[General CEV heat-kernel geodesics and ATM curvature limit]\label{ex:v2ch7-4}
-Consider the CEV local volatility $a(x) = \sigma_0 e^{(\beta - 1)x}$ with $\beta \in [0, 1)$.
+Consider the CEV local volatility $a(x) = \sigma_0 e^{(\beta - 1)x}$ with $\beta \in [0, 1\mathclose{[}$.
 \begin{enumerate}
   \item Compute $y(k) = \int_0^k a(z)^{-1}\,\dd z$ and $\sigma_0(k) = k / y(k)$ explicitly.
   \item Substitute $a(x)$ into $\sigma_1(0) = \frac{1}{24}(2a(0)a''(0) - a'(0)^2)$ of Theorem~\ref{thm:v2-gatheral-iv} to prove $\sigma_1(0) = \frac{1}{24}(1 - \beta)^2\sigma_0^2 > 0$.
@@ -200,7 +201,7 @@ Consider the CEV local volatility $a(x) = \sigma_0 e^{(\beta - 1)x}$ with $\beta
 \end{exercise}
 
 \paragraph{Bridge to Part~III (Chapter~\ref{ch:v2-control}).}
-Parts~I and~II analyzed linear expectations $\Ex{M_T f(\bX_T)}$ governed by a fixed linear operator $\cL^M$. Part~III now breaks linearity in three fundamental ways: optimization over dynamic controls and impulse barriers (Chapter~\ref{ch:v2-control}), value-dependent discounting in Backward SDEs (Chapter~\ref{ch:v2-bsde}), and law-dependent or worst-case probability measures in McKean--Vlasov dynamics and Martingale Optimal Transport (Chapter~\ref{ch:v2-mckean}).
+Parts~I and~II analyzed linear expectations $\Ex{M_T f(\bX_T)}$ governed by a fixed linear operator $\cL^M$. Part~III now breaks linearity in three fundamental ways: optimization over dynamic controls and impulse barriers (Chapter~\ref{ch:v2-control}), value-dependent discounting in Backward SDEs (Chapter~\ref{ch:v2-bsde}), and distribution-dependent or worst-case probability measures in McKean--Vlasov dynamics and Martingale Optimal Transport (Chapter~\ref{ch:v2-mckean}).
 
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}

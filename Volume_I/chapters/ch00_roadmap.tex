@@ -28,10 +28,10 @@ Each stage of the trilogy retains the core machinery of the preceding stage and 
 
   \node[stage, fill=volIIIburg!7, draw=volIIIburg] (s4) at (0, -7.05) {%
     \textbf{Volume~III: Noncommutative Calculus and Random Matrices}\\
-    \scriptsize Lifts: Hilbert sewing in $L^2(\cM,\tau)$, multilinear free increment functionals $\Lambda^n$, free It\^o calculus, Biane--Speicher integration, Cauchy transforms, and $N \to \infty$ spectral laws.};
+    \scriptsize Lifts: Hilbert sewing in $L^2(\cM,\tau)$, multilinear free increment functionals $\Lambda^n$, free It\^o calculus, Biane--Speicher integration, Cauchy transforms, and $N \to \infty$ spectral distributions.};
 
   \draw[->, thick, diagrust] ([xshift=6mm]s1.south west) -- node[midway, right=4pt, obst] {Obstruction 1: singular integrands ($f = \delta_a, C^\beta$), rough kernels $K(t-s)$, full path dependence} ([xshift=6mm]s2.north west);
-  \draw[->, thick, diagrust] ([xshift=6mm]s2.south west) -- node[midway, right=4pt, obst] {Obstruction 2: explicit boundary/spectral laws, pathwise sensitivities, nonlinear feedback \& control} ([xshift=6mm]s3.north west);
+  \draw[->, thick, diagrust] ([xshift=6mm]s2.south west) -- node[midway, right=4pt, obst] {Obstruction 2: explicit boundary/spectral distributions, pathwise sensitivities, nonlinear feedback \& control} ([xshift=6mm]s3.north west);
   \draw[->, thick, diagrust] ([xshift=6mm]s3.south west) -- node[midway, right=4pt, obst] {Obstruction 3: noncommuting operator increments ($XY \ne YX$) and high-dimensional matrix spectra} ([xshift=6mm]s4.north west);
 \end{tikzpicture}
 \caption{The three-volume obstruction ladder. Every lift preserves the core Hilbert-space sewing mechanism of Chapter~\ref{ch:sewing} while generalizing the germ, the state space, or the underlying algebra.}
@@ -61,6 +61,30 @@ Weighted generator $\cL^M$ & Classical generator $\cL$, killing potential $k$, a
 Semigroup germ $\int_0^{t-s}\cP_r f(\bX_s)\,\dd r$ & Local time $L^a_t$, Tanaka's formula, Zvonkin/Krylov smoothing & $f = \delta_a$ yields $L^a_t$; $f = \Delta \varphi$ yields weak It\^o; $\cP_r \mathbf{f}$ restores uniqueness for $C^\theta$ drifts \\
 Volterra germ $A_{s,r}^t$ & Fractional stochastic convolution $\int_0^t K(t-s)\,Y_s\,\dd W_s$ & $K(t) = t^{H-1/2}/\Gamma(H+1/2)$ gives Riemann--Liouville fBM $W^H_t$ ($H = 1/2$ recovers $W_t$) \\
 Path signature $\sigX_{s,t}$ & Iterated Stratonovich / Marcus integrals in $T((\R^{d+1}))$ & Chen: $\sigX_{s,t} = \sigX_{s,u}\otimes\sigX_{u,t}$; shuffle linearizes polynomials; Fawcett: $\Ex{\sigX_{0,T}} = \exp_\otimes[T\Lambda[\exp_\otimes[\widehat{\by}]-\be_\emptyset]]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Known Results and What This Volume Adds}
+
+Most theorems of this volume are known. The table below gives the main sources and says what is specific to the presentation. The last column does not claim priority: no systematic search of earlier work was made for the points that it lists.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Sources of the main results of Volume~I and specific points of the presentation.}
+\label{tab:v1-sources}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Ch. & Known results and sources & Specific to this volume \\
+\midrule
+\ref{ch:sewing} & Stochastic sewing lemma \citep{le20,le23} & Version for orthogonal projections in a Hilbert space, with explicit $L^2$ rates \\
+\ref{ch:integral}--\ref{ch:calculus} & Nonlinear integral $\int g(\dX)$ \citep{emery78}; calculus of semimartingale representations \citep{cerny22,cerny23}; Marcus integral \citep{marcus81} & Construction by sewing from the functional $\Lambda$; all conversions from one composition rule \\
+\ref{ch:mult}--\ref{ch:sdes} & Stochastic exponential \citep{doleans70}; multiplicative sewing \citep{feyel08,brault19,gerasimovics21} & Tensor moments, Girsanov weights, and killing in one notation \\
+\ref{ch:singular} & Local times \citep{boylan64}; It\^o formula for $C^1$ functions \citep{fps95}; regularization by noise \citep{zvonkin74,veretennikov81,catellier16,butkovsky21} & One smoothed germ for the three problems \\
+\ref{ch:volterra} & Volterra sewing \citep{harang21} & A stochastic version with separate conditions on the last subinterval, and a counterexample without them \\
+\ref{ch:signatures} & Chen's identity \citep{chen57}; expected signature \citep{fawcett03,friz17}; approximation \citep{friz20} & Derivation from Chapter~\ref{ch:mult} and $\Lambda$ \\
 \bottomrule
 \end{tabular}
 \end{table}

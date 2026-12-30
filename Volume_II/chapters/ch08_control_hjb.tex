@@ -39,7 +39,7 @@ By Bellman's Dynamic Programming Principle, splitting $[t, T]$ at $t + \dd t$ an
 \end{equation}
 
 \begin{theorem}[Verification theorem for controlled jump-diffusions]\label{th:v2-hjb-verif}
-Let $w \in C^{1,2}([0, T)\times\R^d) \cap C([0, T]\times\R^d)$ satisfy \eqref{eq:v2-hjb} and $|w(t, \bx)| \le K(1 + |\bx|^2)$, and suppose every $\boldsymbol{\alpha} \in \mathcal{A}$ satisfies $\Ex[_{t,\bx}]{\sup_{s\in[t,T]} |\bX_s^{\boldsymbol{\alpha}}|^2} < \infty$ together with integrability of the jump compensator. Then:
+Let $w \in C^{1,2}([0, T\mathclose{[}\times\R^d) \cap C([0, T]\times\R^d)$ satisfy \eqref{eq:v2-hjb} and $|w(t, \bx)| \le K(1 + |\bx|^2)$, and suppose every $\boldsymbol{\alpha} \in \mathcal{A}$ satisfies $\Ex[_{t,\bx}]{\sup_{s\in[t,T]} |\bX_s^{\boldsymbol{\alpha}}|^2} < \infty$ together with integrability of the jump compensator. Then:
 \begin{enumerate}
   \item $w(t, \bx) \ge v(t, \bx)$ for all $(t, \bx) \in [0, T]\times\R^d$.
   \item If a measurable feedback map $\ba^*(t, \bx) \in \arg\max_{\ba \in A}\{\cL^{\ba}[w(t, \cdot)](\bx) + f(\bx, \ba)\}$ generates an admissible closed-loop solution $\bX^*$, then $w = v$ and $\boldsymbol{\alpha}_s^* \defeq \ba^*(s, \bX_s^*)$ is optimal.
@@ -56,7 +56,7 @@ where $M_{\cdot \wedge \tau_n}$ is a true zero-mean martingale. By \eqref{eq:v2-
 \end{proof}
 
 \begin{example}[Merton CRRA allocation under compound Poisson crash jumps]\label{ex:v2-merton-jumps}
-Let wealth follow $\dd X_t / X_{t-} = [r + \pi_t(\mu - r - \lambda_J J)]\,\dd t + \pi_t\sigma\,\dd W_t + \pi_t J\,\dd N_t$ ($J \in (-1, 0)$, intensity $\lambda_J \ge 0$), maximizing $\Ex{X_T^{1-\gamma}/(1 - \gamma)}$ ($\gamma > 0, \gamma \ne 1$) subject to $1 + \pi J > 0$. Substituting $w(t, x) = e^{c(T-t)} x^{1-\gamma}/(1 - \gamma)$ into \eqref{eq:v2-hjb} yields the scalar concave optimality equation
+Let wealth follow $\dd X_t / X_{t-} = [r + \pi_t(\mu - r - \lambda_J J)]\,\dd t + \pi_t\sigma\,\dd W_t + \pi_t J\,\dd N_t$ ($J \in \mathopen{]}-1, 0\mathclose{[}$, intensity $\lambda_J \ge 0$), maximizing $\Ex{X_T^{1-\gamma}/(1 - \gamma)}$ ($\gamma > 0, \gamma \ne 1$) subject to $1 + \pi J > 0$. Substituting $w(t, x) = e^{c(T-t)} x^{1-\gamma}/(1 - \gamma)$ into \eqref{eq:v2-hjb} yields the scalar concave optimality equation
 \[
   (\mu - r - \lambda_J J) - \gamma\sigma^2\pi^* + \lambda_J J\,(1 + \pi^* J)^{-\gamma} = 0.
 \]
@@ -80,7 +80,7 @@ Write \eqref{eq:v2-hjb} as $-\partial_t v(t, \bx) + H(t, \bx, v, \nabla v, \nabl
 \leavevmode
 \begin{enumerate}
   \item Every classical $C^{1,2}$ solution of $-\partial_t v + H(t, \bx, v, \nabla v, \nabla^2 v) = 0$ is a viscosity solution.
-  \item For the 1D eikonal equation $|v'(x)| - 1 = 0$ on $(-1, 1)$ with $v(\pm 1) = 0$, the tent $v(x) = 1 - |x|$ is a viscosity solution, whereas $w(x) = |x| - 1$ is not.
+  \item For the 1D eikonal equation $|v'(x)| - 1 = 0$ on $\mathopen{]}-1, 1\mathclose{[}$ with $v(\pm 1) = 0$, the tent $v(x) = 1 - |x|$ is a viscosity solution, whereas $w(x) = |x| - 1$ is not.
 \end{enumerate}
 \end{proposition}
 
@@ -89,7 +89,7 @@ In~(i), a local maximum of $v - \varphi$ at $(t_0, \bx_0)$ forces $\partial_t\va
 \end{proof}
 
 \paragraph{Impulse control and quasi-variational inequalities.}
-When every state adjustment incurs a fixed cost $c_{\mathrm{fix}} > 0$, continuous control is suboptimal: the agent waits inside a continuation region and applies discrete jumps $\xi_k$ at stopping times $\tau_k$. For a discounted cost to be \emph{minimized}, the HJB PDE becomes a \emph{quasi-variational inequality} (QVI):
+When every state adjustment incurs a fixed cost $c_{\mathrm{fix}} > 0$, continuous control is suboptimal: the agent waits inside a continuation region and applies discrete jumps $\xi_k$ at stopping times $\tau_k$. For a discounted cost to be \emph{minimized}, the HJB PDE becomes a \emph{quasi-variational inequality} (QVI), understood in the viscosity sense:
 \begin{equation}\label{eq:v2-qvi}
   \max\Bigl\{\rho v - \cL[v] - f,\; v - \mathcal{M}[v]\Bigr\} = 0,
   \qquad \mathcal{M}[v](x) \defeq \inf_{\xi \in \R}\bigl(v(x + \xi) + c_{\mathrm{fix}}\bigr).
@@ -98,17 +98,17 @@ When every state adjustment incurs a fixed cost $c_{\mathrm{fix}} > 0$, continuo
 \section{Illustrations: Two-Sided Impulse Band and $\varepsilon^{1/3}$ Execution Frictions}\label{sec:v2-ch8-illust}
 
 \paragraph{1. Stationary symmetric impulse band (Miller--Orr QVI).}
-Let $X_t = \sigma W_t$ incur running holding cost $r_{\mathrm{hold}}|X_t|\,\dd t$ and fixed reset cost $c_{\mathrm{fix}} > 0$. Minimizing long-run average cost $g$ per unit time ($\rho \downarrow 0$) gives the QVI ODE $\frac{1}{2}\sigma^2 v''(x) + r_{\mathrm{hold}}|x| = g$ on $(-h, h)$ with symmetry $v(0) = v'(0) = 0$, smooth fit $v'(\pm h) = 0$, and value matching $v(\pm h) = c_{\mathrm{fix}}$. Integrating on $[0, h]$ gives $v'(x) = \frac{2g}{\sigma^2}x - \frac{r_{\mathrm{hold}}}{\sigma^2}x^2$; setting $v'(h) = 0$ fixes $g = \frac{1}{2}r_{\mathrm{hold}} h$, and integrating again yields $v(h) = \frac{r_{\mathrm{hold}} h^3}{6\sigma^2} = c_{\mathrm{fix}}$, giving the exact cube-root intervention band
+Let $X_t = \sigma W_t$ incur running holding cost $r_{\mathrm{hold}}|X_t|\,\dd t$ and fixed reset cost $c_{\mathrm{fix}} > 0$. Minimizing long-run average cost $g$ per unit time ($\rho \downarrow 0$) gives the QVI ODE $\frac{1}{2}\sigma^2 v''(x) + r_{\mathrm{hold}}|x| = g$ on $\mathopen{]}-h, h\mathclose{[}$ with symmetry $v(0) = v'(0) = 0$, smooth fit $v'(\pm h) = 0$, and value matching $v(\pm h) = c_{\mathrm{fix}}$. Integrating on $[0, h]$ gives $v'(x) = \frac{2g}{\sigma^2}x - \frac{r_{\mathrm{hold}}}{\sigma^2}x^2$; setting $v'(h) = 0$ fixes $g = \frac{1}{2}r_{\mathrm{hold}} h$, and integrating again yields $v(h) = \frac{r_{\mathrm{hold}} h^3}{6\sigma^2} = c_{\mathrm{fix}}$, giving the exact cube-root intervention band
 \[
   h^* = \left(\frac{6\,c_{\mathrm{fix}}\,\sigma^2}{r_{\mathrm{hold}}}\right)^{1/3},
   \qquad g^* = \frac{1}{2}r_{\mathrm{hold}}\,h^*.
 \]
-Because $v'(x) = \frac{r_{\mathrm{hold}}}{\sigma^2} x(h^* - x) > 0$ on $(0, h^*)$, $v(x) < v(0) + c_{\mathrm{fix}} = \mathcal{M}[v](x)$ strictly inside the band (Figure~\ref{fig:v2-visc-qvi}).
+Because $v'(x) = \frac{r_{\mathrm{hold}}}{\sigma^2} x(h^* - x) > 0$ on $\mathopen{]}0, h^*\mathclose{[}$, $v(x) < v(0) + c_{\mathrm{fix}} = \mathcal{M}[v](x)$ strictly inside the band (Figure~\ref{fig:v2-visc-qvi}).
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig24_viscosity_and_qvi.pdf}
-\caption{Non-smooth control geometry: (a)~viscosity test functions $\varphi$ touching $v(x) = 1 - |x|$ from above satisfy $|\varphi'(0)| \le 1$, whereas $w(x) = |x| - 1$ fails the supersolution test; (b)~stationary Miller--Orr QVI value function on $(-h^*, h^*)$ with smooth fit $v'(\pm h^*) = 0$.}
+\caption{Non-smooth control geometry: (a)~viscosity test functions $\varphi$ touching $v(x) = 1 - |x|$ from above satisfy $|\varphi'(0)| \le 1$, whereas $w(x) = |x| - 1$ fails the supersolution test; (b)~stationary Miller--Orr QVI value function on $\mathopen{]}-h^*, h^*\mathclose{[}$ with smooth fit $v'(\pm h^*) = 0$.}
 \label{fig:v2-visc-qvi}
 \end{figure}
 
@@ -132,12 +132,12 @@ Similarly, under proportional transaction costs $\varepsilon S_t |\dd\phi_t|$ ($
 \[
   w_t \approx \left(\frac{3\,e^{-r(T - t)}\,\varepsilon\,S_t\,\Gamma_{\mathrm{BS}}(t, S_t)^2}{2\,\gamma_{\mathrm{av}}}\right)^{1/3}.
 \]
-Figure~\ref{fig:v2-exec-fric} displays the Almgren--Chriss efficient frontier alongside the $12\,000$-path transaction-cost comparison showing the $\varepsilon^{1/3}$ band halving mean cost drag while crossing over in $95\%$ tail shortfall at $\varepsilon = 100\,\mathrm{bps}$.
+Figure~\ref{fig:v2-exec-fric} displays the Almgren--Chriss efficient frontier alongside the $12\,000$-path transaction-cost comparison showing the $\varepsilon^{1/3}$ band halving the mean cost, at the price of a larger $95\%$ tail loss at $25$ and $50$~bps; the two tail losses meet at $\varepsilon = 100\,\mathrm{bps}$.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig05_execution_frictions.pdf}
-\caption{(a)~Almgren--Chriss mean--variance execution frontier. (b)~Proportional transaction-cost hedging: naive weekly delta rebalancing vs.\ the $\varepsilon^{1/3}$ singular-control no-trade band (cutting mean cost drag by $> 50\%$).}
+\caption{(a)~Almgren--Chriss mean--variance execution frontier. (b)~Proportional transaction-cost hedging: naive weekly delta rebalancing vs.\ the $\varepsilon^{1/3}$ singular-control no-trade band. The band cuts the mean cost by about half, but its $95\%$ tail loss is larger at $25$ and $50$~bps and equal at $100$~bps.}
 \label{fig:v2-exec-fric}
 \end{figure}
 
@@ -155,10 +155,10 @@ For $\dd X_t = \alpha_t\,\dd t + \sigma\,\dd W_t$ and $J(t, x; \alpha) = \Ex[_{t
 \end{exercise}
 
 \begin{exercise}[Viscosity uniqueness vs.\ a.e.\ non-uniqueness for $|v'(x)| = 1$]\label{ex:v2ch8-2}
-Consider $|v'(x)| - 1 = 0$ on $(-1, 1)$ with $v(\pm 1) = 0$ (Proposition~\ref{prop:v2-visc-consist}(ii)).
+Consider $|v'(x)| - 1 = 0$ on $\mathopen{]}-1, 1\mathclose{[}$ with $v(\pm 1) = 0$ (Proposition~\ref{prop:v2-visc-consist}(ii)).
 \begin{enumerate}
   \item Construct an infinite family of distinct Lipschitz functions $v_n$ ($n \ge 1$) with $v_n(\pm 1) = 0$ and $|v_n'(x)| = 1$ a.e.
-  \item Using a constant test function $\varphi \equiv v(x_0)$, prove no continuous viscosity supersolution can attain a local minimum at an interior point $x_0 \in (-1, 1)$.
+  \item Using a constant test function $\varphi \equiv v(x_0)$, prove no continuous viscosity supersolution can attain a local minimum at an interior point $x_0 \in \mathopen{]}-1, 1\mathclose{[}$.
   \item Prove directly from Definition~\ref{def:v2-viscosity} that $v^*(x) = 1 - |x|$ is the unique continuous viscosity solution (test $\psi_\varepsilon^\pm(x) = (1 + \varepsilon)(1 \mp x)$ from above and $\varphi_{\varepsilon,\delta}(x) = (1 - \varepsilon)(1 - \sqrt{x^2 + \delta^2})$ from below).
 \end{enumerate}
 \end{exercise}
@@ -167,7 +167,7 @@ Consider $|v'(x)| - 1 = 0$ on $(-1, 1)$ with $v(\pm 1) = 0$ (Proposition~\ref{pr
 Let $X_t = \sigma W_t$ reset instantaneously to $0$ (cost $c_{\mathrm{fix}} > 0$) whenever $|X_t| = h > 0$, with running cost $r_{\mathrm{hold}}|X_t|\,\dd t$ and cycle time $\tau_h \defeq \inf\{t > 0 : |X_t| = h\}$.
 \begin{enumerate}
   \item Using the martingale $X_t^2 - \sigma^2 t$ stopped at $\tau_h$, verify $\Ex[_0]{\tau_h} = h^2 / \sigma^2$.
-  \item Solve $\frac{1}{2}\sigma^2 u''(x) + |x| = 0$ on $(-h, h)$ with $u(\pm h) = 0, u'(0) = 0$ to prove $\Ex[_0]{\int_0^{\tau_h} |X_s|\,\dd s} = h^3 / (3\sigma^2)$.
+  \item Solve $\frac{1}{2}\sigma^2 u''(x) + |x| = 0$ on $\mathopen{]}-h, h\mathclose{[}$ with $u(\pm h) = 0, u'(0) = 0$ to prove $\Ex[_0]{\int_0^{\tau_h} |X_s|\,\dd s} = h^3 / (3\sigma^2)$.
   \item Minimize the renewal-reward average cost $g(h) = (c_{\mathrm{fix}} + r_{\mathrm{hold}} u(0))/\Ex[_0]{\tau_h} = c_{\mathrm{fix}}\sigma^2 / h^2 + \frac{1}{3}r_{\mathrm{hold}} h$ over $h > 0$ to recover $h^* = (6 c_{\mathrm{fix}}\sigma^2 / r_{\mathrm{hold}})^{1/3}$ and $g(h^*) = \frac{1}{2}r_{\mathrm{hold}} h^*$.
 \end{enumerate}
 \end{exercise}

@@ -15,7 +15,7 @@ Before proving general existence, we inspect two explicit 1D BSDEs on a Brownian
 \[
   \dd P_t = \gamma P_t\bigl(-\tfrac{\gamma}{2} Z_t^2\,\dd t + Z_t\,\dd W_t\bigr) + \tfrac{1}{2}\gamma^2 P_t Z_t^2\,\dd t = \gamma P_t Z_t\,\dd W_t.
 \]
-Hence $P_t = \Ex[_t]{e^{\gamma\xi}} = \exp[\gamma c W_t + \frac{1}{2}\gamma^2 c^2(T - t)]$, giving
+This makes $P$ a local martingale. Among the solutions for which $P$ is a true martingale, $P_t = \Ex[_t]{e^{\gamma\xi}} = \exp[\gamma c W_t + \frac{1}{2}\gamma^2 c^2(T - t)]$, giving the unique solution
 \[
   Y_t = \frac{1}{\gamma}\ln\Ex[_t]{e^{\gamma\xi}} = c W_t + \frac{1}{2}\gamma c^2(T - t), \qquad Z_t \equiv c.
 \]
@@ -54,7 +54,7 @@ Choosing $\beta \defeq 4L^2 + 2$ gives $\beta - 4L^2 = 2 \ge 1$, so $\norm{(\Del
 \end{proof}
 
 \paragraph{Role of the hypotheses.}
-Uniform Lipschitz continuity in $(y, \bz)$ is what enables the exponential time-weighting $e^{\beta s}$ to absorb $4L^2|\Delta Y_s|^2$ globally on $[0, T]$. Quadratic growth in $\bz$ (as in Worked Example~\ref{wex:v2ch9-warmup}) violates the global Lipschitz hypothesis and requires stronger integrability of $\xi$ for well-posedness: $\xi \in L^\infty$, with BMO martingale estimates, or suitable exponential moments, as for the unbounded $\xi$ of that example.
+Uniform Lipschitz continuity in $(y, \bz)$ is what enables the exponential time-weighting $e^{\beta s}$ to absorb $4L^2|\Delta Y_s|^2$ globally on $[0, T]$. Quadratic growth in $\bz$ (as in Worked Example~\ref{wex:v2ch9-warmup}) violates the global Lipschitz hypothesis. Well-posedness then requires stronger integrability of $\xi$ and of the solution itself: $\xi \in L^\infty$ and $Y$ bounded, with BMO martingale estimates, or suitable exponential moments of $\xi$ and of $\sup_t |Y_t|$, as in that example. Without a condition on $Y$ uniqueness fails even for $\xi = 0$: if $N > 0$ is a continuous local martingale with $N_0 = 1$ and $N_T = 0$, then $Y = \gamma^{-1}\ln(1 + N)$ is a second solution.
 
 \begin{proposition}[Linear BSDE closed form and comparison theorem]\label{prop:v2-bsde-comp}
 \leavevmode
@@ -73,7 +73,7 @@ In~(i), It\^o's product rule gives $\dd(\Gamma_t Y_t) = -\Gamma_t\phi_t\,\dd t +
 
 \section{Nonlinear $g$-Expectations and Semilinear Feynman--Kac}\label{sec:v2-ch9-gexp}
 
-Whenever a Lipschitz driver satisfies $g(s, y, \bzero) \equiv 0$, defining $\mathcal{E}_t^g[\xi] \defeq Y_t^\xi$ produces a \emph{nonlinear $g$-expectation} \citep{peng19} obeying the core structural axioms of dynamic risk valuation (proved directly from Theorem~\ref{th:v2-bsde} and Proposition~\ref{prop:v2-bsde-comp} in Exercise~\ref{ex:v2ch9-2}):
+Whenever a Lipschitz driver satisfies $g(s, y, \bzero) \equiv 0$, defining $\mathcal{E}_t^g[\xi] \defeq Y_t^\xi$ produces a \emph{nonlinear $g$-expectation} \citep{peng19} obeying the core structural axioms of dynamic risk valuation (Exercise~\ref{ex:v2ch9-2} proves them for deterministic $g$ independent of $y$; the proofs of~(1)--(3) do not use this restriction. For~(5), if $g(s, \cdot)$ is convex and $0 \le \lambda \le 1$, the pair $\lambda(Y^{\xi_1}, \bm{Z}^{\xi_1}) + (1-\lambda)(Y^{\xi_2}, \bm{Z}^{\xi_2})$ solves \eqref{eq:v2-bsde} with a driver at least $g(s, \lambda\bm{Z}_s^{\xi_1} + (1-\lambda)\bm{Z}_s^{\xi_2})$, so Proposition~\ref{prop:v2-bsde-comp}(ii) gives $\mathcal{E}_t^g[\lambda\xi_1 + (1-\lambda)\xi_2] \le \lambda\mathcal{E}_t^g[\xi_1] + (1-\lambda)\mathcal{E}_t^g[\xi_2]$):
 \begin{enumerate}
   \item \emph{Constant preservation:} $\mathcal{E}_t^g[c] = c$ for every $c \in L^2(\cF_t)$;
   \item \emph{Monotonicity:} $\xi_1 \le \xi_2$ a.s.\ implies $\mathcal{E}_t^g[\xi_1] \le \mathcal{E}_t^g[\xi_2]$;
@@ -149,8 +149,8 @@ Figure~\ref{fig:v2-bsde-kink} displays the structural kink of \eqref{eq:v2-xva-d
   \draw[thick, covernavy, line width=1.4pt] (-3.1, 1.65) -- (0, 0);
   \draw[thick, diagrust, line width=1.4pt] (0, 0) -- (3.1, -2.25);
   \fill[black] (0, 0) circle (2pt);
-  \node[above right, font=\scriptsize, text=covernavy] at (-2.9, 1.65) {slope $-(r + s_f^-)$ ($u < 0$)};
-  \node[below left, font=\scriptsize, text=diagrust] at (3.2, -2.15) {slope $-(r + s_f^+)$ ($u > 0$)};
+  \node[anchor=west, font=\scriptsize, text=covernavy] at (-3.4, 1.95) {slope $-(r + s_f^-)$ ($u < 0$)};
+  \node[anchor=north east, font=\scriptsize, text=diagrust] at (3.6, -2.30) {slope $-(r + s_f^+)$ ($u > 0$)};
   \node[above right, font=\scriptsize] at (0.12, 0.15) {kink at $u = 0$ when $s_f^+ > s_f^-$};
 \end{tikzpicture}
 \caption{Piecewise-linear kink in the funding driver $g_{\mathrm{fund}}(u) = -ru - s_f^+ u^+ + s_f^- u^-$ (Theorem~\ref{th:v2-xva-bsde}): distinct borrowing and lending spreads $s_f^+ > s_f^-$ make $g_{\mathrm{fund}}$ concave but not linear, breaking valuation additivity.}
@@ -191,7 +191,7 @@ Consider deterministic terminal claims $\xi \in \R$ at $T > 0$ with constant $r 
 \end{exercise}
 
 \begin{exercise}[Cole--Hopf quadratic BSDE and entropic risk measure]\label{ex:v2ch9-4}
-For bounded $\xi \in L^\infty(\cF_T)$ and $\gamma > 0$, define the entropic functional $\rho_\gamma(\xi) \defeq \frac{1}{\gamma}\ln\Ex{e^{\gamma\xi}}$ solving $Y_t = \xi + \frac{\gamma}{2}\int_t^T |\bm{Z}_s|^2\,\dd s - \int_t^T \bm{Z}_s\cdot\dd\bW_s$ at $t = 0$.
+For bounded $\xi \in L^\infty(\cF_T)$ and $\gamma > 0$, define the entropic functional $\rho_\gamma(\xi) \defeq \frac{1}{\gamma}\ln\Ex{e^{\gamma\xi}}$ which is $Y_0$ for the solution with $Y$ bounded of $Y_t = \xi + \frac{\gamma}{2}\int_t^T |\bm{Z}_s|^2\,\dd s - \int_t^T \bm{Z}_s\cdot\dd\bW_s$.
 \begin{enumerate}
   \item Verify that $P_t \defeq e^{\gamma Y_t}$ is a bounded martingale, identifying $\bm{Z}_t$ via Clark--Ocone (Chapter~\ref{ch:v2-malliavin}) whenever $e^{\gamma\xi} \in \mathbb{D}^{1,2}$ as $\bm{Z}_t = \gamma^{-1} P_t^{-1}\Ex[_t]{D_t(e^{\gamma\xi})}$.
   \item Using H\"older's inequality, prove that $\xi \mapsto \rho_\gamma(\xi)$ is convex and satisfies the limiting behaviors $\lim_{\gamma \downarrow 0} \rho_\gamma(\xi) = \Ex{\xi}$ and $\lim_{\gamma \to \infty} \rho_\gamma(\xi) = \operatorname{ess\,sup}\,\xi$.
@@ -200,7 +200,7 @@ For bounded $\xi \in L^\infty(\cF_T)$ and $\gamma > 0$, define the entropic func
 \end{exercise}
 
 \paragraph{Bridge to Chapter~\ref{ch:v2-mckean}.}
-BSDEs broke linearity in the value process $(Y_t, \bm{Z}_t)$ while keeping the underlying forward law $\mu_t = \mathrm{Law}(\bX_t)$ linear. Chapter~\ref{ch:v2-mckean} confronts the third and final breakdown of linearity: generators $\cL^{\mu_t}$ that depend directly on the probability distribution $\mu_t$ (McKean--Vlasov SDEs and Gy\"ongy mimicking) and worst-case expectations over all martingale couplings (Martingale Optimal Transport).
+BSDEs broke linearity in the value process $(Y_t, \bm{Z}_t)$ while keeping the underlying forward distribution $\mu_t = \mathrm{Law}(\bX_t)$ linear. Chapter~\ref{ch:v2-mckean} confronts the third and final breakdown of linearity: generators $\cL^{\mu_t}$ that depend directly on the probability distribution $\mu_t$ (McKean--Vlasov SDEs and Gy\"ongy mimicking) and worst-case expectations over all martingale couplings (Martingale Optimal Transport).
 
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}

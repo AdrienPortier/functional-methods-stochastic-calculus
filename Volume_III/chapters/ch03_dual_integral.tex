@@ -5,7 +5,7 @@ In Volume~II, Chapter~\ref{ch:v2-resolvent}, passing from time-domain expectatio
 \[
   G_\mu(z) = \tau\!\left[(z - X)^{-1}\right] = \int_{\R} \frac{\mu(\dd x)}{z - x} \qquad (z \in \Cplus).
 \]
-In classical probability, convolutions of elementary distributions rarely admit closed forms: in general, neither symmetric $\alpha$-stable laws ($\alpha \in (1,2)$), nor linear combinations $\sum_{j=1}^d a_j X_j$ of independent Gamma variables with non-integer shapes, nor products of $d$ independent Gamma or Wishart variables possess elementary CDFs or truncated expectations $\int (x - K)_+\,\mu(\dd x)$. In free probability, pulling the Lebesgue--Stieltjes integral $\int_K^\infty f(x)\,\mu(\dd x)$ back from the real axis onto the smooth complex resolvent contour $\Gamma_\mu^+ \subset \Cplus$ turns both additive free convolution $\boxplusfree$ and multiplicative free convolution $\boxtimesfree$ into linear sums of holomorphic $1$-forms.
+In classical probability, convolutions of elementary distributions rarely admit closed forms: in general, neither symmetric $\alpha$-stable distributions ($\alpha \in \mathopen{]}1,2\mathclose{[}$), nor linear combinations $\sum_{j=1}^d a_j X_j$ of independent Gamma variables with non-integer shapes, nor products of $d$ independent Gamma or Wishart variables possess elementary CDFs or truncated expectations $\int (x - K)_+\,\mu(\dd x)$. In free probability, pulling the Lebesgue--Stieltjes integral $\int_K^\infty f(x)\,\mu(\dd x)$ back from the real axis onto the smooth complex resolvent contour $\Gamma_\mu^+ \subset \Cplus$ turns both additive free convolution $\boxplusfree$ and multiplicative free convolution $\boxtimesfree$ into linear sums of holomorphic $1$-forms.
 
 Before stating the general pullback theorem, a concrete one-dimensional example makes the mechanism transparent.
 
@@ -17,28 +17,28 @@ For the standard Wigner semicircle $\rho_{\mathrm{sc}}(x) = \frac{1}{2\pi}\sqrt{
    = \frac{1}{\pi}\Im \int_{w(K)}^1 \left(w - \frac{1}{w}\right)\dd w \\
   &= -\frac{1}{\pi}\Im\!\left[\frac{1}{2}w^2 - \ln w\right]_{w(K)},
 \end{align*}
-since $\Im\bigl(\frac{1}{2} - \ln 1\bigr) = 0$ at the upper edge $w_+ = 1$. Substituting $w(K) = e^{\mathrm{i}\theta}$ ($K = 2\cos\theta$) immediately yields $\mu_{\mathrm{sc}}((2\cos\theta, 2]) = \frac{1}{\pi}(\theta - \sin\theta\cos\theta)$ without ever integrating $\sqrt{4 - x^2}$ on the real axis.
+since $\Im\bigl(\frac{1}{2} - \ln 1\bigr) = 0$ at the upper edge $w_+ = 1$. Substituting $w(K) = e^{\mathrm{i}\theta}$ ($K = 2\cos\theta$) immediately yields $\mu_{\mathrm{sc}}(\mathopen{]}2\cos\theta, 2]) = \frac{1}{\pi}(\theta - \sin\theta\cos\theta)$ without ever integrating $\sqrt{4 - x^2}$ on the real axis.
 \end{example}
 
-This chapter generalizes Example~\ref{ex:sc-warmup} into the \emph{Voiculescu--Stieltjes dual contour integral}, establishes four closed-form theorems, and derives exact spectral quantiles and upper-tail expectations verified to $10^{-15}$ precision and against $N = 400$ random matrix realizations.
+This chapter generalizes Example~\ref{ex:sc-warmup} into the \emph{Voiculescu--Stieltjes dual contour integral}, establishes four closed-form theorems, and derives exact spectral quantiles and upper-tail expectations, which are compared with $400 \times 400$ random matrices.
 
 \begin{primer}{Three minimal tools from complex analysis (self-contained)}
 No advanced complex analysis is assumed; we use only three explicit facts:
 \begin{enumerate}
-  \item \emph{Stieltjes--Perron inversion:} For a probability measure $\mu$ with continuous density $\rho_\mu$ on an open interval $I$, the conjugate boundary value of the Cauchy transform $G_\mu(z) = \int \frac{\mu(\dd x)}{z - x}$ on the \emph{upper} half-plane $\Cplus = \{\Im w > 0\}$ satisfies
+  \item \emph{Stieltjes--Perron inversion:} For a probability measure $\mu$ with locally H\"older continuous positive density $\rho_\mu$ on an open interval $I$, the conjugate boundary value of the Cauchy transform $G_\mu(z) = \int \frac{\mu(\dd x)}{z - x}$ on the \emph{upper} half-plane $\Cplus = \{\Im w > 0\}$ satisfies
   \[
     w(x) \defeq \lim_{\varepsilon \downarrow 0} G_\mu(x - \mathrm{i}\varepsilon) \in \Cplus, \qquad
     \rho_\mu(x) = \frac{1}{\pi}\Im w(x) > 0 \quad (x \in I),
   \]
   and solves $K_\mu(w(x)) \defeq R_\mu(w(x)) + w(x)^{-1} = x$. (Using the complex conjugate $G_\mu(x + \mathrm{i}\varepsilon) \in \Cminus$ flips the sign to $-\frac{1}{\pi}\Im$.)
-  \item \emph{Principal logarithm:} $\ln(r e^{\mathrm{i}\phi}) = \ln r + \mathrm{i}\phi$ for $\phi \in (-\pi, \pi)$ is analytic on $\C \setminus (-\infty, 0]$ with $\Im\ln(w) = \arg w \in (0,\pi)$ for $w \in \Cplus$.
-  \item \emph{Complex exponential integral:} $E_1(z) \defeq \int_z^\infty \frac{e^{-s}}{s}\,\dd s$ (cut along $(-\infty, 0]$) satisfies $\frac{\dd}{\dd u} E_1(-cu) = -\frac{e^{cu}}{u}$ on $\Cplus$, and its boundary limit from below the negative real axis is $\lim_{\varepsilon \downarrow 0} \Im E_1(-r - \mathrm{i}\varepsilon) = +\pi$ for $r > 0$.
+  \item \emph{Principal logarithm:} $\ln(r e^{\mathrm{i}\phi}) = \ln r + \mathrm{i}\phi$ for $\phi \in \mathopen{]}-\pi, \pi\mathclose{[}$ is analytic on $\C \setminus \mathopen{]}-\infty, 0]$ with $\Im\ln(w) = \arg w \in \mathopen{]}0,\pi\mathclose{[}$ for $w \in \Cplus$.
+  \item \emph{Complex exponential integral:} $E_1(z) \defeq \int_z^\infty \frac{e^{-s}}{s}\,\dd s$ (cut along $\mathopen{]}-\infty, 0]$) satisfies $\frac{\dd}{\dd u} E_1(-cu) = -\frac{e^{cu}}{u}$ on $\Cplus$, and its boundary limit from below the negative real axis is $\lim_{\varepsilon \downarrow 0} \Im E_1(-r - \mathrm{i}\varepsilon) = +\pi$ for $r > 0$.
 \end{enumerate}
 \end{primer}
 
 \section{The Dual Pullback and Fundamental Theorem}
 
-Let $\mu$ be a probability measure with continuous density $\rho_\mu$ on an open interval $I \subset \supp(\mu)$, and define the conjugate spectral contour in $\Cplus$:
+Let $\mu$ be a probability measure with locally H\"older continuous density $\rho_\mu$ on an open interval $I \subset \supp(\mu)$, so that the limits below exist and depend continuously on $x$, and define the conjugate spectral contour in $\Cplus$:
 \begin{equation}\label{eq:contour-dual}
   \Gamma_\mu^+ \defeq \Bigl\{w(x) = \lim_{\varepsilon \downarrow 0} G_\mu(x - \mathrm{i}\varepsilon) : x \in I\Bigr\}, \qquad K_\mu(w) \defeq R_\mu(w) + \frac{1}{w},
 \end{equation}
@@ -96,7 +96,7 @@ oriented in the direction of increasing $x = K_\mu(w)$. Figure~\ref{fig:pullback
     \omega_\mu^{\boxplusfree}(w) \defeq w\,\dd K_\mu(w) = \biggl(w R_\mu'(w) - \frac{1}{w}\biggr)\dd w,
   \end{equation}
   and set $\int_{K_1}^{K_2} f(x)\,\dd_{\mathrm{VS}}\mu(x) \defeq \frac{1}{\pi}\Im \int_{w(K_1)}^{w(K_2)} f(K_\mu(w))\,\omega_\mu^{\boxplusfree}(w)$ along $\Gamma_\mu^+$.
-  \item \emph{Multiplicative spectral $1$-form ($\boxtimesfree$):} for $\mu$ supported on $(0,\infty)$ with $S$-transform $S_\mu$ and $x(u) \defeq \frac{1+u}{u S_\mu(u)}$, define along $\Gamma_{S,\mu}^+ = \{x\,w(x) - 1 : x \in I\}$
+  \item \emph{Multiplicative spectral $1$-form ($\boxtimesfree$):} for $\mu$ supported on $\mathopen{]}0,\infty\mathclose{[}$ with $S$-transform $S_\mu$ and $x(u) \defeq \frac{1+u}{u S_\mu(u)}$, define along $\Gamma_{S,\mu}^+ = \{x\,w(x) - 1 : x \in I\}$
   \begin{equation}\label{eq:omega-mult}
     \omega_\mu^{\boxtimesfree}(u) \defeq (1+u)\frac{\dd x(u)}{x(u)} = \biggl(-\frac{1}{u} - (1+u)\frac{S_\mu'(u)}{S_\mu(u)}\biggr)\dd u.
   \end{equation}
@@ -110,7 +110,7 @@ Because $x = K_\mu(w)$ is real along $\Gamma_\mu^+$ with $\frac{1}{\pi}\Im(w\,\d
 \]
 
 \begin{theorem}[Fundamental theorem of the Voiculescu--Stieltjes dual integral]\label{th:vs-fund}
-Let $\mu \in \cP(\R)$ have no atoms and a continuous positive density on the interior $I$ of its support, which we take connected for simplicity (on a gap $w$ is real, so gaps contribute nothing below). Let $w(K) = \lim_{\varepsilon \downarrow 0} G_\mu(K - \mathrm{i}\varepsilon)$ for $K \in I$. Assume that $R_\mu$ continues analytically to a simply connected domain containing $\Gamma_\mu^+$, with $R_\mu(w(x)) + w(x)^{-1} = x$ on $I$. Introduce three holomorphic primitives on this domain; when $\mu$ has compact support, the domain is also assumed to contain the values $G_\mu(z)$ for real $z > x_{\max}$ and for $\Im z < 0$ near $x_{\max}$, and the primitives are chosen real at the former:
+Let $\mu \in \cP(\R)$ have no atoms and a locally H\"older continuous positive density on the interior $I$ of its support, which we take connected for simplicity (on a gap $w$ is real, so gaps contribute nothing below). Let $w(K) = \lim_{\varepsilon \downarrow 0} G_\mu(K - \mathrm{i}\varepsilon)$ for $K \in I$. Assume that $R_\mu$ continues analytically to a simply connected domain $D \subset \C \setminus \{0\}$ containing $\Gamma_\mu^+$, with $R_\mu(w(x)) + w(x)^{-1} = x$ on $I$. Introduce three holomorphic primitives on this domain; when $\mu$ has compact support, the domain is also assumed to contain the values $G_\mu(z)$ for real $z > x_{\max}$ and for $\Im z < 0$ near $x_{\max}$, and the primitives are chosen real at the former:
 \begin{equation}\label{eq:three-prims}
   \Phi_\mu'(w) = R_\mu(w), \qquad
   \Psi_{1,\mu}'(w) = \frac{R_\mu(w)}{w}, \qquad
@@ -121,16 +121,16 @@ Then $\omega_\mu^{\boxplusfree}(w)$ and $K_\mu(w)\,\omega_\mu^{\boxplusfree}(w)$
   \VSprim_0(w) &\defeq w R_\mu(w) - \Phi_\mu(w) - \ln w, \label{eq:P0} \\
   \VSprim_1(w) &\defeq \frac{1}{2}w K_\mu(w)^2 + \frac{1}{2w} - \frac{1}{2}\Psi_{2,\mu}(w) - \Psi_{1,\mu}(w). \label{eq:P1}
 \end{align}
-Whenever the upper endpoint $w_+ = \lim_{x \to x_{\max}} w(x)$ satisfies $\Im \VSprim_0(w_+) = \Im \VSprim_1(w_+) = 0$ (automatic for compactly supported laws under these assumptions, and to be checked directly when $x_{\max} = \infty$), one has for every $K \in I$:
+Whenever the upper endpoint $w_+ = \lim_{x \to x_{\max}} w(x)$ satisfies $\Im \VSprim_0(w_+) = \Im \VSprim_1(w_+) = 0$ (automatic for compactly supported distributions under these assumptions, and to be checked directly when $x_{\max} = \infty$), one has for every $K \in I$:
 \begin{equation}\label{eq:vs-tail-call}
 \begin{aligned}
-  \mu((K, \infty)) &= -\frac{1}{\pi}\Im \VSprim_0\bigl(w(K)\bigr), \\
+  \mu(\mathopen{]}K, \infty\mathclose{[}) &= -\frac{1}{\pi}\Im \VSprim_0\bigl(w(K)\bigr), \\
   \int_{\R} (x - K)_+\,\mu(\dd x) &= -\frac{1}{\pi}\Im\bigl(\VSprim_1(w(K)) - K \VSprim_0(w(K))\bigr).
 \end{aligned}
 \end{equation}
-Similarly, in the multiplicative form \eqref{eq:omega-mult} with $u(K) \defeq K\,w(K) - 1$ and $\mathcal{M}_0(u) \defeq -\ln u - \int (1+u)\frac{S_\mu'(u)}{S_\mu(u)}\,\dd u$, whenever $\Im \mathcal{M}_0(u_+) = 0$,
+Similarly, let $\mu$ be supported on $\mathopen{]}0, \infty\mathclose{[}$, and assume that $S_\mu$ continues analytically without zeros to a simply connected domain in $\C \setminus \{0\}$ containing $\Gamma_{S,\mu}^+$, with $x(u(K)) = K$ on $I$. In the multiplicative form \eqref{eq:omega-mult} with $u(K) \defeq K\,w(K) - 1$ and $\mathcal{M}_0(u) \defeq -\ln u - \int (1+u)\frac{S_\mu'(u)}{S_\mu(u)}\,\dd u$, whenever $\Im \mathcal{M}_0(u_+) = 0$,
 \begin{equation}\label{eq:vs-mult-tail}
-  \mu((K, \infty)) = -\frac{1}{\pi}\Im \mathcal{M}_0\bigl(u(K)\bigr).
+  \mu(\mathopen{]}K, \infty\mathclose{[}) = -\frac{1}{\pi}\Im \mathcal{M}_0\bigl(u(K)\bigr).
 \end{equation}
 \end{theorem}
 
@@ -141,9 +141,9 @@ Differentiating \eqref{eq:P0} gives $\VSprim_0'(w) = R_\mu(w) + w R_\mu'(w) - R_
 \]
 Integrating along $\Gamma_\mu^+$ from $w(K)$ to $w_+$ and taking $\frac{1}{\pi}\Im$ yields \eqref{eq:vs-tail-call}; the multiplicative case \eqref{eq:vs-mult-tail} follows identically from \eqref{eq:omega-mult}.
 
-For the end condition with compact support, note that $\dd(\VSprim_0 \circ G_\mu) = G_\mu(z)\,\dd z$ and $\dd(\VSprim_1 \circ G_\mu) = z\,G_\mu(z)\,\dd z$. Both primitives are real at $G_\mu(z)$ for $z > x_{\max}$, and the integral of $G_\mu$ over the lower half-circle of radius $\varepsilon$ around $x_{\max}$ tends to $0$ as $\varepsilon \downarrow 0$, because $x_{\max}$ is not an atom. An atom of mass $m$ at $x_{\max}$ would contribute $\Im\VSprim_0(w_+) = -\pi m$.
+For the end condition with compact support, note that $\dd(\VSprim_0 \circ G_\mu) = G_\mu(z)\,\dd z$ and $\dd(\VSprim_1 \circ G_\mu) = z\,G_\mu(z)\,\dd z$. Both primitives are real at $G_\mu(z)$ for $z > x_{\max}$, and the imaginary parts of the integrals of $G_\mu(z)$ and $z\,G_\mu(z)$ over the lower half-circle of radius $\varepsilon$ around $x_{\max}$ tend to $0$ as $\varepsilon \downarrow 0$, because $\Im\int \frac{\dd z}{z - x}$ is $\pm\pi$ for $|x - x_{\max}| < \varepsilon$ and $0$ for $x < x_{\max} - \varepsilon$, and $x_{\max}$ is not an atom. An atom of mass $m$ at $x_{\max}$ would contribute $\Im\VSprim_0(w_+) = -\pi m$.
 
-The boundary value $w(K)$ always exists, but it need not be the only root in $\Cplus$ of $R_\mu(w) + w^{-1} = K$. It is the only one when $\mu$ is freely infinitely divisible, as in Theorems~\ref{th:free-stable} and~\ref{th:free-spread}. Then $\varphi(\omega) \defeq K - R_\mu(1/\omega)$ maps $\Cminus$ into itself, the Schwarz--Pick lemma gives uniqueness, and the damped iteration $\omega_{k+1} = \frac{1}{2}(\omega_k + \varphi(\omega_k))$ converges globally from every starting point in $\Cminus$.
+Under these assumptions the boundary value $w(K)$ exists for every $K \in I$, but it need not be the only root in $\Cplus$ of $R_\mu(w) + w^{-1} = K$. It is the only one when $\mu$ is freely infinitely divisible, as in Theorems~\ref{th:free-stable} and~\ref{th:free-spread}. Then $\varphi(\omega) \defeq K - R_\mu(1/\omega)$ maps $\Cminus$ into itself, the Schwarz--Pick lemma gives uniqueness, and the damped iteration $\omega_{k+1} = \frac{1}{2}(\omega_k + \varphi(\omega_k))$ converges globally from every starting point in $\Cminus$.
 \end{proof}
 
 \begin{workedexample}{Evaluating Both Primitives $\VSprim_0$ and $\VSprim_1$ on Wigner's Semicircle}\label{wex:v3ch3-sc-dual}
@@ -156,9 +156,9 @@ Completing Example~\ref{ex:sc-warmup} for the standard semicircle ($R(w) = w$, $
   = \frac{1}{3}w^3 + \frac{1}{w}.
 \end{align*}
 
-\emph{Step 2: Evaluate along the semicircle contour $w(\theta) = e^{\mathrm{i}\theta}$ ($\theta \in (0, \pi)$, $K = 2\cos\theta$).} Taking $-\frac{1}{\pi}\Im$ in \eqref{eq:vs-tail-call} yields
+\emph{Step 2: Evaluate along the semicircle contour $w(\theta) = e^{\mathrm{i}\theta}$ ($\theta \in \mathopen{]}0, \pi\mathclose{[}$, $K = 2\cos\theta$).} Taking $-\frac{1}{\pi}\Im$ in \eqref{eq:vs-tail-call} yields
 \begin{align*}
-  \mu_{\mathrm{sc}}((2\cos\theta, 2]) &= \frac{1}{\pi}\bigl(\theta - \sin\theta\cos\theta\bigr), \\
+  \mu_{\mathrm{sc}}(\mathopen{]}2\cos\theta, 2]) &= \frac{1}{\pi}\bigl(\theta - \sin\theta\cos\theta\bigr), \\
   -\frac{1}{\pi}\Im\VSprim_1(e^{\mathrm{i}\theta}) &= \frac{1}{\pi}\biggl(\sin\theta - \frac{1}{3}\sin 3\theta\biggr) = \frac{4}{3\pi}\sin^3\theta.
 \end{align*}
 At quantile level $p = 95\%$, solving $\theta - \sin\theta\cos\theta = 0.05\pi$ gives $z_p = \cos\theta = 0.80538$, whence the $95\%$ quantile is $q_{95\%} = 2 z_p = 1.6108$ and the upper-tail expectation is $e_{95\%} = \frac{4(1 - z_p^2)^{3/2}}{3\pi(0.05)} = 1.7678$, reproducing Table~\ref{tab:var-es} to four digits.
@@ -168,8 +168,8 @@ At quantile level $p = 95\%$, solving $\theta - \sin\theta\cos\theta = 0.05\pi$ 
 
 Whenever $R_\mu(w)$ is a power, rational function, or sum of such functions, all three antiderivatives in \eqref{eq:three-prims} are elementary. We now establish four explicit theorems, parametric in the point $w(K)$ or $u(K)$. The first three are elementary, whereas their classical analogues are not in general; the fourth needs the exponential integral $E_1$, as the classical log-normal distribution needs $\Phi$ in the Black--Scholes formula.
 
-\begin{theorem}[1. Elementary closed form for all free $\alpha$-stable laws, $\alpha \in (1,2)$]\label{th:free-stable}
-Let $\mu_\alpha$ be the standard symmetric free $\alpha$-stable law ($\alpha \in (1,2)$), whose conjugate $R$-transform on $\Cplus$ is $R_\alpha(w) = c_\alpha w^{\alpha - 1}$ with $c_\alpha \defeq e^{\mathrm{i}(2-\alpha)\pi/2}$ \citep{bercovici99}. The spectral contour $\Gamma_{\mu_\alpha}^+$ is parameterized explicitly by $\phi \in (0, \pi)$:
+\begin{theorem}[1. Elementary closed form for all free $\alpha$-stable distributions, $\alpha \in \mathopen{]}1,2\mathclose{[}$]\label{th:free-stable}
+Let $\mu_\alpha$ be the standard symmetric free $\alpha$-stable distribution ($\alpha \in \mathopen{]}1,2\mathclose{[}$), whose conjugate $R$-transform on $\Cplus$ is $R_\alpha(w) = c_\alpha w^{\alpha - 1}$ with $c_\alpha \defeq e^{\mathrm{i}(2-\alpha)\pi/2}$ \citep{bercovici99}. The spectral contour $\Gamma_{\mu_\alpha}^+$ is parameterized explicitly by $\phi \in \mathopen{]}0, \pi\mathclose{[}$:
 \begin{equation}\label{eq:alpha-contour}
 \begin{gathered}
   w(\phi) = r(\phi)e^{\mathrm{i}\phi}, \qquad
@@ -177,10 +177,10 @@ Let $\mu_\alpha$ be the standard symmetric free $\alpha$-stable law ($\alpha \in
   x(\phi) = \Re\biggl(c_\alpha w(\phi)^{\alpha - 1} + \frac{1}{w(\phi)}\biggr).
 \end{gathered}
 \end{equation}
-For any $K \in \R$, let $\phi(K) \in (0,\pi)$ be the unique angle solving $x(\phi) = K$ and set $w = w(\phi(K))$. Then the tail probability and truncated expectation are completely elementary:
+For any $K \in \R$, let $\phi(K) \in \mathopen{]}0,\pi\mathclose{[}$ be the unique angle solving $x(\phi) = K$ and set $w = w(\phi(K))$. Then the tail probability and truncated expectation are completely elementary:
 \begin{align}
-  \mu_\alpha((K, \infty)) &= \frac{1}{\pi}\Im\biggl(\ln w - \frac{\alpha - 1}{\alpha}c_\alpha w^\alpha\biggr), \label{eq:alpha-tail} \\
-  \int_{\R} (x - K)_+\,\mu_\alpha(\dd x) &= -K\,\mu_\alpha((K, \infty))
+  \mu_\alpha(\mathopen{]}K, \infty\mathclose{[}) &= \frac{1}{\pi}\Im\biggl(\ln w - \frac{\alpha - 1}{\alpha}c_\alpha w^\alpha\biggr), \label{eq:alpha-tail} \\
+  \int_{\R} (x - K)_+\,\mu_\alpha(\dd x) &= -K\,\mu_\alpha(\mathopen{]}K, \infty\mathclose{[})
   \nonumber \\
   &\quad - \frac{1}{\pi}\Im\biggl(\frac{1}{2}w K^2 + \frac{1}{2w} - \frac{c_\alpha^2 w^{2\alpha - 1}}{2(2\alpha - 1)} - \frac{c_\alpha w^{\alpha - 1}}{\alpha - 1}\biggr). \label{eq:alpha-call}
 \end{align}
@@ -193,7 +193,7 @@ Solving $\Im K_\alpha(r e^{\mathrm{i}\phi}) = 0$ immediately yields \eqref{eq:al
 \begin{workedexample}{Closed-Form Free $\alpha = 1.5$ Stable Positive Part and Extreme Tail Ratio}\label{wex:v3ch3-alpha-call}
 Set $\alpha = 1.5$ ($c_{1.5} = e^{\mathrm{i}\pi/4}$) in Theorem~\ref{th:free-stable}.
 
-\emph{Step 1: Exact truncated expectation at $K = 0$ ($\phi = \frac{\pi}{2}$).} Plugging $\phi = \frac{\pi}{2}$ into \eqref{eq:alpha-contour} gives $r\bigl(\frac{\pi}{2}\bigr) = \bigl(\frac{\sin(\pi/2)}{\sin(\pi/4 + \pi/4)}\bigr)^{2/3} = 1$, so $w\bigl(\frac{\pi}{2}\bigr) = \mathrm{i}$ exactly. Check $K = \Re(e^{\mathrm{i}\pi/4}\mathrm{i}^{1/2} + \mathrm{i}^{-1}) = \Re(\mathrm{i} - \mathrm{i}) = 0$, and \eqref{eq:alpha-tail} gives $\mu_{1.5}((0, \infty)) = \frac{1}{\pi}\Im\bigl(\mathrm{i}\frac{\pi}{2} - \frac{1}{3}e^{\mathrm{i}\pi/4}e^{3\mathrm{i}\pi/4}\bigr) = \frac{1}{2}$ (symmetry). Evaluating \eqref{eq:alpha-call} at $w = \mathrm{i}$ with $c_{1.5}^2 = \mathrm{i}$ and $c_{1.5} \mathrm{i}^{1/2} = \mathrm{i}$ yields an elementary closed form (for the classical symmetric $1.5$-stable law, the same expectation is $\Gamma(1/3)/\pi = 0.8527$):
+\emph{Step 1: Exact truncated expectation at $K = 0$ ($\phi = \frac{\pi}{2}$).} Plugging $\phi = \frac{\pi}{2}$ into \eqref{eq:alpha-contour} gives $r\bigl(\frac{\pi}{2}\bigr) = \bigl(\frac{\sin(\pi/2)}{\sin(\pi/4 + \pi/4)}\bigr)^{2/3} = 1$, so $w\bigl(\frac{\pi}{2}\bigr) = \mathrm{i}$ exactly. Check $K = \Re(e^{\mathrm{i}\pi/4}\mathrm{i}^{1/2} + \mathrm{i}^{-1}) = \Re(\mathrm{i} - \mathrm{i}) = 0$, and \eqref{eq:alpha-tail} gives $\mu_{1.5}(\mathopen{]}0, \infty\mathclose{[}) = \frac{1}{\pi}\Im\bigl(\mathrm{i}\frac{\pi}{2} - \frac{1}{3}e^{\mathrm{i}\pi/4}e^{3\mathrm{i}\pi/4}\bigr) = \frac{1}{2}$ (symmetry). Evaluating \eqref{eq:alpha-call} at $w = \mathrm{i}$ with $c_{1.5}^2 = \mathrm{i}$ and $c_{1.5} \mathrm{i}^{1/2} = \mathrm{i}$ yields an elementary closed form (for the classical symmetric $1.5$-stable distribution, the same expectation is $\Gamma(1/3)/\pi = 0.8527$):
 \[
   \int_{\R} x_+\,\mu_{1.5}(\dd x)
   = -\frac{1}{\pi}\Im\!\left(\frac{1}{2\mathrm{i}} - \frac{\mathrm{i}\cdot\mathrm{i}^2}{4} - \frac{\mathrm{i}}{0.5}\right)
@@ -205,41 +205,41 @@ Set $\alpha = 1.5$ ($c_{1.5} = e^{\mathrm{i}\pi/4}$) in Theorem~\ref{th:free-sta
 \end{workedexample}
 
 \begin{theorem}[2. Elementary closed form for free Mar\v{c}enko--Pastur linear combinations]\label{th:free-spread}
-Let $X_1, \dots, X_d$ be free random variables with laws $\mu_{\mathrm{MP}(q_j)}$ ($q_j \in (0,1]$) and consider any linear combination $Z = \sum_{j=1}^d a_j X_j$ ($a_j \ne 0$) with distinct poles $c_j \defeq a_j q_j$ (plus an optional independent free Gaussian component $\sigma^2 w$). Then $R_Z(w) = \sigma^2 w + \sum_{j=1}^d \frac{a_j}{1 - c_j w}$, and for $\sigma = 0$ the three primitives of Theorem~\ref{th:vs-fund} are purely logarithmic and rational:
+Let $X_1, \dots, X_d$ be free random variables with distributions $\mu_{\mathrm{MP}(q_j)}$ ($q_j \in \mathopen{]}0,1]$) and consider any linear combination $Z = \sum_{j=1}^d a_j X_j$ ($a_j \ne 0$) with distinct poles $c_j \defeq a_j q_j$ (plus an optional independent free Gaussian component $\sigma^2 w$). Then $R_Z(w) = \sigma^2 w + \sum_{j=1}^d \frac{a_j}{1 - c_j w}$, and for $\sigma = 0$ the three primitives of Theorem~\ref{th:vs-fund} are purely logarithmic and rational:
 \begin{align*}
   \Phi_Z(w) &= -\sum_{j=1}^d \frac{1}{q_j}\ln(1 - c_j w), \\
   \Psi_{1,Z}(w) &= \Biggl(\sum_{j=1}^d a_j\Biggr)\ln w - \sum_{j=1}^d a_j \ln(1 - c_j w), \\
   \Psi_{2,Z}(w) &= \sum_{j=1}^d \frac{a_j^2}{c_j(1 - c_j w)} + 2\sum_{1 \le j < k \le d} \frac{a_j a_k}{c_k - c_j}\bigl(\ln(1 - c_j w) - \ln(1 - c_k w)\bigr).
 \end{align*}
-Finding the unique root $w(K) \in \Cplus$ of the degree-$(d+1)$ polynomial $R_Z(w) + w^{-1} = K$ gives the exact tail probability and truncated expectation $\tau[(Z - K)_+]$ via \eqref{eq:vs-tail-call} with zero numerical integration. (When $d=1, a_1 = \lambda, c_1 = 1$ with Gaussian noise $\sigma > 0$, adding $\frac{1}{2}\sigma^2 w^2$, $\sigma^2 w$, and $\frac{1}{3}\sigma^4 w^3 - 2\lambda\sigma^2(w + \ln(1-w))$ covers the matrix jump-diffusion of Chapter~\ref{ch:largeN}.)
+For $K$ in the interior of the support, finding the unique root $w(K) \in \Cplus$ of the degree-$(d+1)$ polynomial $R_Z(w) + w^{-1} = K$ gives the exact tail probability and truncated expectation $\tau[(Z - K)_+]$ via \eqref{eq:vs-tail-call} with zero numerical integration. (When $d=1, a_1 = \lambda, c_1 = 1$ with Gaussian noise $\sigma > 0$, adding $\frac{1}{2}\sigma^2 w^2$, $\sigma^2 w$, and $\frac{1}{3}\sigma^4 w^3 - 2\lambda\sigma^2(w + \ln(1-w))$ covers the matrix jump-diffusion of Chapter~\ref{ch:largeN}.)
 \end{theorem}
 
 \begin{proof}
-Direct partial-fraction decomposition of $\frac{a_j}{w(1-c_j w)}$ and $\frac{1}{(1-c_j w)(1-c_k w)}$ integrates explicitly to the stated formulas, and all imaginary parts vanish at the real upper spectral edge $w_+ > 0$.
+Direct partial-fraction decomposition of $\frac{a_j}{w(1-c_j w)}$ and $\frac{1}{(1-c_j w)(1-c_k w)}$ integrates explicitly to the stated formulas, and all imaginary parts vanish at the real upper spectral edge $w_+ \in \mathopen{]}0, +\infty]$, because $c_j w_+ < 1$ for every $j$.
 \end{proof}
 
 \begin{theorem}[3. One-line elementary CDF for free products of $d$ positive matrices]\label{th:free-prod}
-For $\mu = \mu_{\mathrm{MP}(q_1)} \boxtimesfree \cdots \boxtimesfree \mu_{\mathrm{MP}(q_d)}$ ($q_j \in (0,1]$), whose classical Wishart analogue requires Meijer-$G$ functions, and $K$ in the interior of the support, let $u(K) \in \Cplus$ be the unique root of the degree-$(d+1)$ polynomial $(1 + u)\prod_{j=1}^d (1 + q_j u) = K u$ that satisfies
+For $\mu = \mu_{\mathrm{MP}(q_1)} \boxtimesfree \cdots \boxtimesfree \mu_{\mathrm{MP}(q_d)}$ ($q_j \in \mathopen{]}0,1]$), whose classical Wishart analogue requires Meijer-$G$ functions, and $K$ in the interior of the support, let $u(K) \in \Cplus$ be the unique root of the degree-$(d+1)$ polynomial $(1 + u)\prod_{j=1}^d (1 + q_j u) = K u$ that satisfies
 \begin{equation}\label{eq:prod-select}
   \arg(1 + u) + \sum_{j=1}^d \arg(1 + q_j u) = \arg u, \qquad \text{all arguments in } (0, \pi).
 \end{equation}
 For $d \le 2$ it is the only root in $\Cplus$. For $d \ge 3$ there can be others, which satisfy \eqref{eq:prod-select} only modulo $2\pi$ and do not give the CDF. Then
 \begin{equation}\label{eq:prod-cdf}
-  \mu((K, \infty)) = \frac{1}{\pi}\Im\Biggl(\ln u(K) - d\,u(K) + \sum_{j=1}^d \frac{1 - q_j}{q_j}\ln\bigl(1 + q_j u(K)\bigr)\Biggr).
+  \mu(\mathopen{]}K, \infty\mathclose{[}) = \frac{1}{\pi}\Im\Biggl(\ln u(K) - d\,u(K) + \sum_{j=1}^d \frac{1 - q_j}{q_j}\ln\bigl(1 + q_j u(K)\bigr)\Biggr).
 \end{equation}
 \end{theorem}
 
 \begin{proof}
 Since $S_\mu(u) = \prod_{j=1}^d (1 + q_j u)^{-1}$, substituting $-S_\mu'/S_\mu = \sum_j \frac{q_j}{1+q_j u}$ into \eqref{eq:omega-mult} and writing $\frac{q_j(1+u)}{1+q_j u} = 1 + \frac{q_j - 1}{1+q_j u}$ integrates immediately to $\mathcal{M}_0(u) = -\ln u + du + \sum_j \frac{q_j - 1}{q_j}\ln(1+q_j u)$; applying \eqref{eq:vs-mult-tail} yields \eqref{eq:prod-cdf}.
 
-It remains to identify $u(K)$. For fixed $\theta \in (0, \pi)$, the left-hand side of \eqref{eq:prod-select} at $u = r e^{\mathrm{i}\theta}$ increases strictly in $r$ from $0$ to $(d+1)\theta$, so exactly one point of each ray satisfies \eqref{eq:prod-select}. These points form a smooth curve, on which $x(u) = u^{-1}(1 + u)\prod_j (1 + q_j u)$ is real and positive. Since $\frac{u\,x'(u)}{x(u)} = \frac{u}{1+u} + \sum_j \frac{q_j u}{1 + q_j u} - 1$ has positive imaginary part in $\Cplus$, $x$ has no critical point on the curve. It is therefore strictly monotone along the curve and takes each value at most once. Finally, $u(K) = K\,w(K) - 1$ satisfies \eqref{eq:prod-select} modulo $2\pi$ for every $K$ in the interior of the support, and exactly near the upper edge, where $u(K)$ tends to a positive number and all arguments tend to $0$; by continuity it satisfies it exactly for all $K$.
+It remains to identify $u(K)$. For fixed $\theta \in \mathopen{]}0, \pi\mathclose{[}$, the left-hand side of \eqref{eq:prod-select} at $u = r e^{\mathrm{i}\theta}$ increases strictly in $r$ from $0$ to $(d+1)\theta$, so exactly one point of each ray satisfies \eqref{eq:prod-select}. These points form a smooth curve, on which $x(u) = u^{-1}(1 + u)\prod_j (1 + q_j u)$ is real and positive. Since $\frac{u\,x'(u)}{x(u)} = \frac{u}{1+u} + \sum_j \frac{q_j u}{1 + q_j u} - 1$ has positive imaginary part in $\Cplus$, $x$ has no critical point on the curve. It is therefore strictly monotone along the curve and takes each value at most once. Finally, $u(K) = K\,w(K) - 1$ satisfies \eqref{eq:prod-select} modulo $2\pi$ for every $K$ in the interior of the support, and exactly near the upper edge, where $u(K)$ tends to a positive number and all arguments tend to $0$; by continuity it satisfies it exactly for all $K$. As $\theta$ goes from $0$ to $\pi$, the curve joins the two real points where $x'(u) = 0$ (or $u = -1$ if some $q_j = 1$), and $u(K)$ stays on it as $K$ decreases from the upper edge. The right-hand side of \eqref{eq:prod-cdf} equals $1$ at its left end, where $\arg u = \pi$ and the other arguments vanish or have coefficient $0$. The curve therefore carries the whole mass, and the density is positive on the interior of the support.
 \end{proof}
 
 \begin{theorem}[4. Closed-form tail and truncated expectation for the positive free exponential]\label{th:fbs-call}
-Let $\mu_t$ be the free log-normal law of $\bSigma_t$ with $c = 2\sigma^2 t > 0$ (Theorem~\ref{th:free-bs}). For any threshold $K \in (a_-(t), a_+(t))$, let $u(K) = a(K) + \mathrm{i}b(K)$ be the unique solution of $(1 + u^{-1})e^{cu} = K$ with $0 < b(K) < \pi/c$; it lies on the curve $\Gamma_+$ formed by the two branches of \eqref{eq:fbs-density}. (Without the bound on $b$, there are infinitely many solutions in $\Cplus$.) Then
+Let $\mu_t$ be the free log-normal distribution of $\bSigma_t$ with $c = 2\sigma^2 t > 0$ (Theorem~\ref{th:free-bs}). For any threshold $K \in (a_-(t), a_+(t))$, let $u(K) = a(K) + \mathrm{i}b(K)$ be the unique solution of $(1 + u^{-1})e^{cu} = K$ with $0 < b(K) < \pi/c$; it lies on the curve $\Gamma_+$ formed by the two branches of \eqref{eq:fbs-density}. (Without the bound on $b$, there are infinitely many solutions in $\Cplus$.) Then
 \begin{align}
-  \mu_t((K, \infty)) &= \frac{1}{\pi}\Bigl(\arg u(K) - c\,b(K)\bigl(1 + a(K)\bigr)\Bigr), \label{eq:fbs-tail} \\
-  \int_0^\infty (x - K)_+\,\mu_t(\dd x) &= 1 - K\,\mu_t((K,\infty))
+  \mu_t(\mathopen{]}K, \infty\mathclose{[}) &= \frac{1}{\pi}\Bigl(\arg u(K) - c\,b(K)\bigl(1 + a(K)\bigr)\Bigr), \label{eq:fbs-tail} \\
+  \int_0^\infty (x - K)_+\,\mu_t(\dd x) &= 1 - K\,\mu_t(\mathopen{]}K,\infty\mathclose{[})
   - \frac{1}{\pi}\Im\biggl((1 + u)K - \frac{e^{cu}}{c} + E_1(-cu)\biggr). \label{eq:fbs-call}
 \end{align}
 \end{theorem}
@@ -247,7 +247,7 @@ Let $\mu_t$ be the free log-normal law of $\bSigma_t$ with $c = 2\sigma^2 t > 0$
 \begin{proof}
 Substituting $S_{\mu_t}(u) = e^{-cu}$ into \eqref{eq:vs-mult-tail} gives $\mathcal{M}_0(u) = -\ln u + cu + \frac{c}{2}u^2$, which gives \eqref{eq:fbs-tail}. For the truncated first moment, integration by parts gives $(1+u)\,\dd x = \dd\bigl((1+u)x - \frac{e^{cu}}{c} + E_1(-cu)\bigr)$; as $u \to u_+ > 0$ in $\Cplus$, $-cu \to -cu_+ - \mathrm{i}0^+$ where $\Im E_1(-cu_+ - \mathrm{i}0^+) = +\pi$, contributing the leading $1$ in \eqref{eq:fbs-call}.
 
-For the uniqueness, if $0 < b < \pi/c$, then $(1 + u^{-1})e^{cu}$ is positive iff $cb = \arg u - \arg(1 + u)$, since both sides lie in $(0, \pi)$. This equation describes the single arc $\Gamma_+$. The derivative of $(1 + u^{-1})e^{cu}$ vanishes only if $u(1 + u) = 1/c$, that is, at real points, so the function is strictly monotone along $\Gamma_+$.
+For the uniqueness, if $0 < b < \pi/c$, then $(1 + u^{-1})e^{cu}$ is positive iff $cb = \arg u - \arg(1 + u)$, since both sides lie in $(0, \pi)$. This equation describes the single arc $\Gamma_+$. The derivative of $(1 + u^{-1})e^{cu}$ vanishes only if $u(1 + u) = 1/c$, that is, at real points, so the function is strictly monotone along $\Gamma_+$. Finally $K\,w(K) - 1$ tends to $u_+ > 0$ at the upper edge, so it lies in the strip there, and it stays on $\Gamma_+$ by continuity because $b \le b_{\max} < \pi/c$ on this arc.
 \end{proof}
 
 \begin{workedexample}{Truncated First Moment of the Positive Free Exponential at $K = 1$}\label{wex:v3ch3-fbs-atm}
@@ -260,9 +260,9 @@ Take $c = 2\sigma^2 t = 0.50$ and threshold $K = 1$ (equal to the mean $\tau(\bS
 
 \emph{Step 2: Evaluate tail probability \eqref{eq:fbs-tail} and truncated expectation \eqref{eq:fbs-call}.} Directly from \eqref{eq:fbs-tail},
 \[
-  \mu_t((1, \infty)) = \frac{1}{\pi}\bigl(1.7448 - 0.5(1.3645)(1 - 0.2399)\bigr) = 0.3903,
+  \mu_t(\mathopen{]}1, \infty\mathclose{[}) = \frac{1}{\pi}\bigl(1.7448 - 0.5(1.3645)(1 - 0.2399)\bigr) = 0.3903,
 \]
-and plugging $u(1)$ into \eqref{eq:fbs-call} gives $\int_0^\infty (x - 1)_+\,\mu_t(\dd x) = 0.2864$. By contrast, a classical log-normal law with identical mean $1$ and variance $0.50$ ($\sigma_{\mathrm{cl}} = \sqrt{\ln 1.5} = 0.6368$) yields $2\Phi\bigl(\frac{1}{2}\sigma_{\mathrm{cl}}\bigr) - 1 = 0.2498$: noncommutativity raises the central truncated expectation by $+14.6\%$ while confining the entire distribution inside $[0.1839, 3.2974]$.
+and plugging $u(1)$ into \eqref{eq:fbs-call} gives $\int_0^\infty (x - 1)_+\,\mu_t(\dd x) = 0.2864$. By contrast, a classical log-normal distribution with identical mean $1$ and variance $0.50$ ($\sigma_{\mathrm{cl}} = \sqrt{\ln 1.5} = 0.6368$) yields $2\Phi\bigl(\frac{1}{2}\sigma_{\mathrm{cl}}\bigr) - 1 = 0.2498$: noncommutativity raises the central truncated expectation by $+14.6\%$ while confining the entire distribution inside $[0.1839, 3.2974]$.
 \end{workedexample}
 
 Figure~\ref{fig:dual-breakthroughs} illustrates Theorem~\ref{th:free-stable} and compares Theorems~\ref{th:free-spread} and~\ref{th:free-prod} with $400 \times 400$ random Wishart matrix differences and products.
@@ -270,13 +270,13 @@ Figure~\ref{fig:dual-breakthroughs} illustrates Theorem~\ref{th:free-stable} and
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig10_dual_integral_closed_forms.pdf}
-  \caption{Three closed-form spectral results from the Voiculescu--Stieltjes dual integral: (a)~elementary truncated expectations \eqref{eq:alpha-call} for free $\alpha$-stable laws ($\alpha \in \{1.25, 1.50, 1.75, 2.00\}$); (b)~free difference $\mathrm{MP}(0.5) \boxplusfree (-\mathrm{MP}(0.25))$ vs.\ $400 \times 400$ Wishart difference $\mathbf{S}_1 - \mathbf{S}_2$; (c)~elementary CDF \eqref{eq:prod-cdf} of $\mathrm{MP}(0.5) \boxtimesfree \mathrm{MP}(0.3)$ vs.\ $400\times 400$ matrix product $\mathbf{S}_1^{1/2}\mathbf{S}_2\mathbf{S}_1^{1/2}$.}
+  \caption{Three closed-form spectral results from the Voiculescu--Stieltjes dual integral: (a)~elementary truncated expectations \eqref{eq:alpha-call} for free $\alpha$-stable distributions ($\alpha \in \{1.25, 1.50, 1.75, 2.00\}$); (b)~free difference $\mathrm{MP}(0.5) \boxplusfree (-\mathrm{MP}(0.25))$ vs.\ $400 \times 400$ Wishart difference $\mathbf{W}_1 - \mathbf{W}_2$; (c)~elementary CDF \eqref{eq:prod-cdf} of $\mathrm{MP}(0.5) \boxtimesfree \mathrm{MP}(0.3)$ vs.\ $400\times 400$ matrix product $\mathbf{W}_1^{1/2}\mathbf{W}_2\mathbf{W}_1^{1/2}$.}
   \label{fig:dual-breakthroughs}
 \end{figure}
 
 \section{Exact Spectral Quantiles and Upper-Tail Expectations}
 
-For any continuous probability law $\mu$ with finite first moment and level $p \in (0, 1)$, let $q_p(\mu) \defeq F_\mu^{-1}(p)$ denote its $p$-quantile ($\mu((q_p, \infty)) = 1 - p$) and define its conditional upper-tail expectation
+For any continuous probability distribution $\mu$ with finite first moment and level $p \in \mathopen{]}0, 1\mathclose{[}$, let $q_p(\mu) \defeq F_\mu^{-1}(p)$ denote its $p$-quantile ($\mu(\mathopen{]}q_p, \infty\mathclose{[}) = 1 - p$) and define its conditional upper-tail expectation
 \[
   e_p(\mu) \defeq \frac{1}{1 - p}\int_{q_p}^\infty x\,\mu(\dd x)
   = q_p(\mu) + \frac{1}{1 - p}\int_{\R} (x - q_p)_+\,\mu(\dd x).
@@ -285,18 +285,18 @@ By Theorem~\ref{th:vs-fund}, once the scalar monotonic equation $-\frac{1}{\pi}\
 \begin{equation}\label{eq:es-dual}
   e_p(\mu) = -\frac{1}{\pi(1 - p)}\Im \VSprim_1(w_p).
 \end{equation}
-For Wigner's semicircle ($\sigma = 1$, support $[-2, 2]$), solving $\arccos z_p - z_p\sqrt{1 - z_p^2} = \pi(1-p)$ gives $q_p = 2 z_p$ and $e_p = \frac{4}{3\pi(1-p)}(1 - z_p^2)^{3/2} \le 2$. For free $\alpha$-stable laws ($\alpha \in (1,2)$), \eqref{eq:es-dual} is elementary via \eqref{eq:alpha-call}, with heavy-tail ratio $\lim_{p \uparrow 1} e_p / q_p = \frac{\alpha}{\alpha - 1}$ ($= 3$ for $\alpha = 1.5$).
+For Wigner's semicircle ($\sigma = 1$, support $[-2, 2]$), solving $\arccos z_p - z_p\sqrt{1 - z_p^2} = \pi(1-p)$ gives $q_p = 2 z_p$ and $e_p = \frac{4}{3\pi(1-p)}(1 - z_p^2)^{3/2} \le 2$. For free $\alpha$-stable distributions ($\alpha \in \mathopen{]}1,2\mathclose{[}$), \eqref{eq:es-dual} is elementary via \eqref{eq:alpha-call}, with heavy-tail ratio $\lim_{p \uparrow 1} e_p / q_p = \frac{\alpha}{\alpha - 1}$ ($= 3$ for $\alpha = 1.5$).
 
 \begin{remark}[Interpretation as risk measures $\mathrm{VaR}_p$ and $\mathrm{ES}_p$]
 When $\mu$ represents a loss distribution in actuarial science or banking regulation (Basel~III / Solvency~II), $q_p(\mu)$ and $e_p(\mu)$ are respectively Value-at-Risk ($\mathrm{VaR}_p$) and Expected Shortfall ($\mathrm{ES}_p$), while $\int_{\R} (x - K)_+\,\mu(\dd x)$ is a call payoff. Formula \eqref{eq:es-dual} therefore evaluates $\mathrm{ES}_p$ directly from a single complex resolvent root.
 \end{remark}
 
-Table~\ref{tab:var-es} and Figure~\ref{fig:fbs-risk} compare $q_p$ ($\mathrm{VaR}_p$) and $e_p$ ($\mathrm{ES}_p$) across classical and free laws, matched pairwise in mean and variance (semicircle and Gaussian, free and classical log-normal); the free $1.5$-stable law has infinite variance and is listed for contrast. At $c = 0.5$, the upper-tail expectation at $p = 99.5\%$ remains bounded in the free log-normal law ($e_{99.5\%} = 3.182 < a_+ = 3.30$) compared to $5.249$ in the variance-matched classical log-normal law, whereas free $\alpha$-stable jumps ($\alpha = 1.5$) yield $e_{99.5\%} = 29.141$ while remaining completely elementary.
+Table~\ref{tab:var-es} and Figure~\ref{fig:fbs-risk} compare $q_p$ ($\mathrm{VaR}_p$) and $e_p$ ($\mathrm{ES}_p$) across classical and free distributions, matched pairwise in mean and variance (semicircle and Gaussian, free and classical log-normal); the free $1.5$-stable distribution has infinite variance and is listed for contrast. At $c = 0.5$, the upper-tail expectation at $p = 99.5\%$ remains bounded in the free log-normal distribution ($e_{99.5\%} = 3.182 < a_+ = 3.30$) compared to $5.249$ in the variance-matched classical log-normal distribution, whereas free $\alpha$-stable jumps ($\alpha = 1.5$) yield $e_{99.5\%} = 29.141$ while remaining completely elementary.
 
 \begin{table}[tbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3.8pt}
-\caption{Exact spectral quantiles $q_p$ ($\mathrm{VaR}_p$) and upper-tail expectations $e_p$ ($\mathrm{ES}_p$) via the Voiculescu--Stieltjes dual integral vs.\ classical laws (semicircle/Gaussian and free/classical log-normal pairs matched in mean and variance).}
+\caption{Exact spectral quantiles $q_p$ ($\mathrm{VaR}_p$) and upper-tail expectations $e_p$ ($\mathrm{ES}_p$) via the Voiculescu--Stieltjes dual integral vs.\ classical distributions (semicircle/Gaussian and free/classical log-normal pairs matched in mean and variance).}
 \label{tab:var-es}
 \begin{tabular}{@{}ccccccccccc@{}}
 \toprule
@@ -315,19 +315,19 @@ $p$ & $q_p$ & $e_p$ & $q_p$ & $e_p$ & $q_p$ & $e_p$ & $q_p$ & $e_p$ & $q_p$ & $e
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig11_free_bs_and_risk.pdf}
-  \caption{(a)~Positive free exponential density \eqref{eq:fbs-density} ($c = 2\sigma^2 T = 0.5$) vs.\ $300 \times 300$ matrix SDE simulation \eqref{eq:free-bs-sde} and classical log-normal of identical mean $1$ and variance $0.5$. (b)~Exact upper-tail expectation $e_p$ ($\mathrm{ES}_p$) across five laws: compactly bounded bulk regimes vs.\ heavy-tailed free $\alpha$-stable ($\alpha = 1.5$).}
+  \caption{(a)~Positive free exponential density \eqref{eq:fbs-density} ($c = 2\sigma^2 T = 0.5$) vs.\ $300 \times 300$ matrix SDE simulation \eqref{eq:free-bs-sde} and classical log-normal of identical mean $1$ and variance $0.5$. (b)~Exact upper-tail expectation $e_p$ ($\mathrm{ES}_p$) across five distributions: compactly bounded bulk regimes vs.\ heavy-tailed free $\alpha$-stable ($\alpha = 1.5$).}
   \label{fig:fbs-risk}
 \end{figure}
 
 \paragraph{Bridge to Chapter~\ref{ch:free-sub}.}
-Theorem~\ref{th:vs-fund} yields closed-form spectral integrals whenever the $R$- or $S$-transform is an explicit elementary function. For arbitrary empirical eigenvalue distributions, mixtures, or composite laws, however, computing $R_\mu$ or $S_\mu$ requires globally inverting the Cauchy transform across tangled branch cuts. Chapter~\ref{ch:free-sub} eliminates transform inversion altogether by reformulating $\boxplusfree$ and $\boxtimesfree$ as globally convergent hyperbolic fixed-point maps strictly inside $\Cplus$.
+Theorem~\ref{th:vs-fund} yields closed-form spectral integrals whenever the $R$- or $S$-transform is an explicit elementary function. For arbitrary empirical eigenvalue distributions, mixtures, or composite distributions, however, computing $R_\mu$ or $S_\mu$ requires globally inverting the Cauchy transform across tangled branch cuts. Chapter~\ref{ch:free-sub} eliminates transform inversion altogether by reformulating $\boxplusfree$ and $\boxtimesfree$ as globally convergent hyperbolic fixed-point maps strictly inside $\Cplus$.
 
 \section{Guided Exercises}
 
 \noindent\emph{Hints and check values are collected in Appendix~\ref{app:vol3-hints}; selected solution outlines appear in Appendix~\ref{app:vol3-solutions}.}
 
 \begin{exercise}[Verifying the fundamental primitives of Theorem~\ref{th:vs-fund} on $\mathrm{MP}(q)$]\label{ex:v3ch3-1}
-Take $d = 1, a_1 = 1$, so $R_{\mathrm{MP}(q)}(w) = \frac{1}{1 - qw}$ ($q \in (0, 1]$).
+Take $d = 1, a_1 = 1$, so $R_{\mathrm{MP}(q)}(w) = \frac{1}{1 - qw}$ ($q \in \mathopen{]}0, 1]$).
 \begin{enumerate}
   \item Compute the three primitives $\Phi$, $\Psi_1$, and $\Psi_2$ in \eqref{eq:three-prims} directly by partial fractions, verifying agreement with Theorem~\ref{th:free-spread}.
   \item Substitute them into \eqref{eq:P0}--\eqref{eq:P1} and differentiate explicitly to verify $\VSprim_0'(w) = w K'(w)$ and $\VSprim_1'(w) = w K(w) K'(w)$.
@@ -344,11 +344,11 @@ Let $\mu_{\mathrm{sc}}$ be the standard Wigner semicircle on $[-2, 2]$.
 \end{enumerate}
 \end{exercise}
 
-\begin{exercise}[Asymptotic Pareto tail ratio of free $\alpha$-stable laws]\label{ex:v3ch3-3}
-Consider the symmetric free $\alpha$-stable law of Theorem~\ref{th:free-stable} ($\alpha \in (1, 2)$) in the extreme right tail $\phi \downarrow 0^+$.
+\begin{exercise}[Asymptotic Pareto tail ratio of free $\alpha$-stable distributions]\label{ex:v3ch3-3}
+Consider the symmetric free $\alpha$-stable distribution of Theorem~\ref{th:free-stable} ($\alpha \in \mathopen{]}1, 2\mathclose{[}$) in the extreme right tail $\phi \downarrow 0^+$.
 \begin{enumerate}
   \item From \eqref{eq:alpha-contour}, show that as $\phi \downarrow 0^+$, $r(\phi) \sim \bigl(\frac{\phi}{\sin(\frac{2-\alpha}{2}\pi)}\bigr)^{1/\alpha}$ and $x(\phi) \sim r(\phi)^{-1} \propto \phi^{-1/\alpha}$.
-  \item Expand \eqref{eq:alpha-tail} to leading order as $\phi \downarrow 0^+$ to prove that the tail decays as a power law $\mu_\alpha((K, \infty)) \sim C_\alpha\,K^{-\alpha}$ (the exact same Pareto index $\alpha$ as classical $\alpha$-stable laws).
+  \item Expand \eqref{eq:alpha-tail} to leading order as $\phi \downarrow 0^+$ to prove that the tail decays as a power law $\mu_\alpha(\mathopen{]}K, \infty\mathclose{[}) \sim C_\alpha\,K^{-\alpha}$ (the exact same Pareto index $\alpha$ as classical $\alpha$-stable distributions).
   \item Integrate $K^{-\alpha}$ from $q_p$ to $\infty$ to prove $\lim_{p \uparrow 1}\frac{e_p}{q_p} = \frac{\alpha}{\alpha - 1}$ ($= 3$ for $\alpha = 1.5$, matching $2.949$ at $p = 99.5\%$ in Worked Example~\ref{wex:v3ch3-alpha-call}).
 \end{enumerate}
 \end{exercise}
@@ -356,12 +356,12 @@ Consider the symmetric free $\alpha$-stable law of Theorem~\ref{th:free-stable} 
 \begin{exercise}[One-line CDF of the free Wishart product $\mathrm{MP}(1) \boxtimesfree \mathrm{MP}(1)$]\label{ex:v3ch3-4}
 Apply Theorem~\ref{th:free-prod} to the free multiplicative product of two unit Wishart spectra ($d = 2$, $q_1 = q_2 = 1$).
 \begin{enumerate}
-  \item Show that the spectral polynomial reduces to the cubic $(1 + u)^3 = K u$, and simplify \eqref{eq:prod-cdf} to $\mu((K, \infty)) = \frac{1}{\pi}\Im\bigl(\ln u(K) - 2 u(K)\bigr)$.
+  \item Show that the spectral polynomial reduces to the cubic $(1 + u)^3 = K u$, and simplify \eqref{eq:prod-cdf} to $\mu(\mathopen{]}K, \infty\mathclose{[}) = \frac{1}{\pi}\Im\bigl(\ln u(K) - 2 u(K)\bigr)$.
   \item Differentiate $K(u) = (1 + u)^3 / u$ on $u > 0$ to find the exact upper spectral edge $K_+ = \frac{27}{4} = 6.75$ (attained at $u_+ = \frac{1}{2}$).
-  \item At threshold $K = 1$, find the unique root $u(1) \in \Cplus$ of $u^3 + 3u^2 + 2u + 1 = 0$ and compute $\mu((1, \infty)) = 0.3142$ in one line (without Meijer-$G$ functions).
+  \item At threshold $K = 1$, find the unique root $u(1) \in \Cplus$ of $u^3 + 3u^2 + 2u + 1 = 0$ and compute $\mu(\mathopen{]}1, \infty\mathclose{[}) = 0.3142$ in one line (without Meijer-$G$ functions).
 \end{enumerate}
 \end{exercise}
 
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}
-Voiculescu's $R$- and $S$-transforms are introduced in \cite{voiculescu86} and \cite{voiculescu87} and surveyed in \cite{nica06}; free $\alpha$-stable laws are characterized in \cite{bercovici99} and free multiplicative Brownian motion in \cite{biane97}. Formalizing the complex resolvent pullback into the universal additive/multiplicative antiderivatives \eqref{eq:P0}--\eqref{eq:vs-mult-tail} unifies free $\alpha$-stable laws, Mar\v{c}enko--Pastur combinations, Wishart products, positive free exponentials, and exact upper-tail expectations \eqref{eq:es-dual} within one elementary calculus.
+Voiculescu's $R$- and $S$-transforms are introduced in \cite{voiculescu86} and \cite{voiculescu87} and surveyed in \cite{nica06}; free $\alpha$-stable distributions are characterized in \cite{bercovici99} and free multiplicative Brownian motion in \cite{biane97}. Formalizing the complex resolvent pullback into the general additive/multiplicative antiderivatives \eqref{eq:P0}--\eqref{eq:vs-mult-tail} unifies free $\alpha$-stable distributions, Mar\v{c}enko--Pastur combinations, Wishart products, positive free exponentials, and exact upper-tail expectations \eqref{eq:es-dual} within one elementary calculus.

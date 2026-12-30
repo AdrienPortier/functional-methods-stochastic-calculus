@@ -109,7 +109,7 @@ Combining continuous affine factors $\bX_t \in D \defeq \R_+^p \times \R^{d-p}$ 
 Fix $d \ge 1$, $n \ge 1$, and $D = \R_+^p \times \R^{d-p}$. The joint process $(\bX_t, Z_t)$ and weighting $M_t$ are specified by:
 \begin{enumerate}
   \item \emph{Within-regime factor functionals:} L\'evy--Khintchine functionals $\Lambda^0_1, \dots, \Lambda^0_n$ and $\Lambda^1, \dots, \Lambda^d$ on $\R^d$ ($\Lambda^l$ pure drift for $l > p$), combining at $(\bx, i)$ into $\Lambda^0_i + \sum_{l=1}^d x_l \Lambda^l$.
-  \item \emph{Regime transitions with simultaneous jumps:} rates $q_{ij} \ge 0$ ($i \ne j$, $q_i \defeq \sum_{j \ne i} q_{ij}$) and transition jump laws $\Pi_{ij}(\dd\by)$ on $\R^d$.
+  \item \emph{Regime transitions with simultaneous jumps:} rates $q_{ij} \ge 0$ ($i \ne j$, $q_i \defeq \sum_{j \ne i} q_{ij}$) and transition jump distributions $\Pi_{ij}(\dd\by)$ on $\R^d$.
   \item \emph{Stochastic weighting $M$:} killing rate $k_i + \bkappa \cdot \bx$, within-regime weight $m(\by) > 0$ ($m(\bzero)=1$), and transition weights $m_{ij}(\by) > 0$.
 \end{enumerate}
 The combined increment functional at $(\bx, i)$ on test functions $g(\by, j)$ ($g(\bzero, i) = 0$) is
@@ -134,7 +134,7 @@ Given $\ba \in \C^d$ and $\bv = (v_1, \dots, v_n)^\top \in \C^n$, let $(\bb(\tau
 \begin{equation}\label{eq:v2-master}
   \dot{\bb}(\tau) = \bbeta(\bb(\tau)), \qquad \dot{\bv}(\tau) = \bA(\bb(\tau))\,\bv(\tau), \qquad \bb(0) = \ba, \quad \bv(0) = \bv,
 \end{equation}
-on $[0,T]$. Subject to uniform integrability of $M_s e^{\bb(T-s)\cdot\bX_s} v_{Z_s}(T-s)$,
+on $[0,T]$. Provided that the local martingale $M_s e^{\bb(T-s)\cdot\bX_s} v_{Z_s}(T-s)$, $0 \le s \le T$, is a true martingale,
 \begin{equation}\label{eq:v2-mastersol}
   \Ex[_{\bx, i}]{M_T\,e^{\ba \cdot \bX_T}\,v_{Z_T}} = e^{\bb(T) \cdot \bx}\,v_i(T).
 \end{equation}
@@ -143,8 +143,10 @@ on $[0,T]$. Subject to uniform integrability of $M_s e^{\bb(T-s)\cdot\bX_s} v_{Z
 \begin{proof}
 Apply Theorem~\ref{th:v2-dual}(i) to $H(\bx, i; \bb, \bv) = e^{\bb \cdot \bx} v_i$. By \eqref{eq:v2-formegen},
 \[
-  \cL^M H(\bx, i) = e^{\bb \cdot \bx}\Biggl\{v_i\Biggl(A_{ii}(\bb) + \sum_{l=1}^d x_l \beta_l(\bb)\Biggr) + \sum_{j \ne i} A_{ij}(\bb) v_j\Biggr\}
-  = \bbeta(\bb)\cdot\nabla_{\bb} H + (\bA(\bb)\bv)\cdot\nabla_{\bv} H.
+  \begin{aligned}
+  \cL^M H(\bx, i) &= e^{\bb \cdot \bx}\Biggl\{v_i\Biggl(A_{ii}(\bb) + \sum_{l=1}^d x_l \beta_l(\bb)\Biggr) + \sum_{j \ne i} A_{ij}(\bb) v_j\Biggr\} \\
+  &= \bbeta(\bb)\cdot\nabla_{\bb} H + (\bA(\bb)\bv)\cdot\nabla_{\bv} H.
+  \end{aligned}
 \]
 Hence $u(\tau, \bx, i) = e^{\bb(\tau)\cdot\bx} v_i(\tau)$ solves $\partial_\tau u = \cL^M u$, giving \eqref{eq:v2-mastersol}.
 \end{proof}
@@ -164,10 +166,10 @@ Notice two numerical cautions when integrating \eqref{eq:v2-master}: (i)~for con
   \draw[->, thick, covernavy] (m2) -- (m3);
   \draw[->, thick, diagteal] (m3) -- (m4);
 
-  \node[draw=diagrust, fill=diagrust!8, sharp corners, font=\scriptsize, align=center, inner xsep=5pt, inner ysep=3.5pt] (add) at (3.65, -1.42)
+  \node[draw=diagrust, fill=diagrust!8, sharp corners, font=\scriptsize, align=center, inner xsep=5pt, inner ysep=3.5pt] (add) at (5.475, -1.62)
     {\textbf{Additive functional} $Q_T = \int g(\dX) + \dots$ (Thm.~\ref{th:v2-additive})\\multiply $e_{\ba}$ by $e^{-\vartheta g}$, and by $e^{-\vartheta(g + G_{ij})}$ in $A_{ij}$: no extra ODE};
-  \draw[->, diagrust, thick, dashed] (add.north) -- (m2.south);
-  \draw[->, diagrust, thick, dashed] (add.east) -| (m3.south);
+  \draw[->, diagrust, thick, dashed] (add.north -| m2.south) -- (m2.south);
+  \draw[->, diagrust, thick, dashed] (add.north -| m3.south) -- (m3.south);
 \end{tikzpicture}
 \caption{Pipeline of the Affine Regime-Switching System (Theorems~\ref{th:v2-master} and~\ref{th:v2-additive}).}
 \label{fig:v2-master-pipe}
@@ -183,7 +185,7 @@ stay bounded on $[0,T]$. Then \eqref{eq:v2-mastersol} holds for $\ba$ and every 
 \end{proposition}
 
 \begin{proof}
-By linearity, reduce to $\bv \in (0,\infty)^n$, so $\bv(\tau) \in (0,\infty)^n$ because off-diagonal entries of $\bA$ are non-negative. Set $L_s \defeq M_s e^{\bb(T-s)\cdot\bX_s} v_{Z_s}(T-s) > 0$ and $\tau_R \defeq \inf\{s : |\bX_s| \ge R\}$. By Girsanov's theorem for semimartingales \cite[Thm.~III.3.24]{js}, the entropy integrals uniformly bound $\Ex{L_{\sigma \wedge \tau_R}\ln L_{\sigma \wedge \tau_R}}$, making $L_{\cdot \wedge \tau_R}$ a true martingale defining $\QQ_R$. Under $\QQ_R$, the characteristics of $\bX$ remain affine with coefficients bounded independently of $R$; applying the Lyapunov function $\phi(\bx) = \ln(1 + |\bx|^2)$ yields $\QQ_R(\tau_R \le T)\ln(1+R^2) \le \phi(\bx) + CT$, whence $\QQ_R(\tau_R > T) \to 1$ and $\Ex{L_T} = L_0$. Analytic continuation along $\Re\ba + z\,\mathrm{i}\Im\ba$ establishes the complex strip extension.
+By linearity, reduce to $\bv \in \mathopen{]}0,\infty\mathclose{[}^n$, so $\bv(\tau) \in \mathopen{]}0,\infty\mathclose{[}^n$ because off-diagonal entries of $\bA$ are non-negative. Set $L_s \defeq M_s e^{\bb(T-s)\cdot\bX_s} v_{Z_s}(T-s) > 0$ and $\tau_R \defeq \inf\{s : |\bX_s| \ge R\}$. By Girsanov's theorem for semimartingales \cite[Thm.~III.3.24]{js}, the entropy integrals uniformly bound $\Ex{L_{\sigma \wedge \tau_R}\ln L_{\sigma \wedge \tau_R}}$, making $L_{\cdot \wedge \tau_R}$ a true martingale defining $\QQ_R$. Under $\QQ_R$, the characteristics of $\bX$ remain affine with coefficients bounded independently of $R$; applying the Lyapunov function $\phi(\bx) = \ln(1 + |\bx|^2)$ yields $\QQ_R(\tau_R \le T)\ln(1+R^2) \le \phi(\bx) + CT$, whence $\QQ_R(\tau_R > T) \to 1$ and $\Ex{L_T} = L_0$. For the complex extension, both sides of \eqref{eq:v2-mastersol} are analytic in $z$ along the initial values $\Re\ba + z\,\mathrm{i}\Im\ba$ and agree for small imaginary $z$. As long as they agree, $|e^{\bb(\tau)\cdot\bx}v_i(\tau)|$ is at most the same quantity for the initial values $\Re\ba$ and $(|v_1|, \dots, |v_n|)$, for all $\bx \in D$; hence $\Re b_l(\tau)$ is at most its real counterpart for $l \le p$ and equal to it for $l > p$. Since jumps have non-negative components of index $l \le p$, $\bb(\tau)$ stays in the interior of the domain of $\bbeta$, and the identity extends to all $z \in [0,1]$.
 \end{proof}
 
 \begin{theorem}[Additive path functionals at zero extra ODE dimension]\label{th:v2-additive}
@@ -199,7 +201,7 @@ For $\ba \in \C^d$, $\vartheta \in \C$, and $\bv \in \C^n$, let $(\bb(\tau), \bv
   A_{ij}(\ba, \vartheta) &= q_{ij}\int_{\R^d} m_{ij}\,e_{\ba}\,e^{-\vartheta(g + G_{ij})}\,\dd\Pi_{ij} \qquad (i \ne j).
 \end{aligned}
 \end{equation}
-Subject to uniform integrability,
+Assume that $(\bb(\tau), \vartheta)$ stays in the domain of convergence of \eqref{eq:v2-betaY} and that $M_s e^{\bb(T-s)\cdot\bX_s - \vartheta Q_s} v_{Z_s}(T-s)$ is a true martingale on $[0,T]$. Then
 \begin{equation}\label{eq:v2-addsol}
   \Ex[_{\bx, i}]{M_T\,e^{\ba \cdot \bX_T - \vartheta Q_T}\,v_{Z_T}} = e^{\bb(T) \cdot \bx}\,v_i(T).
 \end{equation}
@@ -210,14 +212,14 @@ By composition of increment functionals (Volume~I, Chapter~3), the generator of 
 \end{proof}
 
 \begin{corollary}[Continuous and transition payment streams]\label{cor:v2-flux}
-Under Definition~\ref{def:v2-model}, suppose a stream accumulates $c_i\,e^{\ba \cdot \bX_s}\,\dd s$ in regime $i$ plus a lump sum $C_{ij}\,e^{\ba \cdot \bX_s}$ at each transition $i \to j$ (evaluated post-jump). Set $w_i \defeq c_i + \sum_{j \ne i} C_{ij} A_{ij}(\ba)$, and let $(\bb(\tau), \bv(\tau))$ solve \eqref{eq:v2-master} from $\bb(0) = \ba$ and $\bv(0) = \bw$. Subject to uniform integrability, the expected weighted cumulative payment over $[0,T]$ is
+Under Definition~\ref{def:v2-model}, suppose a stream accumulates $c_i\,e^{\ba \cdot \bX_s}\,\dd s$ in regime $i$ plus a lump sum $C_{ij}\,e^{\ba \cdot \bX_s}$ at each transition $i \to j$ (evaluated post-jump). Set $w_i \defeq c_i + \sum_{j \ne i} C_{ij} A_{ij}(\ba)$, and let $(\bb(\tau), \bv(\tau))$ solve \eqref{eq:v2-master} from $\bb(0) = \ba$ and $\bv(0) = \bw$. Assume that $\Ex[_{\bx, i}]{\int_0^T M_s e^{\Re\ba\cdot\bX_s}\,\dd s} < \infty$ and that $A_{ij}(\Re\ba) < \infty$ for $i \ne j$ (both are automatic when $\ba$ is real). Subject to the integrability condition of Theorem~\ref{th:v2-master} on every $[0, \tau]$, $\tau \le T$, the expected cumulative payment over $[0,T]$, each lump sum being weighted by the post-transition value of $M$, is
 \begin{equation}\label{eq:v2-flux}
   \int_0^T e^{\bb(\tau) \cdot \bx}\,v_i(\tau)\,\dd\tau.
 \end{equation}
 \end{corollary}
 
 \begin{proof}
-By the compensation formula for $\Lambda$, the expected weighted payment over $[s, s+\dd s]$ equals $M_s e^{\ba \cdot \bX_s} w_{Z_s}\,\dd s$; integrating \eqref{eq:v2-mastersol} over $[0, T]$ with $\bv = \bw$ yields \eqref{eq:v2-flux}.
+By the compensation formula for $\Lambda$, the conditional expected weighted payment over $[s, s+\dd s]$ given $\cF_s$ equals $M_s e^{\ba \cdot \bX_s} w_{Z_s}\,\dd s$; the assumed integrability allows Fubini's theorem, and integrating \eqref{eq:v2-mastersol} over $[0, T]$ with $\bv = \bw$ yields \eqref{eq:v2-flux}.
 \end{proof}
 
 When an operator departs slightly from affine closure (for example, when $\Lambda^l_i$ depends on the regime $i$ or volatility becomes non-constant), the difference of weighted generators yields an exact perturbation formula.
@@ -236,7 +238,7 @@ Applying weighted It\^o differentiation under $(\bX', M')$ gives $\dd\bigl(M'_s 
 
 \section{Polynomial Closure and Exponential L\'evy Moments}\label{sec:v2-ch1-poly}
 
-Theorem~\ref{th:v2-dual}(ii) applies whenever an unweighted Markov process $\bX$ on $\R^d$ has drift $\bb(\bx)$ of degree at most $1$ and diffusion covariance $\bC(\bx)$ (plus second jump moments) of degree at most $2$, and jump moments of each order $3 \le j \le m$ of degree at most $j$. Its generator $\cL$ preserves the finite-dimensional space $\mathrm{Pol}_m(\R^d)$ of polynomials of total degree at most $m$ (\emph{polynomial processes}, \citealp{cuchiero12}), reducing all moments up to order $m$ to $\exp[T\bL]\bm{p}(\bx)$.
+Theorem~\ref{th:v2-dual}(ii) applies whenever an unweighted Markov process $\bX$ on $\R^d$ has total drift $\bb(\bx) = \Lambda_{\bx}[\by]$ (means of all jumps included) of degree at most $1$ and diffusion covariance $\bC(\bx)$ (plus second jump moments) of degree at most $2$, jump moments of each order $3 \le j \le m$ of degree at most $j$, and, if $m \ge 3$, absolute jump moment of order $m$ at most $C(1 + |\bx|^m)$ (automatic when $m$ is even). These bounds give $\Ex{\sup_{t \le T}|\bX_t|^{\max(m,2)}} < \infty$, hence the true martingale property. Its generator $\cL$ preserves the finite-dimensional space $\mathrm{Pol}_m(\R^d)$ of polynomials of total degree at most $m$ (\emph{polynomial processes}, \citealp{cuchiero12}), reducing all moments up to order $m$ to $\exp[T\bL]\bm{p}(\bx)$.
 
 \begin{workedexample}{Exact Moments of CIR via a $3\times 3$ Triangular Matrix Exponential}\label{wex:v2ch1-poly-cir}
 Consider the Cox--Ingersoll--Ross (CIR) diffusion $\dd r_t = \alpha_r(\bar{r} - r_t)\,\dd t + \xi_r\sqrt{r_t}\,\dd W_t$ with $M \equiv 1$ and $\cL f(r) = \alpha_r(\bar{r} - r)f'(r) + \frac{1}{2}\xi_r^2 r f''(r)$. Acting on $\bm{p}(r) = (1, r, r^2)^\top$ gives $\cL(1) = 0$, $\cL(r) = \alpha_r\bar{r} - \alpha_r r$, and $\cL(r^2) = (2\alpha_r\bar{r} + \xi_r^2)r - 2\alpha_r r^2$, so $\cL \bm{p} = \bL \bm{p}$ with
@@ -261,12 +263,12 @@ Reading rows~$2$ and~$3$ of $\exp[t\bL]\bm{p}(r_0)$ delivers $\Ex{r_t}$ and $\Va
 The exact same matrix-exponential closure computes every integer moment of the exponential L\'evy functional $A_T \defeq \int_0^T e^{X_s}\,\dd s$ (central to arithmetic Asian averages and perpetuities).
 
 \begin{proposition}[Exact moments of exponential L\'evy functionals]\label{prop:v2-asian}
-Let $X$ be a real L\'evy process started at $0$ with constant-parameter weighting $(k, m)$ and exponent $\kappa_M(\zeta) \defeq \Lambda[m(y)e^{\zeta y} - 1] - k$. Put $A_T = \int_0^T e^{X_s}\,\dd s$, and assume $\sup_{t \le T} M_t A_t^j e^{(\zeta + n - j)X_t}$ is integrable for $0 \le j \le n$. Let $\bL$ be the $(n+1)\times(n+1)$ lower-bidiagonal matrix with $L_{j,j} = \kappa_M(\zeta + n - j)$ ($0 \le j \le n$) and $L_{j,j-1} = j$ ($1 \le j \le n$). Then
+Let $X$ be a real L\'evy process started at $0$ with constant-parameter weighting $(k, m)$ and exponent $\kappa_M(\zeta) \defeq \Lambda[m(y)e^{\zeta y} - 1] - k$. Let $\zeta \in \C$ and $n \ge 0$, put $A_T = \int_0^T e^{X_s}\,\dd s$, and assume $\sup_{t \le T} M_t A_t^j e^{(\Re\zeta + n - j)X_t}$ is integrable for $0 \le j \le n$. Let $\bL$ be the $(n+1)\times(n+1)$ lower-bidiagonal matrix with $L_{j,j} = \kappa_M(\zeta + n - j)$ ($0 \le j \le n$) and $L_{j,j-1} = j$ ($1 \le j \le n$). Then
 \begin{equation}\label{eq:v2-asian}
   \Ex{M_T e^{\zeta X_T} A_T^n} = \bigl(\exp[T\bL]\bigr)_{n,0}
   = n!\,f_T\bigl[\kappa_M(\zeta), \kappa_M(\zeta+1), \dots, \kappa_M(\zeta+n)\bigr],
 \end{equation}
-where $f_T(s) = e^{Ts}$ and $f[s_0, \dots, s_n]$ is the $n$-th divided difference.
+where $f_T(s) = e^{Ts}$ and $f[s_0, \dots, s_n]$ is the $n$-th divided difference (confluent when some arguments coincide).
 \end{proposition}
 
 \begin{proof}
@@ -344,13 +346,13 @@ Let $Y_t$ solve $\dd Y_t = -\kappa Y_t\,\dd t + \sigma\,\dd W_t$ ($Y_0 = x$, $\k
 \end{exercise}
 
 \begin{exercise}[Siegmund duality between absorbed and reflected Brownian motion]\label{ex:v2ch1-2}
-Let $X_t = W_{t \wedge \tau_0}$ ($\tau_0 = \inf\{t \ge 0 : W_t = 0\}$) be Brownian motion absorbed at $0$ (Dirichlet condition $f(0) = 0$) and $Y_t = |W_t|$ be Brownian motion reflected at $0$ (Neumann condition $g'(0^+) = 0$). Set $H(x, y) \defeq \one_{\{x \ge y\}}$ on $[0, \infty)^2$.
+Let $X_t = W_{t \wedge \tau_0}$ ($\tau_0 = \inf\{t \ge 0 : W_t = 0\}$) be Brownian motion absorbed at $0$ (Dirichlet condition $f(0) = 0$) and $Y_t = |W_t|$ be Brownian motion reflected at $0$ (Neumann condition $g'(0^+) = 0$). Set $H(x, y) \defeq \one_{\{x \ge y\}}$ on $[0, \infty\mathclose{[}^2$.
 \begin{enumerate}
-  \item For rapidly decaying $f, g \in C^2([0, \infty))$ with $f(0) = 0$ and $g'(0^+) = 0$, integrate by parts on $(0, \infty)^2$ to prove
+  \item For rapidly decaying $f, g \in C^2([0, \infty\mathclose{[})$ with $f(0) = 0$ and $g'(0^+) = 0$, integrate by parts on $\mathopen{]}0, \infty\mathclose{[}^2$ to prove
   \begin{align*}
-    \iint_{(0,\infty)^2} (\cL^X f)(x)\,H(x, y)\,g(y)\,\dd x\,\dd y
+    \iint_{\mathopen{]}0,\infty\mathclose{[}^2} (\cL^X f)(x)\,H(x, y)\,g(y)\,\dd x\,\dd y
     &= -\frac{1}{2}\int_0^\infty f'(y)\,g(y)\,\dd y \\
-    &= \iint_{(0,\infty)^2} f(x)\,H(x, y)\,(\cL^Y g)(y)\,\dd x\,\dd y.
+    &= \iint_{\mathopen{]}0,\infty\mathclose{[}^2} f(x)\,H(x, y)\,(\cL^Y g)(y)\,\dd x\,\dd y.
   \end{align*}
   \item Using $p_t^{\mathrm{abs}}(x, z) = \phi_t(z - x) - \phi_t(z + x)$ and $p_t^{\mathrm{ref}}(y, w) = \phi_t(w - y) + \phi_t(w + y)$ ($\phi_t(u) = (2\pi t)^{-1/2} e^{-u^2/(2t)}$), verify directly that $\PP_x(X_t \ge y) = \PP_y(Y_t \le x)$ for all $x, y, t > 0$.
   \item Let $y \downarrow 0$ to deduce $\PP_x(\tau_0 > t) = \mathrm{erf}\bigl(x / \sqrt{2t}\bigr)$.
@@ -382,7 +384,7 @@ Let $u(\tau, S)$ solve the constant-volatility Black--Scholes equation $\partial
 \end{exercise}
 
 \paragraph{Bridge to Chapter~\ref{ch:v2-transforms}.}
-Theorem~\ref{th:v2-master} and Theorem~\ref{th:v2-additive} evaluate exponential transforms $\Phi(\zeta) = \Ex{M_T S_T^\zeta}$ and joint additive transforms $\Psi(\zeta, \vartheta) = \Ex{M_T S_T^\zeta e^{-\vartheta Q_T}}$ in ODE time. To extract expectations of non-exponential functionals such as $(S_T - G)^+$ or $\sqrt{Q_T}$, we must invert $\Phi(\zeta)$ stably without triggering moment explosion or periodic quadrature aliasing. Chapter~\ref{ch:v2-transforms} resolves this on the universal Mellin strip $R \in (0, 1)$.
+Theorem~\ref{th:v2-master} and Theorem~\ref{th:v2-additive} evaluate exponential transforms $\Phi(\zeta) = \Ex{M_T S_T^\zeta}$ and joint additive transforms $\Psi(\zeta, \vartheta) = \Ex{M_T S_T^\zeta e^{-\vartheta Q_T}}$ in ODE time. To extract expectations of non-exponential functionals such as $(S_T - G)^+$ or $\sqrt{Q_T}$, we must invert $\Phi(\zeta)$ stably without triggering moment explosion or periodic quadrature aliasing. Chapter~\ref{ch:v2-transforms} resolves this on the universal Mellin strip $R \in \mathopen{]}0, 1\mathclose{[}$.
 
 \section*{Notes}
 \addcontentsline{toc}{section}{Notes}

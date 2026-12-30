@@ -26,7 +26,7 @@ Let us evaluate \eqref{eq:Lambda-intuition} explicitly on four fundamental scala
   \item \emph{Deterministic drift} $X_t = b t$: Taylor expansion gives $\Lambda[g] = b\,g'(0)$.
   \item \emph{Scaled Brownian motion} $X_t = \sigma W_t$: since $W_{s+r}-W_s \sim \mathcal{N}(0,r)$, second-order expansion gives $\Lambda[g] = \frac{1}{2}\sigma^2 g''(0)$.
   \item \emph{Poisson process} $N_t$ of intensity $\lambda$: a single jump of size $1$ occurs with probability $\lambda r + O(r^2)$, so $\Lambda[g] = \lambda g(1)$.
-  \item \emph{Compound Poisson process} $J_t = \sum_{k=1}^{N_t} \xi_k$ with intensity $\lambda$ and jump law $\mu_\xi$: conditioning on one jump gives $\Lambda[g] = \lambda \int_{\R} g(y)\,\mu_\xi(\dd y)$.
+  \item \emph{Compound Poisson process} $J_t = \sum_{k=1}^{N_t} \xi_k$ with intensity $\lambda$ and jump distribution $\mu_\xi$: conditioning on one jump gives $\Lambda[g] = \lambda \int_{\R} g(y)\,\mu_\xi(\dd y)$.
 \end{itemize}
 In every case, $\Lambda$ is a positive linear functional on smooth functions vanishing at $0$ ($g \ge 0 \implies \Lambda[g] \ge 0$), because it is a limit of expectations of $g$. Combinations and limits of these four examples exhaust all such functionals.
 
@@ -34,7 +34,7 @@ In every case, $\Lambda$ is a positive linear functional on smooth functions van
 A reader coming from standard It\^o calculus may ask whether a stochastic process in this volume is specified by $\Lambda$ alone, by a pair $(\Lambda, g)$, or by additional data. The hierarchy is clean and separates three distinct layers:
 \begin{enumerate}
   \item \emph{The driving semimartingale $\bX$ is determined locally by $\Lambda = (\Lambda_s)$ alone} (equivalently, by its instantaneous characteristic triplet $(\bb_s, \bC_s, \nu_s)$ in Theorem~\ref{th:LK}, together with $\bX_0$). For a time-homogeneous L\'evy process, the single deterministic functional $\Lambda$ fixes the entire finite-dimensional distribution of $\bX$.
-  \item \emph{Any derived additive process $Y_t = \int_0^t g_s(\dX_s)$ is determined by the pair $(\Lambda, g)$}: $\Lambda$ specifies the law of the infinitesimal increments $\dX_s$, while $g_s(\by)$ specifies how those increments are transformed and accumulated.
+  \item \emph{Any derived additive process $Y_t = \int_0^t g_s(\dX_s)$ is determined by the pair $(\Lambda, g)$}: $\Lambda$ specifies the distribution of the infinitesimal increments $\dX_s$, while $g_s(\by)$ specifies how those increments are transformed and accumulated.
   \item \emph{A weighted Markov evolution (Chapters~\ref{ch:mult}--\ref{ch:sdes}) adds the multiplicative weighting $M$} (killing rate $k_s$ and jump/increment weight $m_s(\by)$), encoded directly into the weighted generator $\cL^M$ (with $\cL^1 = \cL$ when $M \equiv 1$).
 \end{enumerate}
 \end{primer}
@@ -72,10 +72,10 @@ Near $\bzero$, $|g(\bx)| \le C|\bx|^3$, so $|g(1-\chi_a)| \le C' a\,\psi_2$ and 
 \emph{General case.} The function $g - \nabla g(\bzero)\cdot\bh - \frac{1}{2}\sum_{i,j} \partial_{ij}g(\bzero)\,h_i h_j$ is flat at $\bzero$. Setting $b_i = \Lambda[h_i]$ and $C_{ij} = \Lambda[h_i h_j] - \int h_i h_j\,\dd\nu$ produces \eqref{eq:LK}. For any $\bu \in \R^d$, positivity gives $\Lambda[(\bu \cdot \bh)^2] \ge \Lambda[(\bu \cdot \bh)^2 \chi_a] = \int (\bu \cdot \bh)^2 \chi_a\,\dd\nu$, so letting $a \downarrow 0$ shows $\bu^\top \bC \bu \ge 0$. Uniqueness of $\bb$ and $\bC$ follows by testing $g = h_i$ and $g = h_i h_j$.
 \end{proof}
 
-Formula \eqref{eq:LK} extends directly to $C^2$ bounded functions with bounded derivatives. We define $\norm{g}_2 \defeq \norm{g}_\infty + \norm{\nabla g}_\infty + \norm{\nabla^2 g}_\infty$ and, for $\alpha \in (0,1]$, $\norm{g}_{2,\alpha} \defeq \norm{g}_2 + [\nabla^2 g]_\alpha$, where $[\,\cdot\,]_\alpha$ is the $\alpha$-H\"older seminorm. Let $\cC_\alpha$ denote the space of functions with $\norm{g}_{2,\alpha} < \infty$ and $g(\bzero) = 0$. The shift operator $\tau_{\ba} g(\bx) \defeq g(\ba + \bx) - g(\ba)$ captures the effect of an increment $\ba$ that has already occurred.
+Formula \eqref{eq:LK} extends directly to $C^2$ bounded functions with bounded derivatives. We define $\norm{g}_2 \defeq \norm{g}_\infty + \norm{\nabla g}_\infty + \norm{\nabla^2 g}_\infty$ and, for $\alpha \in \mathopen{]}0,1]$, $\norm{g}_{2,\alpha} \defeq \norm{g}_2 + [\nabla^2 g]_\alpha$, where $[\,\cdot\,]_\alpha$ is the $\alpha$-H\"older seminorm. Let $\cC_\alpha$ denote the space of functions with $\norm{g}_{2,\alpha} < \infty$ and $g(\bzero) = 0$. The shift operator $\tau_{\ba} g(\bx) \defeq g(\ba + \bx) - g(\ba)$ captures the effect of an increment $\ba$ that has already occurred.
 
 \begin{lemma}[Bounds and product rule for $\Lambda$]\label{lem:Lambda}
-Let $\Lambda$ be given by \eqref{eq:LK} with $|\bb| + |\bC| + \int (1 \wedge |\by|^2)\,\nu(\dd\by) \le C$, and let $\alpha \in (0,1]$. There exists a constant $C'$ depending only on $C, \alpha, d, \bh$ such that, for all $g, k \in \cC_\alpha$ and $\ba \in \R^d$,
+Let $\Lambda$ be given by \eqref{eq:LK} with $|\bb| + |\bC| + \int (1 \wedge |\by|^2)\,\nu(\dd\by) \le C$, and let $\alpha \in \mathopen{]}0,1]$. There exists a constant $C'$ depending only on $C, \alpha, d, \bh$ such that, for all $g, k \in \cC_\alpha$ and $\ba \in \R^d$,
 \begin{enumerate}
   \item $\abs{\Lambda[g]} \le C'\norm{g}_2$;
   \item $\abs{\Lambda[\tau_{\ba} g - g]} \le C'\norm{g}_{2,\alpha}(1 \wedge |\ba|^\alpha)$;
@@ -143,7 +143,7 @@ Figure~\ref{fig:lk-anatomy} illustrates the local--global splitting performed by
   inb/.style={draw=black!45, sharp corners, fill=white, minimum width=3.15cm, minimum height=6.0mm, inner xsep=4pt, align=center},
   outb/.style={draw=covernavy!75, sharp corners, fill=diagtint, minimum width=4.85cm, minimum height=6.0mm, inner xsep=4pt, align=center}]
   % Central machine Lambda
-  \node[draw=covernavy, line width=0.9pt, fill=covernavy!10, sharp corners, minimum width=2.75cm, minimum height=3.95cm, align=center] (L) at (0, 0)
+  \node[draw=covernavy, line width=0.9pt, fill=covernavy!10, sharp corners, minimum width=3.30cm, minimum height=3.95cm, align=center] (L) at (0, 0)
     {\large $\Lambda[\,\cdot\,]$\\[4pt]\scriptsize Triplet $(\bb, \bC, \nu)$\\[2pt]\scriptsize $\bb\cdot\nabla g + \frac{1}{2}\tr(\bC\nabla^2 g)$\\[-1pt]\scriptsize $+\int (g - \nabla g\cdot\bh)\,\dd\nu$};
 
   % Inputs on left (uniform width & aligned column)
@@ -198,7 +198,7 @@ In each case, $X_0 = 0$ and $\Lambda[g]$ is evaluated on smooth bounded function
     \Lambda[e^{\zeta y} - 1] = \mu\zeta + \frac{1}{2}\sigma^2 \zeta^2 + \lambda\biggl(\frac{p_+\eta_+}{\eta_+ - \zeta} + \frac{(1-p_+)\eta_-}{\eta_- + \zeta} - 1\biggr) \quad (-\eta_- < \Re\zeta < \eta_+),
   \]
   with $\Ex{X_t} = \bigl(\mu + \lambda\bigl(\frac{p_+}{\eta_+} - \frac{1-p_+}{\eta_-}\bigr)\bigr)t$ and $\Var(X_t) = \bigl(\sigma^2 + 2\lambda\Bigl(\frac{p_+}{\eta_+^2} + \frac{1-p_+}{\eta_-^2}\Bigr)\bigr)t$.
-  \item \textbf{Symmetric $\alpha$-stable L\'evy process} ($\alpha \in (0,2)$) with characteristic function $\Ex{e^{\mathrm{i}u X_t}} = e^{-t|u|^\alpha}$: here $\bb = 0$ (for an odd truncation function), $\bC = 0$, and $\nu(\dd y) = c_\alpha |y|^{-1-\alpha}\,\dd y$ with
+  \item \textbf{Symmetric $\alpha$-stable L\'evy process} ($\alpha \in \mathopen{]}0,2\mathclose{[}$) with characteristic function $\Ex{e^{\mathrm{i}u X_t}} = e^{-t|u|^\alpha}$: here $\bb = 0$ (for an odd truncation function), $\bC = 0$, and $\nu(\dd y) = c_\alpha |y|^{-1-\alpha}\,\dd y$ with
 \[
   c_\alpha = \biggl(2\int_0^\infty (1-\cos y)y^{-1-\alpha}\dd y\biggr)^{-1},
 \]
@@ -206,12 +206,12 @@ which gives
   \[
     \Lambda[g] = c_\alpha \int_{\R \setminus \{0\}} \bigl(g(y) - g'(0)\,h(y)\bigr)\,\frac{\dd y}{|y|^{1+\alpha}}.
   \]
-  Although $p_t(x)$ has no elementary closed form except for $\alpha = 1$ (Cauchy, $p_t(x) = \frac{t}{\pi(t^2+x^2)}$), it is self-similar ($p_t(x) = t^{-1/\alpha}p_1(x t^{-1/\alpha})$) with power-law tails $\PP(|X_t| > x) \sim \frac{2c_\alpha t}{\alpha} x^{-\alpha}$. Consequently $\Var(X_t) = \infty$ for every $\alpha < 2$, and $\Ex{|X_t|} < \infty$ if and only if $\alpha > 1$ (in which case $\Ex{X_t} = 0$). By contrast, Volume~III shows that the free-probability analogue of an $\alpha$-stable law admits an elementary closed-form distribution function for every $\alpha \in (1,2)$.
+  Although $p_t(x)$ has no elementary closed form except for $\alpha = 1$ (Cauchy, $p_t(x) = \frac{t}{\pi(t^2+x^2)}$), it is self-similar ($p_t(x) = t^{-1/\alpha}p_1(x t^{-1/\alpha})$) with power-law tails $\PP(|X_t| > x) \sim \frac{2c_\alpha t}{\alpha} x^{-\alpha}$. Consequently $\Var(X_t) = \infty$ for every $\alpha < 2$, and $\Ex{|X_t|} < \infty$ if and only if $\alpha > 1$ (in which case $\Ex{X_t} = 0$). By contrast, Volume~III shows that the free-probability analogue of an $\alpha$-stable distribution admits an elementary closed-form distribution function for every $\alpha \in \mathopen{]}1,2\mathclose{[}$.
 \end{enumerate}
 \end{example}
 
-\begin{primer}{Symmetric $\alpha$-Stable Laws and Heavy-Tailed Scaling}
-A random variable $X$ is \emph{$\alpha$-stable} ($\alpha \in (0,2]$) if the sum of $n$ independent copies $X_1 + \dots + X_n$ has the same law as $n^{1/\alpha} X + d_n$ for some shift $d_n \in \R$. By the generalized central limit theorem, $\alpha$-stable laws are the \emph{only} possible limit distributions of rescaled sums of i.i.d.\ random variables. The Gaussian case is $\alpha = 2$ (scaling $n^{1/2}$, finite variance); for $\alpha \in (0,2)$, the process jumps infinitely often in every time interval, exhibits heavy power-law tails $|x|^{-1-\alpha}$, and has finite $p$-th absolute moment if and only if $p < \alpha$. Notably, our class $\cX$ below accommodates \emph{all} $\alpha$-stable processes without requiring even a first moment.
+\begin{primer}{Symmetric $\alpha$-Stable Distributions and Heavy-Tailed Scaling}
+A random variable $X$ is \emph{$\alpha$-stable} ($\alpha \in \mathopen{]}0,2]$) if the sum of $n$ independent copies $X_1 + \dots + X_n$ has the same distribution as $n^{1/\alpha} X + d_n$ for some shift $d_n \in \R$. By the generalized central limit theorem, $\alpha$-stable distributions are the \emph{only} possible limit distributions of rescaled sums of i.i.d.\ random variables. The Gaussian case is $\alpha = 2$ (scaling $n^{1/2}$, finite variance); for $\alpha \in \mathopen{]}0,2\mathclose{[}$, the process jumps infinitely often in every time interval, exhibits heavy power-law tails $|x|^{-1-\alpha}$, and has finite $p$-th absolute moment if and only if $p < \alpha$. Notably, our class $\cX$ below accommodates \emph{all} $\alpha$-stable processes without requiring even a first moment.
 \end{primer}
 
 \section{Integrator Processes and Construction of \texorpdfstring{$\int g(\dX)$}{the Integral}}
@@ -219,7 +219,7 @@ A random variable $X$ is \emph{$\alpha$-stable} ($\alpha \in (0,2]$) if the sum 
 \begin{definition}[Class $\cX$ of integrator processes]\label{def:X}
 Let $(\bb_s, \bC_s, \nu_s)_{0 \le s \le T}$ be a progressively measurable, uniformly bounded random triplet; that is, there exists $C \ge 0$ such that $|\bb_s| + |\bC_s| + \int (1 \wedge |\by|^2)\,\nu_s(\dd\by) \le C$ for all $s \in [0,T]$, and let $\Lambda_s$ be the associated functional \eqref{eq:LK}.
 
-An adapted c\`adl\`ag process $\bX$ in $\R^d$ is said to have \emph{increment functional $\Lambda = (\Lambda_s)$} if, for every $\alpha \in (0,1]$, there exist $C_\alpha \ge 0$ and $\varepsilon > 0$ such that, for all $0 \le s \le t \le T$ and every $\cF_s$-measurable random function $g$ bounded in $\cC_\alpha$, almost surely
+An adapted c\`adl\`ag process $\bX$ in $\R^d$ is said to have \emph{increment functional $\Lambda = (\Lambda_s)$} if, for every $\alpha \in \mathopen{]}0,1]$, there exist $C_\alpha \ge 0$ and $\varepsilon > 0$ such that, for all $0 \le s \le t \le T$ and every $\cF_s$-measurable random function $g$ bounded in $\cC_\alpha$, almost surely
 \begin{equation}\label{eq:H}
   \Biggl|\Ex[_s]{g(\bX_t - \bX_s)} - \Ex[_s]<Bigg>{\int_s^t \Lambda_r[g]\,\dd r}\Biggr|
   \le C_\alpha \norm{g}_{2,\alpha}(t-s)^{1+\varepsilon}.
@@ -257,7 +257,7 @@ In both cases, for every bounded $f \in C^2_b(\R^d)$, $f(\bX_t) - \int_0^t \Lamb
 Conversely, Theorem~\ref{th:ito} will show that every $\bX \in \cX$ satisfies the martingale characterization of \cite[Thm.~II.2.42]{js}, so $\cX$ coincides with semimartingales having bounded absolutely continuous characteristics. Describing them through \eqref{eq:H} yields direct sewing convergence rates without building the It\^o integral first. Unbounded coefficients are handled by localization in Section~\ref{sec:loc}.
 
 \begin{definition}[Admissible increment families]\label{def:adm}
-A family $g = (g_s)_{0 \le s \le T}$ of random functions $g_s : \R^d \to \R$ with $g_s(\bzero) = 0$ and $g_s$ $\cF_s$-measurable is called \emph{admissible} if there exist $\alpha \in (0,1]$, $C \ge 0$, and $\rho > 0$ such that:
+A family $g = (g_s)_{0 \le s \le T}$ of random functions $g_s : \R^d \to \R$ with $g_s(\bzero) = 0$ and $g_s$ $\cF_s$-measurable is called \emph{admissible} if there exist $\alpha \in \mathopen{]}0,1]$, $C \ge 0$, and $\rho > 0$ such that:
 \begin{enumerate}
   \item $\norm{g_s}_{2,\alpha} \le C$ for all $s \in [0,T]$;
   \item $\Ex[_s]{\norm{g_t - g_s}_2^2} \le C(t-s)^{2\rho}$ almost surely for all $0 \le s \le t \le T$;
@@ -336,7 +336,7 @@ Thus on $[0,T]$, the nonlinear integral $I_T = \int_0^T (e^{\dd X_s} - 1)$ has e
 \end{example}
 
 \begin{workedexample}{Mean and Variance of a State-Dependent Nonlinear Integral}\label{wex:ch2-state-dep}
-Theorem~\ref{th:iso} gives the variance of the \emph{compensated martingale} $M^g_T = I_T - \int_0^T \Lambda_s[g_s]\,\dd s$. When $g_s$ depends on the state, the drift integral is itself random, so $\Var(I_T)$ differs from $\Var(M^g_T)$. Let us compute both explicitly on $X_t = \sigma W_t + a N_t$ ($W \perp N$, intensity $\lambda > 0$) with the state-dependent family $g_s(y) = W_s\,(e^y - 1)$ (locally admissible by Section~\ref{sec:loc}, and \eqref{eq:unbdd} holds when $W_s$ is truncated smoothly at level $n$).
+Theorem~\ref{th:iso} gives the variance of the \emph{compensated martingale} $M^g_T = I_T - \int_0^T \Lambda_s[g_s]\,\dd s$. When $g_s$ depends on the state, the drift integral is itself random, so $\Var(I_T)$ differs from $\Var(M^g_T)$. Let us compute both explicitly on $X_t = \sigma W_t + a N_t$ ($W \perp N$, intensity $\lambda > 0$) with the state-dependent family $g_s(y) = W_s\,(e^y - 1)$ (locally admissible by Section~\ref{sec:loc}, and \eqref{eq:unbdd} holds for $g^n_s(y) = \phi_n(W_s)(e^y - 1)\bigl(1 - \chi_{\mathrm{cut}}(y/n)\bigr)$, where $\phi_n$ is a smooth bounded function with bounded derivatives, $\phi_n(x) = x$ for $|x| \le n$ and $|\phi_n(x)| \le |x|$).
 
 \emph{Step 1: Evaluate $\Lambda[g_s]$ and $\Lambda[g_s^2]$.} Since $W_s$ is $\cF_s$-measurable, it pulls out of the spatial functional $\Lambda$:
 \[
@@ -468,7 +468,7 @@ The map sending $(\nabla g(\bzero), g)$ to the compensated martingale $M^g_T = \
 \end{proposition}
 
 \begin{proof}
-By \eqref{eq:iso}, it suffices to show density of admissible pairs $(\nabla g(\bzero), g)$ in $\cG^2$. By a monotone class argument, linear combinations of $\one_{(u,v]}(s) G (\bm{p}, \psi(\by))$ with bounded $\cF_u$-measurable $G$, $\bm{p} \in \R^d$, and $\psi \in C_c^\infty(\R^d \setminus \{\bzero\})$ are dense. Approximating $\one_{(u,v]}$ by piecewise-linear continuous functions and $(\bm{p}, \psi)$ by $\bm{p}\cdot \bh^a + \psi$ with $\bh^a(\bx) = \bx(1 - \chi_{\mathrm{cut}}(\bx/a))$ yields the density as $a \downarrow 0$.
+By \eqref{eq:iso}, it suffices to show density of admissible pairs $(\nabla g(\bzero), g)$ in $\cG^2$. By a monotone class argument, linear combinations of $\one_{\mathopen{]}u,v]}(s) G (\bm{p}, \psi(\by))$ with bounded $\cF_u$-measurable $G$, $\bm{p} \in \R^d$, and $\psi \in C_c^\infty(\R^d \setminus \{\bzero\})$ are dense. Approximating $\one_{\mathopen{]}u,v]}$ by piecewise-linear continuous functions and $(\bm{p}, \psi)$ by $\bm{p}\cdot \bh^a + \psi$ with $\bh^a(\bx) = \bx(1 - \chi_{\mathrm{cut}}(\bx/a))$ yields the density as $a \downarrow 0$.
 \end{proof}
 
 \begin{example}[Compensated jump counting]

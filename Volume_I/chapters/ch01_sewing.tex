@@ -171,7 +171,7 @@ By contrast, the ordinary triangle inequality gives $\frac{1}{4} + \frac{1}{4} =
 \begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=0.95, transform shape]
   % Left panel: Additive defect and dyadic refinement
   \begin{scope}[xshift=0cm]
-    \node[font=\footnotesize\bfseries, anchor=west] at (-0.25, 2.55) {(a) Additive defect $\delta A_{s,u,t}$ and dyadic scales};
+    \node[font=\footnotesize\bfseries, anchor=west] at (-0.25, 2.55) {(a) Additive defect and dyadic scales};
     \draw[->, black!70] (-0.1, 0) -- (4.7, 0) node[right] {$t$};
     \foreach \x/\l in {0/s, 2.0/u, 4.3/t} {
       \fill[covernavy] (\x, 0) circle (1.4pt);
@@ -208,13 +208,13 @@ By contrast, the ordinary triangle inequality gives $\frac{1}{4} + \frac{1}{4} =
     \node[font=\footnotesize\bfseries, anchor=west] at (-0.15, 4.70) {(b) Convergence region in $(p, q)$};
     % Axes: p from 0 to 2.2 (x: 0..4.6), q from 0 to 1.6 (y: 0..3.6)
     % Scale: x = 2.0 * p, y = 2.2 * q
-    \fill[diagteal!12] (2.0, 1.1) rectangle (4.7, 3.8);
+    \fill[diagteal!12] (2.0, 1.1) rectangle (5.3, 3.8);
     \fill[diagrust!8] (0, 0) rectangle (2.0, 3.8);
-    \fill[diagrust!8] (2.0, 0) rectangle (4.7, 1.1);
-    \draw[->, thick] (0, 0) -- (4.9, 0) node[right] {$p$ (drift)};
-    \draw[->, thick] (0, 0) -- (0, 4.0) node[above] {$q$ (norm)};
+    \fill[diagrust!8] (2.0, 0) rectangle (5.3, 1.1);
+    \draw[->, thick] (0, 0) -- (5.6, 0) node[right] {$p$};
+    \draw[->, thick] (0, 0) -- (0, 4.0) node[left] {$q$};
     \draw[diagrust, densely dashed, thick] (2.0, 0) -- (2.0, 3.85);
-    \draw[diagrust, densely dashed, thick] (0, 1.1) -- (4.75, 1.1);
+    \draw[diagrust, densely dashed, thick] (0, 1.1) -- (5.35, 1.1);
     \draw[diagblue!45, densely dotted, line width=0.8pt] (2.0, 1.1) -- (4.2, 3.52);
     \node[below, font=\scriptsize] at (2.0, 0) {$1$};
     \node[below, font=\scriptsize] at (4.0, 0) {$2$};
@@ -222,17 +222,17 @@ By contrast, the ordinary triangle inequality gives $\frac{1}{4} + \frac{1}{4} =
     \node[left, font=\scriptsize] at (0, 2.2) {$1$};
     \node[left, font=\scriptsize] at (0, 3.3) {$\tfrac{3}{2}$};
 
-    \node[font=\scriptsize\bfseries, text=diagteal, align=center, fill=diagteal!12, inner sep=1.5pt] at (3.35, 3.38)
+    \node[font=\scriptsize\bfseries, text=diagteal, align=center, fill=diagteal!12, inner sep=1.5pt] at (3.65, 3.34)
       {Sewable\\[-1pt]rate $|\cS|^{\min(p-1,\,q-\frac{1}{2})}$};
     \node[font=\scriptsize, text=diagrust, align=center] at (1.0, 2.45)
       {Drift diverges\\[-1pt]($p \le 1$)};
-    \node[font=\scriptsize, text=diagrust, align=center] at (3.45, 0.52)
-      {Variance diverges ($q \le \tfrac{1}{2}$)};
+    \node[font=\scriptsize, text=diagrust, align=center] at (3.65, 0.55)
+      {Variance diverges\\[-1pt]($q \le \tfrac{1}{2}$)};
 
-    \fill[covernavy] (4.48, 2.34) circle (1.7pt);
-    \node[left=2pt, font=\scriptsize, fill=diagteal!12, inner sep=1pt] at (4.48, 2.34) {It\^o ($p=\infty, q=1$)};
-    \fill[covernavy] (4.48, 1.50) circle (1.7pt);
-    \node[left=2pt, font=\scriptsize, fill=diagteal!12, inner sep=1pt] at (4.48, 1.50) {Local time ($q=\tfrac{3}{4}$)};
+    \fill[covernavy] (5.05, 2.34) circle (1.7pt);
+    \node[left=2pt, font=\scriptsize, fill=diagteal!12, inner sep=1pt] at (5.05, 2.34) {It\^o ($p=\infty, q=1$)};
+    \fill[covernavy] (5.05, 1.50) circle (1.7pt);
+    \node[left=2pt, font=\scriptsize, fill=diagteal!12, inner sep=1pt] at (5.05, 1.50) {Local time ($q=\tfrac{3}{4}$)};
     \fill[covernavy] (2.55, 1.92) circle (1.7pt);
     \node[right=2pt, font=\scriptsize, fill=diagteal!12, inner sep=1pt] at (2.55, 1.92) {$C^\theta$ drift};
   \end{scope}
@@ -360,7 +360,7 @@ Shrinking $\varepsilon$ if needed, \eqref{eq:sew-concl} gives $\norm{\Ex[_s]{M_t
 \end{proof}
 
 \begin{proposition}[Abstract $L^2$-isometry]\label{prop:iso}
-Under the assumptions of Proposition~\ref{prop:comp}, let $M = \cA - B$ be the associated martingale. Suppose there exist $C \ge 0$, $\varepsilon > 0$, and an integrable function $q : [0,T] \to [0,\infty)$ such that, for all $0 \le s \le t \le T$,
+Under the assumptions of Proposition~\ref{prop:comp}, let $M = \cA - B$ be the associated martingale. Suppose there exist $C \ge 0$, $\varepsilon > 0$, and an integrable function $q : [0,T] \to [0,\infty\mathclose{[}$ such that, for all $0 \le s \le t \le T$,
 \begin{gather*}
   \norm{A_{s,t}} \le C(t-s)^{1/2}, \qquad
   \norm{B_t - B_s} \le C(t-s)^{(1+\varepsilon)/2}, \\
@@ -427,7 +427,7 @@ Hypothesis \eqref{eq:sew-hyp} holds with $\varepsilon = \min(p-1, 2q-1, 1)$. Let
 Summing over $n \ge 0$ (using $\Sigma_0 = A_{s,t}$ and $\Sigma_n \to \cA_t - \cA_s$ from \eqref{eq:riemann}) gives \eqref{eq:pqloc}. Applying Lemma~\ref{lem:orth} to $D_i = \cA_{t_{i+1}} - \cA_{t_i} - A_{t_i, t_{i+1}}$ with $a_i = K C_1 r_i^p$ and $b_i = K(C_1 r_i^p + C_2 r_i^q)$ yields \eqref{eq:pqglob}.
 \end{proof}
 
-Figure~\ref{fig:sewing-dyadic} visualizes both sides of Theorem~\ref{th:rate}: the geometric contraction of the dyadic defect triangles $\delta A_{s,u,t}$ toward the sewn limit $\cA_t$, and the orthogonal Hilbert-space split separating the $O(h^p)$ drift projection $\Ex[_s]{\delta A}$ from the $O(h^q)$ martingale difference $Z$. A direct consequence is the jump from strong Euler order $1/2$ to Milstein order $1$.
+The two terms come from the orthogonal split of the defect $\delta A_{s,u,t}$ into its drift part $\Ex[_s]{\delta A_{s,u,t}}$, of order $h^p$, and a martingale difference of order $h^q$. A direct consequence is the jump from strong Euler order $1/2$ to Milstein order $1$.
 
 \begin{proposition}[Euler and Milstein germs for Brownian integrals]\label{prop:milstein}
 Let $W$ be a standard Brownian motion and $f \in C^2_b(\R)$. The Euler germ $A^0_{s,t} = f(W_s)(W_t - W_s)$ and the Milstein germ $A^1_{s,t} = A^0_{s,t} + \frac{1}{2}f'(W_s)\bigl((W_t - W_s)^2 - (t - s)\bigr)$ both sew to the It\^o integral $\cA_t = \int_0^t f(W_s)\,\dd W_s$. On any partition $\cS$ of $[0, T]$, their $L^2$ approximation errors satisfy $\norm{\cA_T - \Sigma(A^0, \cS)}_2 \le K|\cS|^{1/2}$ and $\norm{\cA_T - \Sigma(A^1, \cS)}_2 \le K|\cS|$.
@@ -466,13 +466,6 @@ Since $D^1_0, \dots, D^1_{n-1}$ are independent and centered, summing variances 
 \]
 Hence $\norm{\cA_1 - \Sigma(A^0, \cS_n)}_2 = \sqrt{h} = n^{-1/2}$ \emph{exactly}. At $n = 16$, the Euler error is $0.2500$ while the Milstein error is $0.0625$; at $n = 64$, Euler drops only to $0.1250$ whereas Milstein drops to $0.0156$.
 \end{workedexample}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/fig17_sewing_dyadic.pdf}
-\caption{Geometric mechanism of Hilbert-space stochastic sewing (Theorems~\ref{th:sewing} and~\ref{th:rate}): (a)~dyadic chord refinements $\Sigma_n \to \cA_t$ with geometrically shrinking additive defect triangles $\delta A_{s,u,t}$; (b)~orthogonal decomposition $\delta A_{s,u,t} = \Ex[_s]{\delta A_{s,u,t}} \oplus Z$ in $\cH = \cH_s \oplus \cH_s^\perp$.}
-\label{fig:sewing-dyadic}
-\end{figure}
 
 \section{A Three-Step Recipe and the Deterministic Limit}
 
